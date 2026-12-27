@@ -15,7 +15,7 @@ cmd('logentregaagendar','Agenda ou reagenda entrega: #logentregaagendar <id> <AA
 cmd('logentregaatrasadas','Lista entregas vencidas não concluídas.',async c=>lista(c,L.entregaAtrasadas(gid(c)),'⏰ *ENTREGAS ATRASADAS*',x=>x.id+' · '+x.nomeCliente+' · '+x.status)),
 cmd('logentregaconcluir','Conclui entrega após comprovante de recebimento.',async c=>resposta(c,L.entregaConcluir(gid(c),uid(c),admin(c),args(c)[0]),x=>'Entrega concluída.')),
 cmd('logentregacancelar','Cancela entrega pendente/agendada com motivo.',async c=>resposta(c,L.entregaCancelar(gid(c),uid(c),admin(c),args(c)[0],args(c).slice(1).join(' ')),x=>'Entrega cancelada.')),
-cmd('logentregapontos','Lista paradas e ordem de uma rota.',async c=>lista(c,L.entregaPontos(gid(c),admin(c),args(c)[0]),'🗺️ *PARADAS DA ROTA*',x=>x.ordem+'. '+x.id+' · '+x.cliente+' · '+x.endereco)),
+cmd('logentregaspendentes','Lista entregas ainda sem rota/início.',async c=>lista(c,L.entregas(gid(c),{status:'pendente'}),'📦 *ENTREGAS PENDENTES*',x=>x.id+' · '+x.nomeCliente+' · '+x.endereco)),
 cmd('logmotoristaadd','Cadastra motorista: #logmotoristaadd <nome> <telefone>.',async c=>resposta(c,L.motoristaAdicionar(gid(c),uid(c),admin(c),args(c)[0],args(c)[1]),x=>'Motorista '+x.motorista.id+' cadastrado.')),
 cmd('logmotoristas','Lista motoristas ativos e inativos.',async c=>lista(c,L.motoristas(gid(c)),'🧑‍✈️ *MOTORISTAS*',x=>x.id+' · '+x.nome+' · '+x.telefone+' · '+(x.ativo?'ativo':'inativo'))),
 cmd('logmotoristaver','Consulta motorista por ID.',async c=>resposta(c,L.motoristaVer(gid(c),admin(c),args(c)[0]),x=>JSON.stringify(x.motorista))),
