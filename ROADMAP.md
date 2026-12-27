@@ -1,5 +1,12 @@
 # Roadmap — qualidade antes de quantidade
 
+## v7.6.0 — logística e entregas
+- [x] 51 comandos canônicos de logística, sem aliases duplicados.
+- [x] Entregas vinculadas ao CRM, frota, manutenção e rotas.
+- [x] Comprovantes obrigatórios para concluir entrega e histórico de ocorrências.
+- [x] Testes offline de atribuição, transições, manutenção e isolamento por grupo.
+
+
 ## v7.5.0 — finanças e caixa
 - [x] 51 comandos canônicos financeiros, sem aliases duplicados.
 - [x] Contas, lançamentos, transferências, caixa e conciliação.

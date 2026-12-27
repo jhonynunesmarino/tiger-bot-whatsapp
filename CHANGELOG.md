@@ -1,5 +1,14 @@
 # Changelog
 
+## [7.6.0] — Lote 14: logística e entregas (51 comandos)
+
+- Cadastro e acompanhamento de entregas vinculadas a contatos CRM.
+- Motoristas, veículos, atribuições, manutenção e rotas com sequência de paradas.
+- Áreas de cobertura, taxas por área, comprovantes e registro de ocorrências.
+- Conclusão de entrega exige comprovante; rota só fecha quando as paradas forem resolvidas.
+- Atalho numérico `#18` para Logística.
+
+
 ## [7.5.0] — Lote 13: finanças e caixa (51 comandos)
 
 - Lançamentos de receitas/despesas, transferências, contas e saldos.

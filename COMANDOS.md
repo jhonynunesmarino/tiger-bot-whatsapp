@@ -230,3 +230,15 @@ A central cria chamados privados por solicitante e equipe, com SLA e filas por g
 - `#finrecorrenteadd`, `#finrecorrentes`, `#finrecorrentever`, `#finrecorrenteativar`, `#finrecorrentedesativar` — modelos recorrentes (não geram lançamentos automaticamente).
 - `#finorcamentoadd`, `#finorcamentos`, `#finorcamentover`, `#finorcamentolimite`, `#finorcamentorelatorio` — orçamento mensal.
 - `#finfluxo`, `#finrelatorio`, `#finexportar`, `#finconfig`, `#finconfigurar`, `#findashboard` — análise e governança.
+
+
+## Logística (v7.6.0)
+
+- `#logentregaadd`, `#logentregas`, `#logentregaver`, `#logentregaeditar`, `#logentregaatribuir`, `#logentregastatus`, `#logentregaagendar`, `#logentregaatrasadas`, `#logentregaconcluir`, `#logentregacancelar`, `#logentregaspendentes` — entregas e estados.
+- `#logmotoristaadd`, `#logmotoristas`, `#logmotoristaver`, `#logmotoristaeditar`, `#logmotoristaativar`, `#logmotoristainativar` — motoristas.
+- `#logveiculoadd`, `#logveiculos`, `#logveiculover`, `#logveiculoeditar`, `#logveiculoatribuir` — frota.
+- `#logveiculomanutencaoadd`, `#logveiculomanutencoes`, `#logveiculomanutencaofechar`, `#logveiculomanutencaocancelar` — manutenção.
+- `#logrotaadd`, `#logrotas`, `#logrotaver`, `#logrotapontos`, `#logrotaatribuir`, `#logrotainiciar`, `#logrotafinalizar` — rotas e sequência de paradas.
+- `#logareaadd`, `#logareas`, `#logareaver`, `#logarearemover`, `#logtaxaadd`, `#logtaxas`, `#logtaxaver`, `#logtaxaremover` — cobertura e taxas.
+- `#logcomprovanteadd`, `#logcomprovantes`, `#logcomprovantever`, `#logentregaproblema`, `#logentregasporcliente` — comprovantes e ocorrências.
+- `#logrotapontos`, `#logrelatorio`, `#logexportar`, `#logconfig`, `#logconfigurar`, `#logdashboard` — análise e governança.
