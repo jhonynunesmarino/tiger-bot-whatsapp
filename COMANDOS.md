@@ -1123,7 +1123,7 @@ A central cria chamados privados por solicitante e equipe, com SLA e filas por g
 - `#reservas` — Lista reservas por estado.
 - `#reservaver` — Consulta reserva e condições.
 - `#reservaconfirmar` — Confirma reserva de hospedagem.
-- `#reservacancelar` — Cancela reserva conforme política.
+- `#reservahotelcancelar` — Cancela reserva conforme política.
 - `#hospedeadd` — Registra hóspede por nome e referência de contato.
 - `#hospedes` — Lista hóspedes cadastrados.
 - `#hospedever` — Consulta dados operacionais do hóspede.
