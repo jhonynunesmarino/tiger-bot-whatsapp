@@ -34,7 +34,7 @@ function validarCriacao(nome,recurso,partes){
  if(recurso==='catalogo_produtos'){const preco=Number(partes[1]),estoque=Number(partes[2]);if(!Number.isFinite(preco)||preco<0||preco>100000000||!Number.isInteger(estoque)||estoque<0||estoque>100000)return {erro:'Produto: nome | preço não negativo | estoque inteiro | descrição opcional.'}}
  if(recurso==='cupons_comerciais'){const pct=Number(partes[1]),dias=Number(partes[2]);if(!/^[A-Z0-9_-]{4,20}$/i.test(titulo)||!Number.isInteger(pct)||pct<1||pct>70||!Number.isInteger(dias)||dias<1||dias>365)return {erro:'Cupom: CODIGO | desconto 1-70 | validade em dias 1-365.'}}
  if(recurso==='politicas_sla'){const n=Number(partes[1]);if(!Number.isInteger(n)||n<1||n>720)return {erro:'Política SLA: nome | prazo em horas (1-720) | prioridade opcional.'}}
- if(recurso==='metadados_arquivos'&&!/https:\/\/\//i.test(detalhe)&&!/^arquivo:/i.test(detalhe))return {erro:'Informe referência HTTPS autorizada ou identificador local arquivo:...; não baixa conteúdo.'}
+ if(recurso==='metadados_arquivos'&&!detalhe.toLowerCase().startsWith('https://')&&!detalhe.toLowerCase().startsWith('arquivo:'))return {erro:'Informe referência HTTPS autorizada ou identificador local arquivo:...; não baixa conteúdo.'}
  return {titulo,detalhe}
 }
 async function executar(nome,sock,msg,ctx){
@@ -113,7 +113,7 @@ async function executar(nome,sock,msg,ctx){
   if(recurso==='politicas_sla')extra.horas=Number(partes[1])
   if(recurso==='amizades'){extra.destinatario=v.titulo;extra.status='pendente'}
   if(recurso==='bloqueios_bot')extra.usuario=v.titulo
-  if(recurso==='metadados_arquivos')extra.autorizacaoDeclarada=/licenca|autorizad/i.test(v.detalhe)
+  if(recurso==='metadados_arquivos')extra.autorizacaoDeclarada=/(licen[cç]a|autorizad)/i.test(v.detalhe)
   const x=registrar(nome,scope,recurso,autor,v.titulo,v.detalhe,extra)
   return responder(ctx,'✅ Registro criado: #'+x.id+' · '+x.titulo+'. Consulte com #'+nome.replace(/criar|add|abrir|invocar|solicitar|registrar$/,'ver')+' '+x.id+'.')
  }
