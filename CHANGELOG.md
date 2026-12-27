@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.6.0] — Lote 5: gestão de lembretes
+
+- `#meuslembretes`: lista lembretes próprios com ID, destino e tempo restante.
+- `#cancelarlembrete`: cancela lembrete pendente do próprio usuário.
+- `#adiarlembrete`: reagenda lembrete entre 1 minuto e 7 dias.
+- `#lembrete` passa a retornar ID; lembretes antigos recebem IDs automaticamente sem perder dados.
+- Mantidos limites de cinco lembretes por usuário e 500 no total.
+
 ## [6.5.0] — Lote 4: guildas cooperativas
 
 - `#guildabanco`: consulta saldo e maiores contribuições.

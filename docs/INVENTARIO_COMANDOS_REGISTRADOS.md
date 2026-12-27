@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **216 comandos únicos registrados** em **11 categorias**.
+Total: **219 comandos únicos registrados** em **11 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -16,7 +16,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | perfil | 15 |
 | rpg | 56 |
 | trocas | 5 |
-| utilidades | 46 |
+| utilidades | 49 |
 
 ## clans
 - guildabanco — Consulta o saldo e as cinco maiores contribuições do banco da guilda.
@@ -256,5 +256,8 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - sticker — Foto ou vídeo vira figurinha
 - sanimado — Vídeo ou GIF vira figurinha animada
 - video — Baixa o vídeo ou a foto de um link: #link <link> (ou responda uma mensagem com o link)
+- meuslembretes — Lista seus lembretes pendentes com ID e prazo restante.
+- cancelarlembrete — Cancela um lembrete pendente do próprio usuário.
+- adiarlembrete — Reagenda um lembrete próprio entre 1 minuto e 7 dias.
 
 Aliases são atalhos e não aumentam o total.

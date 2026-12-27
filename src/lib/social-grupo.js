@@ -15,11 +15,59 @@ const BOAS_VINDAS = '👋 Bem-vindo(a) {nome} ao *{grupo}*!\nDigite *#menu* para
 
 const grupo = (id) => (db.data.grupos[id] ||= { regras: '', boasVindas: false, mensagem: '', imagemBoasVindas: '', aniversarios: {}, avisado: '' })
 
-function lembrar(chat, dono, texto, ms, agora = Date.now()) {
-    if (db.data.lembretes.filter((l) => l.dono === dono).length >= MAX_POR_PESSOA || db.data.lembretes.length >= 500) return false
-    db.data.lembretes.push({ chat, dono, texto, em: agora + ms })
+function normalizarIdsLembretes() {
+    let seq = Number(db.data.sequenciaLembrete) || 0
+    let mudou = false
+    for (const l of db.data.lembretes) {
+        const n = Number(String(l.id || '').replace(/^L/, ''))
+        if (Number.isSafeInteger(n)) seq = Math.max(seq, n)
+        if (!l.id) {
+            l.id = 'L' + String(++seq).padStart(5, '0')
+            mudou = true
+        }
+    }
+    db.data.sequenciaLembrete = seq
+    if (mudou) db.salvar()
+}
+
+function criarLembrete(chat, dono, texto, ms, agora = Date.now()) {
+    normalizarIdsLembretes()
+    if (!Number.isSafeInteger(ms) || ms < 60000 || ms > 7 * 86400000) return null
+    if (db.data.lembretes.filter((l) => l.dono === dono).length >= MAX_POR_PESSOA || db.data.lembretes.length >= 500) return null
+    const id = 'L' + String(++db.data.sequenciaLembrete).padStart(5, '0')
+    const lembrete = { id, chat, dono, texto: String(texto || '').slice(0, 300), em: agora + ms }
+    db.data.lembretes.push(lembrete)
     db.salvar()
-    return true
+    return lembrete
+}
+
+// Compatibilidade com a API anterior: retorna booleano.
+function lembrar(chat, dono, texto, ms, agora = Date.now()) {
+    return Boolean(criarLembrete(chat, dono, texto, ms, agora))
+}
+
+function listarLembretes(dono) {
+    normalizarIdsLembretes()
+    return db.data.lembretes.filter(l => l.dono === dono).sort((a, b) => a.em - b.em)
+}
+
+function cancelarLembrete(dono, id) {
+    normalizarIdsLembretes()
+    const i = db.data.lembretes.findIndex(l => l.dono === dono && l.id === String(id))
+    if (i < 0) return { ok: false, erro: 'Lembrete não encontrado ou não pertence a você.' }
+    const [lembrete] = db.data.lembretes.splice(i, 1)
+    db.salvar()
+    return { ok: true, lembrete }
+}
+
+function adiarLembrete(dono, id, ms, agora = Date.now()) {
+    normalizarIdsLembretes()
+    if (!Number.isSafeInteger(ms) || ms < 60000 || ms > 7 * 86400000) return { ok: false, erro: 'Novo prazo deve ficar entre 1 minuto e 7 dias.' }
+    const lembrete = db.data.lembretes.find(l => l.dono === dono && l.id === String(id))
+    if (!lembrete) return { ok: false, erro: 'Lembrete não encontrado ou não pertence a você.' }
+    lembrete.em = agora + ms
+    db.salvar()
+    return { ok: true, lembrete }
 }
 
 // "25/12" → { d: 25, m: 12 } (29/02 vale)
@@ -104,4 +152,4 @@ async function aoEntrar(sock, ev) {
     await sock.sendMessage(ev.id, { text: texto, mentions })
 }
 
-module.exports = { db, grupo, lembrar, lerDia, varrer, aoEntrar, urlImagemValida, MAX_POR_PESSOA }
+module.exports = { db, grupo, lembrar, criarLembrete, listarLembretes, cancelarLembrete, adiarLembrete, lerDia, varrer, aoEntrar, urlImagemValida, MAX_POR_PESSOA }

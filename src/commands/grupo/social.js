@@ -99,8 +99,9 @@ module.exports = [
             const texto = ctx.args.slice(1).join(' ').slice(0, 300)
             if (!ms || !texto || ms < 60000 || ms > 7 * 86400000) return ctx.reply(`⏰ Use: *${ctx.prefix}lembrete 30m tirar o bolo*\nTempo: m (minutos), h (horas), d (dias) — de 1m até 7d.`)
             guardarJid(ctx.senderId, ctx.sender)
-            if (!S.lembrar(ctx.from, ctx.senderId, texto, ms)) return ctx.reply(`❌ Você já tem ${S.MAX_POR_PESSOA} lembretes esperando.`)
-            return ctx.reply(`⏰ Combinado! Te lembro em *${formatarDuracao(ms)}*.`)
+            const lembrete = S.criarLembrete(ctx.from, ctx.senderId, texto, ms)
+            if (!lembrete) return ctx.reply(`❌ Você já tem ${S.MAX_POR_PESSOA} lembretes esperando ou os dados são inválidos.`)
+            return ctx.reply(`⏰ Combinado! Te lembro em *${formatarDuracao(ms)}*. ID: *${lembrete.id}* — gerencie com *${ctx.prefix}meuslembretes*.`)
         }
     }
 ]

@@ -29,6 +29,13 @@ Os cinco comandos de administração exigem grupo e administrador; usam as opera
 
 A reserva fica persistida junto aos dados do RPG; o envio só é concluído com aceite, e recusa/cancelamento devolvem o item sem duplicação.
 
+## Gestão de lembretes
+- `#meuslembretes` — lista lembretes pendentes próprios com ID, destino e prazo restante.
+- `#cancelarlembrete <id>` — cancela somente um lembrete pertencente ao autor.
+- `#adiarlembrete <id> <tempo>` — reagenda um lembrete próprio entre 1 minuto e 7 dias.
+
+`#lembrete <tempo> <texto>` retorna um ID rastreável. Lembretes antigos recebem IDs automaticamente; os limites de cinco por pessoa e 500 no total são mantidos.
+
 ## Gestão cooperativa de guildas
 - `#guildabanco` — consulta o saldo e as cinco maiores contribuições.
 - `#guildadoar <valor>` — deposita moedas pessoais e registra a contribuição.

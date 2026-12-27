@@ -39,6 +39,13 @@
 - [x] Expulsão de membros e transferência de liderança com autorização.
 - [x] Testes offline de depósitos, saques, limites e permissões.
 
+## v6.6.0 — Lote 5: gestão de lembretes
+- [x] IDs rastreáveis e migração de lembretes antigos sem perda de dados.
+- [x] Listagem privada dos lembretes próprios com destino e prazo restante.
+- [x] Cancelamento com validação de propriedade.
+- [x] Reagendamento entre 1 minuto e 7 dias.
+- [x] Testes offline para migração, propriedade, limites e ciclo de vida.
+
 ## Melhorias futuras
 - Confirmação confiável de pagamentos e renovação de aluguel.
 - Anti-spam com exceções por função, auditoria e limites configuráveis.
