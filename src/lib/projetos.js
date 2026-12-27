@@ -38,7 +38,7 @@ function registrar(p, actor, t, acao, detalhe) {
 function criarProjeto(groupId, actor, nome, descricao = '') {
     const n = String(nome || '').trim()
     if (!String(groupId || '').endsWith('@g.us')) return { ok: false, erro: 'Projetos só podem ser criados em grupos.' }
-    if (!/^\\d{5,20}$/.test(String(actor))) return { ok: false, erro: 'ID do criador inválido.' }
+    if (!/^\d{5,20}$/.test(String(actor))) return { ok: false, erro: 'ID do criador inválido.' }
     if (n.length < 3 || n.length > 60) return { ok: false, erro: 'O nome deve ter de 3 a 60 caracteres.' }
     const lista = Object.values(db.data.projetos).filter(p => p.grupo === groupId && p.estado === 'ativo')
     if (lista.length >= MAX_PROJETOS_GRUPO) return { ok: false, erro: 'Este grupo atingiu o limite de 30 projetos ativos.' }
