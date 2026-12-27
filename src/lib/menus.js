@@ -155,11 +155,16 @@ const MENUS = {
         titulo: '🛠️ ADMINISTRAÇÃO', pai: 'principal',
         intro: '👑 só o dono · 🛡️ admin do grupo',
         grupos: [
-            ['Grupo', [['regras', 'ver/definir', '📜'], ['boasvindas', 'entrada com foto 🛡️', '👋'], ['despedida', 'texto de saída 🛡️', '👋'], ['enquete', 'votação', '📊'], ['aniversario', 'aniversários', '🎂'], ['nomegrupo', 'altera nome 🛡️', '✏️'], ['descricaogrupo', 'altera descrição 🛡️', '📝'], ['linkgrupo', 'link convite 🛡️', '🔗'], ['revogarlink', 'gera novo link 🛡️', '🔒'], ['mensagenstemporarias', 'expiração 🛡️', '⏳'], ['denuncias', 'fila privada 🛡️', '📩'], ['resolverdenuncia', 'resolve caso 🛡️', '✅']]],
+            ['Grupo', [['regras', 'ver/definir', '📜'], ['boasvindas', 'entrada com foto 🛡️', '👋'], ['despedida', 'texto de saída 🛡️', '👋'], ['enquete', 'votação', '📊'], ['aniversario', 'aniversários', '🎂'], ['nomegrupo', 'altera nome 🛡️', '✏️'], ['descricaogrupo', 'altera descrição 🛡️', '📝'], ['linkgrupo', 'link convite 🛡️', '🔗'], ['revogarlink', 'gera novo link 🛡️', '🔒'], ['mensagenstemporarias', 'expiração 🛡️', '⏳'], ['menu denuncias', 'triagem privada 🛡️', '📩']]],
             ['Moderação', [['remover', 'remove 🛡️', '🚫'], ['promover', 'promove 🛡️', '⬆️'], ['rebaixar', 'rebaixa 🛡️', '⬇️'], ['advertir', 'advertência 🛡️', '⚠️'], ['advertencias', 'consulta 🛡️', '📋'], ['zeraradvertencias', 'zera avisos 🛡️', '♻️'], ['fechargrupo', 'fecha grupo 🛡️', '🔒'], ['abrirgrupo', 'abre grupo 🛡️', '🔓'], ['marcar', 'menções 🛡️', '📣'], ['antiflood', 'anti-flood 🛡️', '🌊'], ['antipalavrao', 'filtro 🛡️', '🤬'], ['palavrao', 'palavras 🛡️', '📝'], ['antilink', 'anti-link 🛡️', '🔗']]],
             ['Acesso do bot', [['grupo', 'restrições por grupo 👑', '👥'], ['aluguel', 'aluguel do bot', '💳']]],
             ['Dono', [['menu dono', 'ferramentas do dono', '👑']]]
         ]
+    },
+    denuncias: {
+        titulo: '🛡️ DENÚNCIAS DO GRUPO', pai: 'admin',
+        intro: '📩 triagem privada · 🛡️ somente administradores',
+        grupos: [['Triagem', [['denuncias', 'fila aberta no privado', '📩'], ['resolverdenuncia', 'resolve por ID e nota', '✅']]]]
     },
     pesquisa: {
         titulo: '🔎 PESQUISA NA INTERNET', pai: 'ferramentas',
