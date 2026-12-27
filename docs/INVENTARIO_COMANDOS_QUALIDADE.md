@@ -88,7 +88,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - palavrao — Adiciona, remove ou lista palavras bloqueadas.
 - despedida — Ativa mensagem de saída personalizada.
 - regras — Mostra as regras do grupo (admin: #regras definir <texto>)
-- boasvindas — Liga/desliga boas-vindas: #boasvindas on | off | texto <msg>
+- boasvindas — Liga/desliga, personaliza texto e configura foto HTTPS por grupo: #boasvindas on|off | texto <msg> | foto <URL|off>
 - enquete — Cria enquete: #enquete Pizza ou lanche? | Pizza | Lanche
 - aniversario — Aniversários do grupo: #aniversario 25/12
 - nomegrupo — Altera o nome/assunto do grupo: #nomegrupo <novo nome>.

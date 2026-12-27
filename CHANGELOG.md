@@ -1,5 +1,22 @@
 # Changelog
 
+## [Não lançado] — boas-vindas com foto por grupo
+
+- Adicionada configuração de imagem HTTPS independente por grupo ao comando existente `#boasvindas foto <URL|off>`.
+- O evento de entrada envia a imagem com legenda e menções; URL ausente/inválida ou falha no envio usa fallback em texto.
+- Testes offline cobrem validação de URL, isolamento por grupo, configuração e fallback sem WhatsApp/internet.
+- Inventário mantém a contagem de comandos: recurso integrado ao comando `boasvindas`, sem novo comando canônico.
+
+
+## [6.2.0] — Lote 1: ferramentas administrativas de grupo
+
+- `#nomegrupo`: altera o assunto do grupo pela API do WhatsApp.
+- `#descricaogrupo`: consulta ou atualiza a descrição.
+- `#linkgrupo`: obtém o convite atual; `#revogarlink` invalida o anterior.
+- `#mensagenstemporarias`: configura expiração em off, 24h, 7d ou 90d.
+- Todos exigem grupo e administrador; testes automatizados offline cobrem operações, validação e autorização.
+
+
 ## [6.2.0] — Lote 1: ferramentas administrativas de grupo
 
 - `#nomegrupo`: altera o assunto do grupo pela API do WhatsApp.
