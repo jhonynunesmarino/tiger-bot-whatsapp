@@ -18,6 +18,7 @@
 - [x] Consultar e revogar link de convite.
 - [x] Configurar mensagens temporárias com durações válidas.
 - [x] Testes automatizados e inclusão nos menus.
+- [x] Foto de boas-vindas HTTPS opcional por grupo, com fallback em texto.
 
 ## v6.3.0 — Lote 2: transferência de itens entre jogadores
 - [x] Reservar itens no envio para evitar gasto/duplicação antes da resposta.
@@ -32,22 +33,18 @@
 - [x] Persistência, limite por perfil e testes automatizados.
 
 ## v6.5.0 — Lote 4: guildas cooperativas
-- [x] Tesouraria persistente e consulta de contribuições.
-- [x] Depósitos por membros e saques exclusivos do líder.
-- [x] Expulsão de membros e transferência de liderança.
-- [x] Testes de integridade de saldo e autorização.
+- [x] Tesouraria persistente e extrato das maiores contribuições.
+- [x] Depósitos de membros com registro individual.
+- [x] Saque limitado ao líder e ao saldo disponível.
+- [x] Expulsão de membros e transferência de liderança com autorização.
+- [x] Testes offline de depósitos, saques, limites e permissões.
 
 ## v6.6.0 — Lote 5: gestão de lembretes
-- [x] IDs persistentes e migração transparente dos lembretes antigos.
-- [x] Listar lembretes próprios com destino e prazo restante.
-- [x] Cancelar e reagendar com validação de propriedade e prazo.
-- [x] Preservar limites existentes e cobrir os fluxos com testes.
-
-## v6.7.0 — Lote 6: denúncias privadas de grupo
-- [x] Registrar denúncia com motivo privado e ID rastreável.
-- [x] Consultar fila aberta por mensagem privada ao administrador.
-- [x] Resolver com responsável/nota ou permitir retirada pelo autor.
-- [x] Prevenir duplicatas e limitar volume por grupo/autor.
+- [x] IDs rastreáveis e migração de lembretes antigos sem perda de dados.
+- [x] Listagem privada dos lembretes próprios com destino e prazo restante.
+- [x] Cancelamento com validação de propriedade.
+- [x] Reagendamento entre 1 minuto e 7 dias.
+- [x] Testes offline para migração, propriedade, limites e ciclo de vida.
 
 ## Melhorias futuras
 - Confirmação confiável de pagamentos e renovação de aluguel.
