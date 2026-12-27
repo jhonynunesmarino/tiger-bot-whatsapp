@@ -18,13 +18,6 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | trocas | 5 |
 | utilidades | 49 |
 
-## clans
-- guildabanco — Consulta o saldo e as cinco maiores contribuições do banco da guilda.
-- guildadoar — Deposita moedas pessoais no banco coletivo e registra a contribuição.
-- guildasacar — Líder saca moedas da tesouraria, com validação de saldo e limites.
-- guildaexpulsar — Líder remove membro sem alterar o saldo coletivo.
-- guildaliderar — Transfere a liderança para outro membro existente.
-
 ## brincadeiras
 - verdadeoudesafio — Verdade ou desafio (com botões)
 - verdade — Uma pergunta de verdade
@@ -55,6 +48,13 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - pista — Mais uma pista do caso do detetive
 - acusar — Acusa um suspeito do caso
 - historia — História coletiva: cada um escreve um pedaço
+
+## clans
+- guildabanco — Consulta o saldo e as maiores contribuições do banco da guilda.
+- guildadoar — Deposita moedas pessoais no banco coletivo: #guildadoar <valor>.
+- guildasacar — Saca moedas do banco coletivo (somente líder): #guildasacar <valor>.
+- guildaexpulsar — Remove um membro da guilda (somente líder): #guildaexpulsar @pessoa.
+- guildaliderar — Transfere a liderança para um membro da guilda: #guildaliderar @pessoa.
 
 ## dados
 - dado — Lança um dado de 6 lados
@@ -87,10 +87,10 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - linkgrupo — Gera e mostra o link de convite atual do grupo.
 - revogarlink — Revoga o link de convite atual e gera um novo código.
 - mensagenstemporarias — Configura mensagens temporárias: off, 24h, 7d ou 90d.
-- denunciar — Registra denúncia privada contra participante do grupo.
-- denuncias — Envia ao administrador, no privado, a fila de denúncias abertas.
-- resolverdenuncia — Marca denúncia como resolvida com responsável e nota interna.
-- retirardenuncia — Permite ao autor retirar a própria denúncia aberta.
+- denunciar — Registra denúncia privada contra participante: #denunciar @pessoa <motivo>.
+- denuncias — Envia no privado do administrador a lista de denúncias abertas do grupo.
+- resolverdenuncia — Resolve denúncia aberta: #resolverdenuncia <id> [nota interna].
+- retirardenuncia — Retira uma denúncia aberta criada por você: #retirardenuncia <id>.
 - grupo — Restrições por grupo (só o dono)
 - remover — Remove participante mencionado/respondido.
 - promover — Promove participante a administrador.
@@ -203,7 +203,6 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - rank — Rankings: #rank [nivel|moedas|vitorias|monstros|conquistas|guildas|jogos]
 - conquistas — Suas conquistas
 - guilda — Guildas: criar <nome> · entrar <nome> · sair · info · membros
-- guildabanco — Consulta o saldo da tesouraria e as cinco maiores contribuições.
 - perfil — Seu perfil: RPG, minijogos e brincadeiras
 
 ## trocas
@@ -225,6 +224,9 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - traduzir — Traduz: #traduzir en bom dia (ou responda uma mensagem)
 - figsom — Vídeo vira figurinha com som: responda um vídeo com #figsom
 - ia — Conversa com IA opcional: #ia <pergunta> · #ia limpar · #ia status
+- meuslembretes — Lista seus lembretes pendentes com ID, destino e prazo restante.
+- cancelarlembrete — Cancela um lembrete seu ainda pendente: #cancelarlembrete <id>.
+- adiarlembrete — Reagenda um lembrete seu a partir de agora: #adiarlembrete <id> <tempo>.
 - ajudamidia — Como usar música, figurinhas e vídeo
 - menu — Menu principal (ou #menu rpg, #menu 3...)
 - rpg — Menu do RPG
@@ -260,8 +262,5 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - sticker — Foto ou vídeo vira figurinha
 - sanimado — Vídeo ou GIF vira figurinha animada
 - video — Baixa o vídeo ou a foto de um link: #link <link> (ou responda uma mensagem com o link)
-- meuslembretes — Lista seus lembretes pendentes com ID e prazo restante.
-- cancelarlembrete — Cancela um lembrete pendente do próprio usuário.
-- adiarlembrete — Reagenda um lembrete próprio entre 1 minuto e 7 dias.
 
 Aliases são atalhos e não aumentam o total.
