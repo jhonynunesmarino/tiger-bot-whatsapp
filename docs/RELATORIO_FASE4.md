@@ -21,4 +21,4 @@
 - npm run check: 141 arquivos verificados, zero erros de sintaxe.
 - npm test: 2.313 testes aprovados, zero falhas.
 
-Esses números são resultados da execução local da suíte. O CI remoto ainda precisa executar na branch/PR.
+O GitHub Actions também passou no commit 826da49435c0530b464c347c347be70cf46d58e0: inventário 2.444/77, sintaxe 141/0 e suíte completa 2.313/0. Execução: https://github.com/jhonynunesmarino/tiger-bot-whatsapp/actions/runs/52135336410.
