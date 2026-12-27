@@ -19,6 +19,6 @@
 
 - npm run inventory: 2.436 comandos únicos em 76 categorias.
 - npm run check: 141 arquivos verificados, zero erros de sintaxe.
-- npm test: 2.312 testes aprovados, zero falhas.
+- npm test: 2.313 testes aprovados, zero falhas.
 
 Esses números são resultados da execução local da suíte. O CI remoto ainda precisa executar na branch/PR.
