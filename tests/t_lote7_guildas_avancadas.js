@@ -77,7 +77,8 @@ module.exports = async (_handler, R) => {
     const item = 'pocao-vida-p'
     teste('membro deposita item não equipado no armazém', A.depositarItem(BID, item, 1).ok && A.armazem(AID).itens.some(x => x.id === item && x.qtd === 1))
     teste('cargo sem permissão não retira item do armazém', !A.retirarItem(BID, item, 1).ok)
-    teste('líder retira item e recebe na mochila', A.retirarItem(AID, item, 1).ok && (jogador.pegar(AID).inventario[item] || 0) === 1)
+    const pocaoAntes = jogador.pegar(AID).inventario[item] || 0
+    teste('líder retira item e recebe na mochila', A.retirarItem(AID, item, 1).ok && (jogador.pegar(AID).inventario[item] || 0) === pocaoAntes + 1)
     teste('armazém rejeita item inválido e quantidade excessiva', !A.depositarItem(BID, 'item-inexistente', 1).ok && !A.depositarItem(BID, item, 1000).ok)
     teste('log de itens registra depósito e retirada', A.logItens(AID).itens.length >= 2)
 
