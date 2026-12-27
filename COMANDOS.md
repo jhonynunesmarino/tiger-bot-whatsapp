@@ -102,9 +102,9 @@ A foto de boas-vindas é configurável por grupo via `#boasvindas foto <URL HTTP
 
 ## Votações e assembleias (v6.10.0)
 
-Crie uma consulta com `#votacao pergunta | opção 1 | opção 2`, configure-a como rascunho e abra com `#votacaoabrir ID`. Os métodos disponíveis são voto único, múltiplo/aprovação, preferencial, pontuação de 0 a 5 e distribuição de orçamento de 100 pontos. Há controles de sigilo, quórum, elegibilidade, prazo, auditoria e contestações.
+Crie uma consulta com `#votacaocriar pergunta | opção 1 | opção 2`, configure-a como rascunho e abra com `#votacaoabrir ID`. Os métodos disponíveis são voto único, múltiplo/aprovação, preferencial, pontuação de 0 a 5 e distribuição de orçamento de 100 pontos. Há controles de sigilo, quórum, elegibilidade, prazo, auditoria e contestações.
 
-- `#votacao` — Cria votação com pergunta e opções separadas por |.
+- `#votacaocriar` — Cria votação com pergunta e opções separadas por |.
 - `#votacoes` — Lista votações abertas, rascunhos e agendadas.
 - `#votacaover` — Mostra regras, opções, estado, votos e prazo.
 - `#votacaoabrir` — Abre rascunho ou agendamento vencido.
