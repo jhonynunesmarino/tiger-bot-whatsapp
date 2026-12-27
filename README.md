@@ -1,10 +1,10 @@
-# Tiger Bot WhatsApp — v6.1.0
+# Tiger Bot WhatsApp — v6.3.0
 
 Bot de WhatsApp em Node.js com Baileys. Esta versão prioriza comandos distintos, implementações verificáveis e controles de qualidade; não há meta artificial de quantidade.
 
 ## Recursos disponíveis
 
-- Administração de grupos: moderação, regras, enquetes, nome e descrição, geração/revogação de convite e mensagens temporárias (24h, 7d ou 90d). Os novos comandos administrativos exigem permissão de admin.
+- Administração de grupos: moderação, regras, enquetes, nome e descrição, geração/revogação de convite e mensagens temporárias (24h, 7d ou 90d), além de boas-vindas com foto opcional por grupo. Os novos comandos administrativos exigem permissão de admin.
 - RPG e economia persistentes: personagem, classes, combate, chefes, masmorras, missões, inventário, loja, profissões, trocas, guildas e rankings. Transferência segura de itens entre jogadores com reserva, aceite, recusa e cancelamento.
 - Diversão: brincadeiras, dados, quizzes e minijogos.
 - Assistente conversacional opcional: `#ia <pergunta>`, `#ia status` e `#ia limpar`; sem chave usa fallback local, com histórico temporário isolado por usuário/conversa.
@@ -23,11 +23,11 @@ A contagem é calculada a partir do registro carregado em `src/commands`. Nomes 
 - `#marcar`: limite de 25 participantes por execução.
 - `#antiflood on 5 10` / `#antiflood off`: limite de mensagens por remetente e janela em segundos.
 - `#antipalavrao on|off` e `#palavrao adicionar|remover|listar`.
-- `#antilink on|off`, `#regras`, `#boasvindas`, `#despedida on|off|texto`.
+- `#antilink on|off`, `#regras`, `#boasvindas on|off`, `#boasvindas texto <mensagem>`, `#boasvindas foto <URL HTTPS pública|off>`, `#despedida on|off|texto`.
 
 ## Limitações explícitas
 
-Boas-vindas com foto, conversão de sticker para imagem e renomeação de pacote de figurinhas ainda não estão implementadas. Anti-flood e filtro dependem do bot permanecer conectado e ter permissão para apagar mensagens. Recursos externos podem ficar indisponíveis temporariamente. Downloads devem respeitar direitos autorais e termos dos serviços.
+A foto de boas-vindas depende de uma URL HTTPS pública acessível pelo WhatsApp; se a URL estiver inválida ou o envio da mídia falhar, o bot envia a saudação em texto. Conversão de sticker para imagem e renomeação de pacote de figurinhas ainda não estão implementadas. Anti-flood e filtro dependem do bot permanecer conectado e ter permissão para apagar mensagens. Recursos externos podem ficar indisponíveis temporariamente. Downloads devem respeitar direitos autorais e termos dos serviços.
 
 ## Instalação (Termux)
 
