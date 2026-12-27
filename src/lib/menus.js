@@ -176,7 +176,7 @@ const MENUS = {
     ferramentas: {
         titulo: '🧰 UTILIDADES E PESQUISA', pai: 'principal',
         grupos: [
-            ['Úteis', [['calc', 'calculadora', '🧮'], ['converter', 'unidades', '📏'], ['clima', 'previsão do tempo', '🌦️'], ['cotacao', 'dólar, euro, bitcoin', '💱'], ['cep', 'endereço pelo CEP', '📮'], ['traduzir', 'tradutor', '🌍'], ['senha', 'senha forte', '🔐'], ['lembrete', 'aviso depois', '⏰'], ['meuslembretes', 'lista seus lembretes', '📋'], ['cancelarlembrete', 'cancela um aviso pendente', '🗑️'], ['adiarlembrete', 'reagenda um aviso', '🕒']]],
+            ['Úteis', [['calc', 'calculadora', '🧮'], ['converter', 'unidades', '📏'], ['clima', 'previsão do tempo', '🌦️'], ['cotacao', 'dólar, euro, bitcoin', '💱'], ['cep', 'endereço pelo CEP', '📮'], ['traduzir', 'tradutor', '🌍'], ['senha', 'senha forte', '🔐'], ['lembrete', 'aviso depois', '⏰'], ['meuslembretes', 'lista seus lembretes', '📋'], ['cancelarlembrete', 'cancela um aviso pendente', '🗑️'], ['adiarlembrete', 'reagenda um aviso', '🕒'], ['denunciar', 'reporta participante aos admins', '🛡️'], ['retirardenuncia', 'retira sua denúncia', '↩️']]],
             ['Internet e assistente', [['ia', 'conversa com assistente opcional', '🤖'], ['menu pesquisa', 'menu de pesquisa', '🔎']]]
         ]
     },
