@@ -1,5 +1,14 @@
 # Changelog
 
+## [7.3.0] — Lote 11: CRM e pipeline (51 comandos)
+
+- Cadastro e busca de contatos/leads com etapas, responsáveis, prioridades, origens, tags e notas.
+- Pipeline configurável, conversão/perda de leads e relatórios por etapa/origem.
+- Tarefas, lembretes, segmentos dinâmicos, atividade e exportação consolidada.
+- Consentimento explícito de marketing com opt-in/opt-out e proteção por titular.
+- Atalho numérico `#15` para a categoria CRM.
+
+
 ## [7.2.0] — Lote 10: estoque e inventário (50 comandos)
 
 - Catálogo por SKU com preço, custo, categoria, validade, fornecedor e local.
