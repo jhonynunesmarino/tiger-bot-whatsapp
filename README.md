@@ -4,7 +4,7 @@ Bot de WhatsApp em Node.js com Baileys. Esta versão prioriza comandos distintos
 
 ## Recursos disponíveis
 
-- Administração de grupos: moderação, regras, enquetes, nome e descrição, geração/revogação de convite e mensagens temporárias (24h, 7d ou 90d). Os novos comandos administrativos exigem permissão de admin.
+- Administração de grupos: moderação, regras, enquetes, nome e descrição, geração/revogação de convite e mensagens temporárias (24h, 7d ou 90d). Os novos comandos administrativos exigem permissão de admin. Inclui denúncias privadas com triagem e resolução por administradores.
 - RPG e economia persistentes: personagem, classes, combate, chefes, masmorras, missões, inventário, loja, profissões, trocas, guildas e rankings. Transferência segura de itens entre jogadores com reserva, aceite, recusa e cancelamento.
 - Diversão: brincadeiras, dados, quizzes e minijogos.
 - Perfil social: pedidos de amizade com consentimento, lista bilateral, recusa e remoção mútua.
