@@ -13,7 +13,7 @@ const ids = s => String(s||'').split(/[>,]/).map(x=>x.trim().toUpperCase()).filt
 const alvo = s => String(s||'').replace(/\D/g,'')
 const buscar = (ctx,id) => V.ver(grupo(ctx),id)
 module.exports = [
- C('votacao','Cria votação: #votacao pergunta | opção 1 | opção 2.',async(s,m,c)=>{const p=texto(c).split('|').map(x=>x.trim());const r=V.criar(grupo(c),autor(c),p.shift(),p);return ok(c,r,r.ok?`🗳️ Rascunho ${r.votacao.id} criado com ${r.votacao.opcoes.length} opções. Abra com #votacaoabrir ${r.votacao.id}.`:undefined)}),
+ C('votacaocriar','Cria votação: #votacaocriar pergunta | opção 1 | opção 2.',async(s,m,c)=>{const p=texto(c).split('|').map(x=>x.trim());const r=V.criar(grupo(c),autor(c),p.shift(),p);return ok(c,r,r.ok?`🗳️ Rascunho ${r.votacao.id} criado com ${r.votacao.opcoes.length} opções. Abra com #votacaoabrir ${r.votacao.id}.`:undefined)}),
  C('votacoes','Lista votações abertas, rascunhos e agendadas.',async(s,m,c)=>{const r=V.listar(grupo(c));return c.reply(r.votacoes.map(v=>`#${v.id} · ${v.pergunta} [${v.estado}]`).join('\n')||'Nenhuma votação ativa.')}),
  C('votacaover','Mostra detalhes, opções, regras e prazo de uma votação.',async(s,m,c)=>{const r=buscar(c,args(c)[0]);if(erro(c,r))return;const v=r.votacao;return c.reply(`🗳️ *${v.id} — ${v.pergunta}*\nEstado: ${v.estado} · Modo: ${v.modo} · Sigilosa: ${v.anonima?'sim':'não'}\n${v.opcoes.map(o=>o.id+' · '+o.texto).join('\n')}\nVotos: ${Object.keys(v.votos).length} · Quórum: ${v.quorum||'não definido'}\nPrazo: ${v.prazo?new Date(v.prazo).toLocaleString('pt-BR'):'sem prazo'}\n${v.descricao}`)}),
  C('votacaoabrir','Abre rascunho ou inicia agendamento que já venceu.',async(s,m,c)=>ok(c,V.abrir(grupo(c),args(c)[0],autor(c),admin(c)),'🟢 Votação aberta.')),
