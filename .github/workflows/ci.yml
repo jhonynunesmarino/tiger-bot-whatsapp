@@ -6,6 +6,7 @@ on:
       - main
       - fase4-expansao-profunda
       - fase5-final-3000
+      - correcao-qualidade-profissional
   pull_request:
     branches:
       - main
@@ -16,6 +17,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -25,6 +28,11 @@ jobs:
         run: sudo apt-get install -y ffmpeg
       - name: Install dependencies
         run: npm ci
+      - name: Fetch main baseline and compare real command names
+        run: |
+          git fetch origin main
+          git worktree add /tmp/tiger-main origin/main
+          node tools/comparar-inventario.js /tmp/tiger-main
       - name: Validate command inventory
         run: npm run inventory
       - name: Check JavaScript syntax
