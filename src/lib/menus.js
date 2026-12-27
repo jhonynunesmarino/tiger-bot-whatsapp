@@ -350,7 +350,7 @@ const APELIDOS = {
     juridico: 'juridico', legal: 'juridico', contratos: 'juridico',
     eventos: 'eventos', evento: 'eventos', agendaeventos: 'eventos',
     qualidade: 'qualidade', auditoria: 'qualidade', conformidade: 'qualidade',
-    comercio: 'comercio', loja: 'comercio', ecommerce: 'comercio',
+    comercio: 'comercio', ecommerce: 'comercio',
     agricultura: 'agricultura', agro: 'agricultura', fazenda: 'agricultura',
     imobiliario: 'imobiliario', imoveis: 'imobiliario', locacoes: 'imobiliario',
     sustentabilidade: 'sustentabilidade', esg: 'sustentabilidade', ambiental: 'sustentabilidade',
