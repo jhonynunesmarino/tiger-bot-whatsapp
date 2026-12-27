@@ -1,11 +1,12 @@
 # Inventário real de comandos
 
-Total: **378 comandos únicos registrados** em **13 categorias**.
+Total: **430 comandos únicos registrados** em **14 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
 | Categoria | Comandos |
 |---|---:|
+| agendamentos | 51 |
 | atendimento | 53 |
 | brincadeiras | 29 |
 | clans | 55 |
@@ -18,7 +19,60 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | projetos | 50 |
 | rpg | 56 |
 | trocas | 5 |
-| utilidades | 51 |
+| utilidades | 52 |
+
+## agendamentos
+- agendar — Cria reserva: #agendar AAAA-MM-DD HH:MM serviço [profissional].
+- agenda — Mostra sua agenda de hoje ou a agenda operacional da equipe.
+- agendamentos — Lista reservas visíveis por data e estado: #agendamentos [estado].
+- agendamentover — Mostra detalhes de uma reserva: #agendamentover <id>.
+- agendamentomeus — Lista suas próprias reservas, incluindo encerradas.
+- agendamentobuscar — Busca reservas visíveis por ID, serviço ou cliente.
+- agendamentododia — Lista agenda de uma data: #agendamentododia AAAA-MM-DD.
+- agendamentosemana — Lista reservas dos próximos sete dias.
+- agendamentomes — Lista reservas do mês: #agendamentomes AAAA-MM.
+- agendamentoconfirmar — Confirma uma reserva pendente (equipe): #agendamentoconfirmar <id>.
+- agendamentorecusar — Recusa uma reserva pendente (equipe).
+- agendamentocancelar — Cancela sua reserva pendente/confirmada ou a reserva selecionada (equipe).
+- agendamentoreagendar — Reagenda: #agendamentoreagendar <id> AAAA-MM-DD HH:MM.
+- agendamentofinalizar — Marca uma reserva confirmada como concluída.
+- agendamentofaltou — Registra ausência do cliente em uma reserva confirmada.
+- agendamentopresenca — Registra comparecimento ou falta: #agendamentopresenca <id> compareceu|faltou.
+- agendamentohistorico — Consulta a trilha de auditoria da reserva.
+- agendamentotags — Define marcadores de uma reserva: #agendamentotags <id> tag1,tag2.
+- agendamentolocal — Altera o local de uma reserva: #agendamentolocal <id> <local>.
+- agendamentoobservacao — Atualiza observação da reserva: #agendamentoobservacao <id> <texto>.
+- agendamentoprofissionais — Lista profissionais cadastrados.
+- agendamentoprofissionaladd — Cadastra profissional (admin): #agendamentoprofissionaladd <nome>.
+- agendamentoprofissionalremover — Remove profissional sem apagar reservas históricas.
+- agendamentoservicos — Lista serviços e durações cadastrados.
+- agendamentoservicoadd — Cadastra serviço: #agendamentoservicoadd <nome> <minutos> [preço].
+- agendamentoservicoremover — Remove serviço sem reservas ativas.
+- agendamentodisponibilidade — Consulta horários livres: #agendamentodisponibilidade AAAA-MM-DD [profissional].
+- agendamentoslots — Lista quantidade e horários livres para uma data.
+- agendamentobloquear — Bloqueia horário: #agendamentobloquear AAAA-MM-DD HH:MM <minutos> [motivo].
+- agendamentodesbloquear — Remove bloqueio: #agendamentodesbloquear <id>.
+- agendamentorecursos — Lista recursos compartilhados da agenda.
+- agendamentorecursoatribuir — Atribui recurso a uma reserva: #agendamentorecursoatribuir <id> <recurso>.
+- agendamentorecursoadd — Cadastra recurso: #agendamentorecursoadd <nome>.
+- agendamentorecursoremover — Remove recurso cadastrado.
+- agendamentolistaespera — Lista pessoas aguardando vaga.
+- agendamentoesperaadd — Entra na lista de espera: #agendamentoesperaadd AAAA-MM-DD <serviço> [observação].
+- agendamentoesperaremover — Remove registro da lista de espera pelo ID.
+- agendamentoconfiguracao — Consulta as regras da agenda do grupo.
+- agendamentoconfigurar — Configura agenda: ativo, antecedencia, janela, maxdia, duracao ou local.
+- agendamentohorarios — Lista horários de funcionamento por dia da semana.
+- agendamentohorarioadd — Define horário: #agendamentohorarioadd <dia 0-6> HH:MM HH:MM.
+- agendamentohorarioremover — Fecha um dia da semana: #agendamentohorarioremover <dia 0-6>.
+- agendamentolembretes — Lista lembretes configurados para suas reservas.
+- agendamentolembrete — Define lembrete: #agendamentolembrete <id> <minutos antes>.
+- agendamentostatisticas — Mostra volume e estados da agenda.
+- agendamentorelatorio — Relatório por período: #agendamentorelatorio [AAAA-MM-DD] [AAAA-MM-DD].
+- agendamentoexportar — Exporta reservas visíveis em CSV textual.
+- agendamentocategoria — Classifica reserva: #agendamentocategoria <id> <categoria>.
+- agendamentocategoriaadd — Cria categoria de agendamento (admin).
+- agendamentocategoriaremover — Remove categoria sem reservas ativas.
+- agendamentoliberar — Libera profissional atribuído a uma reserva (equipe).
 
 ## atendimento
 - ticketabrir — Abre chamado: assunto | descrição opcional.
@@ -407,6 +461,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - 10 — Atalho do menu principal (ajuda)
 - 11 — Atalho do menu principal (projetos)
 - 12 — Atalho do menu principal (atendimento)
+- 13 — Atalho do menu principal (agendamentos)
 - pesquisar — Pesquisa na internet e escolhe o tipo sozinho: #pesquisar <o que você quer>
 - videos — Pesquisa vídeos: #videos <termos>
 - imagens — Pesquisa imagens: #imagens <termos>
