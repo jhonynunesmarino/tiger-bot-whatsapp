@@ -78,7 +78,7 @@ Aliases não entram na contagem. Gerado por npm run inventory a partir de src/co
 | fase5-grupo | 60 |
 | fase5-rpg | 300 |
 | geral | 2 |
-| grupo | 135 |
+| grupo | 75 |
 | matematica | 70 |
 | minijogos | 148 |
 | perfil | 10 |
