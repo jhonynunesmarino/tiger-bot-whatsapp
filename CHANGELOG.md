@@ -1,14 +1,23 @@
 # Changelog
 
-## [6.5.0] — Lote 5: projetos Kanban colaborativos
+## [6.6.0] — Lote 5: projetos Kanban colaborativos
 
-- 50 comandos novos para projetos por grupo, tarefas e sprints, sem aliases contabilizados.
-- Quadros com membros, tarefas atribuídas, estados Kanban, prioridade, prazo, estimativa, progresso e etiquetas.
+- 50 comandos canônicos para projetos por grupo, tarefas e sprints, sem aliases contabilizados.
+- Quadros com membros, atribuições, estados Kanban, prioridade, prazo, estimativa, progresso e etiquetas.
 - Dependências sem ciclos e bloqueio de conclusão enquanto tarefas prévias estiverem abertas.
 - Comentários, observadores e trilha de auditoria por tarefa.
 - Sprints planejadas/ativas/concluídas/canceladas com relatório de entregas.
 - Persistência JSON independente por grupo, limites de volume e testes offline de integridade.
 
+
+## [6.5.0] — Lote 4: guildas cooperativas
+
+- `#guildabanco`: consulta saldo e maiores contribuições.
+- `#guildadoar`: deposita moedas pessoais na tesouraria persistente.
+- `#guildasacar`: saque restrito ao líder, com validação de saldo e teto.
+- `#guildaexpulsar`: líder remove membro sem alterar o banco coletivo.
+- `#guildaliderar`: líder transfere o cargo para um membro existente.
+- Testes cobrem depósitos, saques, autorização, remoção e sucessão.
 
 ## [6.4.0] — Lote 3: rede de amizades do perfil
 
