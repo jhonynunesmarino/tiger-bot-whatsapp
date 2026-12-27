@@ -379,7 +379,7 @@ module.exports = {
       "Lista receitas de crafting disponíveis para consulta."
     ],
     [
-      "receitaver",
+      "receitacraftver",
       "receitas_craft",
       "view",
       "Consulta materiais, nível exigido e resultado de uma receita."
@@ -1099,7 +1099,7 @@ module.exports = {
   ],
   "comercio": [
     [
-      "produtoadd",
+      "lojaprodutoadd",
       "catalogo_produtos",
       "create",
       "Cadastra produto de catálogo com preço, descrição e estoque inicial."
@@ -1111,13 +1111,13 @@ module.exports = {
       "Lista produtos ativos do catálogo comercial do grupo."
     ],
     [
-      "produtover",
+      "lojaprodutover",
       "catalogo_produtos",
       "view",
       "Consulta preço, estoque e detalhes de um produto cadastrado."
     ],
     [
-      "produtoeditar",
+      "lojaprodutoeditar",
       "catalogo_produtos",
       "edit",
       "Atualiza descrição, preço ou estoque de um produto."
@@ -1160,31 +1160,31 @@ module.exports = {
     ],
     [
       "pedidoabrir",
-      "pedidos_comerciais",
+      "pedidoscomerciais_comerciais",
       "create",
       "Converte carrinho validado em pedido comercial pendente."
     ],
     [
-      "pedidos",
-      "pedidos_comerciais",
+      "pedidoscomerciais",
+      "pedidoscomerciais_comerciais",
       "list",
-      "Lista pedidos comerciais por estado e data de criação."
+      "Lista pedidoscomerciais comerciais por estado e data de criação."
     ],
     [
-      "pedidover",
-      "pedidos_comerciais",
+      "pedidocomercialver",
+      "pedidoscomerciais_comerciais",
       "view",
       "Consulta itens, total e estado de um pedido comercial."
     ],
     [
       "pedidoatualizar",
-      "pedidos_comerciais",
+      "pedidoscomerciais_comerciais",
       "edit",
       "Atualiza estado e observação de um pedido comercial."
     ],
     [
       "pedidoentregar",
-      "pedidos_comerciais",
+      "pedidoscomerciais_comerciais",
       "finish",
       "Marca pedido comercial como entregue e registra confirmação."
     ],
