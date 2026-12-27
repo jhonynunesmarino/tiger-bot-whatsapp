@@ -79,11 +79,11 @@ module.exports = async (_handler, R) => {
     teste('admin pode remover agente e consulta equipe atualizada', A.removerAgente(G,true,AG2).ok&&!A.listarAgentes(G).agentes.includes(AG2))
     teste('admin desativa a central sem apagar registros', A.configurar(G,true,false).ok&&A.status(G).tickets===0&&!A.abrir(G,USER,'Novo pedido').ok)
 
+    A.configurar(G2,true,true)
     const real=Date.now
     Date.now=()=>real()-10*60*60*1000
     const vencido=A.abrir(G2,USER,'Acesso expirado','Conta sem acesso.')
     Date.now=real
-    A.configurar(G2,true,true)
     teste('SLA vencido é identificado pela fila de atrasados', A.atrasados(G2,AG,true).tickets.some(t=>t.id===vencido.ticket.id))
     teste('limpeza rejeita retenção menor que 30 dias', !A.limpar(G,true,7).ok)
 }
