@@ -368,6 +368,10 @@ function doarGuilda(id, valor) {
     if (!economia.gastarMoedas(j, valor)) return { ok: false, erro: 'Moedas insuficientes.' }
     g.banco += valor
     g.contribuicoes[id] = (g.contribuicoes[id] || 0) + valor
+    g.extrato ||= []
+    g.seqExtrato = (Number(g.seqExtrato) || 0) + 1
+    g.extrato.unshift({ id: 'X' + String(g.seqExtrato).padStart(5, '0'), tipo: 'deposito', autor: String(id), valor, detalhe: 'depósito livre', em: Date.now() })
+    g.extrato.length = Math.min(g.extrato.length, 100)
     jogador.salvar()
     return { ok: true, guilda: g, valor, saldo: g.banco }
 }
@@ -382,6 +386,10 @@ function sacarGuilda(id, valor) {
     if (valor > g.banco) return { ok: false, erro: 'Saldo insuficiente no banco da guilda.' }
     if (j.moedas + valor > 1_000_000_000) return { ok: false, erro: 'Seu saldo atingiria o limite de segurança.' }
     g.banco -= valor
+    g.extrato ||= []
+    g.seqExtrato = (Number(g.seqExtrato) || 0) + 1
+    g.extrato.unshift({ id: 'X' + String(g.seqExtrato).padStart(5, '0'), tipo: 'saque', autor: String(id), valor, detalhe: 'saque do líder', em: Date.now() })
+    g.extrato.length = Math.min(g.extrato.length, 100)
     economia.ganharMoedas(j, valor)
     jogador.salvar()
     return { ok: true, guilda: g, valor, saldo: g.banco }
@@ -394,6 +402,9 @@ function expulsarGuilda(liderId, alvoId) {
     if (g.lider !== liderId) return { ok: false, erro: 'Somente o líder pode remover membros.' }
     if (alvoId === liderId) return { ok: false, erro: 'O líder não pode expulsar a si mesmo; transfira a liderança ou saia.' }
     if (!alvo || alvo.guilda !== g.chave || !g.membros.includes(alvoId)) return { ok: false, erro: 'Esse jogador não é membro da sua guilda.' }
+    g.expulsos ||= []
+    g.expulsos.unshift({ id: alvoId, nome: alvo.nome, por: liderId, em: Date.now() })
+    if (g.expulsos.length > 50) g.expulsos.length = 50
     g.membros = g.membros.filter(m => m !== alvoId)
     alvo.guilda = null
     jogador.salvar()

@@ -1,5 +1,12 @@
 # Roadmap — qualidade antes de quantidade
 
+## v6.9.0 — guildas avançadas
+- [x] 50 comandos de recrutamento, governança, finanças, armazém, eventos, tarefas, comunicados, atividade, perfil e alianças.
+- [x] Convites/candidaturas com consentimento, limites e histórico.
+- [x] Permissões por cargo, auditoria e persistência do tesouro.
+- [x] Testes offline de isolamento, autorização e transações.
+
+
 ## v6.0.0 — correção de qualidade
 - Remoção de famílias de comandos gerados em massa e etapas genéricas.
 - Inventário derivado do carregador real, sem meta mínima.
