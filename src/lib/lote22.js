@@ -41,7 +41,7 @@ async function executar(nome,sock,msg,ctx){
  const spec=metadados(nome);if(!spec)return responder(ctx,'Comando do Lote 22 não reconhecido.')
  const {area,recurso,acao}=spec,autor=idUsuario(ctx),scope=escopo(area,ctx,recurso),args=(ctx.args||[]).map(x=>String(x)),grupo=String(ctx.from||'')
  if(['grupo','trocas','minijogos','brincadeiras','atendimento','comercio'].includes(area)&&!ctx.isGroup)return responder(ctx,'Este fluxo pertence ao grupo; use dentro de um grupo WhatsApp.')
- if(['verificacoes_membros','notas_administracao','politicas_advertencia','escalas_admin','catalogo_produtos','politicas_sla'].includes(recurso)&&!(ctx.isAdmin||ctx.isDono))return responder(ctx,'Somente administradores podem alterar este registro.')
+ if(['verificacoes_membros','notas_administracao','politicas_advertencia','escalas_admin','catalogo_produtos','cupons_comerciais','respostas_padrao','politicas_sla'].includes(recurso)&&!(ctx.isAdmin||ctx.isDono))return responder(ctx,'Somente administradores podem alterar este registro.')
  if(area==='geral'&&!ctx.isDono)return responder(ctx,'Ação exclusiva do dono do bot.')
  const registros=lista(area,scope,recurso)
  const id=args[0],item=achar(scope,recurso,id)
