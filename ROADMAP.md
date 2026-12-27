@@ -1,5 +1,14 @@
 # Roadmap — qualidade antes de quantidade
 
+## v7.7.0 — lote de 200 comandos
+- [x] Resgate dos 50 comandos de votações da PR #16 sobre a main atual.
+- [x] 50 comandos de suporte de TI e gestão de ativos/incidentes.
+- [x] 50 comandos de RH e ciclo de vida de pessoas.
+- [x] 50 comandos de educação e gestão acadêmica.
+- [x] Atalhos principais #19 a #22 e inventário sem aliases.
+- [x] Testes dedicados e CI completa.
+
+
 ## v7.6.0 — logística e entregas
 - [x] 51 comandos canônicos de logística, sem aliases duplicados.
 - [x] Entregas vinculadas ao CRM, frota, manutenção e rotas.
