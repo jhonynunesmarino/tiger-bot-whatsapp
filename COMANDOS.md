@@ -175,3 +175,19 @@ A central cria chamados privados por solicitante e equipe, com SLA e filas por g
 - `#agendamentoconfiguracao`, `#agendamentoconfigurar`, `#agendamentohorarios`, `#agendamentohorarioadd`, `#agendamentohorarioremover` — regras e expediente.
 - `#agendamentolembretes`, `#agendamentolembrete`, `#agendamentostatisticas`, `#agendamentorelatorio`, `#agendamentoexportar` — lembretes e análise.
 - `#agendamentocategoria`, `#agendamentocategoriaadd`, `#agendamentocategoriaremover`, `#agendamentoliberar` — classificação e liberação.
+
+
+## Estoque (v7.2.0)
+
+- `#produtoadd SKU nome categoria preço custo saldo [mínimo] [local] [validade]` — cadastra SKU.
+- `#produtos`, `#produtover <sku>`, `#produtobuscar <termo>`, `#produtoeditar <sku> <campo> <valor>`, `#produtoremover <sku>` — catálogo.
+- `#produtopreco`, `#produtocategoria`, `#produtocategoriaadd`, `#produtocategoriaremover` — preços e classificação.
+- `#estoqueentrada`, `#estoquesaida`, `#estoqueajustar`, `#estoqueposicao`, `#estoquemovimentos` — movimentos e saldos.
+- `#estoqueminimo`, `#estoquealertas`, `#estoquealertaadd`, `#estoquealertaremover` — reposição e alertas.
+- `#estoquereservar`, `#estoqueliberar`, `#estoquereservas`, `#estoquetransferir` — reservas e transferências.
+- `#estoqueinventario`, `#estoquecontageminiciar`, `#estoquecontagemregistrar`, `#estoquecontagemfechar` — contagem física.
+- `#estoquelocalizacoes`, `#estoquelocaladd`, `#estoquelocalremover`, `#estoquefornecedores`, `#estoquefornecedoradd`, `#estoquefornecedorremover` — locais e fornecedores.
+- `#estoquecompraabrir`, `#estoquecompras`, `#estoquecomprareceber`, `#estoquecompracancelar` — pedidos de compra.
+- `#estoquevalidade`, `#estoquepereciveis`, `#estoqueperda` — validade e perdas.
+- `#estoquecustos`, `#estoqueprecos`, `#estoquebuscar`, `#estoquerelatorio`, `#estoqueexportar` — análise e exportação.
+- `#estoqueconfig`, `#estoqueconfigurar`, `#estoquecategorias`, `#estoquebalanco`, `#estoquedashboard` — configuração e painel.
