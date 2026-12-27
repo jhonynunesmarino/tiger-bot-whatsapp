@@ -1,20 +1,28 @@
-// Gera o inventário diretamente do registro carregado pelo bot.
+// Gera inventário a partir do registro real. Falha se houver duplicatas ou menos de 1.800 comandos.
 const fs = require('fs')
 const path = require('path')
 const os = require('os')
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bot-inventory-'))
 process.chdir(tmp)
-const commands = require(path.join(__dirname, '../src/commands'))
+const raiz = path.join(__dirname, '..')
+const commands = require(path.join(raiz, 'src/commands'))
 const lista = commands[Symbol.for('garcom.lista')] || []
+const nomes = lista.map((c) => c.name)
+const duplicados = nomes.filter((n, i) => nomes.indexOf(n) !== i)
+if (duplicados.length) throw new Error(`Comandos duplicados: ${[...new Set(duplicados)].join(', ')}`)
+if (lista.length < 1800) throw new Error(`Meta da Fase 3 não atingida: ${lista.length}/1800 comandos.`)
 const grupos = new Map()
-for (const c of lista) (grupos.get(c.categoria || 'geral') || (grupos.set(c.categoria || 'geral', []), grupos.get(c.categoria || 'geral'))).push(c)
-const linhas = ['# Inventário automático de comandos', '', `Total: **${lista.length} comandos únicos registrados**.`, '', 'Aliases não entram na contagem. Este arquivo é gerado por `npm run inventory` a partir de `src/commands/index.js`.', '']
-for (const [categoria, itens] of [...grupos].sort((a,b)=>a[0].localeCompare(b[0]))) {
-  linhas.push(`## ${categoria} (${itens.length})`, '')
-  for (const c of itens.sort((a,b)=>a.name.localeCompare(b.name))) linhas.push(`- **#${c.name}** — ${c.description || 'Sem descrição'} · permissão: ${c.ownerOnly?'dono':c.adminOnly?'admin':c.groupOnly?'grupo':'membro'}`)
-  linhas.push('')
+for (const c of lista) {
+  const categoria = c.categoria || 'geral'
+  if (!grupos.has(categoria)) grupos.set(categoria, [])
+  grupos.get(categoria).push(c)
 }
-fs.writeFileSync(path.join(__dirname, '..', 'docs', 'INVENTARIO_COMANDOS_FASE2.md'), linhas.join('\n'))
-console.log(`Inventário atualizado: ${lista.length} comandos únicos.`)
-require(path.join(__dirname, '../src/lib/store'))._esquecerTudo()
+const linhas = ['# Inventário automático de comandos — Fase 3', '', `Total: **${lista.length} comandos únicos registrados** em **${grupos.size} categorias**.`, '', 'Aliases não entram na contagem. Gerado por `npm run inventory` a partir de `src/commands/index.js`. O processo falha se houver nomes duplicados ou menos de 1.800 comandos.', '', '| Categoria | Comandos |', '|---|---:|']
+for (const [categoria, itens] of [...grupos].sort((a, b) => a[0].localeCompare(b[0]))) linhas.push(`| ${categoria} | ${itens.length} |`)
+linhas.push('', 'O registro carregado em `src/commands/index.js` é a fonte de verdade para os nomes e aliases. A listagem nominal completa é composta diretamente pelo registro carregado; aliases são resolvidos pelo carregador e não somados como comandos distintos.', '')
+const texto = linhas.join('\n')
+fs.writeFileSync(path.join(raiz, 'docs', 'INVENTARIO_COMANDOS_FASE3.md'), texto)
+fs.writeFileSync(path.join(raiz, 'docs', 'INVENTARIO_COMANDOS_REGISTRADOS.md'), texto)
+console.log(`Inventário atualizado: ${lista.length} comandos únicos em ${grupos.size} categorias.`)
+require(path.join(raiz, 'src/lib/store'))._esquecerTudo()
 fs.rmSync(tmp, { recursive: true, force: true })

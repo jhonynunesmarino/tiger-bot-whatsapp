@@ -1,708 +1,85 @@
-# Inventário de comandos registrados — Fase 1
+# Inventário automático de comandos — Fase 3
 
-Contagem capturada do registro modular: **661 comandos únicos**. Aliases não são contados como comandos separados.
+Total: **1802 comandos únicos registrados** em **75 categorias**.
 
-O registro carrega os módulos disponíveis em `src/commands/**`. Dependências ausentes no ambiente podem impedir alguns módulos de carregar; ver `AUDITORIA_FASE1.md`.
+Aliases não entram na contagem. Gerado por `npm run inventory` a partir de `src/commands/index.js`. O processo falha se houver nomes duplicados ou menos de 1.800 comandos.
 
-## geral (2)
+| Categoria | Comandos |
+|---|---:|
+| brincadeiras | 29 |
+| dados | 12 |
+| dono | 4 |
+| economia | 54 |
+| etapa1 | 100 |
+| etapa2 | 100 |
+| etapa3 | 100 |
+| etapa4 | 100 |
+| etapa5 | 100 |
+| fase3-acessibilidade | 10 |
+| fase3-anti-golpe | 10 |
+| fase3-apis | 10 |
+| fase3-apresentacao | 10 |
+| fase3-atendimento | 10 |
+| fase3-audio | 10 |
+| fase3-banco-dados | 10 |
+| fase3-biologia | 10 |
+| fase3-carreira | 10 |
+| fase3-cidadania | 10 |
+| fase3-comunidade | 10 |
+| fase3-criacao-conteudo | 10 |
+| fase3-css | 10 |
+| fase3-curriculo | 10 |
+| fase3-design | 10 |
+| fase3-documentos | 10 |
+| fase3-educacao-financeira | 10 |
+| fase3-empreendedorismo | 10 |
+| fase3-entrevista | 10 |
+| fase3-escrita | 10 |
+| fase3-estudo | 10 |
+| fase3-eventos | 10 |
+| fase3-financas | 10 |
+| fase3-fisica | 10 |
+| fase3-fotografia | 10 |
+| fase3-geografia | 10 |
+| fase3-gestao-tempo | 10 |
+| fase3-git | 1 |
+| fase3-habitos | 10 |
+| fase3-historia | 10 |
+| fase3-html | 10 |
+| fase3-ingles | 10 |
+| fase3-instagram | 10 |
+| fase3-javascript | 10 |
+| fase3-linux | 10 |
+| fase3-marketing | 10 |
+| fase3-matematica | 10 |
+| fase3-organizacao-arquivos | 10 |
+| fase3-pix | 10 |
+| fase3-planilhas | 10 |
+| fase3-portugues | 10 |
+| fase3-privacidade | 10 |
+| fase3-produtividade | 10 |
+| fase3-programacao | 10 |
+| fase3-projetos | 10 |
+| fase3-provas | 10 |
+| fase3-python | 10 |
+| fase3-quimica | 10 |
+| fase3-redacao | 10 |
+| fase3-redes | 10 |
+| fase3-saude-digital | 10 |
+| fase3-seguranca-digital | 10 |
+| fase3-sustentabilidade | 10 |
+| fase3-termo | 10 |
+| fase3-testes | 10 |
+| fase3-vendas | 10 |
+| fase3-video | 10 |
+| fase3-voluntariado | 10 |
+| fase3-youtube | 10 |
+| geral | 2 |
+| grupo | 67 |
+| matematica | 60 |
+| minijogos | 77 |
+| perfil | 10 |
+| rpg | 121 |
+| utilidades | 285 |
 
-- \#antilink — Sem descrição cadastrada — aliases: `anti-link`
-- \#testebotao — Exemplo de mensagem com botões (máx. 3) — aliases: `botao`, `botoes`
-
-## brincadeiras (29)
-
-- \#verdadeoudesafio — Verdade ou desafio (com botões) — aliases: `vod`, `vd`
-- \#verdade — Uma pergunta de verdade
-- \#desafio — Um desafio leve e divertido
-- \#eununca — Eu nunca... (quem já fez, conta!) — aliases: `nunca`
-- \#provavel — Quem é mais provável de...? (o bot aponta alguém) — aliases: `maisprovavel`, `quemeprovavel`
-- \#escolha — Você prefere A ou B? — aliases: `vocepref`, `voceprefere`, `wyr`
-- \#pergunta — Pergunta aleatória para puxar assunto — aliases: `perguntaaleatoria`, `papo`
-- \#desafiorapido — Desafio relâmpago de palavras — aliases: `dr`, `rapido`
-- \#roleta — Roleta de atividades (ou de opções suas) — aliases: `roletadeatividades`, `atividade`
-- \#quiz — Quiz de conhecimentos gerais (responda com #resp A) — aliases: `conhecimentos`, `perguntaquiz`
-- \#resp — Responde ao quiz (A, B, C ou D) — aliases: `responder`, `resposta`
-- \#adivinhequem — Adivinhe quem sou eu (dicas progressivas) — aliases: `quemsoueu`, `adivinhe`
-- \#chute — Chuta a resposta do Adivinhe quem — aliases: `palpite`
-- \#dica — Mais uma dica do Adivinhe quem
-- \#desistir — Revela a resposta do Adivinhe quem e encerra a rodada — aliases: `revelar`
-- \#brincadeiras — Menu de brincadeiras — aliases: `menubrincadeiras`, `brincar`
-- \#bola — Bola 8 mágica: #bola vou passar? — aliases: `bola8`, `8ball`
-- \#ship — Combina duas pessoas: #ship @a @b — aliases: `shippar`
-- \#chance — Qual a chance? #chance de chover
-- \#nota — Dá uma nota: #nota meu time — aliases: `avaliar`
-- \#piada — Conta uma piada — aliases: `piadas`
-- \#curiosidade — Uma curiosidade — aliases: `fato`
-- \#elogio — Elogia alguém: #elogio @pessoa — aliases: `elogiar`
-- \#frase — Frase para animar o dia — aliases: `motivacao`
-- \#sorte — Sua sorte de hoje — aliases: `sortedodia`
-- \#detetive — Resolva um mistério com pistas — aliases: `caso`
-- \#pista — Mais uma pista do caso do detetive
-- \#acusar — Acusa um suspeito do caso
-- \#historia — História coletiva: cada um escreve um pedaço — aliases: `historiacoletiva`
-
-## dados (12)
-
-- \#dado — Lança um dado de 6 lados
-- \#d4 — Lança 1d4 (aceita modificador, ex.: +3)
-- \#d6 — Lança 1d6 (aceita modificador, ex.: +3)
-- \#d8 — Lança 1d8 (aceita modificador, ex.: +3)
-- \#d10 — Lança 1d10 (aceita modificador, ex.: +3)
-- \#d12 — Lança 1d12 (aceita modificador, ex.: +3)
-- \#d20 — Lança 1d20 (aceita modificador, ex.: +3)
-- \#d100 — Lança 1d100 (aceita modificador, ex.: +3)
-- \#rolar — Rola dados. Ex.: #rolar 2d6 ou #rolar 1d20+5 — aliases: `roll`, `r`
-- \#moeda — Cara ou coroa — aliases: `caraoucoroa`, `cc`
-- \#sorteio — Sorteia um participante ou uma opção — aliases: `sortear`
-- \#dados — Menu e ajuda do sistema de dados — aliases: `dadosajuda`
-
-## etapa1 (100)
-
-- \#maiusculo — TUDO EM MAIÚSCULAS
-- \#minusculo — tudo em minúsculas
-- \#capitalizar — Primeira letra de cada palavra maiúscula
-- \#frasear — Maiúscula só no início das frases
-- \#inverter — Texto de trás para frente
-- \#inverterpalavras — Inverte a ordem das palavras
-- \#inverterletras — Inverte as letras de cada palavra
-- \#invertercaixa — Troca maiúsculas por minúsculas
-- \#alternado — aLtErNa maiúsculas
-- \#aleatoriocaixa — Maiúsculas aleatórias
-- \#semacento — Remove acentos
-- \#sempontuacao — Remove pontuação
-- \#semespacos — Remove todos os espaços
-- \#limparespacos — Remove espaços sobrando
-- \#semvogais — Remove as vogais
-- \#semconsoantes — Deixa só vogais
-- \#semnumeros — Remove os números
-- \#sonumeros — Extrai só os números
-- \#soletras — Deixa só letras e espaços
-- \#semrepetidas — Remove palavras repetidas
-- \#contar — Conta caracteres, palavras e linhas
-- \#contarvogais — Conta as vogais
-- \#contarconsoantes — Conta as consoantes
-- \#contarpalavra — Conta quantas vezes a palavra aparece: palavra | texto
-- \#frequencia — Palavras mais usadas
-- \#frequencialetras — Letras mais usadas
-- \#maiorpalavra — Mostra a maior palavra
-- \#menorpalavra — Mostra a menor palavra
-- \#tempoleitura — Estima o tempo de leitura
-- \#palindromo — Verifica se é palíndromo
-- \#anagramas — Verifica se duas palavras são anagramas
-- \#pangrama — Verifica se usa todas as letras
-- \#embaralharletras — Embaralha as letras de cada palavra
-- \#embaralharpalavras — Embaralha a ordem das palavras
-- \#ordenarpalavras — Ordena as palavras
-- \#ordenarletras — Ordena as letras
-- \#ordenarlinhas — Ordena as linhas (ou itens) de A a Z
-- \#ordenarreverso — Ordena itens de Z a A
-- \#numerar — Numera os itens
-- \#marcadores — Coloca marcadores nos itens
-- \#checklist — Transforma em checklist
-- \#unirlinhas — Junta as linhas em uma só
-- \#quebrarpalavras — Uma palavra por linha
-- \#unicos — Remove itens repetidos da lista
-- \#repetidos — Mostra só os itens repetidos
-- \#repetir — Repete o texto: vezes texto
-- \#cortar — Corta o texto em N caracteres: N texto
-- \#centralizar — Centraliza as linhas (fonte fixa)
-- \#substituir — Troca trechos: velho | novo | texto
-- \#remover — Remove uma palavra: palavra | texto
-- \#comparar2 — Compara dois textos: a | b
-- \#sigla — Cria sigla com as iniciais
-- \#iniciais — Iniciais com pontos
-- \#acrostico — Monta um acróstico com a palavra
-- \#soletrar — Soletra letra por letra
-- \#nato — Alfabeto fonético (Alfa, Bravo...)
-- \#silabasep — Separa as vogais e consoantes
-- \#pig — Língua do P
-- \#miguxes — Escrita "miguxa"
-- \#gago — Versão gaguejada
-- \#uwu — Versão uwu
-- \#morse — Texto para código Morse
-- \#demorse — Código Morse para texto
-- \#binario — Texto para binário
-- \#debinario — Binário para texto
-- \#hexa — Texto para hexadecimal
-- \#dehexa — Hexadecimal para texto
-- \#base64 — Codifica em Base64
-- \#debase64 — Decodifica Base64
-- \#urlcod — Codifica texto para URL
-- \#urldec — Decodifica texto de URL
-- \#asciicod — Mostra os códigos dos caracteres
-- \#deascii — Códigos para texto
-- \#rot13 — Cifra ROT13
-- \#cesar — Cifra de César: passos texto
-- \#decesar — Decifra César: passos texto
-- \#atbash — Cifra Atbash (A↔Z)
-- \#leet — Escrita l33t
-- \#circulos — Letras em círculos
-- \#quadrados — Letras em quadrados
-- \#negativo — Letras em quadrados preenchidos
-- \#largo — Letras largas (fullwidth)
-- \#negrito2 — Letras em negrito Unicode
-- \#gotico — Letras góticas
-- \#cursiva — Letras cursivas
-- \#monoespaco — Letras monoespaçadas
-- \#espacado — T e x t o espaçado
-- \#invertido — Texto de cabeça para baixo
-- \#riscado — Texto riscado
-- \#sublinhado — Texto sublinhado
-- \#citacaotexto — Formata como citação do WhatsApp
-- \#emoletras — Letras em emoji
-- \#palmas — Palmas 👏 entre as palavras
-- \#titulo2 — Formata como título em negrito
-- \#caixaalerta — Destaca o texto numa caixa
-- \#hashtag — Transforma palavras em hashtags
-- \#camelcase — Formato camelCase
-- \#snakecase — Formato snake_case
-- \#slug — Cria slug para link
-- \#extrairemails — Extrai e-mails de um texto
-
-## etapa2 (100)
-
-- \#somar — Soma vários números
-- \#subtrair — Subtrai do primeiro os demais
-- \#multiplicar — Multiplica vários números
-- \#dividir — Divide o primeiro pelo segundo
-- \#resto — Resto da divisão
-- \#quociente — Quociente inteiro e resto
-- \#potencia — Base elevada ao expoente
-- \#quadrado — Número ao quadrado
-- \#cubo — Número ao cubo
-- \#raiz — Raiz quadrada
-- \#raizcubica — Raiz cúbica
-- \#raizn — Raiz de índice n: valor n
-- \#logaritmo — Logaritmo: valor base
-- \#lognatural — Logaritmo natural
-- \#log10 — Logaritmo base 10
-- \#exponencial — e elevado a x
-- \#absoluto — Valor absoluto
-- \#inversomult — Inverso (1/x)
-- \#arredondar — Arredonda: número casas
-- \#teto — Arredonda para cima
-- \#piso — Arredonda para baixo
-- \#media — Média aritmética
-- \#mediana — Mediana
-- \#moda — Valor que mais se repete
-- \#variancia — Variância populacional
-- \#desviopadrao — Desvio padrão populacional
-- \#mediaponderada — Pares nota peso
-- \#mediageometrica — Média geométrica
-- \#mediaharmonica — Média harmônica
-- \#maximo — Maior número
-- \#minimo — Menor número
-- \#amplitude — Diferença entre maior e menor
-- \#crescente — Ordena números
-- \#decrescente — Ordena do maior ao menor
-- \#porcento — Quanto é X% de Y
-- \#quantoporcento — X é quantos % de Y
-- \#aumentar — Aplica aumento: valor %
-- \#reduzir — Aplica redução: valor %
-- \#variacao — Variação % entre dois valores
-- \#regra3 — Regra de três: A está p/ B assim como C p/ X
-- \#regra3inv — Regra de três inversa
-- \#fatorial — Fatorial (até 500)
-- \#fibonacci — N primeiros de Fibonacci (até 80)
-- \#primo — É número primo?
-- \#primos — Primos até N (máx. 2000)
-- \#proximoprimo — Próximo primo depois de N
-- \#fatorar — Fatores primos
-- \#divisores — Lista os divisores
-- \#perfeito — É número perfeito?
-- \#mdc — Máximo divisor comum
-- \#mmc — Mínimo múltiplo comum
-- \#simplificar — Simplifica fração: num den
-- \#tabuada — Tabuada de um número
-- \#sequencia — Progressão aritmética: início razão termos
-- \#pg — Progressão geométrica: início razão termos
-- \#equacao1 — Resolve ax + b = 0: a b
-- \#bhaskara — Resolve ax² + bx + c = 0: a b c
-- \#hipotenusa — Hipotenusa dos catetos
-- \#areacirculo — Área do círculo pelo raio
-- \#circunferencia — Comprimento pelo raio
-- \#arearetangulo — Área: base altura
-- \#areatriangulo — Área: base altura
-- \#heron — Área do triângulo pelos 3 lados
-- \#areatrapezio — Área: base maior, menor, altura
-- \#volumecubo — Volume do cubo pela aresta
-- \#volumeesfera — Volume da esfera pelo raio
-- \#volumecilindro — Volume: raio altura
-- \#volumecaixa — Volume em cm → litros: c l a
-- \#distancia — Distância entre pontos: x1 y1 x2 y2
-- \#seno — Seno (graus)
-- \#cosseno — Cosseno (graus)
-- \#tangente — Tangente (graus)
-- \#romano — Número para romano (1 a 3999)
-- \#deromano — Romano para número
-- \#decbin — Decimal para binário
-- \#bindec — Binário para decimal
-- \#dechex — Decimal para hexadecimal
-- \#hexdec — Hexadecimal para decimal
-- \#decoct — Decimal para octal
-- \#kmmi — Converte km para milhas
-- \#mikm — Converte milhas para km
-- \#mpes — Converte metros para pés
-- \#pesm — Converte pés para metros
-- \#cmpol — Converte cm para polegadas
-- \#polcm — Converte polegadas para cm
-- \#kglb — Converte kg para libras
-- \#lbkg — Converte libras para kg
-- \#goz — Converte gramas para onças
-- \#ltgal — Converte litros para galões (EUA)
-- \#cf — Converte °C para °F
-- \#fahrenheit — Converte °F para °C
-- \#ck — Converte °C para K
-- \#kmhms — Converte km/h para m/s
-- \#mskmh — Converte m/s para km/h
-- \#knkmh — Converte nós para km/h
-- \#hectare — Converte hectares para m²
-- \#alqueire — Converte alqueires paulistas para hectares
-- \#gbmb — Converte GB para MB
-- \#octdec — Octal para decimal
-- \#somadigitos — Soma os dígitos de um número
-
-## etapa3 (100)
-
-- \#gostosura — Medidor de fofura (brincadeira)
-- \#inteligencia — Medidor de esperteza (brincadeira)
-- \#preguica — Medidor de preguiça (brincadeira)
-- \#sono — Medidor de sono (brincadeira)
-- \#fome — Medidor de fome (brincadeira)
-- \#carisma — Medidor de carisma (brincadeira)
-- \#sortudo — Medidor de sorte (brincadeira)
-- \#drama — Medidor de drama (brincadeira)
-- \#fofoca — Medidor de curiosidade sobre fofoca (brincadeira)
-- \#coragem — Medidor de coragem (brincadeira)
-- \#paciencia — Medidor de paciência (brincadeira)
-- \#romantismo — Medidor de romantismo (brincadeira)
-- \#humor — Medidor de bom humor (brincadeira)
-- \#criatividade — Medidor de criatividade (brincadeira)
-- \#foco — Medidor de foco (brincadeira)
-- \#animacao — Medidor de animação (brincadeira)
-- \#teimosia — Medidor de teimosia (brincadeira)
-- \#pontualidade — Medidor de pontualidade (brincadeira)
-- \#vicio — Medidor de vício em celular (brincadeira)
-- \#gamer — Medidor de nível gamer (brincadeira)
-- \#chef — Medidor de talento na cozinha (brincadeira)
-- \#cantor — Medidor de talento pra cantar (brincadeira)
-- \#dancarino — Medidor de talento na dança (brincadeira)
-- \#atleta — Medidor de espírito atleta (brincadeira)
-- \#detetive2 — Medidor de faro de detetive (brincadeira)
-- \#biscoito — Biscoito da sorte
-- \#conselho — Um conselho rápido
-- \#desculpa — Gerador de desculpas engraçadas
-- \#apelido — Sorteia um apelido divertido
-- \#superpoder — Qual seu superpoder hoje?
-- \#animalsecreto — Seu animal do dia
-- \#comida — O que comer agora?
-- \#filme — Sugere um gênero de filme
-- \#atividade2 — Ideia contra o tédio
-- \#cantada — Cantada leve e boba
-- \#trocadilho — Um trocadilho
-- \#motivo — Um motivo pra sorrir
-- \#tema — Tema para conversar no grupo
-- \#mimica — Sorteia algo para mímica
-- \#desenhar — Sorteia algo para desenhar
-- \#personagemrpg — Cria ideia de personagem
-- \#charada — Charada para o grupo
-- \#charadacasa — Charada sobre objetos de casa
-- \#animal — Adivinhe o animal
-- \#capital — Adivinhe a capital
-- \#bandeira — Que país é essa bandeira?
-- \#emojifilme — Adivinhe o filme pelos emojis
-- \#emojiditado — Adivinhe a palavra pelos emojis
-- \#contarapida — Conta rápida para resolver
-- \#contamult — Desafio de multiplicação
-- \#sequencialogica — Descubra o próximo número
-- \#embaralhada — Leia a palavra ao contrário
-- \#semvogal — Complete a palavra sem vogais
-- \#antonimo — Diga o antônimo
-- \#coletivo — Qual é o coletivo?
-- \#rsp — Responde a charada atual
-- \#entregarresposta — Revela a resposta e encerra
-- \#placarcharada — Placar das charadas neste chat
-- \#escolher — Escolhe uma opção
-- \#ordemsorteio — Sorteia a ordem dos nomes
-- \#times — Divide nomes em 2 times
-- \#grupos3 — Divide nomes em 3 equipes
-- \#duplas — Forma duplas
-- \#amigosecreto — Sorteia quem tira quem (lista visível)
-- \#ganhadores — Sorteia N vencedores: N nomes
-- \#palito — Palitinho: quem perde?
-- \#numero — Número aleatório: min max
-- \#megasena — Sorteia 6 números de 1 a 60
-- \#quina — Sorteia 5 números de 1 a 80
-- \#lotofacil — Sorteia 15 números de 1 a 25
-- \#cacaniquel — Caça-níquel sem aposta
-- \#carta — Tira uma carta do baralho
-- \#mao — Recebe 5 cartas
-- \#guerracartas — Sua carta contra a do bot
-- \#parouimpar — Par ou ímpar: par 3
-- \#maiormenor — O próximo número é maior ou menor que 50?
-- \#chuteaogol — Cobre um pênalti: esquerda, meio, direita
-- \#pescar — Vá pescar
-- \#mina — Campo minado: escolha de 1 a 9
-- \#porta — Escolha 1 de 3 portas
-- \#corridacavalo — Corrida: aposte de 1 a 4
-- \#simnao — Responde sim ou não
-- \#quando — Quando vai acontecer?
-- \#quem — Sorteia e marca alguém do grupo
-- \#elogioaleatorio — Elogia o texto/nome
-- \#historinha — Gera uma mini-história com um nome
-- \#nomebanda — Cria nome de banda
-- \#nomeempresa — Sugere nomes para negócio
-- \#senhapalavras — Senha fácil de lembrar
-- \#pin — PIN aleatório de N dígitos
-- \#corhex — Cor aleatória em HEX
-- \#moedas3 — Lança várias moedas (1 a 20)
-- \#roletarussa2 — Roleta do mico: quem paga a prenda
-- \#compatibilidade — Compatibilidade entre dois nomes
-- \#numerosorte — Seu número da sorte de hoje
-- \#cordodia — Sua cor do dia
-- \#horoscopo — Horóscopo de brincadeira: seu signo
-- \#memoriaemoji — Decore a sequência de emojis
-- \#digitacao — Desafio de digitar rápido
-- \#categorias — Adedonha: letra e temas
-
-## etapa4 (100)
-
-- \#hojee — Data de hoje por extenso
-- \#agorahora — Hora atual de Brasília
-- \#fuso — Hora em uma cidade: tóquio, londres...
-- \#diasemana — Dia da semana de uma data
-- \#extenso — Data por extenso
-- \#idade — Calcula a idade
-- \#idadedias — Quantos dias você já viveu
-- \#proximoaniversario — Dias até o próximo aniversário
-- \#signo — Signo pela data de nascimento
-- \#signochines — Animal do horóscopo chinês pelo ano
-- \#geracao — Geração pelo ano de nascimento
-- \#diferencadatas — Dias entre duas datas
-- \#somardias — Soma dias a uma data
-- \#subtrairdias — Subtrai dias de uma data
-- \#somarmeses — Soma meses a uma data
-- \#diasuteis — Dias de semana entre datas (sem feriados)
-- \#diadoano — Que dia do ano é a data
-- \#semanaano — Número da semana (ISO)
-- \#bissexto — O ano é bissexto?
-- \#calendario — Calendário do mês: mm/aaaa
-- \#progressoano — Quanto do ano já passou
-- \#fimdesemana — Quanto falta para o fim de semana
-- \#natal — Quantos dias faltam para o Natal
-- \#anonovo — Quantos dias faltam para o Ano-Novo
-- \#saojoao — Quantos dias faltam para o São João
-- \#independencia — Quantos dias faltam para a Independência
-- \#criancas — Quantos dias faltam para o Dia das Crianças
-- \#namorados — Quantos dias faltam para o Dia dos Namorados
-- \#tiradentes — Quantos dias faltam para Tiradentes
-- \#trabalhador — Quantos dias faltam para o Dia do Trabalho
-- \#consciencia — Quantos dias faltam para o Dia da Consciência Negra
-- \#finados — Quantos dias faltam para Finados
-- \#republica — Quantos dias faltam para a Proclamação da República
-- \#pascoa — Data de Páscoa (opcional: ano)
-- \#carnaval — Data de Carnaval (terça) (opcional: ano)
-- \#sextasanta — Data de Sexta-feira Santa (opcional: ano)
-- \#corpuschristi — Data de Corpus Christi (opcional: ano)
-- \#diadasmaes — Data de Dia das Mães (opcional: ano)
-- \#diadospais — Data de Dia dos Pais (opcional: ano)
-- \#somarhoras — Soma horários
-- \#duracaohoras — Tempo entre dois horários
-- \#jornada — Horas trabalhadas: entrada saída-almoço volta saída
-- \#minutosemhoras — Minutos para horas
-- \#segundos — Segundos em dias, horas e minutos
-- \#horaacordar — Horários para acordar: hora de deitar
-- \#juros — Juros simples: capital taxa% meses
-- \#compostos — Juros compostos: capital taxa% meses
-- \#aporte — Guardando por mês: valor taxa% meses
-- \#parcela — Prestação (Price): valor taxa% meses
-- \#sac — Primeira e última parcela SAC: valor taxa% meses
-- \#avista — Vale pagar à vista? preço desconto% parcelas rendimento%
-- \#desconto — Preço com desconto: preço %
-- \#descontoduplo — Dois descontos seguidos: preço % %
-- \#lucro — Lucro: custo venda
-- \#precovenda — Preço para margem desejada: custo margem%
-- \#markup — Preço com markup: custo %
-- \#gorjeta — Conta com gorjeta: valor %
-- \#rachar — Divide a conta: valor pessoas
-- \#racharcom — Acerto de quem pagou: Ana 50, Bia 0
-- \#troco — Troco em notas e moedas: conta pago
-- \#orcamento — Regra 50-30-20 da renda
-- \#meta — Meses para juntar: meta valor-por-mês
-- \#reserva — Reserva de emergência: gasto mensal
-- \#salariohora — Valor da hora: salário horas-mês
-- \#inflacao — Valor corrigido: valor inflação%/ano anos
-- \#dobrar — Tempo para dobrar o dinheiro: taxa%
-- \#consumo — km por litro: km litros
-- \#viagem — Custo de combustível: km km/L preço
-- \#flex — Álcool ou gasolina: preçoÁlcool preçoGasolina
-- \#tempoviagem — Duração: km velocidade
-- \#velocidade — Velocidade média: km hh:mm
-- \#energia — Custo na conta: watts horas/dia preço-kWh
-- \#precounidade — Qual compensa: preço qtd preço qtd
-- \#tinta — Litros de tinta: largura altura demãos
-- \#piso2 — Caixas de piso: área m²-por-caixa
-- \#churrasco — Quantidades para churrasco: pessoas
-- \#festinha — Salgados e bolo para festa: pessoas
-- \#receitaescala — Ajusta receita: porções-originais novas quantidade
-- \#arroz — Arroz cru por pessoas
-- \#xicaras — Xícaras para ml
-- \#colheres — Colheres de sopa para ml
-- \#validarcpf — Confere os dígitos de um CPF
-- \#validarcnpj — Confere os dígitos de um CNPJ
-- \#validarcartao — Confere número pelo algoritmo de Luhn (use teste)
-- \#validaremail — Confere o formato de um e-mail
-- \#validarisbn — Confere um ISBN-13
-- \#validarean — Confere código de barras EAN-13
-- \#ddd — Estado de um DDD
-- \#uf — Capital de um estado
-- \#linkzap — Cria link wa.me: número | mensagem
-- \#telefonebr — Formata um telefone brasileiro
-- \#forcasenha — Avalia uma senha de exemplo
-- \#notafinal — Quanto preciso tirar: média n1 n2 ... (falta 1 prova)
-- \#mediaescolar — Média e situação (mínimo 6)
-- \#frequenciaescolar — Presença: faltas total-de-aulas
-- \#pomodoro — Plano de estudo em blocos: minutos
-- \#proximosdias — Próximos 7 dias com as datas
-- \#sextatreze — Próximas sextas-feiras 13
-- \#feriados — Feriados nacionais do ano
-- \#aniversariocasamento — Nome das bodas por anos
-
-## etapa5 (100)
-
-- \#addtarefa — Adiciona à lista de tarefas
-- \#vertarefa — Mostra sua lista de tarefas
-- \#deltarefa — Apaga um item de tarefas pelo número
-- \#limpartarefa — Apaga toda a lista de tarefas
-- \#sorteartarefa — Sorteia um item de tarefas
-- \#addcompra — Adiciona à lista de compras
-- \#vercompra — Mostra sua lista de compras
-- \#delcompra — Apaga um item de compras pelo número
-- \#limparcompra — Apaga toda a lista de compras
-- \#sortearcompra — Sorteia um item de compras
-- \#addnota — Adiciona à lista de notas
-- \#vernota — Mostra sua lista de notas
-- \#delnota — Apaga um item de notas pelo número
-- \#limparnota — Apaga toda a lista de notas
-- \#sortearnota — Sorteia um item de notas
-- \#addideia — Adiciona à lista de ideias
-- \#verideia — Mostra sua lista de ideias
-- \#delideia — Apaga um item de ideias pelo número
-- \#limparideia — Apaga toda a lista de ideias
-- \#sortearideia — Sorteia um item de ideias
-- \#addvfilme — Adiciona à lista de filmes
-- \#vervfilme — Mostra sua lista de filmes
-- \#delvfilme — Apaga um item de filmes pelo número
-- \#limparvfilme — Apaga toda a lista de filmes
-- \#sortearvfilme — Sorteia um item de filmes
-- \#addlivro — Adiciona à lista de livros
-- \#verlivro — Mostra sua lista de livros
-- \#dellivro — Apaga um item de livros pelo número
-- \#limparlivro — Apaga toda a lista de livros
-- \#sortearlivro — Sorteia um item de livros
-- \#adddesejo — Adiciona à lista de desejos
-- \#verdesejo — Mostra sua lista de desejos
-- \#deldesejo — Apaga um item de desejos pelo número
-- \#limpardesejo — Apaga toda a lista de desejos
-- \#sorteardesejo — Sorteia um item de desejos
-- \#addgratidao — Adiciona à lista de gratidões
-- \#vergratidao — Mostra sua lista de gratidões
-- \#delgratidao — Apaga um item de gratidões pelo número
-- \#limpargratidao — Apaga toda a lista de gratidões
-- \#sorteargratidao — Sorteia um item de gratidões
-- \#addmusicafav — Adiciona à lista de músicas favoritas
-- \#vermusicafav — Mostra sua lista de músicas favoritas
-- \#delmusicafav — Apaga um item de músicas favoritas pelo número
-- \#limparmusicafav — Apaga toda a lista de músicas favoritas
-- \#sortearmusicafav — Sorteia um item de músicas favoritas
-- \#addpresente — Adiciona à lista de presentes a dar
-- \#verpresente — Mostra sua lista de presentes a dar
-- \#delpresente — Apaga um item de presentes a dar pelo número
-- \#limparpresente — Apaga toda a lista de presentes a dar
-- \#sortearpresente — Sorteia um item de presentes a dar
-- \#entrada — Anota dinheiro que entrou: valor descrição
-- \#saida — Anota um gasto: valor descrição
-- \#saldocaixa — Seu saldo anotado
-- \#extrato — Últimos 15 lançamentos
-- \#caixahoje — Resumo de hoje
-- \#caixames — Resumo do mês
-- \#buscargasto — Procura lançamentos pela descrição
-- \#maioresgastos — Seus 5 maiores gastos
-- \#desfazercaixa — Apaga o último lançamento
-- \#zerarcaixa — Zera o caderno (confirme: sim)
-- \#criarhabito — Cria um hábito para acompanhar
-- \#marcarhabito — Marca o hábito como feito hoje
-- \#meushabitos — Lista hábitos e sequências
-- \#apagarhabito — Apaga um hábito
-- \#somarcontador — Soma 1 em um contador do chat
-- \#diminuircontador — Tira 1 de um contador do chat
-- \#vercontadores — Mostra os contadores do chat
-- \#zerarcontador — Apaga um contador
-- \#marcarfeito — Marca uma tarefa como concluída
-- \#pendentes — Só as tarefas que faltam
-- \#meunome — Salva Nome no seu perfil
-- \#minhacidade — Salva Cidade no seu perfil
-- \#minhabio — Salva Bio no seu perfil
-- \#meuhobby — Salva Hobby no seu perfil
-- \#meustatus — Salva Status no seu perfil
-- \#verbio — Mostra o perfil salvo (seu ou de @alguém)
-- \#apagarbio — Apaga o seu perfil salvo
-- \#ban — Remove a pessoa marcada
-- \#adicionar — Adiciona um número ao grupo
-- \#promover — Torna a pessoa marcada admin
-- \#rebaixar — Tira o admin da pessoa marcada
-- \#fechargrupo — Só admins enviam mensagens
-- \#abrirgrupo — Todos podem enviar
-- \#travardados — Só admins editam nome e foto
-- \#liberardados — Todos editam nome e foto
-- \#linkgrupo — Mostra o link de convite
-- \#revogarlink — Gera um novo link de convite
-- \#mudarnome — Muda o nome do grupo
-- \#mudardesc — Muda a descrição do grupo
-- \#apagarmsg — Apaga a mensagem respondida
-- \#temp24h — Mensagens temporárias de 24 horas
-- \#temp7d — Mensagens temporárias de 7 dias
-- \#tempoff — Desliga mensagens temporárias
-- \#infogrupo — Informações do grupo
-- \#verdesc — Mostra a descrição do grupo
-- \#listaadmins — Lista os administradores
-- \#chamaradmins — Avisa os admins: motivo
-- \#advertir — Dá advertência: @pessoa motivo
-- \#advertencias — Mostra advertências (sua ou @)
-- \#perdoar — Zera as advertências de @pessoa
-
-## grupo (7)
-
-- \#aluguel — Aluguel do bot no grupo — aliases: `alugar`
-- \#grupo — Restrições por grupo (só o dono) — aliases: `grupos`
-- \#regras — Mostra as regras do grupo (admin: #regras definir <texto>)
-- \#boasvindas — Liga/desliga boas-vindas: #boasvindas on | off | texto <msg> — aliases: `bemvindo`
-- \#enquete — Cria enquete: #enquete Pizza ou lanche? | Pizza | Lanche — aliases: `votacao`
-- \#aniversario — Aniversários do grupo: #aniversario 25/12 — aliases: `niver`, `aniversarios`
-- \#lembrete — Lembrete: #lembrete 30m tirar o bolo — aliases: `lembrar`, `lembreme`
-
-## minijogos (17)
-
-- \#ppt — Pedra, papel e tesoura (contra o bot ou duelo com @alguém) — aliases: `pedrapapeltesoura`
-- \#forca — Forca (1 a 5 jogadores)
-- \#adivinha — Adivinha o número de 1 a 100 — aliases: `adivinhanumero`
-- \#ligue4 — Ligue 4 (contra o bot ou 2 jogadores) — aliases: `connect4`
-- \#21 — 21 / Blackjack contra a mesa — aliases: `vinteum`, `blackjack`
-- \#batalha — Batalha naval (contra o bot ou 2 jogadores) — aliases: `batalhanaval`, `navios`
-- \#velha — Jogo da velha (contra o bot ou 2 jogadores) — aliases: `jogodavelha`
-- \#memoria — Jogo da memória (1 a 4 jogadores)
-- \#corrida — Corrida maluca: aposte no corredor (sem moedas)
-- \#maratona — Maratona de quiz: 5 perguntas
-- \#anagrama — Desafio de palavras embaralhadas
-- \#impostor — Jogo do impostor (3 a 10 jogadores)
-- \#pedir — 21: pede mais uma carta
-- \#parar — 21: para de pedir cartas
-- \#jogos — Menu de minijogos — aliases: `minijogos`, `menujogos`
-- \#pptls — Pedra, papel, tesoura, lagarto, Spock — aliases: `lagartospock`
-- \#rankjogos — Ranking dos minijogos (opcional: #rankjogos forca) — aliases: `rankingjogos`, `rankmini`
-
-## perfil (10)
-
-- \#cartao — Seu cartão de jogador — aliases: `card`, `carteirinha`
-- \#estatisticas — Estatísticas detalhadas — aliases: `stats`, `meustats`
-- \#historico — Últimas partidas de minijogos — aliases: `partidas`
-- \#titulos — Seus títulos (liberados jogando)
-- \#titulo — Escolhe o título do seu cartão
-- \#rankgeral — Ranking geral de jogadores (jogos + RPG) — aliases: `rankjogadores`
-- \#abraco — Interação: abraçar alguém (marque com @)
-- \#tocaaqui — Interação: toca aqui alguém (marque com @)
-- \#aplaudir — Interação: aplaudir alguém (marque com @)
-- \#parabenizar — Interação: parabenizar alguém (marque com @)
-
-## dono (4)
-
-- \#darmoedas — Dá moedas: #darmoedas @pessoa <valor>
-- \#daritem — Dá um item: #daritem @pessoa <item> [qtd]
-- \#resetarrpg — Apaga o personagem de alguém: #resetarrpg @pessoa
-- \#backup — Copia os dados (dados/*.json) para dados/backups/<data>
-
-## rpg (54)
-
-- \#cacar — Caça um monstro: #cacar [área] — aliases: `hunt`, `batalhar`, `lutar`
-- \#chefe — Enfrenta o chefe da área (1x por hora) — aliases: `boss`
-- \#combate — Reabre o painel do combate atual (botões) — aliases: `painel`, `lutando`
-- \#atacar — Ataque básico no combate/duelo — aliases: `atk`, `ataque`
-- \#habilidade — Usa uma habilidade: #habilidade <número> (sem número abre a lista) — aliases: `skill`, `hab`, `magia`
-- \#fugir — Foge do combate (ou desiste do duelo) — aliases: `correr`, `run`
-- \#trabalhar — Ganha moedas e XP (a cada 1 hora) — aliases: `work`
-- \#diario — Recompensa diária (a cada 24 h, com sequência) — aliases: `daily`
-- \#loja — Loja: #loja [categoria] [classe] [raridade] [slot] [página] (armas, armaduras, acessorios, pocoes, exclusivos, pergaminhos, materiais, especiais) — aliases: `shop`, `mercado`
-- \#item — Detalhes de um item: #item <nome> — aliases: `info`, `detalhes`
-- \#comprar — Compra um item: #comprar <item> [qtd] — aliases: `buy`
-- \#vender — Vende itens: #vender <item> [qtd] ou #vender tudo (materiais) — aliases: `sell`
-- \#transferir — Transfere moedas: #transferir @pessoa <valor> (taxa de 5%) — aliases: `pix`, `pagar`, `dar`
-- \#racas — Lista as 12 raças ou mostra uma: #racas [nome] — aliases: `raças`, `races`
-- \#raca — Escolhe/troca sua raça: #raca <nome> (1ª troca grátis para fichas sem escolha) — aliases: `raça`, `trocarraca`
-- \#classe — Detalhes de uma classe: #classe <nome> — aliases: `class`
-- \#comparar — Compara um item com o que você veste: #comparar <item> — aliases: `compare`, `cmp`
-- \#personagem — Central do personagem: ficha, raça, classe, atributos, equipamentos, poções e descanso — aliases: `heroi`, `hub`
-- \#inventario — Mochila: #inventario [categoria] — aliases: `inv`, `mochila`, `bag`
-- \#equipamentos — Mostra o que você veste e os bônus totais — aliases: `equipado`, `gear`
-- \#equipar — Equipa uma arma, armadura, capacete, luvas, botas, anel, amuleto ou relíquia — aliases: `equip`
-- \#desequipar — Remove um equipamento: #desequipar arma|armadura|capacete|luvas|botas|anel|amuleto|acessorio — aliases: `unequip`, `tirar`
-- \#usar — Usa poção/pergaminho/item: #usar [item] (em combate gasta o turno) — aliases: `use`, `pocao`
-- \#pocoes — Lista suas poções (em combate abre o seletor) — aliases: `pocoesmenu`
-- \#areas — Áreas de exploração e seus chefes — aliases: `mapa`, `regioes`
-- \#explorar — Explora uma área e encontra eventos (a cada 5 min) — aliases: `explore`
-- \#masmorra — Masmorras: #masmorra (lista) · #masmorra <nome> (entra) — aliases: `dungeon`, `masmorras`
-- \#missoes — Missões diárias (use #missoes coletar) — aliases: `missao`, `quests`
-- \#evento — Evento do dia (bônus de XP/moedas) — aliases: `eventodia`, `hoje`
-- \#npcs — Personagens do mundo e seus pedidos — aliases: `npc`
-- \#falar — Conversa com um NPC: #falar ferreiro — aliases: `conversar`
-- \#entregar — Entrega o pedido de um NPC
-- \#criar — Cria seu personagem: #criar <classe> [raça] [nome] — aliases: `registrar`
-- \#ficha — Mostra a ficha do seu personagem (ou de quem você marcar) — aliases: `perfilrpg`, `status`
-- \#classes — Lista as classes e seus atributos iniciais
-- \#habilidades — Suas habilidades de classe — aliases: `skills`, `magias`
-- \#distribuir — Gasta pontos livres: #distribuir força 2 — aliases: `atributo`, `pontos`
-- \#atributos — Seus atributos e pontos livres (com botões para distribuir) — aliases: `attr`
-- \#descansar — Recupera 100% de vida e mana (recarga de 10 min; não gasta se já estiver cheio) — aliases: `dormir`, `rest`
-- \#pets — Seus pets e o pet ativo — aliases: `meuspets`, `zoologico`
-- \#pet — Ativa um pet: #pet <nome>
-- \#guardarpet — Guarda o pet ativo
-- \#alimentar — Evolui um pet com rações: #alimentar <pet> — aliases: `evoluirpet`
-- \#profissoes — Suas profissões (ferreiro e alquimista) e atalhos — aliases: `profissao`, `oficio`
-- \#receitas — Lista receitas: #receitas [ferreiro|alquimista] — aliases: `recipes`
-- \#fabricar — Fabrica um item: #fabricar <receita> [qtd] — aliases: `craft`, `forjar`
-- \#aprimorar — Aprimora um equipamento: #aprimorar <item|slot> — aliases: `upgrade`, `melhorar`
-- \#duelo — Desafia alguém: #duelo @pessoa [aposta] — aliases: `pvp`, `desafiar`
-- \#aceitar — Aceita um desafio de duelo — aliases: `accept`
-- \#recusar — Recusa/cancela um desafio de duelo pendente — aliases: `decline`
-- \#rank — Rankings: #rank [nivel|moedas|vitorias|monstros|conquistas|guildas|jogos] — aliases: `ranking`, `top`
-- \#conquistas — Suas conquistas — aliases: `achievements`, `trofeus`
-- \#guilda — Guildas: criar <nome> · entrar <nome> · sair · info · membros — aliases: `guild`, `clan`
-- \#perfil — Seu perfil: RPG, minijogos e brincadeiras — aliases: `profile`, `eu`
-
-## utilidades (26)
-
-- \#atalhos — Lista as abreviações dos comandos — aliases: `abreviacoes`, `abreviações`
-- \#comandos — Lista todos os comandos por categoria — aliases: `listacomandos`, `cmds`
-- \#ajudamidia — Como usar música, figurinhas e vídeo
-- \#menu — Menu principal (ou #menu rpg, #menu 3...) — aliases: `start`, `inicio`, `m`
-- \#rpg — Menu do RPG — aliases: `menurpg`
-- \#menudados — Menu de dados
-- \#menudiversao — Menu de diversão — aliases: `diversao`
-- \#menuadm — Menu de administração — aliases: `admin`, `administracao`
-- \#menuperfil — Menu de perfil
-- \#menurank — Menu de rankings — aliases: `rankings`, `menurankings`
-- \#ajuda — Ajuda — aliases: `help`, `ajudar`
-- \#1 — Atalho do menu principal (brincadeiras)
-- \#2 — Atalho do menu principal (minijogos)
-- \#3 — Atalho do menu principal (rpg)
-- \#4 — Atalho do menu principal (dados)
-- \#5 — Atalho do menu principal (rankings)
-- \#6 — Atalho do menu principal (perfil)
-- \#7 — Atalho do menu principal (midia)
-- \#8 — Atalho do menu principal (admin)
-- \#9 — Atalho do menu principal (ferramentas)
-- \#10 — Atalho do menu principal (ajuda)
-- \#ping — Testa se o bot está online
-- \#play — Pesquisa uma música e baixa o áudio ou o vídeo: #play <nome> — aliases: `tocar`, `musica`, `música`
-- \#playaudio — Baixa o áudio de uma música (usado pelo botão do #play) — aliases: `playa`
-- \#playvideo — Baixa o vídeo de uma música (usado pelo botão do #play) — aliases: `playv`
-- \#video — Baixa o vídeo ou a foto de um link: #link <link> (ou responda uma mensagem com o link) — aliases: `vídeo`, `link`, `baixar`
+O registro carregado em `src/commands/index.js` é a fonte de verdade para os nomes e aliases. A listagem nominal completa é composta diretamente pelo registro carregado; aliases são resolvidos pelo carregador e não somados como comandos distintos.
