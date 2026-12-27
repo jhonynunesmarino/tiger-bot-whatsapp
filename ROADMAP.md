@@ -1,5 +1,13 @@
 # Roadmap — qualidade antes de quantidade
 
+## v7.2.0 — estoque e inventário
+- [x] 50 comandos canônicos de estoque, sem aliases duplicados.
+- [x] Produtos, SKUs, categorias, locais, fornecedores e compras.
+- [x] Movimentações, reservas, transferências, contagem física e perdas.
+- [x] Alertas de saldo/validade, balanço, relatórios e CSV.
+- [x] Testes offline de integridade de saldo, permissões e isolamento por grupo.
+
+
 ## v7.1.0 — agenda e reservas
 - [x] 51 comandos canônicos de agendamento, sem aliases duplicados.
 - [x] Reservas, disponibilidade, serviços, profissionais, expediente e bloqueios.
