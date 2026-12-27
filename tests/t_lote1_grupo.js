@@ -4,7 +4,8 @@ const { teste, secao } = require('./_helpers')
 module.exports = async (_handler, R) => {
     secao('Lote 1 — ferramentas administrativas de grupo')
     const comandos = require(path.join(R, 'src/commands/grupo/configuracao'))
-    const porNome = Object.fromEntries(comandos.map(c => [c.name, c]))
+    const registro = require(path.join(R, 'src/commands'))
+    const porNome = Object.fromEntries(comandos.map(c => [c.name, registro[c.name]]))
     const chamadas = []
     const respostas = []
     const sock = {
