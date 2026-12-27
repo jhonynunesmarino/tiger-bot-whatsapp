@@ -347,6 +347,6 @@ for(const c of comandos){
   if(!grupos.CATEGORIAS[cat][1].includes(c.name))grupos.CATEGORIAS[cat][1].push(c.name)
   grupos.CATEGORIA_DE.set(c.name,cat)
 }
-if(comandos.length!==566)throw new Error('Pacote Fase 5 deveria ter 566 comandos; encontrou '+comandos.length)
+if(comandos.length!==567)throw new Error('Pacote Fase 5 deveria ter 567 comandos; encontrou '+comandos.length)
 module.exports=comandos
 module.exports.catalogo={trilhas,perfis,quizQuestoes,setores,operacoes,utilidades}
