@@ -34,7 +34,7 @@ const CATEGORIAS = {
     pesquisa: ['🔎 Pesquisa', ['pesquisar', 'resumo', 'videos', 'imagens', 'noticias', 'sites', 'wiki', 'codigo', 'verificar']],
     ferramentas: ['🧰 Ferramentas', ['calc', 'converter', 'senha', 'clima', 'cotacao', 'cep', 'traduzir', 'lembrete', 'meuslembretes', 'cancelarlembrete', 'adiarlembrete', 'ia']],
     galera: ['🤗 Galera do grupo', ['regras', 'boasvindas', 'despedida', 'enquete', 'aniversario']],
-    grupo: ['🛡️ Moderação', ['remover', 'promover', 'rebaixar', 'advertir', 'advertencias', 'zeraradvertencias', 'fechargrupo', 'abrirgrupo', 'marcar', 'antiflood', 'antipalavrao', 'palavrao', 'antilink', 'nomegrupo', 'descricaogrupo', 'linkgrupo', 'revogarlink', 'mensagenstemporarias']],
+    grupo: ['🛡️ Moderação', ['remover', 'promover', 'rebaixar', 'advertir', 'advertencias', 'zeraradvertencias', 'fechargrupo', 'abrirgrupo', 'marcar', 'antiflood', 'antipalavrao', 'palavrao', 'antilink', 'nomegrupo', 'descricaogrupo', 'linkgrupo', 'revogarlink', 'mensagenstemporarias', 'denunciar', 'denuncias', 'resolverdenuncia', 'retirardenuncia']],
     midia: ['🎵 Mídia', ['play', 'playaudio', 'playvideo', 'video', 'figsom', 'sticker', 'sanimado', 'ajudamidia']]
 }
 // administração: tem checagem própria de permissão e nunca é bloqueada (senão o grupo "trancava")
