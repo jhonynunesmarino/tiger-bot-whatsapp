@@ -1,5 +1,12 @@
 # Roadmap — qualidade antes de quantidade
 
+## v6.10.0 — votações e assembleias
+- [x] 50 comandos de criação, gestão, votação, apuração e governança de consultas.
+- [x] Métodos de voto único, múltiplo, aprovação, preferencial, pontuação e orçamento.
+- [x] Elegibilidade, sigilo, quórum, prazos, agendamento e auditoria.
+- [x] Testes offline de autorização, isolamento, cédulas, contestações e modelos.
+
+
 ## v6.9.0 — guildas avançadas
 - [x] 50 comandos de recrutamento, governança, finanças, armazém, eventos, tarefas, comunicados, atividade, perfil e alianças.
 - [x] Convites/candidaturas com consentimento, limites e histórico.
