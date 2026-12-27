@@ -15,7 +15,7 @@ module.exports = async (_handler, R) => {
     teste('chamado é privado para outros usuários',!A.ver(G,OTHER,false,id).ok)
     teste('solicitante e administrador consultam chamado',A.ver(G,USER,false,id).ok&&A.ver(G,ADMIN,true,id).ok)
     teste('recusa assunto curto e fora de grupo',!A.criar(G,USER,'oi').ok&&!A.criar('5511999000000@s.whatsapp.net',USER,'Chamado inválido').ok)
-    teste('limite de chamados por usuário é aplicado',(()=>{const g=A._db.data.grupos[G];g.config.maxAbertos=1;const x=A.criar(G,OTHER,'Outro chamado válido');g.config.maxAbertos=20;return !A.criar(G,OTHER,'Segundo chamado válido').ok&&x.ok})())
+    teste('limite de chamados por usuário é aplicado',(()=>{const g=A._db.data.grupos[G];g.config.maxAbertos=1;const x=A.criar(G,OTHER,'Outro chamado válido');const bloqueado=!A.criar(G,OTHER,'Segundo chamado válido').ok;g.config.maxAbertos=20;return bloqueado&&x.ok})())
     teste('configuração da central é exclusiva de admin',!A.configurar(G,USER,false,'sla','48').ok&&A.configurar(G,ADMIN,true,'sla','48').ok)
     teste('configuração valida SLA e limite',!A.configurar(G,ADMIN,true,'sla','0').ok&&!A.configurar(G,ADMIN,true,'limite','999').ok)
     teste('equipe pode ser cadastrada e removida',A.configurar(G,ADMIN,true,'equipeadd',STAFF).ok&&A.configurar(G,ADMIN,true,'equipedel',STAFF).ok)
