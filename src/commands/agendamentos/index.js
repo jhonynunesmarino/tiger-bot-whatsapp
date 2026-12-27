@@ -1,4 +1,4 @@
-// 50 comandos canônicos de agenda: reservas, disponibilidade, serviços e operação.
+// 51 comandos canônicos de agenda: reservas, disponibilidade, serviços e operação.
 const A = require('../../lib/agendamentos')
 const cmd = (name, description, run) => ({
     name, categoria: 'agendamentos', description, groupOnly: true,
