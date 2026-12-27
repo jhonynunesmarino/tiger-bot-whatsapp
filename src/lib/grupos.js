@@ -17,11 +17,11 @@ const db = criarStore('grupos', { grupos: {} })
 
 // categoria → [rótulo, comandos (nome principal de cada um)]
 const CATEGORIAS = {
-    geral: ['🏠 Menus e ajuda', ['menu', 'rpg', 'menudados', 'menuperfil', 'menurank', 'ajuda', 'comandos', 'atalhos', 'ping', 'testebotao', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'menudiversao', 'menuadm']],
+    geral: ['🏠 Menus e ajuda', ['menu', 'rpg', 'menudados', 'menuperfil', 'menurank', 'ajuda', 'comandos', 'atalhos', 'ping', 'testebotao', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', 'menudiversao', 'menuadm']],
     personagem: ['🧙 Personagem', ['criar', 'ficha', 'classes', 'classe', 'racas', 'raca', 'habilidades', 'atributos', 'distribuir', 'descansar', 'personagem', 'perfil', 'inventario', 'equipamentos', 'equipar', 'desequipar', 'usar', 'pocoes', 'pets', 'pet', 'alimentar', 'guardarpet']],
     combate: ['⚔️ Combate', ['cacar', 'chefe', 'combate', 'atacar', 'habilidade', 'fugir']],
     dungeons: ['🏰 Dungeons', ['masmorra']],
-    exploracao: ['🗺️ Exploração', ['areas', 'explorar', 'missoes', 'evento', 'npcs', 'falar', 'entregar']],
+    exploracao: ['🗺️ Exploração', ['areas', 'explorar', 'missoes', 'evento', 'campanha', 'evento-semanal', 'npcs', 'falar', 'entregar']],
     economia: ['💰 Economia', ['trabalhar', 'diario', 'profissoes', 'receitas', 'fabricar', 'aprimorar']],
     trocas: ['🤝 Trocas e loja', ['loja', 'item', 'comprar', 'vender', 'transferir', 'comparar', 'enviaritem', 'itenspendentes', 'aceitaritem', 'recusaritem', 'cancelaritem']],
     projetos: ['🗂️ Projetos e Kanban', ['projetocriar', 'projetos', 'projetoinfo', 'projetorenomear', 'projetoarquivar', 'projetoreabrir', 'projetodeletar', 'projetomembros', 'projetoconvidar', 'projetoremovermembro', 'projetoexportar', 'projetobuscar', 'tarefacriar', 'tarefas', 'tarefaver', 'tarefarenomear', 'tarefadescricao', 'tarefaatribuir', 'tarefadesatribuir', 'tarefaconcluir', 'tarefareabrir', 'tarefamover', 'tarefaprioridade', 'tarefaprazo', 'tarefaremover', 'tarefacomentar', 'tarefacomentarios', 'tarefahistorico', 'tarefadepender', 'tarefadependencias', 'tarefabloquear', 'tarefadesbloquear', 'tarefamarcador', 'tarefadesmarcador', 'tarefaestimativa', 'tarefaprogresso', 'tarefaobservador', 'tarefaobservadores', 'tarefasatrasadas', 'tarefasminhas', 'tarefasconcluidas', 'tarefaspendentes', 'sprintcriar', 'sprints', 'sprintiniciar', 'sprintencerrar', 'sprintadicionar', 'sprintremover', 'sprintrelatorio', 'sprintcancelar']],
