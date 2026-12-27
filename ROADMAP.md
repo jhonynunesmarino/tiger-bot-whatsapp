@@ -1,5 +1,14 @@
 # Roadmap — qualidade antes de quantidade
 
+## v7.9.0 — lote 17
+- [x] 50 comandos de comércio digital e pedidos.
+- [x] 50 comandos agrícolas e safras.
+- [x] 50 comandos de gestão imobiliária.
+- [x] 50 comandos de sustentabilidade e ESG.
+- [x] Atalhos #28–#31, preservando #21 (Blackjack).
+- [x] Testes de fluxos, isolamento e registros por grupo.
+
+
 ## v7.8.0 — lote 16
 - [x] 50 comandos de produção e rastreabilidade.
 - [x] 50 comandos de gestão jurídica interna e prazos.
