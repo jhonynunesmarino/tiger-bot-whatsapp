@@ -6,7 +6,7 @@
 // (os testes conferem os dois). Visual em src/ui/whatsapp.js.
 // Botões: no máximo 3 por mensagem. Menus longos usam listagem compacta;
 // ============================================================
-const { painel } = require('../ui/whatsapp')
+const { painel, topo, separador, linha, base } = require('../ui/whatsapp')
 
 // Categorias do menu principal: [número, chave, emoji, nome, resumo]
 const CATEGORIAS = [
