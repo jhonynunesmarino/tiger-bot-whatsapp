@@ -118,7 +118,7 @@ async function executar(nome,sock,msg,ctx){
   return responder(ctx,'✅ Registro criado: #'+x.id+' · '+x.titulo+'. Consulte com #'+nome.replace(/criar|add|abrir|invocar|solicitar|registrar$/,'ver')+' '+x.id+'.')
  }
  if(acao==='list'){
-  const xs=registros.filter(x=>x.status!=='arquivado'&&(recurso!=='amizades'||x.autor===autor||x.destinatario===autor)).slice(0,25)
+  const xs=registros.filter(x=>x.status!=='arquivado'&&(recurso!=='amizades'||x.autor===autor||x.destinatario===autor)&& (recurso!=='carrinhos_compra'||x.autor===autor) && (recurso!=='pedidos_comerciais'||x.autor===autor||ctx.isAdmin||ctx.isDono)).slice(0,25)
   return responder(ctx,xs.length?'📋 '+xs.length+' registro(s) de '+recurso+':\\n'+xs.map(formatar).join('\\n'):'Nenhum registro encontrado para '+recurso+'.')
  }
  if(!item)return responder(ctx,'Registro não encontrado. Informe o identificador exibido na listagem.')
@@ -143,6 +143,7 @@ async function executar(nome,sock,msg,ctx){
   atualizar(item,'editado',autor,novo);return responder(ctx,'✏️ '+item.id+' atualizado com sucesso.')
  }
  if(acao==='close'){
+  if(recurso==='carrinhos_compra'&&item.autor!==autor)return responder(ctx,'Somente o dono do carrinho pode esvaziá-lo.')
   if(item.status==='encerrado'||item.status==='arquivado')return responder(ctx,'Este registro já está encerrado.')
   item.status='arquivado';atualizar(item,'arquivado',autor,args.slice(1).join(' '));return responder(ctx,'Registro '+item.id+' arquivado; histórico preservado.')
  }
@@ -167,6 +168,7 @@ async function executar(nome,sock,msg,ctx){
   item.responsavel=alvo;item.status='em_atendimento';atualizar(item,'atribuído',autor,alvo);return responder(ctx,'Registro atribuído ao atendente '+alvo+'.')
  }
  if(acao==='finish'){
+  if(recurso==='pedidos_comerciais'&&item.autor!==autor&&!ctx.isAdmin&&!ctx.isDono)return responder(ctx,'Somente cliente ou admin pode concluir a entrega.')
   if(!autorizado(item,ctx))return responder(ctx,'Somente autor ou admin pode concluir este registro.')
   if(item.status==='encerrado'||item.status==='concluido')return responder(ctx,'Este registro já foi finalizado.')
   if(recurso==='pedidos_comerciais'&&item.status==='cancelado')return responder(ctx,'Pedido cancelado não pode ser entregue.')\n  item.status=recurso==='pedidos_comerciais'?'entregue':'concluido';item.resultado=args.slice(1).join(' ').slice(0,300);atualizar(item,'concluído',autor,item.resultado);return responder(ctx,'🏁 '+item.id+' concluído. Resultado registrado.')
