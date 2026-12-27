@@ -2,7 +2,7 @@
 
 ## v7.0.0 — central de atendimento e filas
 - [x] 53 comandos de suporte com registro persistente por grupo.
-- [x] Privacidade de chamados, equipe, SLA, fila, histórico e avaliação.
+- [x] Privacidade de chamados, equipe, filas, SLA, fila de triagem, histórico e avaliação.
 - [x] Categorias, macros, respostas padronizadas e base de conhecimento.
 - [x] Testes offline de isolamento, permissões, fluxo e relatórios.
 
