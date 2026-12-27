@@ -99,3 +99,61 @@ Projetos são privados por grupo. O criador controla membros; tarefas guardam re
 Dependências não podem formar ciclos e bloqueiam a conclusão até serem resolvidas. O armazenamento é persistente e isolado por grupo. Projetos arquivados podem ser reabertos; exclusão exige arquivamento e tarefas encerradas.
 
 A foto de boas-vindas é configurável por grupo via `#boasvindas foto <URL HTTPS pública|off>`; falhas de mídia usam fallback em texto. Recursos de IA generativa, conversão de figurinha para imagem e renomeação de pacote não são anunciados como implementados.
+
+## Votações e assembleias (v6.10.0)
+
+Crie uma consulta com `#votacao pergunta | opção 1 | opção 2`, configure-a como rascunho e abra com `#votacaoabrir ID`. Os métodos disponíveis são voto único, múltiplo/aprovação, preferencial, pontuação de 0 a 5 e distribuição de orçamento de 100 pontos. Há controles de sigilo, quórum, elegibilidade, prazo, auditoria e contestações.
+
+- `#votacao` — Cria votação com pergunta e opções separadas por |.
+- `#votacoes` — Lista votações abertas, rascunhos e agendadas.
+- `#votacaover` — Mostra regras, opções, estado, votos e prazo.
+- `#votacaoabrir` — Abre rascunho ou agendamento vencido.
+- `#votacaoencerrar` — Encerra votação e congela a contagem.
+- `#votacaocancelar` — Cancela votação sem apagar auditoria.
+- `#votacaoreabrir` — Reabre votação encerrada.
+- `#votacaoeditar` — Edita pergunta e descrição.
+- `#votacaoopcao` — Adiciona opção antes do encerramento.
+- `#votacaoexcluir` — Remove opção e limpa escolhas associadas.
+- `#votacaoreordenar` — Reordena opções por ID.
+- `#votacaomodo` — Escolhe método de votação.
+- `#votacaoanonima` — Ativa sigilo antes do primeiro voto.
+- `#votacaoprazo` — Define prazo entre um minuto e 30 dias.
+- `#votacaoprorrogar` — Prorroga prazo de votação aberta.
+- `#votacaoquorum` — Define quórum mínimo.
+- `#votacaolimite` — Define mínimo e máximo de escolhas.
+- `#votacaovotar` — Registra cédula do eleitor.
+- `#votacaoalterar` — Altera cédula própria enquanto aberta.
+- `#votacaoretirar` — Retira cédula própria.
+- `#votacaomeuvoto` — Consulta apenas a própria cédula.
+- `#votacaocontagem` — Mostra contagem parcial.
+- `#votacaoresultado` — Mostra resultado e quórum.
+- `#votacaoapuracao` — Encerra e apura em uma operação.
+- `#votacaoexportar` — Exporta resultados agregados em CSV.
+- `#votacaoparticipacao` — Mostra participação e percentual conhecido.
+- `#votacaoelegiveis` — Lista eleitores habilitados e bloqueados.
+- `#votacaoaddmembro` — Inclui eleitor na lista restrita.
+- `#votacaoremovermembro` — Remove eleitor e invalida sua cédula.
+- `#votacaobloquear` — Bloqueia eleitor e invalida cédula.
+- `#votacaodesbloquear` — Retira bloqueio de eleitor.
+- `#votacaocandidato` — Registra candidato e opção correspondente.
+- `#votacaocandidatos` — Lista candidatos.
+- `#votacaoretirarcandidato` — Retira candidatura pelo ID.
+- `#votacaodebate` — Ativa ou desativa debate.
+- `#votacaocomentar` — Publica comentário na discussão.
+- `#votacaocomentarios` — Lista comentários.
+- `#votacaocontestar` — Abre contestação de resultado encerrado.
+- `#votacaoresolver` — Resolve contestação com decisão e nota.
+- `#votacaoauditoria` — Consulta trilha de auditoria.
+- `#votacaohistorico` — Mostra histórico de eventos.
+- `#votacaoagendar` — Agenda abertura futura.
+- `#votacaoagenda` — Lista aberturas agendadas.
+- `#votacaocancelaragendamento` — Cancela agendamento e devolve a rascunho.
+- `#votacaoduplicar` — Duplica pergunta e opções para nova rodada.
+- `#votacaoarquivar` — Arquiva votação encerrada ou cancelada.
+- `#votacaoarquivadas` — Lista votações arquivadas.
+- `#votacaomodelo` — Salva configuração como modelo.
+- `#votacaomodelos` — Lista modelos do grupo.
+- `#votacaousarmodelo` — Cria votação a partir de modelo.
+
+Os votos são persistidos por grupo. O modo sigiloso oculta a identidade na trilha de voto e não exporta cédulas individuais. A participação só apresenta percentual quando há lista explícita de eleitores elegíveis. Prazos e agendamentos são processados automaticamente enquanto o bot está ativo.
+
