@@ -102,62 +102,59 @@ A foto de boas-vindas é configurável por grupo via `#boasvindas foto <URL HTTP
 
 ## Central de atendimento (v7.0.0)
 
-A central cria chamados privados por solicitante e equipe, com SLA por grupo. O administrador configura a equipe usando ticketconfigurar equipeadd/equipedel e define SLA, limite e ativação. O solicitante abre com ticketabrir assunto | descrição; acompanha com tickets, ticketver, ticketcomentar e ticketfeedback. A equipe usa ticketassumir, ticketatribuir, ticketstatus, ticketprioridade, ticketresolver, ticketpendentes e ticketatrasados. Conteúdo de suporte: macros, respostas padrão e base de conhecimento. Gestão: ticketconfig, ticketcategorias, ticketstats, ticketrelatorio e ticketexportar.
+A central cria chamados privados por solicitante e equipe, com SLA e filas por grupo. O administrador configura equipe, ativação, limite, SLA e filas. O solicitante abre com ticketabrir assunto | descrição; acompanha com tickets, ticketver, ticketcomentar e ticketfeedback. A equipe usa ticketassumir, ticketatribuir, ticketstatus, ticketprioridade, ticketfila, ticketresolver, ticketpendentes e ticketatrasados. Conteúdo de suporte: macros, respostas padrão e base de conhecimento. Gestão: ticketconfig, ticketcategorias, ticketfilas, ticketstats, ticketrelatorio e ticketexportar.
 
 **53 comandos:**
-- #ticketabrir — Abre chamado: assunto | descrição opcional.
-- #tickets — Lista seus chamados acessíveis por status.
-- #ticketver — Mostra detalhes de um chamado pelo ID.
-- #ticketatribuir — Atribui chamado a um atendente pelo ID.
-- #ticketassumir — Assume chamado sem responsável.
-- #ticketliberar — Libera o responsável atual e devolve à fila.
-- #ticketstatus — Altera status: aberto, em_atendimento, aguardando, resolvido ou fechado.
-- #ticketprioridade — Define prioridade: baixa, normal, alta ou urgente.
-- #ticketcategoria — Move chamado para uma categoria cadastrada.
-- #tickettags — Define tags separadas por vírgula.
-- #ticketmarcar — Passa a acompanhar um chamado.
-- #ticketdesmarcar — Deixa de acompanhar um chamado.
-- #ticketcomentar — Adiciona comentário ao chamado.
-- #ticketcomentarios — Lista comentários de um chamado.
-- #tickethistorico — Consulta a trilha de auditoria do chamado.
-- #ticketfechar — Fecha chamado como solicitante ou equipe.
-- #ticketreabrir — Reabre chamado resolvido ou fechado.
-- #ticketresolver — Resolve chamado (equipe), com nota opcional.
-- #ticketescalar — Eleva a prioridade do chamado um nível.
-- #tickettransferir — Transfere responsável para outro atendente.
-- #ticketarquivar — Arquiva chamado resolvido ou fechado.
-- #ticketbuscar — Busca chamados acessíveis por texto.
-- #ticketmeus — Lista chamados que você abriu.
-- #ticketpendentes — Lista chamados sem responsável (equipe).
-- #ticketatrasados — Lista chamados fora do prazo de SLA (equipe).
-- #ticketstats — Resumo de status e prioridades (equipe).
-- #ticketconfig — Consulta configuração e equipe (equipe).
-- #ticketconfigurar — Configura ativo, sla, limite, equipeadd ou equipedel.
-- #ticketcategorias — Lista categorias de atendimento.
-- #ticketcategoriaadd — Cria uma categoria de atendimento.
-- #ticketcategoriaremover — Remove categoria sem chamados ativos.
-- #ticketmacros — Lista macros da equipe.
-- #ticketmacroadd — Cria macro de atendimento usando chave | texto.
-- #ticketmacroremover — Remove macro cadastrada.
-- #ticketmacroaplicar — Aplica macro como comentário no chamado.
-- #ticketrespostas — Lista respostas padronizadas.
-- #ticketrespostaadd — Cadastra resposta padrão usando chave | texto.
-- #ticketrespostaremover — Remove resposta padrão cadastrada.
-- #ticketkb — Lista artigos da base de conhecimento.
-- #ticketkbadd — Publica artigo usando chave | conteúdo.
-- #ticketkbeditar — Edita artigo existente usando chave | conteúdo.
-- #ticketkbremover — Remove artigo da base de conhecimento.
-- #ticketkbbuscar — Busca artigos da base de conhecimento.
-- #ticketvincular — Vincula dois chamados relacionados.
-- #ticketdesvincular — Remove vínculo entre dois chamados.
-- #ticketfeedback — Avalia atendimento com nota de 1 a 5.
-- #ticketavaliacoes — Lista avaliações recebidas (equipe).
-- #ticketrelatorio — Relatório dos últimos dias (1 a 365).
-- #ticketexportar — Exporta chamados visíveis em CSV textual.
-- #ticketcancelar — Cancela seu chamado ainda aberto.
-
-
-## Atendimento e filas
-- `#ticketfilas` — lista as filas do grupo.
-- `#ticketfilaadd <nome>` — cria uma fila (admin).
-- `#ticketfila <id> <fila>` — move um chamado para a fila (equipe).
+- ticketabrir — Abre chamado: assunto | descrição opcional.
+- tickets — Lista seus chamados acessíveis por status.
+- ticketver — Mostra detalhes de um chamado pelo ID.
+- ticketatribuir — Atribui chamado a um atendente pelo ID.
+- ticketassumir — Assume chamado sem responsável.
+- ticketliberar — Libera o responsável atual e devolve à fila.
+- ticketstatus — Altera status: aberto, em_atendimento, aguardando, resolvido ou fechado.
+- ticketprioridade — Define prioridade: baixa, normal, alta ou urgente.
+- ticketcategoria — Move chamado para uma categoria cadastrada.
+- tickettags — Define tags separadas por vírgula.
+- ticketmarcar — Passa a acompanhar um chamado.
+- ticketdesmarcar — Deixa de acompanhar um chamado.
+- ticketcomentar — Adiciona comentário ao chamado.
+- ticketcomentarios — Lista comentários de um chamado.
+- tickethistorico — Consulta a trilha de auditoria do chamado.
+- ticketfechar — Fecha chamado como solicitante ou equipe.
+- ticketreabrir — Reabre chamado resolvido ou fechado.
+- ticketresolver — Resolve chamado (equipe), com nota opcional.
+- ticketescalar — Eleva a prioridade do chamado um nível.
+- tickettransferir — Transfere responsável para outro atendente.
+- ticketarquivar — Arquiva chamado resolvido ou fechado.
+- ticketbuscar — Busca chamados acessíveis por texto.
+- ticketmeus — Lista chamados que você abriu.
+- ticketpendentes — Lista chamados sem responsável (equipe).
+- ticketatrasados — Lista chamados fora do prazo de SLA (equipe).
+- ticketstats — Resumo de status e prioridades (equipe).
+- ticketconfig — Consulta configuração e equipe (equipe).
+- ticketconfigurar — Configura ativo, sla, limite, equipeadd ou equipedel.
+- ticketfilas — Lista as filas de atendimento do grupo.
+- ticketfilaadd — Cria uma fila de atendimento (admin): #ticketfilaadd <nome>.
+- ticketfila — Move um chamado para uma fila: #ticketfila <id> <fila>.
+- ticketcategorias — Lista categorias de atendimento.
+- ticketcategoriaadd — Cria uma categoria de atendimento.
+- ticketcategoriaremover — Remove categoria sem chamados ativos.
+- ticketmacros — Lista macros da equipe.
+- ticketmacroadd — Cria macro de atendimento usando chave | texto.
+- ticketmacroremover — Remove macro cadastrada.
+- ticketmacroaplicar — Aplica macro como comentário no chamado.
+- ticketrespostas — Lista respostas padronizadas.
+- ticketrespostaadd — Cadastra resposta padrão usando chave | texto.
+- ticketrespostaremover — Remove resposta padrão cadastrada.
+- ticketkb — Lista artigos da base de conhecimento.
+- ticketkbadd — Publica artigo usando chave | conteúdo.
+- ticketkbeditar — Edita artigo existente usando chave | conteúdo.
+- ticketkbremover — Remove artigo da base de conhecimento.
+- ticketkbbuscar — Busca artigos da base de conhecimento.
+- ticketvincular — Vincula dois chamados relacionados.
+- ticketdesvincular — Remove vínculo entre dois chamados.
+- ticketfeedback — Avalia atendimento com nota de 1 a 5.
+- ticketavaliacoes — Lista avaliações recebidas (equipe).
+- ticketrelatorio — Relatório dos últimos dias (1 a 365).
+- ticketexportar — Exporta chamados visíveis em CSV textual.
+- ticketcancelar — Cancela seu chamado ainda aberto.
