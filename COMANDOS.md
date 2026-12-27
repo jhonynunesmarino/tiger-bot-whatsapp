@@ -18,6 +18,15 @@ A contagem não inclui aliases. A CI confere:
 - `#revogarlink` — invalida o convite anterior e retorna o novo.
 - `#mensagenstemporarias off|24h|7d|90d` — configura a expiração das mensagens.
 
-Os cinco comandos exigem grupo e administrador; usam as operações reais do WhatsApp/Baileys e têm testes offline com socket simulado.
+Os cinco comandos de administração exigem grupo e administrador; usam as operações reais do WhatsApp/Baileys e têm testes offline com socket simulado.
+
+## Transferência de itens no RPG
+- `#enviaritem @pessoa <item> [quantidade]` — reserva itens e oferece ao destinatário.
+- `#itenspendentes` — lista envios recebidos e enviados aguardando resposta.
+- `#aceitaritem <id>` — aceita e recebe os itens reservados.
+- `#recusaritem <id>` — recusa e devolve os itens ao remetente.
+- `#cancelaritem <id>` — cancela o próprio envio e recupera os itens.
+
+A reserva fica persistida junto aos dados do RPG; o envio só é concluído com aceite, e recusa/cancelamento devolvem o item sem duplicação.
 
 Recursos de IA generativa, boas-vindas com foto, conversão de figurinha para imagem e renomeação de pacote não são anunciados como implementados.
