@@ -1,5 +1,14 @@
 # Changelog
 
+## [6.9.0] — Lote 8: central de atendimento (53 comandos)
+
+- Tickets por grupo com acesso por autor, agente e observador; estados controlados e trilha de auditoria.
+- Equipe de atendimento, atribuição, transferência, filas, categorias, marcadores e observadores.
+- SLA de primeira resposta, fila de atrasados, respostas prontas e notas internas protegidas.
+- Avaliação CSAT, relatórios, estatísticas, exportação CSV textual e limpeza por retenção.
+- Persistência JSON isolada por grupo e testes offline de autorização, privacidade e ciclo de vida.
+
+
 ## [6.8.0] — Lote 5: projetos Kanban colaborativos
 
 - 50 comandos canônicos para projetos por grupo, tarefas e sprints, sem aliases contabilizados.
