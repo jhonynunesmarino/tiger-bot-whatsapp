@@ -9,6 +9,7 @@ Bot de WhatsApp em Node.js com Baileys. Esta versão prioriza comandos distintos
 - Diversão: brincadeiras, dados, quizzes e minijogos.
 - Perfil social: pedidos de amizade com consentimento, lista bilateral, recusa e remoção mútua.
 - Projetos colaborativos por grupo: quadros Kanban, atribuição de tarefas, prazos, dependências, comentários, histórico e sprints.
+- Votações e assembleias por grupo: cédulas únicas, múltiplas, preferenciais, por pontuação ou orçamento; quórum, sigilo, elegibilidade, prazos, debate, contestações e auditoria.
 - Guildas avançadas: recrutamento, cargos e permissões, auditoria, metas financeiras, armazém compartilhado, eventos, tarefas, mural, métricas, perfis e alianças bilaterais.
 - Assistente conversacional opcional: `#ia <pergunta>`, `#ia status` e `#ia limpar`; sem chave usa fallback local, com histórico temporário isolado por usuário/conversa.
 - Mídia e utilidades existentes: figurinhas, música/vídeo, pesquisa, notícias, clima, CEP, cotação, tradução, calculadora e lembretes. Lembretes podem ser listados, cancelados e reagendados pelo próprio criador.
