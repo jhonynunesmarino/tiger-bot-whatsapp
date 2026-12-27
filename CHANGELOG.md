@@ -1,5 +1,15 @@
 # Changelog
 
+## [8.1.0] — Lote 19: 200 comandos de hotelaria, transportes, energia e comunidade
+
+- 50 comandos de hotelaria para quartos, reservas, hóspedes, check-in/out, governança, manutenção, minibar, tarifas e avaliações.
+- 50 comandos de transportes para frota, motoristas, rotas, viagens, passageiros, cargas, manifestos, abastecimento e incidentes.
+- 50 comandos de energia para usinas, geradores, medidores, leituras, consumo, interrupções, manutenção, painéis e baterias.
+- 50 comandos de comunidade para membros, voluntários, eventos, doações, campanhas, beneficiários, atividades, comitês e recursos.
+- Atalhos #36 a #39.
+- Inventário atualizado para 1.709 comandos únicos em 39 categorias.
+
+
 ## [8.0.0] — Lote 18: 200 comandos de restaurantes, turismo, oficina e construção
 
 - 50 comandos de restaurantes para cardápios, mesas, reservas, pedidos, cozinha, delivery e avaliações.
