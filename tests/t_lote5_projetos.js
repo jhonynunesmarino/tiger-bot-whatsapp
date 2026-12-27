@@ -57,6 +57,7 @@ module.exports = async (_handler, R) => {
     teste('lista por status, responsável e busca',K.listarTarefas(G1,pid,A,{estado:'concluidas'}).tarefas.length===2&&K.listarTarefas(G1,pid,A,{busca:'testes'}).tarefas.length===1)
     teste('lista tarefas pendentes e minhas tarefas sem cruzar grupos',K.listarTarefas(G1,pid,A,{estado:'pendentes'}).tarefas.length===1&&K.listarTarefas(G2,pid,A).ok===false)
     teste('lista atrasadas usando prazo expirado',K.definirPrazo(G1,pid,id3,A,'01/01/2020').ok&&K.listarTarefas(G1,pid,A,{estado:'atrasadas'}).tarefas.some(t=>t.id===id3))
+    K.editarTarefa(G1,pid,id3,A,'mover','doing')
     teste('não remove tarefa que ainda está em andamento',!K.removerTarefa(G1,pid,id3,A).ok)
     teste('não remove tarefa referenciada por dependência',!K.removerTarefa(G1,pid,id1,A).ok)
 
