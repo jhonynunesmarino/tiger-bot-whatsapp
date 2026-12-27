@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **430 comandos únicos registrados** em **14 categorias**.
+Total: **481 comandos únicos registrados** em **15 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -12,6 +12,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | clans | 55 |
 | dados | 12 |
 | dono | 4 |
+| estoque | 50 |
 | geral | 2 |
 | grupo | 29 |
 | minijogos | 17 |
@@ -19,7 +20,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | projetos | 50 |
 | rpg | 56 |
 | trocas | 5 |
-| utilidades | 52 |
+| utilidades | 53 |
 
 ## agendamentos
 - agendar — Cria reserva: #agendar AAAA-MM-DD HH:MM serviço [profissional].
@@ -236,6 +237,58 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - daritem — Dá um item: #daritem @pessoa <item> [qtd]
 - resetarrpg — Apaga o personagem de alguém: #resetarrpg @pessoa
 - backup — Copia os dados (dados/*.json) para dados/backups/<data>
+
+## estoque
+- produtoadd — Cadastra produto: #produtoadd SKU nome categoria preço custo saldo [mínimo] [local] [validade].
+- produtos — Lista produtos ativos e seus saldos.
+- produtover — Mostra produto por SKU ou ID.
+- produtobuscar — Busca produtos por SKU, nome, categoria ou fornecedor.
+- produtoeditar — Edita produto: #produtoeditar <sku> <campo> <valor>.
+- produtoremover — Inativa produto sem saldo, reserva ou pendência.
+- produtopreco — Altera preço de venda: #produtopreco <sku> <valor>.
+- produtocategoria — Move produto para categoria cadastrada.
+- produtocategoriaadd — Cria categoria de produtos (admin).
+- produtocategoriaremover — Remove categoria sem produtos ativos.
+- estoqueentrada — Registra entrada: #estoqueentrada <sku> <quantidade> [motivo].
+- estoquesaida — Registra saída respeitando saldo disponível e reservas.
+- estoqueajustar — Define saldo contado manualmente: #estoqueajustar <sku> <saldo> [motivo].
+- estoqueposicao — Mostra saldo, reservado, disponível e local por produto.
+- estoquemovimentos — Consulta movimentações de um SKU ou do grupo.
+- estoqueminimo — Define limite mínimo de reposição: #estoqueminimo <sku> <quantidade>.
+- estoquealertas — Lista produtos abaixo do limite de alerta configurado.
+- estoquereservar — Reserva saldo: #estoquereservar <sku> <quantidade> [motivo].
+- estoqueliberar — Libera reserva de saldo: #estoqueliberar <id>.
+- estoquereservas — Lista reservas ativas de estoque.
+- estoquetransferir — Transfere todo o saldo disponível: #estoquetransferir <sku> <local> <quantidade>.
+- estoqueinventario — Resumo físico do inventário por SKU.
+- estoquecontageminiciar — Abre contagem física de estoque (admin).
+- estoquecontagemregistrar — Registra contagem: #estoquecontagemregistrar <sku> <quantidade>.
+- estoquecontagemfechar — Fecha contagem e aplica diferenças (admin).
+- estoquelocalizacoes — Lista locais de armazenamento.
+- estoquelocaladd — Cadastra local: #estoquelocaladd <nome>.
+- estoquelocalremover — Remove local sem produtos ativos vinculados.
+- estoquefornecedores — Lista fornecedores cadastrados.
+- estoquefornecedoradd — Cadastra fornecedor: #estoquefornecedoradd <nome>.
+- estoquefornecedorremover — Remove fornecedor sem produtos vinculados.
+- estoquecompraabrir — Abre pedido: #estoquecompraabrir <fornecedor> <sku> <quantidade>.
+- estoquecompras — Lista pedidos de compra e seus estados.
+- estoquecomprareceber — Recebe pedido aberto e atualiza saldo automaticamente.
+- estoquecompracancelar — Cancela pedido ainda não recebido.
+- estoquevalidade — Lista produtos que vencem nos próximos dias: #estoquevalidade [dias].
+- estoquepereciveis — Lista produtos com controle de validade.
+- estoqueperda — Registra perda/quebra: #estoqueperda <sku> <quantidade> [motivo].
+- estoquealertaadd — Define alerta específico: #estoquealertaadd <sku> <limite>.
+- estoquealertaremover — Remove alerta específico de um SKU.
+- estoquecustos — Lista custos e valor imobilizado (somente admin).
+- estoqueprecos — Lista preços de venda cadastrados.
+- estoquebuscar — Busca SKU, nome, categoria ou fornecedor.
+- estoquerelatorio — Relatório de movimentos: #estoquerelatorio [de] [até].
+- estoqueexportar — Exporta posição atual em CSV (admin).
+- estoqueconfig — Consulta configuração de estoque.
+- estoqueconfigurar — Configura ativo, alerta padrão ou moeda: #estoqueconfigurar <chave> <valor>.
+- estoquecategorias — Lista categorias de produtos.
+- estoquebalanco — Calcula unidades, custo total e valor de venda do estoque.
+- estoquedashboard — Painel: produtos, ruptura, alertas e valores totais.
 
 ## geral
 - antilink — Sem descrição
@@ -462,6 +515,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - 11 — Atalho do menu principal (projetos)
 - 12 — Atalho do menu principal (atendimento)
 - 13 — Atalho do menu principal (agendamentos)
+- 14 — Atalho do menu principal (estoque)
 - pesquisar — Pesquisa na internet e escolhe o tipo sozinho: #pesquisar <o que você quer>
 - videos — Pesquisa vídeos: #videos <termos>
 - imagens — Pesquisa imagens: #imagens <termos>
