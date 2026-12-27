@@ -72,6 +72,9 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - ticketexportar — Exporta chamados visíveis em CSV textual.
 - ticketcancelar — Cancela seu chamado ainda aberto.
 - ticketfilas — Lista as filas de atendimento do grupo.
+- ticketfilaadd — Cria uma fila de atendimento (admin): #ticketfilaadd <nome>.
+- ticketfila — Move um chamado para uma fila: #ticketfila <id> <fila>.
+- ticketfilas — Lista as filas de atendimento do grupo.
 - ticketfilaadd — Cria uma fila de atendimento (admin).
 - ticketfila — Move um chamado para uma fila.
 
