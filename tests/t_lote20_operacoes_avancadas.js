@@ -23,7 +23,7 @@ module.exports=async(_handler,R)=>{
  let executados=0
  for(const [cat,prefix,tipos] of specs) for(const [tipo] of tipos){
   const base=prefix+tipo.replace(/_/g,'')
-  const created=O.create(cat,gid,uid,tipo,'Registro lote 20 '+tipo,'Detalhes originais')
+  const rotulo=tipos.find(x=>x[0]===tipo)?.[1]||tipo\n  const descricoesEspecificas=c[base+'ver'].description.toLowerCase().includes(rotulo.toLowerCase())&&c[base+'editar'].description.toLowerCase().includes(rotulo.toLowerCase())\n  teste(cat+' '+tipo+': descrições citam o tipo de registro',descricoesEspecificas,c[base+'ver'].description+' | '+c[base+'editar'].description)\n  const created=O.create(cat,gid,uid,tipo,'Registro lote 20 '+tipo,'Detalhes originais')
   if(!created.ok){teste(cat+' '+tipo+': registro de teste criado',false,created.erro);continue}
   const replies=[]
   const ctx={isGroup:true,from:gid,senderId:uid,isAdmin:false,isDono:false,prefix:'#',args:[created.item.id],reply:async t=>{replies.push(String(t));return true}}
