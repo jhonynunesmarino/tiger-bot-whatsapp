@@ -1,6 +1,6 @@
 # Changelog
 
-## [7.1.0] — Lote 9: agenda e reservas (50 comandos)
+## [7.1.0] — Lote 9: agenda e reservas (51 comandos)
 
 - Reservas persistentes por grupo, com privacidade por solicitante e equipe.
 - Disponibilidade, conflito de horários, serviços, profissionais, expediente semanal e bloqueios.
