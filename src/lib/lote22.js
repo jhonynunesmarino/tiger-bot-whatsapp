@@ -1,6 +1,9 @@
 // Lote 22 — fluxos persistentes de comunidade, jogo, suporte e comércio.
 const { criarStore } = require('./store')
 const catalogo = require('./lote22-catalogo')
+const J = require('./jogador')
+const E = require('./rpg/economia')
+const ITENS = require('./rpg/conteudo-rpg').ITENS
 const db = criarStore('lote22', { registros:{}, sequencias:{}, historico:[] })
 const privados = new Set(['perfil','utilidades'])
 const globais = new Set(['geral'])
@@ -9,7 +12,7 @@ const responder=(ctx,t)=>ctx.reply(String(t))
 const hoje=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/Sao_Paulo'})
 const texto=ctx=>String((ctx.args||[]).join(' ')||'').trim()
 const idUsuario=ctx=>String(ctx.senderId||'')
-const escopo=(area,ctx)=>globais.has(area)?'global':privados.has(area)?idUsuario(ctx):String(ctx.from||idUsuario(ctx))
+const escopo=(area,ctx,recurso)=>recurso==='amizades'?'amizades_global':globais.has(area)?'global':privados.has(area)?idUsuario(ctx):String(ctx.from||idUsuario(ctx))
 const lista=(area,scope,recurso)=>{db.data.registros[scope]=db.data.registros[scope]||{};db.data.registros[scope][recurso]=db.data.registros[scope][recurso]||[];return db.data.registros[scope][recurso]}
 const registrar=(nome,scope,recurso,autor,titulo,detalhe,extra={})=>{
  const chave=scope+':'+recurso,seq=(db.data.sequencias[chave]||0)+1;db.data.sequencias[chave]=seq
@@ -36,12 +39,70 @@ function validarCriacao(nome,recurso,partes){
 }
 async function executar(nome,sock,msg,ctx){
  const spec=metadados(nome);if(!spec)return responder(ctx,'Comando do Lote 22 não reconhecido.')
- const {area,recurso,acao}=spec,autor=idUsuario(ctx),scope=escopo(area,ctx),args=(ctx.args||[]).map(x=>String(x)),grupo=String(ctx.from||'')
+ const {area,recurso,acao}=spec,autor=idUsuario(ctx),scope=escopo(area,ctx,recurso),args=(ctx.args||[]).map(x=>String(x)),grupo=String(ctx.from||'')
  if(['grupo','trocas','minijogos','brincadeiras','atendimento','comercio'].includes(area)&&!ctx.isGroup)return responder(ctx,'Este fluxo pertence ao grupo; use dentro de um grupo WhatsApp.')
  if(['verificacoes_membros','notas_administracao','politicas_advertencia','escalas_admin','catalogo_produtos','politicas_sla'].includes(recurso)&&!(ctx.isAdmin||ctx.isDono))return responder(ctx,'Somente administradores podem alterar este registro.')
  if(area==='geral'&&!ctx.isDono)return responder(ctx,'Ação exclusiva do dono do bot.')
  const registros=lista(area,scope,recurso)
  const id=args[0],item=achar(scope,recurso,id)
+
+ // Leilão de itens: o item fica reservado e cada lance reserva moedas do participante.
+ if(nome==='leilaocriar'){
+  const [itemTxt,valorTxt,horasTxt]=texto(ctx).split('|').map(x=>x.trim()),j=J.pegar(autor),itemId=E.resolverItem(itemTxt,Object.keys(ITENS)),valor=Number(valorTxt),horas=Number(horasTxt)
+  if(!j||!itemId||!Number.isSafeInteger(valor)||valor<1||valor>1000000||!Number.isInteger(horas)||horas<1||horas>168||E.qtdDe(j,itemId)<1)return responder(ctx,'Uso: #leilaocriar item | lance inicial | duração em horas (1-168); tenha o item no inventário.')
+  if(!E.removerItem(j,itemId,1))return responder(ctx,'Não foi possível reservar o item.');J.salvar()
+  const x=registrar(nome,scope,recurso,autor,ITENS[itemId].nome,'Leilão de item reservado.',{itemId,vendedor:autor,lanceAtual:valor,comprador:null,encerraEm:Date.now()+horas*3600000})
+  return responder(ctx,'🔨 Leilão '+x.id+' aberto. Lance inicial '+valor+' moedas virtuais; encerra '+new Date(x.encerraEm).toLocaleString('pt-BR')+'.')
+ }
+ if(acao==='bid'){
+  const x=item,j=J.pegar(autor),valor=Number(args[1]);if(!x||x.status!=='aberto')return responder(ctx,'Leilão não encontrado ou encerrado.')
+  if(x.vendedor===autor)return responder(ctx,'O vendedor não pode dar lance no próprio leilão.')
+  if(Date.now()>x.encerraEm)return responder(ctx,'Prazo do leilão expirou; o vendedor pode finalizá-lo.')
+  if(!j||!Number.isSafeInteger(valor)||valor<x.lanceAtual+1)return responder(ctx,'Informe lance inteiro pelo menos 1 moeda acima do lance atual.')
+  if(!E.gastarMoedas(j,valor))return responder(ctx,'Saldo insuficiente para reservar este lance.')
+  if(x.comprador){const anterior=J.pegar(x.comprador);if(anterior)E.ganharMoedas(anterior,x.lanceAtual)}
+  J.salvar();x.lanceAtual=valor;x.comprador=autor;atualizar(x,'lance registrado',autor,String(valor));return responder(ctx,'Lance de '+valor+' moedas reservado. Lance anterior foi liberado.')
+ }
+ if(nome==='leilaofinalizar'){
+  if(!item||item.status!=='aberto'||(item.vendedor!==autor&&!ctx.isAdmin&&!ctx.isDono))return responder(ctx,'Somente vendedor/admin pode finalizar leilão aberto.')
+  if(Date.now()<item.encerraEm&&!ctx.isAdmin&&!ctx.isDono)return responder(ctx,'O prazo ainda não terminou; somente admin pode encerrar antecipadamente.')
+  const vendedor=J.pegar(item.vendedor);if(!vendedor)return responder(ctx,'Ficha do vendedor indisponível; item continua reservado.')
+  if(item.comprador){const comprador=J.pegar(item.comprador);if(!comprador||E.qtdDe(comprador,item.itemId)>=E.MAX_STACK)return responder(ctx,'Comprador indisponível ou inventário cheio; leilão permanece aberto.')
+   E.addItem(comprador,item.itemId,1);E.ganharMoedas(vendedor,item.lanceAtual);J.salvar();item.status='concluido';atualizar(item,'vendido',autor,'vencedor '+item.comprador+' por '+item.lanceAtual)
+   return responder(ctx,'🏆 Leilão concluído: item entregue ao vencedor e '+item.lanceAtual+' moedas creditadas ao vendedor.')
+  }
+  E.addItem(vendedor,item.itemId,1);J.salvar();item.status='encerrado';atualizar(item,'sem lances',autor);return responder(ctx,'Leilão encerrado sem lances; item devolvido ao vendedor.')
+ }
+ // Troca direta: os dois lados confirmam inventário antes da transferência atômica.
+ if(nome==='propostatrocacriar'){
+  const [ofTxt,qOfTxt,reqTxt,qReqTxt,dest]=texto(ctx).split('|').map(x=>x.trim()),j=J.pegar(autor),alvo=J.pegar(dest),of=E.resolverItem(ofTxt,Object.keys(ITENS)),req=E.resolverItem(reqTxt,Object.keys(ITENS)),qOf=Number(qOfTxt),qReq=Number(qReqTxt)
+  if(!j||!alvo||dest===autor||!of||!req||!Number.isInteger(qOf)||qOf<1||!Number.isInteger(qReq)||qReq<1||E.qtdDe(j,of)<qOf||E.qtdDe(alvo,req)<qReq)return responder(ctx,'Uso: #propostatrocacriar item_oferecido | qtd | item_desejado | qtd | número_destinatário; ambos precisam ter os itens.')
+  const x=registrar(nome,scope,recurso,autor,'Troca '+ITENS[of].nome+' por '+ITENS[req].nome,'Proposta aguardando confirmação do destinatário.',{destinatario:dest,itemOferecido:of,qtdOferecida:qOf,itemSolicitado:req,qtdSolicitada:qReq,status:'pendente'})
+  return responder(ctx,'🤝 Proposta '+x.id+' enviada para '+dest+'. Nenhum item será movido antes do aceite.')
+ }
+ if(nome==='propostatrocaaceitar'){
+  const x=item;if(!x||x.status!=='pendente'||x.destinatario!==autor)return responder(ctx,'Somente destinatário de proposta pendente pode aceitar.')
+  const de=J.pegar(x.autor),para=J.pegar(x.destinatario);if(!de||!para||E.qtdDe(de,x.itemOferecido)<x.qtdOferecida||E.qtdDe(para,x.itemSolicitado)<x.qtdSolicitada||E.qtdDe(de,x.itemSolicitado)+x.qtdSolicitada>E.MAX_STACK||E.qtdDe(para,x.itemOferecido)+x.qtdOferecida>E.MAX_STACK)return responder(ctx,'Inventário mudou ou não há espaço; proposta permanece pendente.')
+  E.removerItem(de,x.itemOferecido,x.qtdOferecida);E.removerItem(para,x.itemSolicitado,x.qtdSolicitada);E.addItem(de,x.itemSolicitado,x.qtdSolicitada);E.addItem(para,x.itemOferecido,x.qtdOferecida);J.salvar();x.status='concluido';atualizar(x,'troca executada',autor);return responder(ctx,'🤝 Troca executada: itens transferidos entre os dois inventários.')
+ }
+ // Carrinho e pedido: estoque é reservado ao abrir pedido; não há cobrança automática.
+ if(nome==='carrinhoadd'){
+  const [produtoId,qTxt]=texto(ctx).split('|').map(x=>x.trim()),q=Number(qTxt||1),produto=achar(scope,'catalogo_produtos',produtoId),j=autor
+  if(!produto||produto.status!=='aberto'||!Number.isInteger(q)||q<1||q>99||produto.estoque<q)return responder(ctx,'Uso: #carrinhoadd ID_PRODUTO | quantidade; produto ativo e estoque disponível.')
+  let cart=registrosFor(scope,'carrinhos_compra').find(x=>x.autor===j&&x.status==='aberto')
+  if(!cart)cart=registrar(nome,scope,'carrinhos_compra',j,'Carrinho de '+j,'Carrinho de compra.',{itens:[],subtotal:0})
+  const linha=cart.itens.find(x=>x.produto===produto.id);if(linha)linha.quantidade+=q;else cart.itens.push({produto:produto.id,quantidade:q,preco:produto.preco})
+  cart.subtotal=cart.itens.reduce((n,x)=>n+x.quantidade*x.preco,0);atualizar(cart,'item adicionado',j,produto.id+' x'+q);return responder(ctx,'🛒 '+produto.titulo+' adicionado. Quantidade '+q+' · subtotal '+cart.subtotal+'. Carrinho '+cart.id+'.')
+ }
+ if(nome==='pedidoabrir'){
+  const cart=achar(scope,'carrinhos_compra',args[0]);if(!cart||cart.autor!==autor||cart.status!=='aberto'||!cart.itens?.length)return responder(ctx,'Informe seu carrinho aberto: #pedidoabrir ID_CARRINHO [ID_CUPOM].')
+  let subtotal=0;for(const li of cart.itens){const p=achar(scope,'catalogo_produtos',li.produto);if(!p||p.status!=='aberto'||p.estoque<li.quantidade)return responder(ctx,'Estoque insuficiente para '+li.produto+'; carrinho preservado.');subtotal+=p.preco*li.quantidade}
+  let desconto=0;const cup=args[1]?achar(scope,'cupons_comerciais',args[1]):null;if(args[1]&&(!cup||cup.status!=='aberto'||cup.ate<Date.now()))return responder(ctx,'Cupom inválido ou expirado.')
+  if(cup){desconto=Math.floor(subtotal*cup.percentual/100);cup.usos=(cup.usos||0)+1}
+  for(const li of cart.itens){const p=achar(scope,'catalogo_produtos',li.produto);p.estoque-=li.quantidade}
+  const pedido=registrar(nome,scope,'pedidos_comerciais',autor,'Pedido de '+autor,'Pedido criado sem cobrança automática.',{itens:JSON.parse(JSON.stringify(cart.itens)),subtotal,desconto,total:subtotal-desconto,status:'pendente_pagamento',carrinho:cart.id})
+  cart.status='convertido';atualizar(cart,'convertido em pedido',autor,pedido.id);db.salvar();return responder(ctx,'📦 Pedido '+pedido.id+' criado. Total '+pedido.total+' (desconto '+desconto+'). Pagamento deve ser confirmado fora do bot.')
+ }
  if(acao==='create'){
   const partes=texto(ctx).split('|').map(x=>x.trim()),v=validarCriacao(nome,recurso,partes);if(v.erro)return responder(ctx,v.erro)
   if(registros.filter(x=>x.status==='aberto').length>=200)return responder(ctx,'Limite de 200 registros abertos para este tipo atingido.')
@@ -57,7 +118,7 @@ async function executar(nome,sock,msg,ctx){
   return responder(ctx,'✅ Registro criado: #'+x.id+' · '+x.titulo+'. Consulte com #'+nome.replace(/criar|add|abrir|invocar|solicitar|registrar$/,'ver')+' '+x.id+'.')
  }
  if(acao==='list'){
-  const xs=registros.filter(x=>acao!=='list'||x.status!=='arquivado').slice(0,25)
+  const xs=registros.filter(x=>x.status!=='arquivado'&&(recurso!=='amizades'||x.autor===autor||x.destinatario===autor)).slice(0,25)
   return responder(ctx,xs.length?'📋 '+xs.length+' registro(s) de '+recurso+':\\n'+xs.map(formatar).join('\\n'):'Nenhum registro encontrado para '+recurso+'.')
  }
  if(!item)return responder(ctx,'Registro não encontrado. Informe o identificador exibido na listagem.')
@@ -72,7 +133,7 @@ async function executar(nome,sock,msg,ctx){
   return responder(ctx,linhas.join('\\n'))
  }
  if(!autorizado(item,ctx)&&!['approve','reject','join'].includes(acao))return responder(ctx,'Você não é o autor nem administrador deste registro.')
- if(acao==='edit'){
+ if(nome==='pedidoatualizar'&&item&&recurso==='pedidos_comerciais'){const status=String(args[1]||'').toLowerCase();if(!['pagamento_confirmado','separando','cancelado'].includes(status))return responder(ctx,'Estado permitido: pagamento_confirmado, separando ou cancelado.');if(status==='cancelado'&&item.status!=='cancelado'){for(const li of item.itens||[]){const p=achar(scope,'catalogo_produtos',li.produto);if(p)p.estoque+=li.quantidade}}item.status=status;atualizar(item,'pedido '+status,autor);return responder(ctx,'Pedido '+item.id+' atualizado: '+status+'.')}\n if(nome==='carrinhoalterar'&&item&&recurso==='carrinhos_compra'){const p=achar(scope,'catalogo_produtos',args[1]),q=Number(args[2]);if(item.autor!==autor||!p||!Number.isInteger(q)||q<0||q>99)return responder(ctx,'Uso: #carrinhoalterar ID_CARRINHO ID_PRODUTO quantidade (0 remove).');const li=item.itens.find(x=>x.produto===p.id);if(q>p.estoque)return responder(ctx,'Quantidade excede estoque.');if(q===0)item.itens=item.itens.filter(x=>x.produto!==p.id);else if(li)li.quantidade=q;else item.itens.push({produto:p.id,quantidade:q,preco:p.preco});item.subtotal=item.itens.reduce((n,x)=>n+x.quantidade*x.preco,0);atualizar(item,'carrinho atualizado',autor);return responder(ctx,'Carrinho atualizado. Subtotal: '+item.subtotal+'.')}\n if(acao==='edit'){
   const novo=args.slice(1).join(' ').trim();if(!novo||novo.length>1200)return responder(ctx,'Uso: #'+nome+' ID novo conteúdo (até 1.200 caracteres).')
   if(recurso==='catalogo_produtos'){const [preco,estoque,...desc]=novo.split('|').map(x=>x.trim());if(!Number.isFinite(Number(preco))||Number(preco)<0||!Number.isInteger(Number(estoque))||Number(estoque)<0)return responder(ctx,'Produto: preço | estoque | descrição.');item.preco=Number(preco);item.estoque=Number(estoque);item.detalhe=desc.join(' | ')}
   else if(recurso==='cupons_comerciais'){const [pct,dias]=novo.split('|').map(Number);if(!Number.isInteger(pct)||pct<1||pct>70||!Number.isInteger(dias)||dias<1||dias>365)return responder(ctx,'Cupom: desconto 1-70 | validade 1-365 dias.');item.percentual=pct;item.ate=Date.now()+dias*86400000}
@@ -108,8 +169,8 @@ async function executar(nome,sock,msg,ctx){
  if(acao==='finish'){
   if(!autorizado(item,ctx))return responder(ctx,'Somente autor ou admin pode concluir este registro.')
   if(item.status==='encerrado'||item.status==='concluido')return responder(ctx,'Este registro já foi finalizado.')
-  item.status='concluido';item.resultado=args.slice(1).join(' ').slice(0,300);atualizar(item,'concluído',autor,item.resultado);return responder(ctx,'🏁 '+item.id+' concluído. Resultado registrado.')
+  if(recurso==='pedidos_comerciais'&&item.status==='cancelado')return responder(ctx,'Pedido cancelado não pode ser entregue.')\n  item.status=recurso==='pedidos_comerciais'?'entregue':'concluido';item.resultado=args.slice(1).join(' ').slice(0,300);atualizar(item,'concluído',autor,item.resultado);return responder(ctx,'🏁 '+item.id+' concluído. Resultado registrado.')
  }
  return responder(ctx,'Operação não disponível para este registro.')
 }
-module.exports={db,executar,metadados,escopo,lista}
+const registrosFor=(scope,recurso)=>lista('',scope,recurso)\nfunction bloqueado(id){return lista('','global','bloqueios_bot').some(x=>x.status==='aberto'&&x.usuario===String(id))}\nmodule.exports={db,executar,metadados,escopo,lista,bloqueado}
