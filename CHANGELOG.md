@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.0] — Fase 4
+
+- Registro ampliado para 2.436 comandos únicos: 600 contratos RPG persistentes e 34 comandos funcionais de moderação, salas multiplayer e utilidades locais.
+- Contratos distribuídos em seis trilhas: caça, chefes, masmorras, ofícios, comércio e jornada; progresso lido das estatísticas reais do personagem e resgates idempotentes.
+- Oito ações de grupo com travas admin/bot-admin; oito atalhos para modos multiplayer já existentes; dezoito utilidades locais de cálculo, conversão e texto.
+- Inventário automático elevado para 2.400+ comandos únicos e suíte dedicada à Fase 4.
+
 ## [3.2.0] — Fase 3
 
 - Registro ampliado para 1.802 comandos únicos: 581 microferramentas novas, mais #campanha e #evento-semanal.
@@ -20,10 +27,3 @@
 - Minijogos, brincadeiras, dados, menus e perfil social.
 
 Veja [ROADMAP.md](ROADMAP.md).
-
-## [4.0.0] — Fase 4
-
-- Registro ampliado para 2.436 comandos únicos: 600 contratos RPG persistentes e 34 comandos funcionais de moderação, salas multiplayer e utilidades locais.
-- Contratos distribuídos em seis trilhas: caça, chefes, masmorras, ofícios, comércio e jornada; progresso lido das estatísticas reais do personagem e resgates idempotentes.
-- Oito ações de grupo com travas admin/bot-admin; oito atalhos para modos multiplayer já existentes; dezoito utilidades locais de cálculo, conversão e texto.
-- Inventário automático elevado para 2.400+ comandos únicos e suíte dedicada à Fase 4.
