@@ -157,3 +157,5 @@ Crie uma consulta com `#votacaocriar pergunta | opção 1 | opção 2`, configur
 
 Os votos são persistidos por grupo. O modo sigiloso oculta a identidade na trilha de voto e não exporta cédulas individuais. A participação só apresenta percentual quando há lista explícita de eleitores elegíveis. Prazos e agendamentos são processados automaticamente enquanto o bot está ativo.
 
+
+- `#12` — atalho numérico para abrir diretamente o menu de votações.
