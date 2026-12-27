@@ -62,7 +62,7 @@ module.exports=async(_handler,R)=>{
  teste('nota administrativa fica restrita ao grupo de origem',L.lista('','120363000000022@g.us','notas_administracao').length===1)
  q=mk(uid,['Arquivo de referência | https://example.org/arquivo.pdf licença autorizada'],{isGroup:false,from:uid+'@s.whatsapp.net'});await c.arquivometaregistrar.run(null,null,q.ctx)
  const arq=L.lista('','5511999000220','metadados_arquivos')[0]
- teste('metadado de arquivo registra referência sem baixar conteúdo',arq?.autorizacaoDeclarada===true)
+ teste('metadado de arquivo registra referência sem baixar conteúdo',arq?.autorizacaoDeclarada===true,q.replies[0]||String(arq?.autorizacaoDeclarada))
  const outro=L.lista('','120363000000023@g.us','notas_administracao')
  teste('registros administrativos de grupos diferentes ficam isolados',outro.length===0)
 }
