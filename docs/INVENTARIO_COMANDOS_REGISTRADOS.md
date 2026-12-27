@@ -1,6 +1,6 @@
-# Inventário real de comandos
+# Inventário real de comandos| geral | NaN || grupo | NaN || perfil | NaN || rpg | NaN || trocas | NaN || minijogos | NaN || brincadeiras | NaN || utilidades | NaN || atendimento | NaN || comercio | NaN |
 
-Total: **2105 comandos únicos registrados** em **35 categorias**.
+Total: **2305 comandos únicos registrados** em **35 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -201,6 +201,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - ticketrelatorio — Relatório dos últimos dias (1 a 365).
 - ticketexportar — Exporta chamados visíveis em CSV textual.
 - ticketcancelar — Cancela seu chamado ainda aberto.
+- chamadoabrir — Abre chamado de suporte com assunto, descrição e prioridade inicial.
+- chamados — Lista chamados de suporte por estado e prioridade.
+- chamadover — Consulta solicitante, responsável, prazo e histórico de um chamado.
+- chamadoatribuir — Atribui chamado de suporte a um atendente identificado.
+- chamadoencerrar — Encerra chamado de suporte com resumo da solução aplicada.
+- respostapadraocriar — Cadastra resposta padrão para uma dúvida recorrente de atendimento.
+- respostasprontas — Lista respostas padrão disponíveis para a equipe de atendimento.
+- respostapadraover — Consulta texto e contexto de uma resposta padrão.
+- respostapadraoeditar — Edita conteúdo de uma resposta padrão de atendimento.
+- respostapadraoarquivar — Arquiva resposta padrão que deixou de ser válida.
+- slacriar — Define política de SLA com prazo de primeira resposta e resolução.
+- slas — Lista políticas de SLA aplicadas à fila de atendimento.
+- slaver — Consulta prazos e prioridade de uma política de SLA.
+- slaeditar — Ajusta prazo ou prioridade de uma política de SLA.
+- slaencerrar — Desativa política de SLA e registra justificativa.
+- escalacaoabrir — Abre escalação de suporte com motivo e equipe de destino.
+- escalacoes — Lista escalações de suporte pendentes e resolvidas.
+- escalacaover — Consulta motivo, nível e histórico de uma escalação.
+- escalacaoassumir — Assume responsabilidade por escalação de suporte.
+- escalacaoresolver — Resolve escalação de suporte e registra a providência tomada.
 
 ## brincadeiras
 - verdadeoudesafio — Verdade ou desafio (com botões)
@@ -252,7 +272,27 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - desafiogrupo — Cria desafio social para o grupo participar.
 - desafioparticipar — Registra participação no desafio social aberto.
 - desafiosorteio — Sorteia destaque entre participantes e concede prêmio virtual.
-- desafioranking — Mostra quantidade de participantes do desafio atual.
+- desafioranking — Mostra quantidade de participantes do desafio atual.- equipediversaocriar — Cria equipe para brincadeiras com nome, tema e limite de integrantes.
+- equipesdiversao — Lista equipes de brincadeiras cadastradas neste grupo.
+- equipediversaover — Consulta integrantes e tema de uma equipe de brincadeiras.
+- equipediversaoentrar — Adiciona participante a equipe de brincadeiras com vaga disponível.
+- equipediversaoencerrar — Encerra equipe de brincadeiras e registra seu resultado.
+- cacatesourocriar — Cria caça ao tesouro com pistas numeradas e solução reservada.
+- cacastouros — Lista caças ao tesouro ativas neste grupo.
+- cacatesourover — Consulta pista liberada e estado de uma caça ao tesouro.
+- cacatesouroetapa — Libera próxima pista e registra avanço da caça ao tesouro.
+- cacatesourofinalizar — Finaliza caça ao tesouro e registra participante vencedor.
+- salatriviacriar — Abre sala de trivia com tema, quantidade de perguntas e anfitrião.
+- salastrivia — Lista salas de trivia abertas para participação.
+- salatriviaver — Consulta tema, participantes e estado de uma sala de trivia.
+- salatriviaparticipar — Registra participante em sala de trivia com vagas disponíveis.
+- salatriviaencerrar — Encerra sala de trivia e consolida pontuação dos participantes.
+- concursocriar — Cria concurso de mídia com tema, regras e período de inscrição.
+- concursos — Lista concursos de mídia abertos e seus prazos.
+- concursover — Consulta regras e inscrições de um concurso de mídia.
+- concursoparticipar — Inscreve participante em concurso de mídia com referência enviada.
+- concursoencerrar — Encerra concurso de mídia e registra resultado informado pelo organizador.
+
 ## clans
 - guildaconvidar — Convida um jogador com personagem para a guilda: #guildaconvidar @pessoa.
 - guildaconvites — Lista convites de guilda recebidos e enviados ainda pendentes.
@@ -421,6 +461,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - extcomercioavaliacaoeditar — Edita campos permitidos do registro de avaliações de pedidos: #extcomercioavaliacaoeditar <id> <campo> <valor>.
 - extcomercioretiradaver — Consulta retiradas em loja pelo ID: #extcomercioretiradaver <id>.
 - extcomercioretiradaeditar — Edita campos permitidos do registro de retiradas em loja: #extcomercioretiradaeditar <id> <campo> <valor>.
+- produtoestoquecriar — Cadastra produto de catálogo com preço, descrição e estoque inicial.
+- catalogoprodutos — Lista produtos ativos do catálogo comercial do grupo.
+- produtoestoquever — Consulta preço, estoque e detalhes de um produto cadastrado.
+- produtoestoqueeditar — Atualiza descrição, preço ou estoque de um produto.
+- produtodesativar — Desativa produto do catálogo sem apagar o histórico comercial.
+- carrinhoadd — Abre carrinho de compra com item e quantidade solicitada.
+- carrinhomostrar — Mostra carrinho ativo do próprio cliente e seu subtotal.
+- carrinhoitemver — Consulta item, quantidade e preço registrado no carrinho.
+- carrinhoalterar — Altera quantidade de item no carrinho antes do pedido.
+- carrinholimpar — Esvazia carrinho ativo sem gerar pedido ou cobrança.
+- pedidoabrir — Converte carrinho validado em pedido comercial pendente.
+- pedidoscomerciais — Lista pedidoscomerciais comerciais por estado e data de criação.
+- pedidocomercialver — Consulta itens, total e estado de um pedido comercial.
+- pedidoatualizar — Atualiza estado e observação de um pedido comercial.
+- pedidoentregar — Marca pedido comercial como entregue e registra confirmação.
+- cupomlojacriar — Cria cupom de desconto com código, validade e percentual limitado.
+- cuponsloja — Lista cupons comerciais ativos e respectivos vencimentos.
+- cupomlojaver — Consulta validade, limite e uso de um cupom comercial.
+- cupomlojaeditar — Edita validade ou limite de uso de cupom comercial.
+- cupomlojarevogar — Revoga cupom comercial e impede novos resgates.
 
 ## construcao
 - obraadd — Cadastra obra com endereço, escopo e prazo.
@@ -979,7 +1039,27 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - premiumbeneficios — Explica benefícios e limites do plano premium.
 - premiumlimites — Consulta os multiplicadores premium configurados.
 - premiumhistorico — Consulta últimas alterações de premium feitas pelo dono.
-- premiumcupomcriar — Cria cupom de assinatura: CODIGO dias (1-365).
+- premiumcupomcriar — Cria cupom de assinatura: CODIGO dias (1-365).- avisocriar — Cria aviso oficial do bot com título, mensagem e validade.
+- avisoslistar — Lista avisos oficiais ativos do bot.
+- avisover — Consulta o conteúdo, autor e validade de um aviso oficial.
+- avisoeditar — Edita título ou mensagem de um aviso oficial existente.
+- avisocancelar — Cancela um aviso oficial e registra o motivo.
+- manutencaocriar — Agenda janela de manutenção com início e duração previstos.
+- manutencaolistar — Lista janelas de manutenção futuras e em andamento.
+- manutencaover — Consulta detalhes e estado de uma janela de manutenção.
+- manutencaoeditar — Atualiza horário, duração ou instruções de uma manutenção.
+- manutencaoencerrar — Encerra uma janela de manutenção e registra a conclusão.
+- bloqueiobotadd — Registra usuário bloqueado no controle de acesso do bot.
+- bloqueiosbot — Lista bloqueios administrativos ativos do bot.
+- bloqueiobotver — Consulta motivo, responsável e data de um bloqueio do bot.
+- bloqueiobotmotivo — Atualiza o motivo documentado de um bloqueio do bot.
+- bloqueiobotremover — Remove bloqueio administrativo e grava a revogação.
+- cotaadd — Define cota de uso por usuário ou grupo para um recurso do bot.
+- cotas — Lista cotas de uso configuradas para os recursos do bot.
+- cotaver — Consulta limite, consumo e saldo de uma cota de uso.
+- cotaeditar — Ajusta limite ou período de renovação de uma cota do bot.
+- cotaremover — Remove uma cota de uso específica e registra a alteração.
+
 ## grupo
 - aluguel — Aluguel do bot no grupo
 - nomegrupo — Altera o nome/assunto do grupo: #nomegrupo <novo nome>.
@@ -1030,7 +1110,27 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - grupomodelosalvar — Salva um modelo das proteções atuais do grupo.
 - grupomodelos — Consulta se há modelo de moderação salvo.
 - grupomodeloaplicar — Reaplica o modelo de proteção salvo para este grupo.
-- gruporegrasstatus — Mostra as regras cadastradas para o grupo.
+- gruporegrasstatus — Mostra as regras cadastradas para o grupo.- verificacaoabrir — Abre verificação de entrada para um participante do grupo.
+- verificacoes — Lista verificações pendentes e concluídas neste grupo.
+- verificacaover — Consulta respostas e estado de uma verificação de membro.
+- verificacaoaprovar — Aprova verificação de membro após conferência administrativa.
+- verificacaoreprovar — Reprova verificação de membro e registra a justificativa.
+- notadminadd — Registra nota interna sobre uma decisão da administração do grupo.
+- notasadmin — Lista notas internas da equipe administrativa do grupo.
+- notadminver — Consulta uma nota administrativa e seu histórico.
+- notadmineditar — Corrige conteúdo de uma nota administrativa existente.
+- notadminapagar — Arquiva uma nota administrativa sem apagar o histórico.
+- regraavisoadd — Cria regra de advertência com infração e consequência documentadas.
+- regrasaviso — Lista regras de advertência vigentes do grupo.
+- regraavisover — Consulta critérios e consequência de uma regra de advertência.
+- regraavisoeditar — Edita critérios de uma regra de advertência do grupo.
+- regraavisorevogar — Revoga regra de advertência e registra o motivo.
+- escalaadd — Cria escala de plantão com administrador e período de cobertura.
+- escalasadmin — Lista escalas e plantões administrativos do grupo.
+- escalaver — Consulta responsável e período de uma escala administrativa.
+- escalaeditar — Altera responsável ou horário de uma escala administrativa.
+- escalaremover — Encerra escala administrativa e libera o plantão.
+
 ## imobiliario
 - imoveladd — Cadastra imóvel com endereço e características.
 - imoveis — Lista imóveis por estado e finalidade.
@@ -1359,7 +1459,27 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - recordespessoais — Consulta os melhores resultados de progressão do jogador.
 - jogosrecompensas — Explica regras e limites das recompensas dos minijogos.
 - jogosstatus — Consulta status resumido das recompensas do grupo.
-- jogosresgatar — Explica quais prêmios são creditados automaticamente.
+- jogosresgatar — Explica quais prêmios são creditados automaticamente.- desafiosemanalcriar — Cria desafio semanal com meta de partidas e recompensa em moedas virtuais.
+- desafiossemanais — Lista desafios semanais ativos e seus objetivos.
+- desafiosemanalver — Consulta progresso individual em um desafio semanal.
+- desafiosemanalentrar — Inscreve jogador em desafio semanal e registra participação.
+- desafiosemanalencerrar — Encerra desafio semanal e consolida participantes registrados.
+- chefemundialinvocar — Abre evento de chefe mundial com vida, nível e janela de participação.
+- chefesmundiais — Lista eventos de chefes mundiais abertos e encerrados.
+- chefemundialver — Consulta vida, dano acumulado e participantes de chefe mundial.
+- chefemundialparticipar — Registra jogador no evento de chefe mundial antes do combate.
+- chefemundialencerrar — Encerra evento de chefe mundial e registra o resultado coletivo.
+- temporadacriar — Cria temporada competitiva com período e pontuação inicial.
+- temporadasjogos — Lista temporadas competitivas de minijogos.
+- temporadaver — Consulta classificação e duração de uma temporada de jogos.
+- temporadaentrar — Inscreve jogador em temporada competitiva de minijogos.
+- temporadafinalizar — Finaliza temporada e congela a classificação registrada.
+- copacriar — Cria copa de minijogos com formato e número máximo de participantes.
+- copasminijogos — Lista copas de minijogos abertas para inscrição.
+- copaver — Consulta chave, participantes e rodada de uma copa.
+- copainscrever — Inscreve jogador em copa de minijogos com vaga disponível.
+- copaencerrar — Encerra copa de minijogos e registra classificação final.
+
 ## oficina
 - veiculooficinaadd — Cadastra veículo atendido pela oficina.
 - veiculosoficina — Lista veículos atendidos.
@@ -1448,7 +1568,27 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - perfilmedalhas — Consulta medalhas e selo atualmente equipado.
 - perfilhistorico — Mostra atividade recente registrada neste módulo.
 - perfilmeta — Define meta de nível pessoal: 1 a 100.
-- perfilmetaresgatar — Resgata prêmio ao atingir a meta de nível definida.
+- perfilmetaresgatar — Resgata prêmio ao atingir a meta de nível definida.- amizadesolicitar — Envia solicitação de amizade para um usuário identificado.
+- amizadespendentes — Lista solicitações de amizade recebidas e enviadas.
+- amizadever — Consulta estado e data de uma solicitação de amizade.
+- amizadeaceitar — Aceita solicitação de amizade pendente pelo identificador.
+- amizaderecusar — Recusa solicitação de amizade pendente pelo identificador.
+- metapessoalcriar — Cria meta pessoal com prazo e critério mensurável.
+- metaspessoais — Lista metas pessoais ativas e concluídas.
+- metapessoalver — Consulta progresso, prazo e critério de uma meta pessoal.
+- metapessoalatualizar — Atualiza progresso e prazo de uma meta pessoal.
+- metapessoalconcluir — Conclui meta pessoal e registra o resultado alcançado.
+- selocriar — Registra selo pessoal com nome, critério e evidência textual.
+- selos — Lista selos pessoais conquistados ou em avaliação.
+- selover — Consulta critério e evidência de um selo pessoal.
+- seloeditar — Edita descrição ou evidência de um selo pessoal.
+- seloremover — Retira selo pessoal e registra a justificativa.
+- diariopessoaladd — Cria entrada privada no diário pessoal do usuário.
+- diariopessoal — Lista entradas do diário pessoal sem expor dados de outros usuários.
+- diariopessoalver — Lê entrada do diário pessoal pertencente ao próprio usuário.
+- diariopessoaleditar — Edita entrada do diário pessoal do próprio usuário.
+- diariopessoalapagar — Arquiva entrada do diário pessoal do próprio usuário.
+
 ## producao
 - extproducaoordemmanutencaoadd — Registra ordens de manutenção.
 - extproducaoordemmanutencaos — Lista ordens de manutenção cadastrados no grupo.
@@ -1866,7 +2006,27 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - economiaresgatar — Resgata saldo reservado na poupança.
 - economiainvestir — Reserva moedas em carteira de investimento virtual.
 - economiainvestimentos — Consulta valores reservados em poupança e investimento.
-- economiaregras — Explica regras da economia virtual e ausência de valor real.
+- economiaregras — Explica regras da economia virtual e ausência de valor real.- receitacriar — Cadastra receita de crafting com materiais e quantidade produzida.
+- receitasoficina — Lista receitas de crafting disponíveis para consulta.
+- receitacraftver — Consulta materiais, nível exigido e resultado de uma receita.
+- receitaeditar — Atualiza materiais ou rendimento de uma receita de crafting.
+- receitaarquivar — Arquiva receita de crafting que não deve mais ser utilizada.
+- ordemcraftcriar — Abre ordem de fabricação com item, quantidade e solicitante.
+- ordenscraft — Lista ordens de fabricação abertas e em execução.
+- ordemcraftver — Consulta materiais, etapa e responsável de uma ordem de fabricação.
+- ordemcraftetapa — Avança etapa de produção e registra observação da ordem.
+- ordemcraftconcluir — Conclui ordem de fabricação após validar a entrega registrada.
+- guildamissaocriar — Cria missão de guilda com objetivo, prazo e recompensa virtual.
+- guildamissoes — Lista missões de guilda disponíveis e em andamento.
+- guildamissaover — Consulta objetivo, participantes e progresso de missão de guilda.
+- guildamissaoeditar — Atualiza objetivo ou prazo de missão de guilda.
+- guildamissaoconcluir — Registra conclusão de missão de guilda e entrega recompensa virtual configurada.
+- pettreinar — Registra sessão de treino de pet com habilidade e duração.
+- pettreinos — Lista sessões de treino de pet do jogador.
+- pettreinaver — Consulta habilidade, duração e resultado de treino de pet.
+- pettreinoeditar — Ajusta habilidade ou observação de uma sessão de treino de pet.
+- pettreinoconcluir — Conclui treino de pet e registra experiência de companheiro.
+
 ## suporteti
 - itativoadd — Cadastra ativo de TI: patrimônio e descrição.
 - itativos — Lista ativos de TI por estado opcional.
@@ -1997,7 +2157,27 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - mercadodesbloquear — Remove usuário da lista de bloqueio do mercado.
 - mercadotaxa — Consulta taxa aplicada às vendas concluídas.
 - mercadolimite — Consulta limite de anúncios e faixa de preço.
-- mercadoregras — Mostra regras de escrow, itens e moedas virtuais.
+- mercadoregras — Mostra regras de escrow, itens e moedas virtuais.- leilaocriar — Publica leilão de item com lance inicial e prazo definido.
+- leiloesativos — Lista leilões de itens ainda abertos no mercado virtual.
+- leilaover — Consulta lance atual, vendedor e prazo de um leilão.
+- leilaolance — Registra lance virtual superior no leilão e reserva moedas do participante.
+- leilaofinalizar — Finaliza leilão e registra vencedor e valor do lance.
+- desejoadd — Adiciona item desejado à lista pessoal de procura.
+- desejos — Lista itens desejados e respectivos usuários interessados.
+- desejover — Consulta detalhes de um item na lista de desejos.
+- desejoeditar — Atualiza quantidade ou prioridade de um item desejado.
+- desejoremover — Remove item da lista pessoal de desejos.
+- propostatrocacriar — Cria proposta de troca com itens oferecidos e solicitados.
+- propostastroca — Lista propostas de troca pendentes do mercado virtual.
+- propostatrocaver — Consulta itens, partes e estado de uma proposta de troca.
+- propostatrocaaceitar — Aceita proposta de troca após validar os dois inventários.
+- propostatrocacancelar — Cancela proposta de troca e libera os itens reservados.
+- colecaoadd — Registra coleção temática e os itens que faltam completar.
+- colecoes — Lista coleções pessoais e progresso de conclusão.
+- colecaover — Consulta itens reunidos e faltantes em uma coleção.
+- colecaoeditar — Atualiza lista de itens de uma coleção temática.
+- colecaoarquivar — Arquiva coleção concluída ou abandonada sem apagar o histórico.
+
 ## turismo
 - turismopacoteadd — Cadastra pacote turístico com duração e inclusões.
 - turismopacotes — Lista pacotes turísticos.
@@ -2164,7 +2344,27 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - iaorganizar — Organiza texto em checklist e categorias.
 - iafeedback — Fornece feedback construtivo com pontos fortes e melhorias.
 - iaalternativas — Compara alternativas e seus trade-offs.
-- iafontes — Sugere fontes verificáveis e pontos que precisam de checagem.
+- iafontes — Sugere fontes verificáveis e pontos que precisam de checagem.- atalhopessoalcriar — Cria atalho pessoal que expande um texto curto salvo pelo usuário.
+- atalhospessoais — Lista atalhos pessoais disponíveis apenas ao próprio usuário.
+- atalhopessoalver — Consulta expansão e conteúdo de um atalho pessoal.
+- atalhopessoaleditar — Edita texto de expansão de um atalho pessoal existente.
+- atalhopessoalremover — Remove atalho pessoal sem afetar atalhos de outros usuários.
+- promptfavoritoadd — Salva prompt favorito para reutilizar em tarefas de IA.
+- promptsfavoritos — Lista prompts favoritos privados do próprio usuário.
+- promptfavoritover — Consulta texto e finalidade de um prompt favorito.
+- promptfavoritoeditar — Edita instrução de um prompt favorito salvo.
+- promptfavoritoremover — Remove prompt favorito da biblioteca pessoal.
+- notarapidaadd — Salva nota rápida privada com título e conteúdo textual.
+- notasrapidas — Lista notas rápidas pertencentes ao próprio usuário.
+- notarapidaver — Consulta conteúdo de uma nota rápida privada.
+- notarapidaeditar — Atualiza título ou texto de uma nota rápida privada.
+- notarapidaapagar — Arquiva nota rápida sem expor o conteúdo a terceiros.
+- arquivometaregistrar — Registra metadados de arquivo compartilhado sem baixar conteúdo externo.
+- arquivosmeta — Lista referências e metadados de arquivos registrados pelo usuário.
+- arquivometaver — Consulta nome, tipo, origem e licença declarada de arquivo.
+- arquivometeditar — Corrige metadados e declaração de autorização de um arquivo.
+- arquivometaremover — Remove registro de metadados de arquivo do acervo pessoal.
+
 ## votacoes
 - votacaocriar — Cria votação: #votacaocriar pergunta | opção 1 | opção 2.
 - votacoes — Lista votações abertas, rascunhos e agendadas.
