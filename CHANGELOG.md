@@ -1,5 +1,14 @@
 # Changelog
 
+## [6.9.0] — Lote 7: guildas avançadas (50 comandos)
+
+- Recrutamento: convites e candidaturas com aceite, recusa e cancelamento.
+- Governança: regras, cargos, permissões, suspensão, reativação e auditoria.
+- Economia: extrato, contribuições, metas financeiras e armazém compartilhado.
+- Coordenação: eventos, presença, tarefas revisadas, mural e métricas.
+- Diplomacia: perfis públicos e alianças bilaterais com aceite dos dois líderes.
+- Testes offline para permissões, propriedade, limites, persistência e isolamento entre guildas.
+
 ## [6.8.0] — Lote 5: projetos Kanban colaborativos
 
 - 50 comandos canônicos para projetos por grupo, tarefas e sprints, sem aliases contabilizados.
