@@ -1,4 +1,4 @@
-// Fase 5 FINAL: 566 comandos funcionais e únicos, distribuídos por RPG, economia,
+// Fase 5 FINAL: 567 comandos funcionais e únicos, distribuídos por RPG, economia,
 // grupos, jogos de perguntas e utilidades locais. Sem aliases ou comandos de texto genérico.
 const jogador = require('../lib/jogador')
 const economiaRpg = require('../lib/rpg/economia')
@@ -321,7 +321,7 @@ const utilidades = {
  ],
  escola: [
   ['media-notas','Média de notas',(a)=>a.length>=1&&a.every(x=>x>=0&&x<=10)?'Média: '+fmt(a.reduce((x,y)=>x+y,0)/a.length):null],
-  ['media-ponderada','Média ponderada de notas',(a)=>a.length===4&&a.every(x=>x>=0&&x<=10)?'Média ponderada: '+fmt((a[0]*a[1]+a[2]*a[3])/(a[1]+a[3])):null],
+  ['media-ponderada','Média ponderada de notas',(a)=>a.length===4&&a.every(x=>x>=0&&x<=10)&&a[1]+a[3]!==0?'Média ponderada: '+fmt((a[0]*a[1]+a[2]*a[3])/(a[1]+a[3])):null],
   ['nota-final','Nota necessária na avaliação final',(a)=>a.length===3&&a[2]>0?'Nota necessária: '+fmt((a[2]*a[1]-a[0]*(a[1]-1))):null],
   ['percentual-acerto','Percentual de acertos',(a)=>a.length===2&&a[1]>0?'Acertos: '+fmt(a[0]/a[1]*100)+'%':null],
   ['razao','Razão entre valores',(a)=>a.length===2&&a[1]!==0?'Razão: '+fmt(a[0]/a[1]):null],
