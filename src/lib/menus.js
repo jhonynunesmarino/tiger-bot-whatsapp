@@ -1499,7 +1499,8 @@ function montarTexto(chave, prefix = '#', pode) {
     // Último fallback: mantém grupos e comandos inteiros até o limite, com
     // orientação de busca; nenhum comando é removido do registro ou da permissão.
     const cabecalho = topo(m.titulo) + '\n' + linha()
-    const rodape = '\n' + linha('Lista resumida. Use *' + prefix + 'comandos* para localizar outros comandos.') + '\n' + base()
+    const volta = m.pai && m.pai !== 'principal' ? `menu ${m.pai}` : 'menu'
+    const rodape = '\n' + linha('Lista resumida. Use *' + prefix + 'comandos* para localizar outros comandos.') + '\n' + linha(`↩️ *${prefix}${volta}*`) + '\n' + base()
     let corpo = ''
     for (const secao of compactas) {
         const tituloSecao = secao.titulo ? linha(`◆ *${secao.titulo}*`) + '\n' : ''
