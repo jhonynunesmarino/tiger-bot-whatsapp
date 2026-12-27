@@ -17,7 +17,7 @@ const db = criarStore('grupos', { grupos: {} })
 
 // categoria → [rótulo, comandos (nome principal de cada um)]
 const CATEGORIAS = {
-    geral: ['🏠 Menus e ajuda', ['menu', 'rpg', 'menudados', 'menuperfil', 'menurank', 'ajuda', 'comandos', 'atalhos', 'ping', 'testebotao', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', 'menudiversao', 'menuadm']],
+    geral: ['🏠 Menus e ajuda', ['menu', 'rpg', 'menudados', 'menuperfil', 'menurank', 'ajuda', 'comandos', 'atalhos', 'ping', 'testebotao', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', 'menudiversao', 'menuadm']],
     personagem: ['🧙 Personagem', ['criar', 'ficha', 'classes', 'classe', 'racas', 'raca', 'habilidades', 'atributos', 'distribuir', 'descansar', 'personagem', 'perfil', 'inventario', 'equipamentos', 'equipar', 'desequipar', 'usar', 'pocoes', 'pets', 'pet', 'alimentar', 'guardarpet']],
     combate: ['⚔️ Combate', ['cacar', 'chefe', 'combate', 'atacar', 'habilidade', 'fugir']],
     dungeons: ['🏰 Dungeons', ['masmorra']],
@@ -33,6 +33,7 @@ const CATEGORIAS = {
     duelos: ['🥊 Duelos', ['duelo', 'aceitar', 'recusar']],
     rankings: ['🏆 Rankings', ['rank', 'conquistas', 'rankgeral']],
     dados: ['🎲 Dados', ['dado', 'd4', 'd6', 'd8', 'd10', 'd12', 'd20', 'd100', 'rolar', 'moeda', 'sorteio', 'dados']],
+    marketing: ['📣 Marketing e fidelidade', ['campanhaadd', 'campanhas', 'campanhaver', 'campanhaeditar', 'campanhasegmento', 'campanhacanal', 'campanhaorcamento', 'campanhapreview', 'campanhaplanejar', 'campanhapausar', 'campanharetomar', 'campanhacancelar', 'campanharesultados', 'campanhaexportar', 'cupomadd', 'cupons', 'cupomver', 'cupomeditar', 'cupomativar', 'cupomdesativar', 'cupomremover', 'cupomvalidar', 'cupomusar', 'cupomhistorico', 'promocaoadd', 'promocoes', 'promocaover', 'promocaoativar', 'promocaoencerrar', 'promocaoaplicar', 'fidelidadeconfig', 'fidelidadepontos', 'fidelidadeadicionar', 'fidelidaderemover', 'fidelidaderesgatar', 'fidelidadehistorico', 'pesquisaadd', 'pesquisas', 'pesquisaver', 'pesquisavotar', 'pesquisaresultados', 'pesquisafechar', 'indicacaoadd', 'indicacoes', 'indicacaover', 'indicacaoconverter', 'indicacaocancelar', 'marketingoptins', 'marketingrelatorio', 'marketingconfigurar', 'marketingaudiencia']],
     minijogos: ['🎮 Minijogos', ['ppt', 'forca', 'adivinha', 'ligue4', '21', 'batalha', 'pedir', 'parar', 'jogos', 'rankjogos', 'velha', 'memoria', 'corrida', 'maratona', 'anagrama', 'impostor', 'pptls']],
     brincadeiras: ['😂 Brincadeiras', ['verdadeoudesafio', 'verdade', 'desafio', 'eununca', 'provavel', 'escolha', 'pergunta', 'desafiorapido', 'roleta', 'quiz', 'resp', 'adivinhequem', 'chute', 'dica', 'desistir', 'brincadeiras', 'bola', 'ship', 'chance', 'nota', 'piada', 'curiosidade', 'elogio', 'frase', 'sorte', 'detetive', 'pista', 'acusar', 'historia']],
     perfil: ['🪪 Perfil e social', ['cartao', 'estatisticas', 'historico', 'titulos', 'titulo', 'abraco', 'tocaaqui', 'aplaudir', 'parabenizar', 'solicitaramizade', 'amizades', 'aceitaramizade', 'recusaramizade', 'removeramigo']],
