@@ -1,10 +1,10 @@
-# Tiger Bot WhatsApp — v6.6.0
+# Tiger Bot WhatsApp — v6.7.0
 
 Bot de WhatsApp em Node.js com Baileys. Esta versão prioriza comandos distintos, implementações verificáveis e controles de qualidade; não há meta artificial de quantidade.
 
 ## Recursos disponíveis
 
-- Administração de grupos: moderação, regras, enquetes, nome e descrição, geração/revogação de convite e mensagens temporárias (24h, 7d ou 90d), além de boas-vindas com foto opcional por grupo. Os novos comandos administrativos exigem permissão de admin.
+- Administração de grupos: moderação, regras, enquetes, nome e descrição, geração/revogação de convite e mensagens temporárias (24h, 7d ou 90d), boas-vindas com foto opcional e denúncias privadas com triagem/resolução por administradores. Os comandos de gestão exigem permissão adequada.
 - RPG e economia persistentes: personagem, classes, combate, chefes, masmorras, missões, inventário, loja, profissões, trocas, guildas e rankings. Transferência segura de itens entre jogadores com reserva, aceite, recusa e cancelamento.
 - Diversão: brincadeiras, dados, quizzes e minijogos.
 - Perfil social: pedidos de amizade com consentimento, lista bilateral, recusa e remoção mútua.
