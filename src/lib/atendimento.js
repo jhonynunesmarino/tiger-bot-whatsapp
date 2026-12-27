@@ -196,7 +196,7 @@ function filaAdicionar(gid, uid, admin, nome) {
     const g = grupo(gid)
     if (!g) return resultado(false, { erro: 'Use em um grupo.' })
     if (!admin) return resultado(false, { erro: 'Somente administrador cria filas.' })
-    const n = texto(nome).toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/\\s+/g, '-')
+    const n = texto(nome).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-')
     if (!/^[a-z0-9-]{3,24}$/.test(n) || g.filas.includes(n) || g.filas.length >= 20) return resultado(false, { erro: 'Nome de fila inválido, duplicado ou limite de 20 atingido.' })
     g.filas.push(n); auditar(g, 'fila_criada', uid, null, n); salvar(g)
     return resultado(true, { itens: [...g.filas] })
