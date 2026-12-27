@@ -17,5 +17,5 @@ console.log(`REMOVED_COMMANDS=${removidos.length}`)
 console.log(`NEW_COMMANDS=${novos.length}`)
 console.log(`RETAINED_COMMANDS=${retidos.length}`)
 console.log(`FINAL_COMMANDS=${newMap.size}`)
-console.log('NEW_COMMANDS_LIST=')
+console.log('REMOVED_BY_CATEGORY='+JSON.stringify(Object.fromEntries([...porCategoria].sort((a,b)=>a[0].localeCompare(b[0])))))\nconsole.log('NEW_COMMANDS_LIST=')
 for(const n of novos){const x=newMap.get(n);console.log(`- ${n}: ${x.description||'Sem descrição'}`)}

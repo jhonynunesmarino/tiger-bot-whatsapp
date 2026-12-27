@@ -12,6 +12,6 @@ try{
  for(const [cat,itens] of [...grupos].sort((a,b)=>a[0].localeCompare(b[0]))){linhas.push('','## '+cat);for(const c of itens)linhas.push('- '+c.name+' — '+(c.description||'Sem descrição'))}
  linhas.push('','Aliases são atalhos e não aumentam o total.','')
  const out=linhas.join('\n');fs.writeFileSync(path.join(raiz,'docs','INVENTARIO_COMANDOS_QUALIDADE.md'),out);fs.writeFileSync(path.join(raiz,'docs','INVENTARIO_COMANDOS_REGISTRADOS.md'),out)
- console.log('Inventário atualizado: '+lista.length+' comandos únicos em '+grupos.size+' categorias.')
+ console.log('Inventário atualizado: '+lista.length+' comandos únicos em '+grupos.size+' categorias.')\n console.log(out)
  try{require(path.join(raiz,'src/lib/store'))._esquecerTudo()}catch{}
 }finally{process.chdir(path.join(__dirname,'..'));fs.rmSync(tmp,{recursive:true,force:true})}
