@@ -31,6 +31,12 @@
 - [x] Aceitar, recusar e remover relações nos dois perfis.
 - [x] Persistência, limite por perfil e testes automatizados.
 
+## v6.5.0 — Lote 4: guildas cooperativas
+- [x] Tesouraria persistente e consulta de contribuições.
+- [x] Depósitos por membros e saques exclusivos do líder.
+- [x] Expulsão de membros e transferência de liderança.
+- [x] Testes de integridade de saldo e autorização.
+
 ## Melhorias futuras
 - Confirmação confiável de pagamentos e renovação de aluguel.
 - Anti-spam com exceções por função, auditoria e limites configuráveis.
