@@ -292,6 +292,14 @@ const chaveGuilda = (nome) => normalizar(nome).replace(/\s+/g, '-')
 const CUSTO_GUILDA = 500
 const NIVEL_GUILDA = 5
 const MAX_MEMBROS = 20
+const MAX_BANCO_GUILDA = 1_000_000_000
+const MAX_DEPOSITO_GUILDA = 1_000_000
+
+function garantirBanco(g) {
+    g.banco = Number.isSafeInteger(g.banco) && g.banco >= 0 ? g.banco : 0
+    g.contribuicoes ||= {}
+    return g
+}
 
 const guildaDe = (j) => (j.guilda ? guildas()[j.guilda] || null : null)
 
@@ -305,7 +313,7 @@ function criarGuilda(id, nome) {
     if (!chave) return { ok: false, erro: 'Nome inválido.' }
     if (guildas()[chave]) return { ok: false, erro: 'Já existe uma guilda com esse nome.' }
     if (!economia.gastarMoedas(j, CUSTO_GUILDA)) return { ok: false, erro: `Fundar uma guilda custa ${CUSTO_GUILDA} moedas.` }
-    guildas()[chave] = { chave, nome: limpo, lider: id, membros: [id], criadaEm: Date.now() }
+    guildas()[chave] = { chave, nome: limpo, lider: id, membros: [id], banco: 0, contribuicoes: {}, criadaEm: Date.now() }
     j.guilda = chave
     jogador.salvar()
     return { ok: true, guilda: guildas()[chave] }
@@ -317,6 +325,7 @@ function entrarGuilda(id, nome) {
     const g = guildas()[chaveGuilda(nome)]
     if (!g) return { ok: false, erro: 'Guilda não encontrada.' }
     if (g.membros.length >= MAX_MEMBROS) return { ok: false, erro: `A guilda está cheia (${MAX_MEMBROS}).` }
+    garantirBanco(g)
     g.membros.push(id)
     j.guilda = g.chave
     jogador.salvar()
@@ -336,6 +345,73 @@ function sairGuilda(id) {
     return { ok: true, guilda: g, dissolvida }
 }
 
+
+function bancoGuilda(id) {
+    const j = jogador.pegar(id)
+    const g = j && guildaDe(j)
+    if (!g) return { ok: false, erro: 'Você não está em uma guilda.' }
+    garantirBanco(g)
+    const contribuicoes = Object.entries(g.contribuicoes)
+        .map(([membro, valor]) => ({ nome: jogador.pegar(membro)?.nome || 'Ex-membro', valor }))
+        .sort((a, b) => b.valor - a.valor)
+        .slice(0, 5)
+    return { ok: true, guilda: g, banco: g.banco, contribuicoes }
+}
+
+function doarGuilda(id, valor) {
+    const j = jogador.pegar(id)
+    const g = j && guildaDe(j)
+    if (!g) return { ok: false, erro: 'Você não está em uma guilda.' }
+    garantirBanco(g)
+    if (!Number.isSafeInteger(valor) || valor < 1 || valor > MAX_DEPOSITO_GUILDA) return { ok: false, erro: `Depósito deve ser de 1 a ${MAX_DEPOSITO_GUILDA} moedas.` }
+    if (g.banco + valor > MAX_BANCO_GUILDA) return { ok: false, erro: 'O banco da guilda atingiu o limite.' }
+    if (!economia.gastarMoedas(j, valor)) return { ok: false, erro: 'Moedas insuficientes.' }
+    g.banco += valor
+    g.contribuicoes[id] = (g.contribuicoes[id] || 0) + valor
+    jogador.salvar()
+    return { ok: true, guilda: g, valor, saldo: g.banco }
+}
+
+function sacarGuilda(id, valor) {
+    const j = jogador.pegar(id)
+    const g = j && guildaDe(j)
+    if (!g) return { ok: false, erro: 'Você não está em uma guilda.' }
+    garantirBanco(g)
+    if (g.lider !== id) return { ok: false, erro: 'Somente o líder pode sacar do banco da guilda.' }
+    if (!Number.isSafeInteger(valor) || valor < 1 || valor > MAX_DEPOSITO_GUILDA) return { ok: false, erro: `Saque deve ser de 1 a ${MAX_DEPOSITO_GUILDA} moedas.` }
+    if (valor > g.banco) return { ok: false, erro: 'Saldo insuficiente no banco da guilda.' }
+    if (j.moedas + valor > 1_000_000_000) return { ok: false, erro: 'Seu saldo atingiria o limite de segurança.' }
+    g.banco -= valor
+    economia.ganharMoedas(j, valor)
+    jogador.salvar()
+    return { ok: true, guilda: g, valor, saldo: g.banco }
+}
+
+function expulsarGuilda(liderId, alvoId) {
+    const lider = jogador.pegar(liderId), alvo = jogador.pegar(alvoId)
+    const g = lider && guildaDe(lider)
+    if (!g) return { ok: false, erro: 'Você não está em uma guilda.' }
+    if (g.lider !== liderId) return { ok: false, erro: 'Somente o líder pode remover membros.' }
+    if (alvoId === liderId) return { ok: false, erro: 'O líder não pode expulsar a si mesmo; transfira a liderança ou saia.' }
+    if (!alvo || alvo.guilda !== g.chave || !g.membros.includes(alvoId)) return { ok: false, erro: 'Esse jogador não é membro da sua guilda.' }
+    g.membros = g.membros.filter(m => m !== alvoId)
+    alvo.guilda = null
+    jogador.salvar()
+    return { ok: true, guilda: g, alvo }
+}
+
+function transferirLideranca(liderId, alvoId) {
+    const lider = jogador.pegar(liderId), alvo = jogador.pegar(alvoId)
+    const g = lider && guildaDe(lider)
+    if (!g) return { ok: false, erro: 'Você não está em uma guilda.' }
+    if (g.lider !== liderId) return { ok: false, erro: 'Somente o líder atual pode transferir a liderança.' }
+    if (alvoId === liderId) return { ok: false, erro: 'Você já é o líder.' }
+    if (!alvo || alvo.guilda !== g.chave || !g.membros.includes(alvoId)) return { ok: false, erro: 'O novo líder precisa ser membro da sua guilda.' }
+    g.lider = alvoId
+    jogador.salvar()
+    return { ok: true, guilda: g, novoLider: alvo }
+}
+
 function infoGuilda(g) {
     const membros = g.membros.map((m) => jogador.pegar(m)).filter(Boolean)
     const nivelTotal = membros.reduce((s, m) => s + m.nivel, 0)
@@ -350,5 +426,6 @@ module.exports = {
     MAX_APOSTA, CUSTO_GUILDA, CRITERIOS,
     desafiar, aceitar, recusar, cancelarDuelosDe, acao, duelo, textoDuelo, expirarDuelos,
     ranking, verificarConquistas, progressoDe,
-    criarGuilda, entrarGuilda, sairGuilda, guildaDe, infoGuilda, rankingGuildas, chaveGuilda, guildas
+    criarGuilda, entrarGuilda, sairGuilda, guildaDe, infoGuilda, rankingGuildas, chaveGuilda, guildas,
+    MAX_BANCO_GUILDA, MAX_DEPOSITO_GUILDA, bancoGuilda, doarGuilda, sacarGuilda, expulsarGuilda, transferirLideranca
 }

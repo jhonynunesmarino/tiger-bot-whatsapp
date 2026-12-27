@@ -15,11 +15,108 @@ const BOAS_VINDAS = '👋 Bem-vindo(a) {nome} ao *{grupo}*!\nDigite *#menu* para
 
 const grupo = (id) => (db.data.grupos[id] ||= { regras: '', boasVindas: false, mensagem: '', imagemBoasVindas: '', aniversarios: {}, avisado: '' })
 
-function lembrar(chat, dono, texto, ms, agora = Date.now()) {
-    if (db.data.lembretes.filter((l) => l.dono === dono).length >= MAX_POR_PESSOA || db.data.lembretes.length >= 500) return false
-    db.data.lembretes.push({ chat, dono, texto, em: agora + ms })
+function normalizarIdsLembretes() {
+    let seq = Number(db.data.sequenciaLembrete) || 0
+    let mudou = false
+    for (const l of db.data.lembretes) {
+        const n = Number(String(l.id || '').replace(/^L/, ''))
+        if (Number.isSafeInteger(n)) seq = Math.max(seq, n)
+        if (!l.id) {
+            l.id = 'L' + String(++seq).padStart(5, '0')
+            mudou = true
+        }
+    }
+    db.data.sequenciaLembrete = seq
+    if (mudou) db.salvar()
+}
+
+function criarLembrete(chat, dono, texto, ms, agora = Date.now()) {
+    normalizarIdsLembretes()
+    if (!Number.isSafeInteger(ms) || ms < 60000 || ms > 7 * 86400000) return null
+    if (db.data.lembretes.filter((l) => l.dono === dono).length >= MAX_POR_PESSOA || db.data.lembretes.length >= 500) return null
+    const id = 'L' + String(++db.data.sequenciaLembrete).padStart(5, '0')
+    const lembrete = { id, chat, dono, texto: String(texto || '').slice(0, 300), em: agora + ms }
+    db.data.lembretes.push(lembrete)
     db.salvar()
-    return true
+    return lembrete
+}
+
+// Compatibilidade com a API anterior: retorna booleano.
+function lembrar(chat, dono, texto, ms, agora = Date.now()) {
+    return Boolean(criarLembrete(chat, dono, texto, ms, agora))
+}
+
+function listarLembretes(dono) {
+    normalizarIdsLembretes()
+    return db.data.lembretes.filter(l => l.dono === dono).sort((a, b) => a.em - b.em)
+}
+
+function cancelarLembrete(dono, id) {
+    normalizarIdsLembretes()
+    const i = db.data.lembretes.findIndex(l => l.dono === dono && l.id === String(id))
+    if (i < 0) return { ok: false, erro: 'Lembrete não encontrado ou não pertence a você.' }
+    const [lembrete] = db.data.lembretes.splice(i, 1)
+    db.salvar()
+    return { ok: true, lembrete }
+}
+
+function adiarLembrete(dono, id, ms, agora = Date.now()) {
+    normalizarIdsLembretes()
+    if (!Number.isSafeInteger(ms) || ms < 60000 || ms > 7 * 86400000) return { ok: false, erro: 'Novo prazo deve ficar entre 1 minuto e 7 dias.' }
+    const lembrete = db.data.lembretes.find(l => l.dono === dono && l.id === String(id))
+    if (!lembrete) return { ok: false, erro: 'Lembrete não encontrado ou não pertence a você.' }
+    lembrete.em = agora + ms
+    db.salvar()
+    return { ok: true, lembrete }
+}
+
+// Denúncias privadas para triagem dos administradores do grupo.
+function dadosDenuncias() {
+    db.data.denuncias ||= []
+    db.data.sequenciaDenuncia ||= 0
+    return db.data.denuncias
+}
+
+function criarDenuncia(chat, reportador, alvo, motivo, agora = Date.now()) {
+    const lista = dadosDenuncias()
+    const texto = String(motivo || '').trim().slice(0, 500)
+    if (!chat || !/^\d{5,20}$/.test(String(reportador)) || !/^\d{5,20}$/.test(String(alvo))) return { ok: false, erro: 'Identidade inválida.' }
+    if (reportador === alvo) return { ok: false, erro: 'Você não pode denunciar a si mesmo.' }
+    if (texto.length < 8) return { ok: false, erro: 'Explique o motivo com pelo menos 8 caracteres.' }
+    const abertas = lista.filter(d => d.chat === chat && d.estado === 'aberta')
+    if (abertas.filter(d => d.reportador === reportador).length >= 5) return { ok: false, erro: 'Você já tem cinco denúncias aguardando análise neste grupo.' }
+    if (abertas.some(d => d.reportador === reportador && d.alvo === alvo)) return { ok: false, erro: 'Você já denunciou essa pessoa e o caso ainda está aberto.' }
+    if (abertas.length >= 100) return { ok: false, erro: 'O grupo atingiu o limite de 100 denúncias abertas.' }
+    const id = 'D' + String(++db.data.sequenciaDenuncia).padStart(5, '0')
+    const denuncia = { id, chat, reportador, alvo, motivo: texto, estado: 'aberta', criadaEm: agora }
+    lista.push(denuncia)
+    db.salvar()
+    return { ok: true, denuncia }
+}
+
+function listarDenuncias(chat) {
+    return dadosDenuncias().filter(d => d.chat === chat && d.estado === 'aberta').sort((a, b) => a.criadaEm - b.criadaEm)
+}
+
+function resolverDenuncia(chat, id, adminId, nota = '') {
+    const denuncia = dadosDenuncias().find(d => d.chat === chat && d.id === String(id) && d.estado === 'aberta')
+    if (!denuncia) return { ok: false, erro: 'Denúncia não encontrada ou já resolvida.' }
+    denuncia.estado = 'resolvida'
+    denuncia.resolvidaPor = adminId
+    denuncia.nota = String(nota || '').trim().slice(0, 300)
+    denuncia.resolvidaEm = Date.now()
+    db.salvar()
+    return { ok: true, denuncia }
+}
+
+function retirarDenuncia(chat, id, reportador) {
+    const denuncia = dadosDenuncias().find(d => d.chat === chat && d.id === String(id) && d.estado === 'aberta')
+    if (!denuncia) return { ok: false, erro: 'Denúncia não encontrada ou já encerrada.' }
+    if (denuncia.reportador !== reportador) return { ok: false, erro: 'Somente quem denunciou pode retirar este registro.' }
+    denuncia.estado = 'retirada'
+    denuncia.retiradaEm = Date.now()
+    db.salvar()
+    return { ok: true, denuncia }
 }
 
 // "25/12" → { d: 25, m: 12 } (29/02 vale)
@@ -104,4 +201,4 @@ async function aoEntrar(sock, ev) {
     await sock.sendMessage(ev.id, { text: texto, mentions })
 }
 
-module.exports = { db, grupo, lembrar, lerDia, varrer, aoEntrar, urlImagemValida, MAX_POR_PESSOA }
+module.exports = { db, grupo, lembrar, criarLembrete, listarLembretes, cancelarLembrete, adiarLembrete, criarDenuncia, listarDenuncias, resolverDenuncia, retirarDenuncia, lerDia, varrer, aoEntrar, urlImagemValida, MAX_POR_PESSOA }
