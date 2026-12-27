@@ -29,6 +29,15 @@ Os cinco comandos de administração exigem grupo e administrador; usam as opera
 
 A reserva fica persistida junto aos dados do RPG; o envio só é concluído com aceite, e recusa/cancelamento devolvem o item sem duplicação.
 
+## Gestão cooperativa de guildas
+- `#guildabanco` — consulta o saldo e as cinco maiores contribuições.
+- `#guildadoar <valor>` — deposita moedas pessoais e registra a contribuição.
+- `#guildasacar <valor>` — saque exclusivo do líder, com validação de saldo.
+- `#guildaexpulsar @pessoa` — líder remove membro sem alterar o banco.
+- `#guildaliderar @pessoa` — líder transfere a liderança a membro existente.
+
+Tesouraria e contribuições persistem junto aos dados do RPG; saques e ações de liderança validam o cargo e os limites.
+
 ## Rede de amizades do perfil
 - `#solicitaramizade @pessoa` — envia pedido que depende de consentimento.
 - `#amizades` — lista amigos e pedidos recebidos/enviados.
