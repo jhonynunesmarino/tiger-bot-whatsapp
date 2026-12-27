@@ -29,7 +29,7 @@ cmd('prdordemproducao','Registra produção parcial: #prdordemproducao <ordem> <
 cmd('prdordemhistorico','Consulta histórico de eventos da ordem.',async c=>lista(c,P.ordemVer(gid(c),admin(c),args(c)[0]).ok?{ok:true,itens:P.ordemVer(gid(c),admin(c),args(c)[0]).ordem.historico}:P.ordemVer(gid(c),admin(c),args(c)[0]),'📜 *HISTÓRICO DA ORDEM*',x=>x.acao+' · '+x.detalhe)),
 cmd('prdplanejar','Calcula materiais necessários sem reservar estoque.',async c=>resposta(c,P.planejar(gid(c),admin(c),args(c)[0],args(c)[1]),x=>'SKU '+x.sku+' · '+x.quantidade+' unidades\n'+x.materiais.map(m=>m.sku+': '+m.necessario).join('\n'))),
 cmd('prdplanejamento','Lista ordens planejadas aguardando início.',async c=>lista(c,P.ordens(gid(c),'planejada'),'🗓️ *PLANEJAMENTO*',x=>x.id+' · '+x.sku+' · '+x.quantidade+' · '+x.prioridade)),
-cmd('prdprioridade','Define prioridade baixa/normal/alta/urgente.',async c=>resposta(c,P.ordemEditar(gid(c),uid(c),admin(c),args(c)[0],args(c)[1]),x=>'Prioridade atualizada.')),
+cmd('prdprioridade','Lista ordens por prioridade, urgência e data de criação.',async c=>lista(c,P.ordensPrioridade(gid(c)),'⚡ *FILA POR PRIORIDADE*',x=>x.prioridade+' · '+x.id+' · '+x.sku+' · '+x.status)),
 cmd('prdetapas','Lista etapas do fluxo produtivo.',async c=>lista(c,P.etapas(gid(c)),'🧭 *ETAPAS*',x=>x)),
 cmd('prdetapaadd','Adiciona etapa personalizada.',async c=>resposta(c,P.etapaAdicionar(gid(c),uid(c),admin(c),args(c).join(' ')),x=>'Etapas: '+x.itens.join(', '))),
 cmd('prdetaparemover','Remove etapa não padrão e sem ordens vinculadas.',async c=>resposta(c,P.etapaRemover(gid(c),uid(c),admin(c),args(c).join(' ')),x=>'Etapa removida.')),
