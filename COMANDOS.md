@@ -401,7 +401,7 @@ A central cria chamados privados por solicitante e equipe, com SLA e filas por g
 - `#metas` — Lista metas acompanhadas.
 - `#metaatualizar` — Atualiza progresso/descrição da meta.
 - `#metaconcluir` — Marca meta como concluída.
-- `#holeriteprotocolo` — Registra protocolo de entrega de documento salarial sem armazenar valores.
+- `#ausenciaregistrar` — Registra ausência com período e justificativa operacional.
 - `#rhrelatorio` — Resume quadro, vagas, férias e treinamentos.
 - `#rhexportar` — Exporta cadastro operacional de colaboradores em CSV.
 
