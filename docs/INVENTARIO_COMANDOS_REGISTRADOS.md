@@ -1,15 +1,17 @@
 # Inventário real de comandos
 
-Total: **1097 comandos únicos registrados** em **27 categorias**.
+Total: **1301 comandos únicos registrados** em **31 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
 | Categoria | Comandos |
 |---|---:|
 | agendamentos | 51 |
+| agricultura | 50 |
 | atendimento | 53 |
 | brincadeiras | 29 |
 | clans | 55 |
+| comercio | 50 |
 | crm | 51 |
 | dados | 12 |
 | dono | 4 |
@@ -19,6 +21,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | financas | 51 |
 | geral | 2 |
 | grupo | 29 |
+| imobiliario | 50 |
 | juridico | 50 |
 | logistica | 51 |
 | marketing | 51 |
@@ -30,8 +33,9 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | rh | 50 |
 | rpg | 56 |
 | suporteti | 50 |
+| sustentabilidade | 50 |
 | trocas | 5 |
-| utilidades | 65 |
+| utilidades | 69 |
 | votacoes | 50 |
 
 ## agendamentos
@@ -86,6 +90,58 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - agendamentocategoriaadd — Cria categoria de agendamento (admin).
 - agendamentocategoriaremover — Remove categoria sem reservas ativas.
 - agendamentoliberar — Libera profissional atribuído a uma reserva (equipe).
+
+## agricultura
+- talhaoadd — Cadastra talhão com área, cultura e localização.
+- talhoes — Lista talhões por cultura e estado.
+- talhaover — Consulta dados e histórico do talhão.
+- talhaoeditar — Edita dados operacionais do talhão.
+- safraadd — Abre safra com cultura e período.
+- safras — Lista safras cadastradas.
+- safraover — Consulta safra e indicadores.
+- safraencerrar — Encerra safra após colheita.
+- plantioadd — Registra operação de plantio por talhão.
+- plantios — Lista operações de plantio.
+- plantiover — Consulta registro de plantio.
+- plantioiniciar — Inicia operação de plantio.
+- plantioencerrar — Conclui operação de plantio.
+- irrigacaoadd — Registra ciclo de irrigação e volume aplicado.
+- irrigacoes — Lista ciclos de irrigação.
+- irrigacaover — Consulta volume e área irrigada.
+- irrigacaopausar — Pausa ciclo de irrigação.
+- irrigacaoretomar — Retoma ciclo de irrigação.
+- soloamostraadd — Registra coleta de amostra de solo.
+- soloamostraver — Consulta análise e referência da amostra.
+- soloanaliseadd — Registra resultado de análise de solo.
+- adubacaoadd — Registra aplicação de fertilizante por talhão.
+- adubacoes — Lista aplicações de fertilizantes.
+- adubacaover — Consulta insumo, dose e data aplicada.
+- pragaadd — Registra ocorrência de praga ou doença.
+- pragas — Lista ocorrências fitossanitárias.
+- pragaver — Consulta ocorrência e evidências.
+- pragatratar — Atribui responsável e registra tratamento.
+- pragafechar — Encerra ocorrência após verificação.
+- colheitaadd — Planeja colheita por cultura e talhão.
+- colheitas — Lista planejamentos e colheitas.
+- colheitaver — Consulta produção e qualidade da colheita.
+- colheitainiciar — Inicia operação de colheita.
+- colheitaconcluir — Conclui colheita e registra quantidade final.
+- armazenamentoadd — Registra lote armazenado e localização.
+- armazenamentos — Lista lotes armazenados.
+- armazenamentover — Consulta lote, quantidade e condição.
+- equipamentoagroadd — Cadastra máquina ou implemento agrícola.
+- equipamentosagro — Lista equipamentos agrícolas.
+- equipamentoagroman — Abre manutenção de equipamento agrícola.
+- equipamentoagrofechar — Conclui manutenção do equipamento.
+- custoagroadd — Registra custo por safra ou talhão.
+- custosagro — Lista custos agrícolas.
+- custosagrorelatorio — Resume custos por safra e talhão.
+- agroexportar — Exporta operações de plantio e colheita em CSV.
+- agrodashboard — Painel de safras, irrigação, pragas e colheita.
+- agroinsumoadd — Registra insumo agrícola e lote de origem.
+- agroinsumos — Lista insumos agrícolas cadastrados.
+- agroinsumover — Consulta insumo, validade e estoque de referência.
+- agroinsumoaplicar — Registra aplicação de insumo em talhão.
 
 ## atendimento
 - ticketabrir — Abre chamado: assunto | descrição opcional.
@@ -229,6 +285,58 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - guildasacar — Saca moedas do banco coletivo (somente líder): #guildasacar <valor>.
 - guildaexpulsar — Remove um membro da guilda (somente líder): #guildaexpulsar @pessoa.
 - guildaliderar — Transfere a liderança para um membro da guilda: #guildaliderar @pessoa.
+
+## comercio
+- lojaofertaadd — Cria oferta comercial com vigência e regras.
+- lojaofertas — Lista ofertas por estado.
+- lojaofertaver — Consulta regras e vigência da oferta.
+- lojaofertapublicar — Publica oferta aprovada.
+- lojaofertapausar — Pausa oferta temporariamente.
+- lojacategoriaadd — Cadastra categoria de catálogo.
+- lojacategorias — Lista categorias de catálogo.
+- lojaprodutoadd — Cadastra produto comercial com SKU e descrição.
+- lojaprodutos — Lista produtos do catálogo online.
+- lojaprodutover — Consulta detalhes e estado do produto.
+- lojaprodutoeditar — Edita campo permitido do produto.
+- lojaprodutopublicar — Publica produto no catálogo.
+- lojaprodutodesativar — Desativa produto indisponível.
+- lojavariacaoadd — Registra variação de tamanho, cor ou modelo.
+- lojavariacoes — Lista variações de um catálogo.
+- lojaprecocotar — Registra cotação de preço para um produto.
+- carrinhoabrir — Abre carrinho de compra com identificação do cliente.
+- carrinhos — Lista carrinhos ativos e abandonados.
+- carrinhover — Consulta carrinho e seus dados.
+- carrinhoitemadd — Adiciona item ao carrinho como registro vinculado.
+- carrinhoitemremover — Registra remoção/cancelamento de item do carrinho.
+- carrinhofechar — Fecha carrinho para checkout.
+- carrinhoconverter — Registra conversão do carrinho em pedido.
+- pedidoonlineadd — Cria pedido online com itens e endereço de entrega.
+- pedidosonline — Lista pedidos online por estado.
+- pedidoonlinever — Consulta pedido, itens e status.
+- pedidoonlineconfirmar — Confirma pedido após validação comercial.
+- pedidoonlinecancelar — Cancela pedido antes da expedição.
+- pedidoonlineenviar — Registra expedição e início do transporte.
+- pedidoonlineentregar — Marca pedido como entregue.
+- pedidoonlinerastrear — Registra código de rastreio do pedido.
+- pedidoonlinehistorico — Consulta histórico de alterações do pedido.
+- lojadevolucaoadd — Abre solicitação de devolução com motivo.
+- lojadevolucoes — Lista devoluções solicitadas.
+- lojadevolucaoaprovar — Aprova solicitação de devolução.
+- lojadevolucaorecusar — Recusa solicitação de devolução.
+- lojareembolsoadd — Registra solicitação de reembolso vinculada ao pedido.
+- lojareembolsos — Lista solicitações de reembolso.
+- lojareembolsoaprovar — Aprova reembolso para processamento externo.
+- lojafreteadd — Cadastra modalidade de frete e condições.
+- lojafretes — Lista modalidades de frete.
+- lojafretever — Consulta modalidade e prazo estimado.
+- lojafreteatribuir — Atribui modalidade de frete a um pedido.
+- lojavendaadd — Registra venda concluída e referência do pedido.
+- lojavendas — Lista vendas online por período/estado.
+- lojavendaver — Consulta venda e referência comercial.
+- lojaestoquevincular — Registra referência do SKU de estoque no produto.
+- lojaindicadores — Resume pedidos, vendas, devoluções e reembolsos.
+- lojarelatorio — Gera relatório comercial do canal online.
+- lojaexportar — Exporta pedidos online em CSV.
 
 ## crm
 - contatoadd — Cadastra contato: #contatoadd <nome> <telefone> [origem].
@@ -546,6 +654,58 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - enquete — Cria enquete: #enquete Pizza ou lanche? | Pizza | Lanche
 - aniversario — Aniversários do grupo: #aniversario 25/12
 - lembrete — Lembrete: #lembrete 30m tirar o bolo
+
+## imobiliario
+- imoveladd — Cadastra imóvel com endereço e características.
+- imoveis — Lista imóveis por estado e finalidade.
+- imovelver — Consulta dados operacionais do imóvel.
+- imoveleditar — Edita dados permitidos do imóvel.
+- imovelativar — Ativa imóvel disponível para negociação.
+- imoveldesativar — Desativa imóvel fora de oferta.
+- unidadeadd — Cadastra unidade vinculada a um imóvel.
+- unidades — Lista unidades e ocupação.
+- unidadever — Consulta unidade, área e estado.
+- unidadeeditar — Edita dados da unidade.
+- proprietarioadd — Registra proprietário e referência de contato.
+- proprietarios — Lista proprietários cadastrados.
+- inquilinoadd — Registra inquilino/locatário por referência.
+- inquilinos — Lista inquilinos cadastrados.
+- locacaoadd — Cria proposta de locação com período e valor acordado.
+- locacoes — Lista contratos de locação por estado.
+- locacaover — Consulta locação, unidade e prazo.
+- locacaoaprovar — Aprova proposta de locação.
+- locacaoencerrar — Encerra locação e registra entrega da unidade.
+- locacaoprorrogar — Registra prorrogação da locação.
+- vistoriaadd — Abre vistoria de entrada, saída ou rotina.
+- vistorias — Lista vistorias realizadas e pendentes.
+- vistoriaver — Consulta checklist e observações da vistoria.
+- vistoriaaprovar — Aprova vistoria após conferência.
+- vistoriareprovar — Reprova vistoria e solicita correções.
+- visitaadd — Registra solicitação de visita ao imóvel.
+- visitas — Lista visitas agendadas.
+- visitaagendar — Define data da visita: ID AAAA-MM-DD.
+- visitarealizar — Marca visita como realizada.
+- manutencaoimoveladd — Abre chamado de manutenção de imóvel.
+- manutencoesimovel — Lista manutenções imobiliárias.
+- manutencaoimovelatribuir — Atribui prestador responsável.
+- manutencaoimovelfechar — Conclui manutenção do imóvel.
+- cobrancaadd — Registra cobrança de aluguel ou encargo.
+- cobrancas — Lista cobranças por estado.
+- cobrancaver — Consulta cobrança e vencimento.
+- cobrancaatribuir — Atribui responsável pela cobrança.
+- cobrancapagar — Registra pagamento confirmado externamente.
+- cobrancacancelar — Cancela cobrança não liquidada.
+- imovelcontratoadd — Registra contrato imobiliário por referência documental.
+- imovelcontratos — Lista contratos imobiliários.
+- imovelcontratover — Consulta metadados e vigência contratual.
+- imovelcontratoaprovar — Aprova contrato para assinatura externa.
+- imovelcontratoarquivar — Arquiva contrato encerrado.
+- imovelocupacao — Resume ocupação e unidades disponíveis.
+- imovelrelatorio — Relatório de imóveis, locações e manutenção.
+- imovelexportar — Exporta imóveis e unidades em CSV.
+- imovelagenda — Lista visitas e vistorias por data.
+- imovelavaliacaoadd — Registra avaliação de imóvel por referência.
+- imovelavaliacoes — Lista avaliações imobiliárias.
 
 ## juridico
 - casojuridicoadd — Abre processo/caso com assunto e referência interna.
@@ -1059,6 +1219,58 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - itrelatorio — Resume ativos, incidentes, mudanças e acessos.
 - itexportar — Exporta registros de ativos em CSV.
 
+## sustentabilidade
+- energiaregistro — Registra consumo de energia por unidade e período.
+- energiaregistros — Lista registros de consumo energético.
+- energiaver — Consulta leitura de energia e referência.
+- energiaeditar — Corrige registro de consumo autorizado.
+- energiarelatorio — Resume consumo energético por período.
+- aguaregistro — Registra consumo de água por unidade e período.
+- aguaregistros — Lista registros de consumo de água.
+- aguaver — Consulta leitura de água e referência.
+- aguaeditar — Corrige registro de consumo de água autorizado.
+- aguarelatorio — Resume consumo de água por período.
+- residuoadd — Registra lote de resíduo por tipo e quantidade.
+- residuos — Lista lotes de resíduos gerados.
+- residuover — Consulta origem e destinação do resíduo.
+- residuodestinar — Registra destinação e comprovante do resíduo.
+- residuorejeitar — Marca destinação como rejeitada para correção.
+- emissaoadd — Registra fonte e estimativa de emissão.
+- emissoes — Lista inventário de emissões.
+- emissaover — Consulta emissão, escopo e período.
+- emissaoeditar — Atualiza estimativa e fator de emissão.
+- emissaovalidar — Valida registro de emissão documentado.
+- carbonometaadd — Define meta de redução de carbono.
+- carbonometas — Lista metas de carbono.
+- carbonometaver — Consulta meta e progresso.
+- carbonometaatualizar — Atualiza progresso da meta.
+- carbonometaconcluir — Conclui meta de redução atingida.
+- iniciativaesgadd — Registra iniciativa ambiental/social/governança.
+- iniciativasesg — Lista iniciativas ESG.
+- iniciativaesgver — Consulta iniciativa e indicadores.
+- iniciativaesgatribuir — Atribui responsável pela iniciativa.
+- iniciativaesgaprovar — Aprova iniciativa para execução.
+- iniciativaesgencerrar — Encerra iniciativa concluída.
+- fornecedoresponsaveladd — Registra avaliação socioambiental de fornecedor.
+- fornecedoresresponsaveis — Lista avaliações de fornecedores.
+- fornecedorresponsavelver — Consulta avaliação de fornecedor.
+- fornecedorresponsavelaprovar — Aprova fornecedor em avaliação ESG.
+- incidenteambientaladd — Registra incidente ambiental com impacto observado.
+- incidentesambientais — Lista incidentes ambientais.
+- incidenteambientalver — Consulta ocorrência e evidências.
+- incidenteambientaltratar — Atribui responsável e inicia tratamento.
+- incidenteambientalencerrar — Encerra incidente após verificação.
+- auditoriaesgadd — Planeja auditoria de indicadores ESG.
+- auditoriasesg — Lista auditorias ESG.
+- auditoriaesgver — Consulta escopo e achados da auditoria.
+- auditoriaesgaprovar — Aprova relatório de auditoria ESG.
+- licencaambientaladd — Registra licença ambiental e validade.
+- licencasambientais — Lista licenças ambientais.
+- licencaambientalver — Consulta licença e prazo de renovação.
+- licencaambientalrenovar — Registra renovação documental da licença.
+- sustentabilidadeindicadores — Painel de água, energia, resíduos e emissões.
+- sustentabilidadeexportar — Exporta registros ambientais em CSV.
+
 ## trocas
 - enviaritem — Reserva e oferece itens do inventário a outro personagem: #enviaritem @pessoa <item> [quantidade].
 - itenspendentes — Lista envios de itens aguardando sua decisão ou resposta.
@@ -1132,6 +1344,10 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - 25 — Atalho do menu principal (juridico)
 - 26 — Atalho do menu principal (eventos)
 - 27 — Atalho do menu principal (qualidade)
+- 28 — Atalho do menu principal (comercio)
+- 29 — Atalho do menu principal (agricultura)
+- 30 — Atalho do menu principal (imobiliario)
+- 31 — Atalho do menu principal (sustentabilidade)
 
 ## votacoes
 - votacaocriar — Cria votação: #votacaocriar pergunta | opção 1 | opção 2.
