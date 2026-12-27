@@ -8,7 +8,7 @@
 
 ## v6.1.0 — recursos profissionais (em desenvolvimento)
 - [x] Assistente IA opcional com fallback local, histórico temporário isolado e chave por ambiente.
-- [x] Boas-vindas com foto HTTPS opcional por grupo e fallback em texto.
+- [ ] Boas-vindas com foto.
 - [ ] Conversão de sticker para imagem.
 - [ ] Renomeação de pacote de figurinhas.
 - [ ] Painel do dono com métricas e logs exportáveis.
@@ -39,7 +39,21 @@
 - [x] Expulsão de membros e transferência de liderança com autorização.
 - [x] Testes offline de depósitos, saques, limites e permissões.
 
-## v6.6.0 — Lote 5: projetos Kanban colaborativos
+## v6.6.0 — Lote 5: gestão de lembretes
+- [x] IDs rastreáveis e migração de lembretes antigos sem perda de dados.
+- [x] Listagem privada dos lembretes próprios com destino e prazo restante.
+- [x] Cancelamento com validação de propriedade.
+- [x] Reagendamento entre 1 minuto e 7 dias.
+- [x] Testes offline para migração, propriedade, limites e ciclo de vida.
+
+## v6.7.0 — Lote 6: denúncias privadas de grupo
+- [x] Registro de denúncia sem publicar motivo no grupo.
+- [x] Consulta privada da fila por administradores.
+- [x] Resolução com responsável e nota interna.
+- [x] Retirada pelo autor enquanto estiver aberta.
+- [x] Isolamento por grupo, limites e testes offline.
+
+## v6.8.0 — Lote 5: projetos Kanban colaborativos
 - [x] 50 comandos canônicos de projetos, tarefas e sprints.
 - [x] Projetos isolados por grupo com gestão de membros.
 - [x] Quadro Kanban, atribuições, prazos, prioridade, estimativas e progresso.
