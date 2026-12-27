@@ -191,6 +191,7 @@ function esperaAdicionar(gid, uid, data, servico, observacao = '') {
     if (g.listaEspera.some(x => x.cliente === item.cliente && x.data === data && x.servico === item.servico)) return erro('Você já está na lista de espera para esse serviço/data.')
     g.listaEspera.push(item); evento(g, 'lista_espera_adicionada', uid, null, item.id); salvar(g); return ok({ item: { ...item } })
 }
+function listaEspera(gid) { const g = grupo(gid); return g ? ok({ itens: g.listaEspera.map(x => ({ ...x })) }) : erro('Use em um grupo.') }
 function esperaRemover(gid, uid, admin, id) {
     const g = grupo(gid); if (!g) return erro('Use em um grupo.')
     const item = g.listaEspera.find(x => x.id === id)
@@ -251,7 +252,8 @@ function campo(gid, uid, admin, id, chave, valor) {
     evento(g, chave + '_alterado', uid, id); salvar(g); return ok({ agendamento: { ...a } })
 }
 function presenca(gid, uid, admin, id, valor) {
-    if (!staff(grupo(gid) || {}, uid, admin)) return erro('Somente equipe pode registrar presença.')
+    const g = grupo(gid); if (!g) return erro('Use em um grupo.')
+    if (!staff(g, uid, admin)) return erro('Somente equipe pode registrar presença.')
     if (!['compareceu','faltou'].includes(valor)) return erro('Use compareceu|faltou.')
     return alterarEstado(gid, uid, admin, id, valor === 'faltou' ? 'faltou' : 'finalizado')
 }
@@ -298,7 +300,7 @@ function exportar(gid, uid, admin) {
 module.exports = {
     _db: db, criar, listar, ver, alterarEstado, reagendar, profissionais, profissionalAdicionar, profissionalRemover,
     servicos, servicoAdicionar, servicoRemover, disponibilidade, bloquear, desbloquear, recursos, recursoAdicionar,
-    recursoRemover, esperaAdicionar, esperaRemover, configuracao, configurar, horarios, horarioAdicionar, horarioRemover,
+    recursoRemover, esperaAdicionar, listaEspera, esperaRemover, configuracao, configurar, horarios, horarioAdicionar, horarioRemover,
     lembrete, lembretes, tags, campo, presenca, historico, liberar, categoria, categoriaAdicionar, categoriaRemover,
     estatisticas, relatorio, exportar
 }
