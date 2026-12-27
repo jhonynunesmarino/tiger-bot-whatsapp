@@ -20,15 +20,14 @@ const CATEGORIAS = [
     [8, 'admin', '🛠️', 'Administração', 'grupo e moderação'],
     [9, 'ferramentas', '🧰', 'Utilidades e pesquisa', 'clima, cotação, busca...'],
     [10, 'ajuda', '📚', 'Ajuda', 'como usar o bot'],
-    [11, 'projetos', '🗂️', 'Projetos', 'quadros Kanban, tarefas e sprints'],
-    [12, 'atendimento', '🎫', 'Atendimento', 'central de suporte e chamados']
+    [11, 'projetos', '🗂️', 'Projetos', 'quadros Kanban, tarefas e sprints']
 ]
 
 const MENUS = {
     principal: {
         titulo: 'MENU PRINCIPAL',
-        itens: CATEGORIAS.map(([n, chave, emoji, nome, resumo]) => [`menu ${chave}`, `*${n}* ${emoji} ${nome}\n      _${resumo}_`]),
-        rapidos: CATEGORIAS.map(([n, chave, emoji, nome]) => [`${emoji} ${nome}`, `menu ${chave}`])
+        itens: [...CATEGORIAS.map(([n, chave, emoji, nome, resumo]) => [`menu ${chave}`, `*${n}* ${emoji} ${nome}\n      _${resumo}_`]), ['menu atendimento', '*🎫 Atendimento\n      _central de suporte e chamados_']],
+        rapidos: [...CATEGORIAS.map(([n, chave, emoji, nome]) => [`${emoji} ${nome}`, `menu ${chave}`]), ['🎫 Atendimento', 'menu atendimento']]
     },
     brincadeiras: {
         titulo: '🎭 DIVERSÃO', pai: 'principal',
