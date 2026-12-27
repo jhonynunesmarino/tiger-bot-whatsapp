@@ -9,12 +9,12 @@ function grupo(id) {
     if (!id || !String(id).endsWith('@g.us')) return null
     const key = String(id)
     if (!db.data.grupos[key]) db.data.grupos[key] = {
-        seq: 1, tickets: {}, staff: [], categorias: ['geral', 'financeiro', 'tecnico', 'comercial'],
+        seq: 1, tickets: {}, staff: [], categorias: ['geral', 'financeiro', 'tecnico', 'comercial'], filas: ['geral'],
         macros: {}, respostas: {}, artigos: {}, config: { enabled: true, slaHoras: 24, maxAbertos: 20 },
         audit: []
     }
     const g = db.data.grupos[key]
-    g.tickets ||= {}; g.staff ||= []; g.categorias ||= ['geral']; g.macros ||= {}; g.respostas ||= {}; g.artigos ||= {}; g.audit ||= []
+    g.tickets ||= {}; g.staff ||= []; g.categorias ||= ['geral']; g.filas ||= ['geral']; g.macros ||= {}; g.respostas ||= {}; g.artigos ||= {}; g.audit ||= []
     g.config = { enabled: true, slaHoras: 24, maxAbertos: 20, ...(g.config || {}) }
     return g
 }
@@ -56,7 +56,7 @@ function criar(gid, uid, assunto, descricao = '') {
     const seq = g.seq++
     const id = 'T' + String(seq).padStart(6, '0')
     const agora = Date.now()
-    const t = { id, autor: String(uid), assunto: titulo, descricao: texto(descricao), status: 'aberto', prioridade: 'normal', categoria: 'geral', tags: [], responsavel: null, seguidores: [String(uid)], comentarios: [], historico: [], links: [], criadoEm: agora, atualizadoEm: agora, prazoEm: agora + g.config.slaHoras * 3600000, resolvidoEm: null, fechadoEm: null, arquivado: false, avaliacao: null }
+    const t = { id, autor: String(uid), assunto: titulo, descricao: texto(descricao), status: 'aberto', prioridade: 'normal', categoria: 'geral', fila: 'geral', tags: [], responsavel: null, seguidores: [String(uid)], comentarios: [], historico: [], links: [], criadoEm: agora, atualizadoEm: agora, prazoEm: agora + g.config.slaHoras * 3600000, resolvidoEm: null, fechadoEm: null, arquivado: false, avaliacao: null }
     g.tickets[id] = t; auditar(g, 'ticket_aberto', uid, id, titulo); salvar(g)
     return resultado(true, { ticket: t })
 }
@@ -188,6 +188,26 @@ function configuracao(gid, uid, admin) {
     if (!equipe(g, uid, admin)) return resultado(false, { erro: 'Apenas equipe consulta a configuração.' })
     return resultado(true, { config: g.config, staff: g.staff, categorias: g.categorias })
 }
+function filas(gid) {
+    const g = grupo(gid)
+    return g ? resultado(true, { itens: [...g.filas] }) : resultado(false, { erro: 'Use em um grupo.' })
+}
+function filaAdicionar(gid, uid, admin, nome) {
+    const g = grupo(gid)
+    if (!g) return resultado(false, { erro: 'Use em um grupo.' })
+    if (!admin) return resultado(false, { erro: 'Somente administrador cria filas.' })
+    const n = texto(nome).toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/\\s+/g, '-')
+    if (!/^[a-z0-9-]{3,24}$/.test(n) || g.filas.includes(n) || g.filas.length >= 20) return resultado(false, { erro: 'Nome de fila inválido, duplicado ou limite de 20 atingido.' })
+    g.filas.push(n); auditar(g, 'fila_criada', uid, null, n); salvar(g)
+    return resultado(true, { itens: [...g.filas] })
+}
+function moverFila(gid, uid, admin, id, nome) {
+    const r = exigirTicket(gid, id); if (r.erro) return resultado(false, r)
+    const erro = exigirEquipe(r.g, uid, admin); if (erro) return resultado(false, { erro })
+    const n = texto(nome).toLowerCase()
+    if (!r.g.filas.includes(n)) return resultado(false, { erro: 'Fila inexistente. Consulte #ticketfilas.' })
+    return alterar(r.g, r.t, uid, 'fila_alterada', n, () => { r.t.fila = n })
+}
 function configurar(gid, uid, admin, chave, valor) {
     const g = grupo(gid); if (!g) return resultado(false, { erro: 'Use em um grupo.' })
     if (!admin) return resultado(false, { erro: 'Somente administrador do grupo pode configurar a central.' })
@@ -285,4 +305,4 @@ function cancelar(gid, uid, id) {
     if (r.t.autor !== String(uid) || r.t.status !== 'aberto') return resultado(false, { erro: 'Somente o autor cancela chamado ainda aberto.' })
     return alterar(r.g, r.t, uid, 'ticket_cancelado', '', () => { r.t.status = 'fechado'; r.t.fechadoEm = Date.now() })
 }
-module.exports = { STATUS, PRIORIDADES, criar, listar, ver, atribuir, assumir, liberar, status, prioridade, categoria, tags, seguir, comentar, comentarios, historico, fechar, reabrir, resolver, escalar, transferir, arquivar, buscar, meus, pendentes, atrasados, estatisticas, configuracao, configurar, categorias, categoriaAdicionar, categoriaRemover, adicionarTexto, removerTexto, editarTexto, listarTexto, aplicarMacro, vincular, feedback, avaliacoes, relatorio, exportar, cancelar, _db: db }
+module.exports = { STATUS, PRIORIDADES, criar, listar, ver, atribuir, assumir, liberar, status, prioridade, categoria, tags, seguir, comentar, comentarios, historico, fechar, reabrir, resolver, escalar, transferir, arquivar, buscar, meus, pendentes, atrasados, estatisticas, configuracao, configurar, filas, filaAdicionar, moverFila, categorias, categoriaAdicionar, categoriaRemover, adicionarTexto, removerTexto, editarTexto, listarTexto, aplicarMacro, vincular, feedback, avaliacoes, relatorio, exportar, cancelar, _db: db }
