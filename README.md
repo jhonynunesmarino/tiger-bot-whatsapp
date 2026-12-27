@@ -12,7 +12,7 @@ Bot de WhatsApp em Node.js (CommonJS, Baileys) com dois sistemas integrados:
 
 Os dois sistemas são independentes mas compartilham a identidade do jogador (`senderId`) e o perfil.
 
-> **Versão 4.0.0 — Fase 4:** 2.436 comandos únicos, 600 contratos RPG persistentes, moderação administrativa, salas multiplayer e utilidades locais.
+> **Versão 4.0.0 — Fase 4:** 2.444 comandos únicos, 600 contratos RPG persistentes, moderação administrativa, salas multiplayer e utilidades locais.
 > Inventário e testes: `npm run inventory`, `npm test` e [docs/RELATORIO_FASE3.md](docs/RELATORIO_FASE3.md).
 
 
