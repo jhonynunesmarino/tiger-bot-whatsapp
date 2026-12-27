@@ -1,5 +1,14 @@
 # Changelog
 
+## [6.5.0] — Lote 4: guildas cooperativas
+
+- `#guildabanco`: consulta saldo e maiores contribuições.
+- `#guildadoar`: deposita moedas pessoais na tesouraria persistente.
+- `#guildasacar`: saque restrito ao líder, com validação de saldo e teto.
+- `#guildaexpulsar`: líder remove membro sem alterar o banco coletivo.
+- `#guildaliderar`: líder transfere o cargo para um membro existente.
+- Testes cobrem depósitos, saques, autorização, remoção e sucessão.
+
 ## [6.4.0] — Lote 3: rede de amizades do perfil
 
 - `#solicitaramizade`: envia pedido de amizade a outro jogador.
