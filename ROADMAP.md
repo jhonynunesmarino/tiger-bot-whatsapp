@@ -1,5 +1,12 @@
 # Roadmap — qualidade antes de quantidade
 
+## v7.3.0 — CRM e pipeline
+- [x] 51 comandos canônicos de CRM, sem aliases duplicados.
+- [x] Contatos, leads, etapas, origens, tarefas, lembretes e segmentação.
+- [x] Opt-in/opt-out de marketing e exportação de dados.
+- [x] Testes offline de privacidade, consentimento e isolamento por grupo.
+
+
 ## v7.2.0 — estoque e inventário
 - [x] 50 comandos canônicos de estoque, sem aliases duplicados.
 - [x] Produtos, SKUs, categorias, locais, fornecedores e compras.
