@@ -1,4 +1,4 @@
-# Tiger Bot WhatsApp — v7.6.0
+# Tiger Bot WhatsApp — v7.7.0
 
 Bot de WhatsApp em Node.js com Baileys. Esta versão prioriza comandos distintos, implementações verificáveis e controles de qualidade; não há meta artificial de quantidade.
 
@@ -57,3 +57,6 @@ npm start
 Configure `BOT_OWNERS` com DDI+DDD+número no arquivo `.env`. Para ativar IA generativa, preencha `OPENAI_API_KEY` (opcional); `OPENAI_MODEL` e `OPENAI_BASE_URL` também podem ser ajustados. Sem chave, o bot continua operando no modo local. Não compartilhe `.env`, sessão do WhatsApp ou dados/.
 
 O comando `#ia` só envia o texto digitado explicitamente ao provedor configurado. O histórico fica apenas em memória, separado por conversa/usuário, limitado às últimas quatro trocas e pode ser apagado com `#ia limpar`.
+
+- Governança: votações e assembleias com cédulas configuráveis, quórum, sigilo e auditoria.
+- Operações profissionais: service desk de TI, gestão de pessoas e ambiente acadêmico por grupo.
