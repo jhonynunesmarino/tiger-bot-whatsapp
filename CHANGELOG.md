@@ -7,7 +7,6 @@
 - Testes offline cobrem validação de URL, isolamento por grupo, configuração e fallback sem WhatsApp/internet.
 - Inventário mantém a contagem de comandos: recurso integrado ao comando `boasvindas`, sem novo comando canônico.
 
-# Changelog
 
 ## [6.1.0] — assistente IA opcional
 
