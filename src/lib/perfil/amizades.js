@@ -23,7 +23,6 @@ function solicitar(de, para, agora = Date.now()) {
     const d = dados()
     if (!jogador.pegar(de) || !jogador.pegar(para)) return { ok: false, erro: 'Os dois jogadores precisam ter personagem.' }
     if (de === para) return { ok: false, erro: 'Você não pode enviar amizade para si mesmo.' }
-    if (saoAmigos(de, para)) return { ok: false, erro: 'Vocês já são amigos.' }
     if (saoAmigos(de, para) || saoAmigos(para, de)) return { ok: false, erro: 'Vocês já são amigos.' }
     const pendentes = Object.values(d.solicitacoes).filter(x => x.estado === 'pendente')
     if (pendentes.some(x => x.de === de && x.para === para)) return { ok: false, erro: 'Você já enviou um pedido para essa pessoa.' }
