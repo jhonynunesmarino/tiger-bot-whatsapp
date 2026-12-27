@@ -32,7 +32,14 @@
 - [x] Aceitar, recusar e remover relações nos dois perfis.
 - [x] Persistência, limite por perfil e testes automatizados.
 
-## v6.5.0 — Lote 5: projetos Kanban colaborativos
+## v6.5.0 — Lote 4: guildas cooperativas
+- [x] Tesouraria persistente e extrato das maiores contribuições.
+- [x] Depósitos de membros com registro individual.
+- [x] Saque limitado ao líder e ao saldo disponível.
+- [x] Expulsão de membros e transferência de liderança com autorização.
+- [x] Testes offline de depósitos, saques, limites e permissões.
+
+## v6.6.0 — Lote 5: projetos Kanban colaborativos
 - [x] 50 comandos canônicos de projetos, tarefas e sprints.
 - [x] Projetos isolados por grupo com gestão de membros.
 - [x] Quadro Kanban, atribuições, prazos, prioridade, estimativas e progresso.
