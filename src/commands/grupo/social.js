@@ -38,13 +38,13 @@ module.exports = [
             const g = S.grupo(ctx.from)
             const acao = (ctx.args[0] || '').toLowerCase()
             if (acao === 'on' || acao === 'off') g.boasVindas = acao === 'on'
-            else if (acao === 'texto') g.mensagem = corpoDe(ctx).replace(/^texto\\s*/i, '').trim().slice(0, 700)
+            else if (acao === 'texto') g.mensagem = corpoDe(ctx).replace(/^texto\s*/i, '').trim().slice(0, 700)
             else if (acao === 'foto') {
-                const valor = corpoDe(ctx).replace(/^foto\\s*/i, '').trim()
+                const valor = corpoDe(ctx).replace(/^foto\s*/i, '').trim()
                 if (valor.toLowerCase() === 'off') g.imagemBoasVindas = ''
                 else if (!S.urlImagemValida(valor)) return ctx.reply(`❌ URL inválida. Use uma URL HTTPS pública de imagem: *${ctx.prefix}boasvindas foto https://exemplo.com/imagem.jpg* ou *${ctx.prefix}boasvindas foto off*.`)
                 else g.imagemBoasVindas = valor
-            } else return ctx.reply(`👋 Boas-vindas: *${g.boasVindas ? 'ligadas' : 'desligadas'}*\\nFoto: *${g.imagemBoasVindas ? 'configurada' : 'não configurada'}*\\n\\n• ${ctx.prefix}boasvindas on\\n• ${ctx.prefix}boasvindas off\\n• ${ctx.prefix}boasvindas texto Oi {nome}, esse é o {grupo}!\\n• ${ctx.prefix}boasvindas foto https://exemplo.com/imagem.jpg\\n• ${ctx.prefix}boasvindas foto off`)
+            } else return ctx.reply(`👋 Boas-vindas: *${g.boasVindas ? 'ligadas' : 'desligadas'}*\nFoto: *${g.imagemBoasVindas ? 'configurada' : 'não configurada'}*\n\n• ${ctx.prefix}boasvindas on\n• ${ctx.prefix}boasvindas off\n• ${ctx.prefix}boasvindas texto Oi {nome}, esse é o {grupo}!\n• ${ctx.prefix}boasvindas foto https://exemplo.com/imagem.jpg\n• ${ctx.prefix}boasvindas foto off`)
             S.db.salvar()
             if (acao === 'texto') return ctx.reply('✅ Mensagem salva.')
             if (acao === 'foto') return ctx.reply(g.imagemBoasVindas ? '✅ Foto de boas-vindas salva para este grupo.' : '🗑️ Foto de boas-vindas removida; será usado somente texto.')
