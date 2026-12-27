@@ -1106,3 +1106,219 @@ A central cria chamados privados por solicitante e equipe, com SLA e filas por g
 - `#naoconformidadeobrafechar` — Encerra não conformidade após validação.
 - `#obrarelatorio` — Gera relatório de cronograma, custo e inspeções.
 - `#obraexportar` — Exporta obras e etapas em CSV.
+
+
+## Hotelaria (v8.1.0)
+
+- `#hoteladd` — Cadastra hotel e dados operacionais.
+- `#hotels` — Lista hotéis cadastrados.
+- `#hotelver` — Consulta dados e estado do hotel.
+- `#hoteleditar` — Edita dados permitidos do hotel.
+- `#quartoadd` — Cadastra quarto com capacidade e categoria.
+- `#quartos` — Lista quartos e estados de ocupação.
+- `#quartover` — Consulta quarto e características.
+- `#quartoeditar` — Edita características do quarto.
+- `#quartobloquear` — Bloqueia quarto para manutenção ou indisponibilidade.
+- `#reservaadd` — Registra reserva de hospedagem e período.
+- `#reservas` — Lista reservas por estado.
+- `#reservaver` — Consulta reserva e condições.
+- `#reservaconfirmar` — Confirma reserva de hospedagem.
+- `#reservacancelar` — Cancela reserva conforme política.
+- `#hospedeadd` — Registra hóspede por nome e referência de contato.
+- `#hospedes` — Lista hóspedes cadastrados.
+- `#hospedever` — Consulta dados operacionais do hóspede.
+- `#hospedeeditar` — Edita dados permitidos do hóspede.
+- `#checkinhotel` — Registra check-in e entrega de quarto.
+- `#checkouthotel` — Registra check-out e liberação do quarto.
+- `#governancaadd` — Abre tarefa de arrumação e limpeza.
+- `#governanca` — Lista tarefas de governança.
+- `#governancaver` — Consulta tarefa e quarto relacionado.
+- `#governancaatribuir` — Atribui tarefa à equipe de governança.
+- `#governancaconcluir` — Conclui arrumação ou limpeza.
+- `#manutencaoquartoadd` — Abre chamado de manutenção do quarto.
+- `#manutencoesquarto` — Lista manutenções de quartos.
+- `#manutencaoquartoatribuir` — Atribui técnico à manutenção.
+- `#manutencaoquartofechar` — Conclui manutenção e libera quarto.
+- `#servicoquartoadd` — Registra solicitação de serviço de quarto.
+- `#servicosquarto` — Lista solicitações de serviço.
+- `#servicoquartover` — Consulta solicitação e estado.
+- `#servicoquartoatribuir` — Atribui solicitação à equipe.
+- `#servicoquartoconcluir` — Conclui serviço solicitado.
+- `#minibaradd` — Cadastra item de minibar e unidade.
+- `#minibaritens` — Lista itens de minibar.
+- `#minibarconsumir` — Registra consumo de item do minibar.
+- `#minibarinventario` — Consulta registros de minibar.
+- `#tarifahoteladd` — Registra tarifa por categoria e período.
+- `#tarifashotel` — Lista tarifas cadastradas.
+- `#tarifahoteleditar` — Atualiza valor ou vigência de tarifa.
+- `#avaliacaohoteladd` — Registra avaliação de hospedagem.
+- `#avaliacoeshotel` — Lista avaliações recebidas.
+- `#avaliacaohotelresponder` — Registra resposta à avaliação.
+- `#eventohoteladd` — Registra evento ou reunião hospedada.
+- `#eventoshotel` — Lista eventos realizados no hotel.
+- `#eventohotelver` — Consulta evento, sala e período.
+- `#hotelocupacao` — Resume ocupação e disponibilidade dos quartos.
+- `#hotelrelatorio` — Gera relatório de reservas, serviços e governança.
+- `#hotelexportar` — Exporta reservas em CSV.
+
+
+## Transportes (v8.1.0)
+
+- `#veiculotransporteadd` — Cadastra veículo da operação de transporte.
+- `#veiculostransporte` — Lista veículos e disponibilidade.
+- `#veiculotransportever` — Consulta veículo e dados operacionais.
+- `#veiculotransporteeditar` — Edita dados permitidos do veículo.
+- `#motoristatransporteadd` — Cadastra motorista e referência de contato.
+- `#motoristastransporte` — Lista motoristas cadastrados.
+- `#motoristatransportever` — Consulta cadastro do motorista.
+- `#motoristatransporteativar` — Ativa motorista disponível.
+- `#rotatransporteadd` — Cria rota com origem, destino e paradas.
+- `#rotastransporte` — Lista rotas cadastradas.
+- `#rotatransportever` — Consulta rota e sequência de paradas.
+- `#rotatransporteeditar` — Edita dados da rota.
+- `#rotatransporteatribuir` — Atribui veículo e responsável por rota.
+- `#rotatransportepublicar` — Publica rota para operação.
+- `#viagemtransporteadd` — Abre viagem com data, rota e capacidade.
+- `#viagenstransporte` — Lista viagens por estado.
+- `#viagemtransportever` — Consulta viagem e escala.
+- `#viagemtransporteiniciar` — Inicia viagem programada.
+- `#viagemtransporteconcluir` — Conclui viagem realizada.
+- `#viagemtransportecancelar` — Cancela viagem não iniciada.
+- `#passageirotransporteadd` — Registra passageiro em viagem.
+- `#passageirostransporte` — Lista passageiros registrados.
+- `#passageirotransportever` — Consulta passageiro e assento.
+- `#passageirotransporteconfirmar` — Confirma embarque reservado.
+- `#passageirotransportecancelar` — Cancela reserva de passageiro.
+- `#cargotransporteadd` — Registra carga com origem e destino.
+- `#cargastransporte` — Lista cargas transportadas.
+- `#cargotransportever` — Consulta carga e documentação de referência.
+- `#cargotransporteatribuir` — Atribui carga a viagem e veículo.
+- `#cargotransportefinalizar` — Registra entrega da carga.
+- `#manifestotransporteadd` — Cria manifesto de passageiros ou carga.
+- `#manifestostransporte` — Lista manifestos emitidos.
+- `#manifestotransportever` — Consulta manifesto e itens vinculados.
+- `#manifestotransportevalidar` — Valida manifesto antes da partida.
+- `#combustiveltransporteadd` — Registra abastecimento e hodômetro.
+- `#combustiveistransporte` — Lista abastecimentos registrados.
+- `#combustiveltransportever` — Consulta abastecimento e veículo.
+- `#manutencaotransporteadd` — Abre manutenção de veículo da frota.
+- `#manutencoestransporte` — Lista manutenções de frota.
+- `#manutencaotransportefechar` — Conclui manutenção e libera veículo.
+- `#incidentetransporteadd` — Registra incidente operacional de transporte.
+- `#incidentestransporte` — Lista incidentes de transporte.
+- `#incidentetransportever` — Consulta incidente e evidências.
+- `#incidentetransportetratar` — Atribui responsável pela tratativa.
+- `#incidentetransportefechar` — Encerra incidente tratado.
+- `#custotransporteadd` — Registra custo operacional de uma viagem.
+- `#custostransporte` — Lista custos de transporte.
+- `#custotransporterelatorio` — Resume custos por rota e viagem.
+- `#transportesindicadores` — Painel de frota, viagens, cargas e incidentes.
+- `#transportesexportar` — Exporta viagens e cargas em CSV.
+
+
+## Energia (v8.1.0)
+
+- `#usinaenergiaadd` — Cadastra unidade geradora e capacidade.
+- `#usinasenergia` — Lista unidades geradoras.
+- `#usinaenergiaver` — Consulta dados e capacidade da usina.
+- `#usinaenergiaeditar` — Edita dados permitidos da unidade geradora.
+- `#geradorenergiaadd` — Registra gerador e potência nominal.
+- `#geradoresenergia` — Lista geradores cadastrados.
+- `#geradorenergiaver` — Consulta gerador e estado operacional.
+- `#geradorenergiaativar` — Ativa gerador disponível.
+- `#medidorenergiaadd` — Cadastra medidor e unidade consumidora.
+- `#medidoresenergia` — Lista medidores cadastrados.
+- `#medidorenergiaver` — Consulta medidor e ponto de instalação.
+- `#leituraenergiaadd` — Registra leitura de medidor e período.
+- `#leiturasenergia` — Lista leituras de energia.
+- `#leituraenergiaver` — Consulta leitura e histórico do medidor.
+- `#leituraenergiaeditar` — Corrige leitura com justificativa operacional.
+- `#consumoenergiaadd` — Registra consumo calculado por período.
+- `#consumosenergia` — Lista consumos calculados.
+- `#consumoenergiaver` — Consulta consumo e referência do medidor.
+- `#consumoenergiarelatorio` — Resume consumo por unidade e período.
+- `#interrupcaoenergiaadd` — Registra interrupção ou falha de fornecimento.
+- `#interrupcoesenergia` — Lista interrupções registradas.
+- `#interrupcaoenergiaver` — Consulta interrupção, área e duração.
+- `#interrupcaoenergiaatribuir` — Atribui equipe para restabelecimento.
+- `#interrupcaoenergiaresolver` — Registra restabelecimento do fornecimento.
+- `#manutencaoenergiaadd` — Abre manutenção em ativo de energia.
+- `#manutencoesenergia` — Lista manutenções de energia.
+- `#manutencaoenergiaatribuir` — Atribui equipe de manutenção.
+- `#manutencaoenergiafechar` — Conclui manutenção do ativo.
+- `#painelenergiaadd` — Registra painel solar ou quadro elétrico.
+- `#paineisenergia` — Lista painéis e quadros cadastrados.
+- `#painelenergiaver` — Consulta painel e localização.
+- `#inspecaoenergiaadd` — Abre inspeção de instalação elétrica.
+- `#inspecoesenergia` — Lista inspeções elétricas.
+- `#inspecaoenergiaver` — Consulta critérios e evidências da inspeção.
+- `#inspecaoenergiaaprovar` — Aprova inspeção após verificação.
+- `#tarifaenergiaadd` — Registra tarifa e faixa de consumo.
+- `#tarifasenergia` — Lista tarifas de energia.
+- `#tarifaenergiaver` — Consulta tarifa e período de validade.
+- `#tarifaenergiaeditar` — Edita faixa ou valor de tarifa.
+- `#eficienciaenergiaadd` — Registra iniciativa de eficiência energética.
+- `#eficienciasenergia` — Lista iniciativas de eficiência.
+- `#eficienciaenergiaver` — Consulta iniciativa e metas.
+- `#eficienciaenergiaatribuir` — Atribui responsável pela iniciativa.
+- `#eficienciaenergiaconcluir` — Conclui iniciativa implementada.
+- `#energiaindicadores` — Painel de geração, consumo e interrupções.
+- `#energiaoperacionalexportar` — Exporta leituras e consumos em CSV.
+- `#bateriaenergiaadd` — Registra sistema de armazenamento e capacidade.
+- `#bateriasenergia` — Lista sistemas de armazenamento.
+- `#bateriaenergiaver` — Consulta capacidade e estado da bateria.
+- `#bateriaenergiaatribuir` — Atribui responsável pela manutenção da bateria.
+
+
+## Comunidade (v8.1.0)
+
+- `#comunidadeadd` — Cadastra comunidade ou núcleo local.
+- `#comunidades` — Lista comunidades cadastradas.
+- `#comunidadever` — Consulta dados e objetivos da comunidade.
+- `#comunidadeeditar` — Edita dados permitidos da comunidade.
+- `#membrocomunidadeadd` — Registra membro por nome e referência de contato.
+- `#membroscomunidade` — Lista membros ativos e inativos.
+- `#membrocomunidadever` — Consulta cadastro operacional do membro.
+- `#membrocomunidadeativar` — Ativa membro da comunidade.
+- `#membrocomunidadeinativar` — Inativa membro sem apagar histórico.
+- `#voluntarioadd` — Registra voluntário e áreas de interesse.
+- `#voluntarios` — Lista voluntários cadastrados.
+- `#voluntariover` — Consulta disponibilidade e perfil do voluntário.
+- `#voluntarioatribuir` — Atribui voluntário a uma atividade.
+- `#voluntarioconcluir` — Registra conclusão de participação voluntária.
+- `#eventocomunidadeadd` — Cria evento comunitário com data e local.
+- `#eventoscomunidade` — Lista eventos comunitários.
+- `#eventocomunidadever` — Consulta evento e programação.
+- `#eventocomunidadepublicar` — Publica evento para participantes.
+- `#eventocomunidadecancelar` — Cancela evento e registra motivo.
+- `#doacaoadd` — Registra doação recebida e referência.
+- `#doacoes` — Lista doações registradas.
+- `#doacaover` — Consulta doação e destinação prevista.
+- `#doacaoatribuir` — Atribui responsável pela destinação.
+- `#doacaoconcluir` — Registra destinação da doação.
+- `#campanhacomunidadeadd` — Cria campanha de mobilização comunitária.
+- `#campanhascomunidade` — Lista campanhas em andamento.
+- `#campanhacomunidadever` — Consulta metas e período da campanha.
+- `#campanhacomunidadepublicar` — Publica campanha para divulgação.
+- `#campanhacomunidadeencerrar` — Encerra campanha finalizada.
+- `#beneficiarioadd` — Registra beneficiário por código de referência.
+- `#beneficiarios` — Lista beneficiários cadastrados.
+- `#beneficiariover` — Consulta referência e participação do beneficiário.
+- `#beneficiarioatribuir` — Vincula beneficiário a iniciativa.
+- `#atividadecomunidadeadd` — Registra atividade ou oficina comunitária.
+- `#atividadescomunidade` — Lista atividades comunitárias.
+- `#atividadecomunidadever` — Consulta atividade e recursos necessários.
+- `#atividadecomunidadeagendar` — Define data da atividade: ID AAAA-MM-DD.
+- `#atividadecomunidadeconcluir` — Conclui atividade realizada.
+- `#comiteadd` — Registra comitê ou grupo de trabalho.
+- `#comites` — Lista comitês cadastrados.
+- `#comitever` — Consulta objetivos e membros do comitê.
+- `#comitemembroadd` — Registra membro em comitê.
+- `#comitemembros` — Lista membros de comitê.
+- `#recursoadd` — Registra recurso compartilhado da comunidade.
+- `#recursos` — Lista recursos comunitários.
+- `#recursover` — Consulta disponibilidade do recurso.
+- `#recursoreservar` — Registra reserva de recurso comunitário.
+- `#comunidaderelatorio` — Resume membros, voluntários, eventos e doações.
+- `#comunidadeexportar` — Exporta membros e atividades em CSV.
+- `#comunidadeindicadores` — Painel de participação, voluntariado e campanhas.
