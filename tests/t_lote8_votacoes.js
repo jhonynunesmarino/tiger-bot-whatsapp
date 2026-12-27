@@ -6,7 +6,7 @@ module.exports = async (_handler, R) => {
     const V = require(path.join(R, 'src/lib/votacoes'))
     const commands = require(path.join(R, 'src/commands'))
     const nomes = [
-        'votacao','votacoes','votacaover','votacaoabrir','votacaoencerrar','votacaocancelar','votacaoreabrir','votacaoeditar','votacaoopcao','votacaoexcluir',
+        'votacaocriar','votacoes','votacaover','votacaoabrir','votacaoencerrar','votacaocancelar','votacaoreabrir','votacaoeditar','votacaoopcao','votacaoexcluir',
         'votacaoreordenar','votacaomodo','votacaoanonima','votacaoprazo','votacaoprorrogar','votacaoquorum','votacaolimite','votacaovotar','votacaoalterar','votacaoretirar',
         'votacaomeuvoto','votacaocontagem','votacaoresultado','votacaoapuracao','votacaoexportar','votacaoparticipacao','votacaoelegiveis','votacaoaddmembro','votacaoremovermembro','votacaobloquear',
         'votacaodesbloquear','votacaocandidato','votacaocandidatos','votacaoretirarcandidato','votacaodebate','votacaocomentar','votacaocomentarios','votacaocontestar','votacaoresolver','votacaoauditoria',
