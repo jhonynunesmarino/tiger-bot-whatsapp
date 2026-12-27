@@ -272,7 +272,8 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - desafiogrupo — Cria desafio social para o grupo participar.
 - desafioparticipar — Registra participação no desafio social aberto.
 - desafiosorteio — Sorteia destaque entre participantes e concede prêmio virtual.
-- desafioranking — Mostra quantidade de participantes do desafio atual.- equipediversaocriar — Cria equipe para brincadeiras com nome, tema e limite de integrantes.
+- desafioranking — Mostra quantidade de participantes do desafio atual.
+- equipediversaocriar — Cria equipe para brincadeiras com nome, tema e limite de integrantes.
 - equipesdiversao — Lista equipes de brincadeiras cadastradas neste grupo.
 - equipediversaover — Consulta integrantes e tema de uma equipe de brincadeiras.
 - equipediversaoentrar — Adiciona participante a equipe de brincadeiras com vaga disponível.
@@ -1039,7 +1040,8 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - premiumbeneficios — Explica benefícios e limites do plano premium.
 - premiumlimites — Consulta os multiplicadores premium configurados.
 - premiumhistorico — Consulta últimas alterações de premium feitas pelo dono.
-- premiumcupomcriar — Cria cupom de assinatura: CODIGO dias (1-365).- avisocriar — Cria aviso oficial do bot com título, mensagem e validade.
+- premiumcupomcriar — Cria cupom de assinatura: CODIGO dias (1-365).
+- avisocriar — Cria aviso oficial do bot com título, mensagem e validade.
 - avisoslistar — Lista avisos oficiais ativos do bot.
 - avisover — Consulta o conteúdo, autor e validade de um aviso oficial.
 - avisoeditar — Edita título ou mensagem de um aviso oficial existente.
@@ -1110,7 +1112,8 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - grupomodelosalvar — Salva um modelo das proteções atuais do grupo.
 - grupomodelos — Consulta se há modelo de moderação salvo.
 - grupomodeloaplicar — Reaplica o modelo de proteção salvo para este grupo.
-- gruporegrasstatus — Mostra as regras cadastradas para o grupo.- verificacaoabrir — Abre verificação de entrada para um participante do grupo.
+- gruporegrasstatus — Mostra as regras cadastradas para o grupo.
+- verificacaoabrir — Abre verificação de entrada para um participante do grupo.
 - verificacoes — Lista verificações pendentes e concluídas neste grupo.
 - verificacaover — Consulta respostas e estado de uma verificação de membro.
 - verificacaoaprovar — Aprova verificação de membro após conferência administrativa.
@@ -1459,7 +1462,8 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - recordespessoais — Consulta os melhores resultados de progressão do jogador.
 - jogosrecompensas — Explica regras e limites das recompensas dos minijogos.
 - jogosstatus — Consulta status resumido das recompensas do grupo.
-- jogosresgatar — Explica quais prêmios são creditados automaticamente.- desafiosemanalcriar — Cria desafio semanal com meta de partidas e recompensa em moedas virtuais.
+- jogosresgatar — Explica quais prêmios são creditados automaticamente.
+- desafiosemanalcriar — Cria desafio semanal com meta de partidas e recompensa em moedas virtuais.
 - desafiossemanais — Lista desafios semanais ativos e seus objetivos.
 - desafiosemanalver — Consulta progresso individual em um desafio semanal.
 - desafiosemanalentrar — Inscreve jogador em desafio semanal e registra participação.
@@ -1568,7 +1572,8 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - perfilmedalhas — Consulta medalhas e selo atualmente equipado.
 - perfilhistorico — Mostra atividade recente registrada neste módulo.
 - perfilmeta — Define meta de nível pessoal: 1 a 100.
-- perfilmetaresgatar — Resgata prêmio ao atingir a meta de nível definida.- amizadesolicitar — Envia solicitação de amizade para um usuário identificado.
+- perfilmetaresgatar — Resgata prêmio ao atingir a meta de nível definida.
+- amizadesolicitar — Envia solicitação de amizade para um usuário identificado.
 - amizadespendentes — Lista solicitações de amizade recebidas e enviadas.
 - amizadever — Consulta estado e data de uma solicitação de amizade.
 - amizadeaceitar — Aceita solicitação de amizade pendente pelo identificador.
@@ -2006,7 +2011,8 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - economiaresgatar — Resgata saldo reservado na poupança.
 - economiainvestir — Reserva moedas em carteira de investimento virtual.
 - economiainvestimentos — Consulta valores reservados em poupança e investimento.
-- economiaregras — Explica regras da economia virtual e ausência de valor real.- receitacriar — Cadastra receita de crafting com materiais e quantidade produzida.
+- economiaregras — Explica regras da economia virtual e ausência de valor real.
+- receitacriar — Cadastra receita de crafting com materiais e quantidade produzida.
 - receitasoficina — Lista receitas de crafting disponíveis para consulta.
 - receitacraftver — Consulta materiais, nível exigido e resultado de uma receita.
 - receitaeditar — Atualiza materiais ou rendimento de uma receita de crafting.
@@ -2157,7 +2163,8 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - mercadodesbloquear — Remove usuário da lista de bloqueio do mercado.
 - mercadotaxa — Consulta taxa aplicada às vendas concluídas.
 - mercadolimite — Consulta limite de anúncios e faixa de preço.
-- mercadoregras — Mostra regras de escrow, itens e moedas virtuais.- leilaocriar — Publica leilão de item com lance inicial e prazo definido.
+- mercadoregras — Mostra regras de escrow, itens e moedas virtuais.
+- leilaocriar — Publica leilão de item com lance inicial e prazo definido.
 - leiloesativos — Lista leilões de itens ainda abertos no mercado virtual.
 - leilaover — Consulta lance atual, vendedor e prazo de um leilão.
 - leilaolance — Registra lance virtual superior no leilão e reserva moedas do participante.
@@ -2344,7 +2351,8 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - iaorganizar — Organiza texto em checklist e categorias.
 - iafeedback — Fornece feedback construtivo com pontos fortes e melhorias.
 - iaalternativas — Compara alternativas e seus trade-offs.
-- iafontes — Sugere fontes verificáveis e pontos que precisam de checagem.- atalhopessoalcriar — Cria atalho pessoal que expande um texto curto salvo pelo usuário.
+- iafontes — Sugere fontes verificáveis e pontos que precisam de checagem.
+- atalhopessoalcriar — Cria atalho pessoal que expande um texto curto salvo pelo usuário.
 - atalhospessoais — Lista atalhos pessoais disponíveis apenas ao próprio usuário.
 - atalhopessoalver — Consulta expansão e conteúdo de um atalho pessoal.
 - atalhopessoaleditar — Edita texto de expansão de um atalho pessoal existente.
