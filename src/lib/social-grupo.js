@@ -80,7 +80,7 @@ function dadosDenuncias() {
 function criarDenuncia(chat, reportador, alvo, motivo, agora = Date.now()) {
     const lista = dadosDenuncias()
     const texto = String(motivo || '').trim().slice(0, 500)
-    if (!chat || !/^\\d{5,20}$/.test(String(reportador)) || !/^\\d{5,20}$/.test(String(alvo))) return { ok: false, erro: 'Identidade inválida.' }
+    if (!chat || !/^\d{5,20}$/.test(String(reportador)) || !/^\d{5,20}$/.test(String(alvo))) return { ok: false, erro: 'Identidade inválida.' }
     if (reportador === alvo) return { ok: false, erro: 'Você não pode denunciar a si mesmo.' }
     if (texto.length < 8) return { ok: false, erro: 'Explique o motivo com pelo menos 8 caracteres.' }
     const abertas = lista.filter(d => d.chat === chat && d.estado === 'aberta')
