@@ -1,85 +1,232 @@
-# Inventário automático de comandos — Fase 3
+# Inventário real de comandos
 
-Total: **1802 comandos únicos registrados** em **75 categorias**.
+Total: **195 comandos únicos registrados** em **9 categorias**.
 
-Aliases não entram na contagem. Gerado por `npm run inventory` a partir de `src/commands/index.js`. O processo falha se houver nomes duplicados ou menos de 1.800 comandos.
+Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
 | Categoria | Comandos |
 |---|---:|
 | brincadeiras | 29 |
 | dados | 12 |
 | dono | 4 |
-| economia | 54 |
-| etapa1 | 100 |
-| etapa2 | 100 |
-| etapa3 | 100 |
-| etapa4 | 100 |
-| etapa5 | 100 |
-| fase3-acessibilidade | 10 |
-| fase3-anti-golpe | 10 |
-| fase3-apis | 10 |
-| fase3-apresentacao | 10 |
-| fase3-atendimento | 10 |
-| fase3-audio | 10 |
-| fase3-banco-dados | 10 |
-| fase3-biologia | 10 |
-| fase3-carreira | 10 |
-| fase3-cidadania | 10 |
-| fase3-comunidade | 10 |
-| fase3-criacao-conteudo | 10 |
-| fase3-css | 10 |
-| fase3-curriculo | 10 |
-| fase3-design | 10 |
-| fase3-documentos | 10 |
-| fase3-educacao-financeira | 10 |
-| fase3-empreendedorismo | 10 |
-| fase3-entrevista | 10 |
-| fase3-escrita | 10 |
-| fase3-estudo | 10 |
-| fase3-eventos | 10 |
-| fase3-financas | 10 |
-| fase3-fisica | 10 |
-| fase3-fotografia | 10 |
-| fase3-geografia | 10 |
-| fase3-gestao-tempo | 10 |
-| fase3-git | 1 |
-| fase3-habitos | 10 |
-| fase3-historia | 10 |
-| fase3-html | 10 |
-| fase3-ingles | 10 |
-| fase3-instagram | 10 |
-| fase3-javascript | 10 |
-| fase3-linux | 10 |
-| fase3-marketing | 10 |
-| fase3-matematica | 10 |
-| fase3-organizacao-arquivos | 10 |
-| fase3-pix | 10 |
-| fase3-planilhas | 10 |
-| fase3-portugues | 10 |
-| fase3-privacidade | 10 |
-| fase3-produtividade | 10 |
-| fase3-programacao | 10 |
-| fase3-projetos | 10 |
-| fase3-provas | 10 |
-| fase3-python | 10 |
-| fase3-quimica | 10 |
-| fase3-redacao | 10 |
-| fase3-redes | 10 |
-| fase3-saude-digital | 10 |
-| fase3-seguranca-digital | 10 |
-| fase3-sustentabilidade | 10 |
-| fase3-termo | 10 |
-| fase3-testes | 10 |
-| fase3-vendas | 10 |
-| fase3-video | 10 |
-| fase3-voluntariado | 10 |
-| fase3-youtube | 10 |
 | geral | 2 |
-| grupo | 67 |
-| matematica | 60 |
-| minijogos | 77 |
+| grupo | 20 |
+| minijogos | 17 |
 | perfil | 10 |
-| rpg | 121 |
-| utilidades | 285 |
+| rpg | 56 |
+| utilidades | 45 |
 
-O registro carregado em `src/commands/index.js` é a fonte de verdade para os nomes e aliases. A listagem nominal completa é composta diretamente pelo registro carregado; aliases são resolvidos pelo carregador e não somados como comandos distintos.
+## brincadeiras
+- verdadeoudesafio — Verdade ou desafio (com botões)
+- verdade — Uma pergunta de verdade
+- desafio — Um desafio leve e divertido
+- eununca — Eu nunca... (quem já fez, conta!)
+- provavel — Quem é mais provável de...? (o bot aponta alguém)
+- escolha — Você prefere A ou B?
+- pergunta — Pergunta aleatória para puxar assunto
+- desafiorapido — Desafio relâmpago de palavras
+- roleta — Roleta de atividades (ou de opções suas)
+- quiz — Quiz de conhecimentos gerais (responda com #resp A)
+- resp — Responde ao quiz (A, B, C ou D)
+- adivinhequem — Adivinhe quem sou eu (dicas progressivas)
+- chute — Chuta a resposta do Adivinhe quem
+- dica — Mais uma dica do Adivinhe quem
+- desistir — Revela a resposta do Adivinhe quem e encerra a rodada
+- brincadeiras — Menu de brincadeiras
+- bola — Bola 8 mágica: #bola vou passar?
+- ship — Combina duas pessoas: #ship @a @b
+- chance — Qual a chance? #chance de chover
+- nota — Dá uma nota: #nota meu time
+- piada — Conta uma piada
+- curiosidade — Uma curiosidade
+- elogio — Elogia alguém: #elogio @pessoa
+- frase — Frase para animar o dia
+- sorte — Sua sorte de hoje
+- detetive — Resolva um mistério com pistas
+- pista — Mais uma pista do caso do detetive
+- acusar — Acusa um suspeito do caso
+- historia — História coletiva: cada um escreve um pedaço
+
+## dados
+- dado — Lança um dado de 6 lados
+- d4 — Lança 1d4 (aceita modificador, ex.: +3)
+- d6 — Lança 1d6 (aceita modificador, ex.: +3)
+- d8 — Lança 1d8 (aceita modificador, ex.: +3)
+- d10 — Lança 1d10 (aceita modificador, ex.: +3)
+- d12 — Lança 1d12 (aceita modificador, ex.: +3)
+- d20 — Lança 1d20 (aceita modificador, ex.: +3)
+- d100 — Lança 1d100 (aceita modificador, ex.: +3)
+- rolar — Rola dados. Ex.: #rolar 2d6 ou #rolar 1d20+5
+- moeda — Cara ou coroa
+- sorteio — Sorteia um participante ou uma opção
+- dados — Menu e ajuda do sistema de dados
+
+## dono
+- darmoedas — Dá moedas: #darmoedas @pessoa <valor>
+- daritem — Dá um item: #daritem @pessoa <item> [qtd]
+- resetarrpg — Apaga o personagem de alguém: #resetarrpg @pessoa
+- backup — Copia os dados (dados/*.json) para dados/backups/<data>
+
+## geral
+- antilink — Sem descrição
+- testebotao — Exemplo de mensagem com botões (máx. 3)
+
+## grupo
+- aluguel — Aluguel do bot no grupo
+- grupo — Restrições por grupo (só o dono)
+- remover — Remove participante mencionado/respondido.
+- promover — Promove participante a administrador.
+- rebaixar — Rebaixa administrador.
+- advertir — Registra advertência; na terceira tenta remover.
+- advertencias — Consulta advertências.
+- zeraradvertencias — Zera advertências individualmente ou do grupo.
+- fechargrupo — Somente admins podem enviar mensagens.
+- abrirgrupo — Todos podem enviar mensagens.
+- marcar — Menciona no máximo 25 participantes.
+- antiflood — Configura limite por usuário: on/off [3-12] [5-60 segundos].
+- antipalavrao — Liga ou desliga filtro configurável de palavras.
+- palavrao — Adiciona, remove ou lista palavras bloqueadas.
+- despedida — Ativa mensagem de saída personalizada.
+- regras — Mostra as regras do grupo (admin: #regras definir <texto>)
+- boasvindas — Liga/desliga boas-vindas: #boasvindas on | off | texto <msg>
+- enquete — Cria enquete: #enquete Pizza ou lanche? | Pizza | Lanche
+- aniversario — Aniversários do grupo: #aniversario 25/12
+- lembrete — Lembrete: #lembrete 30m tirar o bolo
+
+## minijogos
+- ppt — Pedra, papel e tesoura (contra o bot ou duelo com @alguém)
+- forca — Forca (1 a 5 jogadores)
+- adivinha — Adivinha o número de 1 a 100
+- ligue4 — Ligue 4 (contra o bot ou 2 jogadores)
+- 21 — 21 / Blackjack contra a mesa
+- batalha — Batalha naval (contra o bot ou 2 jogadores)
+- velha — Jogo da velha (contra o bot ou 2 jogadores)
+- memoria — Jogo da memória (1 a 4 jogadores)
+- corrida — Corrida maluca: aposte no corredor (sem moedas)
+- maratona — Maratona de quiz: 5 perguntas
+- anagrama — Desafio de palavras embaralhadas
+- impostor — Jogo do impostor (3 a 10 jogadores)
+- pedir — 21: pede mais uma carta
+- parar — 21: para de pedir cartas
+- jogos — Menu de minijogos
+- pptls — Pedra, papel, tesoura, lagarto, Spock
+- rankjogos — Ranking dos minijogos (opcional: #rankjogos forca)
+
+## perfil
+- cartao — Seu cartão de jogador
+- estatisticas — Estatísticas detalhadas
+- historico — Últimas partidas de minijogos
+- titulos — Seus títulos (liberados jogando)
+- titulo — Escolhe o título do seu cartão
+- rankgeral — Ranking geral de jogadores (jogos + RPG)
+- abraco — Interação: abraçar alguém (marque com @)
+- tocaaqui — Interação: toca aqui alguém (marque com @)
+- aplaudir — Interação: aplaudir alguém (marque com @)
+- parabenizar — Interação: parabenizar alguém (marque com @)
+
+## rpg
+- campanha — Campanha encadeada persistente com quatro etapas e recompensas únicas
+- evento-semanal — Evento semanal determinístico com bônus de exploração e combate
+- cacar — Caça um monstro: #cacar [área]
+- chefe — Enfrenta o chefe da área (1x por hora)
+- combate — Reabre o painel do combate atual (botões)
+- atacar — Ataque básico no combate/duelo
+- habilidade — Usa uma habilidade: #habilidade <número> (sem número abre a lista)
+- fugir — Foge do combate (ou desiste do duelo)
+- trabalhar — Ganha moedas e XP (a cada 1 hora)
+- diario — Recompensa diária (a cada 24 h, com sequência)
+- loja — Loja: #loja [categoria] [classe] [raridade] [slot] [página]  (armas, armaduras, acessorios, pocoes, exclusivos, pergaminhos, materiais, especiais)
+- item — Detalhes de um item: #item <nome>
+- comprar — Compra um item: #comprar <item> [qtd]
+- vender — Vende itens: #vender <item> [qtd] ou #vender tudo (materiais)
+- transferir — Transfere moedas: #transferir @pessoa <valor> (taxa de 5%)
+- racas — Lista as 12 raças ou mostra uma: #racas [nome]
+- raca — Escolhe/troca sua raça: #raca <nome> (1ª troca grátis para fichas sem escolha)
+- classe — Detalhes de uma classe: #classe <nome>
+- comparar — Compara um item com o que você veste: #comparar <item>
+- personagem — Central do personagem: ficha, raça, classe, atributos, equipamentos, poções e descanso
+- inventario — Mochila: #inventario [categoria]
+- equipamentos — Mostra o que você veste e os bônus totais
+- equipar — Equipa uma arma, armadura, capacete, luvas, botas, anel, amuleto ou relíquia
+- desequipar — Remove um equipamento: #desequipar arma|armadura|capacete|luvas|botas|anel|amuleto|acessorio
+- usar — Usa poção/pergaminho/item: #usar [item] (em combate gasta o turno)
+- pocoes — Lista suas poções (em combate abre o seletor)
+- areas — Áreas de exploração e seus chefes
+- explorar — Explora uma área e encontra eventos (a cada 5 min)
+- masmorra — Masmorras: #masmorra (lista) · #masmorra <nome> (entra)
+- missoes — Missões diárias (use #missoes coletar)
+- evento — Evento do dia (bônus de XP/moedas)
+- npcs — Personagens do mundo e seus pedidos
+- falar — Conversa com um NPC: #falar ferreiro
+- entregar — Entrega o pedido de um NPC
+- criar — Cria seu personagem: #criar <classe> [raça] [nome]
+- ficha — Mostra a ficha do seu personagem (ou de quem você marcar)
+- classes — Lista as classes e seus atributos iniciais
+- habilidades — Suas habilidades de classe
+- distribuir — Gasta pontos livres: #distribuir força 2
+- atributos — Seus atributos e pontos livres (com botões para distribuir)
+- descansar — Recupera 100% de vida e mana (recarga de 10 min; não gasta se já estiver cheio)
+- pets — Seus pets e o pet ativo
+- pet — Ativa um pet: #pet <nome>
+- guardarpet — Guarda o pet ativo
+- alimentar — Evolui um pet com rações: #alimentar <pet>
+- profissoes — Suas profissões (ferreiro e alquimista) e atalhos
+- receitas — Lista receitas: #receitas [ferreiro|alquimista]
+- fabricar — Fabrica um item: #fabricar <receita> [qtd]
+- aprimorar — Aprimora um equipamento: #aprimorar <item|slot>
+- duelo — Desafia alguém: #duelo @pessoa [aposta]
+- aceitar — Aceita um desafio de duelo
+- recusar — Recusa/cancela um desafio de duelo pendente
+- rank — Rankings: #rank [nivel|moedas|vitorias|monstros|conquistas|guildas|jogos]
+- conquistas — Suas conquistas
+- guilda — Guildas: criar <nome> · entrar <nome> · sair · info · membros
+- perfil — Seu perfil: RPG, minijogos e brincadeiras
+
+## utilidades
+- atalhos — Lista as abreviações dos comandos
+- comandos — Lista todos os comandos por categoria
+- calc — Calculadora: #calc 25% de 80 · #calc (10+5)*3
+- converter — Converte unidades: #converter 10 km mi
+- senha — Gera uma senha forte (só no privado): #senha 16
+- clima — Previsão do tempo: #clima Maringá
+- cotacao — Dólar, euro, libra, peso e bitcoin agora
+- cep — Consulta um CEP: #cep 87013-000
+- traduzir — Traduz: #traduzir en bom dia (ou responda uma mensagem)
+- figsom — Vídeo vira figurinha com som: responda um vídeo com #figsom
+- ajudamidia — Como usar música, figurinhas e vídeo
+- menu — Menu principal (ou #menu rpg, #menu 3...)
+- rpg — Menu do RPG
+- menudados — Menu de dados
+- menudiversao — Menu de diversão
+- menuadm — Menu de administração
+- menuperfil — Menu de perfil
+- menurank — Menu de rankings
+- ajuda — Ajuda
+- 1 — Atalho do menu principal (brincadeiras)
+- 2 — Atalho do menu principal (minijogos)
+- 3 — Atalho do menu principal (rpg)
+- 4 — Atalho do menu principal (dados)
+- 5 — Atalho do menu principal (rankings)
+- 6 — Atalho do menu principal (perfil)
+- 7 — Atalho do menu principal (midia)
+- 8 — Atalho do menu principal (admin)
+- 9 — Atalho do menu principal (ferramentas)
+- 10 — Atalho do menu principal (ajuda)
+- pesquisar — Pesquisa na internet e escolhe o tipo sozinho: #pesquisar <o que você quer>
+- videos — Pesquisa vídeos: #videos <termos>
+- imagens — Pesquisa imagens: #imagens <termos>
+- noticias — Pesquisa notícias: #noticias <assunto>
+- sites — Pesquisa sites: #sites <termos>
+- wiki — Informações sobre um assunto: #wiki <assunto>
+- codigo — Pesquisa repositórios de código: #codigo <termos>
+- resumo — Resumo completo de um assunto: #resumo <assunto>
+- verificar — Confere se um link parece seguro (sem abrir): #verificar <link>
+- ping — Testa se o bot está online
+- play — Pesquisa uma música e baixa o áudio ou o vídeo: #play <nome>
+- playaudio — Baixa o áudio de uma música (usado pelo botão do #play)
+- playvideo — Baixa o vídeo de uma música (usado pelo botão do #play)
+- sticker — Foto ou vídeo vira figurinha
+- sanimado — Vídeo ou GIF vira figurinha animada
+- video — Baixa o vídeo ou a foto de um link: #link <link> (ou responda uma mensagem com o link)
+
+Aliases são atalhos e não aumentam o total.
