@@ -507,10 +507,10 @@ module.exports = {
       "Consulta lance atual, vendedor e prazo de um leilão."
     ],
     [
-      "leilaoeditar",
+      "leilaolance",
       "leiloes_itens",
-      "edit",
-      "Atualiza descrição ou prazo de leilão antes de receber lances."
+      "bid",
+      "Registra lance virtual superior no leilão e reserva moedas do participante."
     ],
     [
       "leilaofinalizar",
