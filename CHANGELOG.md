@@ -1,5 +1,14 @@
 # Changelog
 
+## [7.5.0] — Lote 13: finanças e caixa (51 comandos)
+
+- Lançamentos de receitas/despesas, transferências, contas e saldos.
+- Caixa com abertura, suprimentos, retiradas, fechamento e diferença de conferência.
+- Contas a receber/pagar, vencimentos, conciliação e histórico.
+- Modelos recorrentes, orçamentos por categoria/mês, fluxo de caixa, CSV e dashboard.
+- Atalho numérico `#17` para Finanças.
+
+
 ## [7.4.0] — Lote 12: marketing consentido (51 comandos)
 
 - Campanhas com rascunho, segmento, prévia de público com opt-in, orçamento, canal e planejamento sem envio automático.
