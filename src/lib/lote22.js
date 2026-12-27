@@ -153,7 +153,6 @@ async function executar(nome,sock,msg,ctx){
  if(acao==='approve'||acao==='reject'){
   if(acao==='approve'&&recurso==='amizades'&&item.destinatario!==autor)return responder(ctx,'Somente o destinatário da solicitação pode aceitar a amizade.')
   if(acao==='reject'&&recurso==='amizades'&&item.destinatario!==autor&&item.autor!==autor)return responder(ctx,'Somente remetente ou destinatário pode recusar a amizade.')
- if(recurso==='amizades'&&!/^\d{5,20}$/.test(titulo))return {erro:'Informe o número de WhatsApp do usuário para solicitar amizade.'}
   item.status=acao==='approve'?'aprovado':'reprovado';atualizar(item,item.status,autor,args.slice(1).join(' '));return responder(ctx,acao==='approve'?'✅ Registro aprovado.':'Registro reprovado com histórico.')
  }
  if(acao==='join'){
