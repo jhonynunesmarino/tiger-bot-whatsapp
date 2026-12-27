@@ -1,4 +1,4 @@
-# Inventário real de comandos| geral | NaN || grupo | NaN || perfil | NaN || rpg | NaN || trocas | NaN || minijogos | NaN || brincadeiras | NaN || utilidades | NaN || atendimento | NaN || comercio | NaN |
+# Inventário real de comandos
 
 Total: **2305 comandos únicos registrados** em **35 categorias**.
 
@@ -8,10 +8,10 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 |---|---:|
 | agendamentos | 51 |
 | agricultura | 50 |
-| atendimento | 53 |
-| brincadeiras | 49 |
+| atendimento | 73 |
+| brincadeiras | 69 |
 | clans | 75 |
-| comercio | 90 |
+| comercio | 110 |
 | construcao | 50 |
 | crm | 91 |
 | dados | 12 |
@@ -20,26 +20,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | estoque | 90 |
 | eventos | 90 |
 | financas | 91 |
-| geral | 22 |
-| grupo | 49 |
+| geral | 42 |
+| grupo | 69 |
 | imobiliario | 50 |
 | juridico | 50 |
 | logistica | 91 |
 | marketing | 91 |
-| minijogos | 37 |
+| minijogos | 57 |
 | oficina | 50 |
-| perfil | 35 |
+| perfil | 55 |
 | producao | 90 |
 | projetos | 50 |
 | qualidade | 50 |
 | restaurantes | 50 |
 | rh | 90 |
-| rpg | 76 |
+| rpg | 96 |
 | suporteti | 50 |
 | sustentabilidade | 50 |
-| trocas | 25 |
+| trocas | 45 |
 | turismo | 50 |
-| utilidades | 113 |
+| utilidades | 133 |
 | votacoes | 50 |
 
 ## agendamentos
