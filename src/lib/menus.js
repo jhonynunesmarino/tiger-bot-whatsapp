@@ -27,7 +27,7 @@ const CATEGORIAS = [
 const MENUS = {
     principal: {
         titulo: 'MENU PRINCIPAL',
-        itens: CATEGORIAS.map(([n, chave, emoji, nome, resumo]) => [`menu ${chave}`, `*${n}* ${emoji} ${nome}\n      _${resumo}_`]),
+        itens: [...CATEGORIAS.map(([n, chave, emoji, nome, resumo]) => [`menu ${chave}`, `*${n}* ${emoji} ${nome}\n      _${resumo}_`]), ['12', '*12* 🗳️ atalho direto para Votações']],
         rapidos: CATEGORIAS.map(([n, chave, emoji, nome]) => [`${emoji} ${nome}`, `menu ${chave}`])
     },
     brincadeiras: {
