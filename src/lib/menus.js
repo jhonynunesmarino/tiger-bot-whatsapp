@@ -4,7 +4,7 @@
 // Cada item é [comando, descrição, emoji]. O PRIMEIRO termo do comando precisa
 // existir de verdade, e todo comando visível precisa estar em algum menu
 // (os testes conferem os dois). Visual em src/ui/whatsapp.js.
-// Botões: no máximo 3 por mensagem. O texto SEMPRE traz a lista completa.
+// Botões: no máximo 3 por mensagem. Menus longos usam listagem compacta;
 // ============================================================
 const { painel } = require('../ui/whatsapp')
 
