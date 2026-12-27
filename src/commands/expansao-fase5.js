@@ -21,7 +21,7 @@ const trilhas = [
   { id:'masmorras', titulo:'Expedição', stat:'masmorras', base:1, passo:1, xp:190, moedas:280, desc:'masmorras concluídas' },
   { id:'oficio', titulo:'Ofício', stat:'trabalhos', base:4, passo:2, xp:75, moedas:120, desc:'jornadas de trabalho concluídas' },
   { id:'comercio', titulo:'Comércio', stat:'moedasGanhas', base:700, passo:250, xp:95, moedas:150, desc:'moedas obtidas em atividades' },
-  { id:'jornada', titulo:'Jornada', stat:'nivel', base:3, passo:1, xp:120, moedas:180, desc:'nível do personagem' }
+  { id:'arena', titulo:'Arena', stat:'duelosV', base:1, passo:2, xp:120, moedas:180, desc:'duelos vencidos' }
 ]
 const nomesOrdem = ['do-vigia','da-lua','do-ferreiro','das-cinzas','do-mercador','da-aurora','do-exilado','da-coroa','do-rio','da-tormenta']
 const lerProgresso = (j, t, estado) => {
