@@ -31,17 +31,24 @@ module.exports = [
     {
         name: 'boasvindas',
         aliases: ['bemvindo'],
-        description: 'Liga/desliga boas-vindas: #boasvindas on | off | texto <msg>',
+        description: 'Boas-vindas por grupo: liga/desliga, texto personalizado e foto HTTPS opcional',
         groupOnly: true,
         adminOnly: true,
         run: (sock, msg, ctx) => {
             const g = S.grupo(ctx.from)
             const acao = (ctx.args[0] || '').toLowerCase()
             if (acao === 'on' || acao === 'off') g.boasVindas = acao === 'on'
-            else if (acao === 'texto') g.mensagem = corpoDe(ctx).replace(/^texto\s*/i, '').trim().slice(0, 700)
-            else return ctx.reply(`👋 Boas-vindas: *${g.boasVindas ? 'ligadas' : 'desligadas'}*\n\n• ${ctx.prefix}boasvindas on\n• ${ctx.prefix}boasvindas off\n• ${ctx.prefix}boasvindas texto Oi {nome}, esse é o {grupo}!\n_(texto vazio volta ao padrão)_`)
+            else if (acao === 'texto') g.mensagem = corpoDe(ctx).replace(/^texto\\s*/i, '').trim().slice(0, 700)
+            else if (acao === 'foto') {
+                const valor = corpoDe(ctx).replace(/^foto\\s*/i, '').trim()
+                if (valor.toLowerCase() === 'off') g.imagemBoasVindas = ''
+                else if (!S.urlImagemValida(valor)) return ctx.reply(`❌ URL inválida. Use uma URL HTTPS pública de imagem: *${ctx.prefix}boasvindas foto https://exemplo.com/imagem.jpg* ou *${ctx.prefix}boasvindas foto off*.`)
+                else g.imagemBoasVindas = valor
+            } else return ctx.reply(`👋 Boas-vindas: *${g.boasVindas ? 'ligadas' : 'desligadas'}*\\nFoto: *${g.imagemBoasVindas ? 'configurada' : 'não configurada'}*\\n\\n• ${ctx.prefix}boasvindas on\\n• ${ctx.prefix}boasvindas off\\n• ${ctx.prefix}boasvindas texto Oi {nome}, esse é o {grupo}!\\n• ${ctx.prefix}boasvindas foto https://exemplo.com/imagem.jpg\\n• ${ctx.prefix}boasvindas foto off`)
             S.db.salvar()
-            return ctx.reply(acao === 'texto' ? '✅ Mensagem salva.' : `✅ Boas-vindas ${g.boasVindas ? 'ligadas' : 'desligadas'}.`)
+            if (acao === 'texto') return ctx.reply('✅ Mensagem salva.')
+            if (acao === 'foto') return ctx.reply(g.imagemBoasVindas ? '✅ Foto de boas-vindas salva para este grupo.' : '🗑️ Foto de boas-vindas removida; será usado somente texto.')
+            return ctx.reply(`✅ Boas-vindas ${g.boasVindas ? 'ligadas' : 'desligadas'}.`)
         }
     },
     {
