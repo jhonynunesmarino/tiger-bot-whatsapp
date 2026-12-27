@@ -4,8 +4,8 @@ const { teste, secao } = require('./_helpers')
 module.exports = async (_handler, R) => {
     secao('Boas-vindas com foto por grupo (offline)')
     const S = require(path.join(R, 'src/lib/social-grupo'))
-    const comandos = require(path.join(R, 'src/commands'))
-    const comando = comandos.boasvindas
+    const comandos = require(path.join(R, 'src/commands/grupo/social'))
+    const comando = comandos.find(c => c.name === 'boasvindas')
     const G1 = '120363900001@g.us', G2 = '120363900002@g.us'
     const URL = 'https://cdn.example.com/boas-vindas.jpg'
     const g1 = S.grupo(G1), g2 = S.grupo(G2)
