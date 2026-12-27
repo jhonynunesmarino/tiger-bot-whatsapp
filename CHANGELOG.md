@@ -1,5 +1,15 @@
 # Changelog
 
+## [7.9.0] — Lote 17: 200 comandos de comércio, agricultura, imobiliário e sustentabilidade
+
+- 50 comandos de comércio digital: catálogo, ofertas, carrinhos, pedidos, devoluções, reembolsos e frete.
+- 50 comandos de agricultura: talhões, safras, plantio, irrigação, solo, adubação, pragas, colheita, armazenamento e custos.
+- 50 comandos imobiliários: imóveis, unidades, proprietários, locações, vistorias, visitas, manutenção, cobranças e contratos.
+- 50 comandos de sustentabilidade: água, energia, resíduos, emissões, metas de carbono, iniciativas ESG, fornecedores, incidentes e licenças.
+- Atalhos #28 a #31; #21 continua reservado ao Blackjack.
+- Inventário atualizado para 1.301 comandos únicos em 31 categorias.
+
+
 ## [7.8.0] — Lote 16: 200 comandos de produção, jurídico, eventos e qualidade
 
 - 50 comandos de produção para ordens, lotes, fichas técnicas, centros de trabalho, máquinas, inspeções, refugo e apontamentos.
