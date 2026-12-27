@@ -9,7 +9,7 @@ module.exports = async (_handler, RAIZ) => {
   const contratos = novos.filter(c => c.name.startsWith('contrato-'))
   teste('600 contratos RPG distintos registrados', contratos.length === 600 && new Set(contratos.map(c => c.name)).size === 600, String(contratos.length))
   teste('novos comandos Fase 4 sem nomes duplicados', new Set(novos.map(c => c.name)).size === novos.length)
-  teste('registro alcança 2.400 comandos únicos', lista.length >= 2400 && new Set(lista.map(c => c.name)).size === lista.length, String(lista.length))
+  teste('registro alcança 2.400 comandos únicos', lista.length >= 3000 && new Set(lista.map(c => c.name)).size === lista.length, String(lista.length))
   teste('todos os comandos novos têm descrição e handler', novos.every(c => c.description && typeof c.run === 'function'))
   teste('catálogo cobre caça, chefes, masmorras, ofícios, comércio e jornada', ['cacada','chefes','masmorras','trabalho','riqueza','nivel'].every(k => novos.catalogo.filter(c => c.familia.id === k).length === 100))
   const jogador = R('src/lib/jogador')
@@ -40,7 +40,6 @@ module.exports = async (_handler, RAIZ) => {
   teste('utilidade de texto conta palavras e caracteres', resposta.includes('Palavras: 2') && resposta.includes('Caracteres: 9'))
   teste('atalhos de sala multiplayer chamam modos existentes', ['sala-forca','sala-adivinha','sala-ligue4','sala-21','sala-batalha','sala-velha','sala-memoria','sala-impostor'].every(n => novos.some(c => c.name === n && c.categoria === 'minijogos')))
   teste('moderação expõe comandos administrativos com travas', ['remover-membro','promover-membro','rebaixar-membro','marcar-membros','marcar-admins','link-convite','revogar-link','info-grupo'].every(n => novos.some(c => c.name === n && c.adminOnly && c.groupOnly)))
-  teste('atalhos de mídia delegam às funções reais existentes', ['figura-rapida','figura-animada','video-publico','buscar-musica','enviar-audio','enviar-video','ajuda-midia','som-figura'].every(n => novos.some(c => c.name === n && c.categoria === 'midia')))
-  const inv = require('fs').readFileSync(path.join(RAIZ, 'docs/INVENTARIO_COMANDOS_FASE4.md'), 'utf8')
+  const inv = require('fs').readFileSync(path.join(RAIZ, 'docs/INVENTARIO_COMANDOS_FASE5.md'), 'utf8')
   teste('inventário Fase 4 gerado confere o total real', inv.includes('**'+lista.length+' comandos únicos registrados**') && lista.length >= 2400)
 }

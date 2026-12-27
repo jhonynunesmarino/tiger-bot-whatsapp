@@ -7,7 +7,7 @@ module.exports = async (_handler, RAIZ) => {
   const lista = comandos[Symbol.for('garcom.lista')]
   const novos = R('src/commands/expansao-fase3')
   teste('581 comandos novos, com nomes únicos e sem aliases', novos.length === 581 && new Set(novos.map(c => c.name)).size === 581 && novos.every(c => !c.aliases || c.aliases.length === 0), String(novos.length))
-  teste('registro total alcança 1.800 comandos únicos', lista.length >= 2400 && new Set(lista.map(c => c.name)).size === lista.length, `${lista.length} registrados`)
+  teste('registro final alcança 3.000 comandos únicos', lista.length >= 3000 && new Set(lista.map(c => c.name)).size === lista.length, `${lista.length} registrados`)
   teste('todos os 581 comandos possuem descrição e função', novos.every(c => c.description && typeof c.run === 'function'))
   for (const c of novos) {
     let resposta = ''
@@ -54,6 +54,6 @@ module.exports = async (_handler, RAIZ) => {
   teste('evento semanal é determinístico e tem multiplicadores válidos', evA.id === evB.id && [evA.xp, evA.moedas, evA.exploracao].every(n => Number.isFinite(n) && n > 0))
   const masmorras = R('src/data/masmorras.json'), monstros = R('src/data/monstros.json')
   teste('todas as masmorras terminam em um chefe real', Object.values(masmorras).every(m => m.andares.length > 1 && monstros[m.andares[m.andares.length - 1]]?.chefe === true))
-  const inventario = require('fs').readFileSync(path.join(RAIZ, 'docs/INVENTARIO_COMANDOS_FASE4.md'), 'utf8')
-  teste('inventário gerado declara total registrado e meta de 2.400+', inventario.includes(`**${lista.length} comandos únicos registrados**`) && lista.length >= 1800)
+  const inventario = require('fs').readFileSync(path.join(RAIZ, 'docs/INVENTARIO_COMANDOS_FASE5.md'), 'utf8')
+  teste('inventário gerado declara total registrado e meta de 2.400+', inventario.includes(`**${lista.length} comandos únicos registrados**`) && lista.length >= 3000)
 }

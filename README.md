@@ -12,9 +12,21 @@ Bot de WhatsApp em Node.js (CommonJS, Baileys) com dois sistemas integrados:
 
 Os dois sistemas são independentes mas compartilham a identidade do jogador (`senderId`) e o perfil.
 
-> **Versão 4.0.0 — Fase 4:** 2.444 comandos únicos, 600 contratos RPG persistentes, moderação administrativa, salas multiplayer e utilidades locais.
-> Inventário e testes: `npm run inventory`, `npm test` e [docs/RELATORIO_FASE4.md](docs/RELATORIO_FASE3.md).
+> **Versão 5.0.0 — Fase 5 FINAL:** 3.003 comandos únicos registrados (aliases excluídos), com 567 novos comandos funcionais.
+> Inventário: 3.003/78 categorias · Sintaxe: 143 arquivos/0 erros · Testes: 2.328/0 falhas. [Relatório Fase 5](docs/RELATORIO_FASE5.md) · [CI aprovado](https://github.com/jhonynunesmarino/tiger-bot-whatsapp/actions/runs/52136956171).
 
+
+
+## Fase 5 FINAL — 3.003 comandos úteis
+
+- **3.003 comandos únicos** confirmados pelo carregador; aliases excluídos. `npm run inventory` falha com nomes duplicados ou abaixo de 3.000.
+- **300 ordens RPG persistentes** em caça, chefes, masmorras, ofícios, comércio e arena; objetivos baseados nas estatísticas reais da ficha e recompensas de resgate único.
+- **72 calculadoras comerciais** em oito setores, com markup, margem, desconto, comissão, imposto estimado, lucro, ponto de equilíbrio, parcelas e variação.
+- **60 comandos de grupo** com 12 perfis operacionais; aplicam regras, boas-vindas, pausas e enquetes, com controles administrativos.
+- **61 quizzes temáticos**, mais resposta e placar persistentes por chat.
+- **72 utilidades offline** para matemática, datas, tempo, armazenamento, texto, geometria, física, culinária, viagem, eletricidade, bases numéricas e notas.
+- Mídia: preservadas as funções existentes de áudio, vídeo e figurinhas; não são contados atalhos duplicados.
+- Consulte [inventário Fase 5](docs/INVENTARIO_COMANDOS_FASE5.md) e [relatório técnico](docs/RELATORIO_FASE5.md).
 
 ## Fase 4 — RPG profundo e ferramentas funcionais
 

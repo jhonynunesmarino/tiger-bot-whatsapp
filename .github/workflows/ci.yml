@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - fase4-expansao-profunda
+      - fase5-final-3000
   pull_request:
     branches:
       - main

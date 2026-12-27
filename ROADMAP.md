@@ -1,15 +1,14 @@
 # Roadmap — meta de 3.000 comandos úteis
 
-A contagem considera nomes principais únicos carregados pelo registro; aliases não contam. A meta atual da Fase 3 é validada por npm run inventory.
+A contagem considera nomes principais únicos carregados pelo registro; aliases não contam. A meta final da Fase 5 é validada por npm run inventory.
 
 | Etapa | Meta acumulada | Situação | Escopo |
 |---|---:|---|---|
 | Fase 2 | 1.219 | Publicada | Base modular, comandos e inventário. |
 | Fase 3 | 1.800+ | Publicada | 1.802 comandos, campanha encadeada, chefes e eventos semanais. |
-| Fase 4 | 2.400+ | Publicada na main | 2.444 comandos, 600 contratos RPG persistentes, moderação, salas multiplayer e utilidades locais. |
-| Fase 5 | 2.600+ | Planejada | Ledger de economia, torneios multiplayer e novas cadeias de raids. |
-| Fase 6 | 2.800+ | Planejada | Utilidades e mídia com validação de formatos e limites. |
-| Fase 7 | 3.000 | Planejada | Integrações opcionais, auditoria e otimização. |
+| Fase 4 | 2.436 | Publicada na main | 600 contratos RPG, moderação, salas multiplayer e utilidades locais. |
+| Fase 5 FINAL | 3.000+ | Implementada nesta branch | 3.003 comandos, ordens RPG, calculadoras comerciais, perfis de grupo, quizzes e utilidades offline. |
+| Fase 6 | 3.300+ | Planejada | Ledger econômico, raids com ramificações e torneios multiplayer. |
 
 ## Critérios de aceite
 
