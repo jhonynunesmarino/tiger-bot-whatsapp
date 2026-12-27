@@ -24,4 +24,9 @@
 
 ## Validação
 
-A validação final será registrada pelo workflow do GitHub Actions e pelo inventário gerado. Os números só serão declarados aprovados depois que npm run inventory, npm run check e npm test passarem no mesmo commit da PR.
+## Validação CI — aprovada
+
+- npm run inventory: **3.003 comandos únicos em 78 categorias**.
+- npm run check: **143 arquivos verificados, 0 erros de sintaxe**.
+- npm test: **2.328 aprovados, 0 falhas**.
+- GitHub Actions: execução verde no commit a9bdd2972e9d547181f08637f9428eb84e215417. Link: https://github.com/jhonynunesmarino/tiger-bot-whatsapp/actions/runs/52136956171.
