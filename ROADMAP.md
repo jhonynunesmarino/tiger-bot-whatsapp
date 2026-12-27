@@ -6,9 +6,13 @@
 - Validação rígida de nomes, aliases, colisões e comandos citados nos menus.
 - Administração de grupo com advertências, anti-flood, filtro configurável, gestão de participantes e despedida.
 
-## Próximas melhorias (não anunciadas como implementadas)
-- IA conversacional com provedor opcional, fallback e limites por grupo.
-- Boas-vindas com foto, conversão de sticker para imagem e renomeação de pacote.
-- Painel do dono com métricas e logs exportáveis.
+## v6.1.0 — recursos profissionais (em desenvolvimento)
+- [x] Assistente IA opcional com fallback local, histórico temporário isolado e chave por ambiente.
+- [ ] Boas-vindas com foto.
+- [ ] Conversão de sticker para imagem.
+- [ ] Renomeação de pacote de figurinhas.
+- [ ] Painel do dono com métricas e logs exportáveis.
+
+## Melhorias futuras
 - Confirmação confiável de pagamentos e renovação de aluguel.
 - Anti-spam com exceções por função, auditoria e limites configuráveis.

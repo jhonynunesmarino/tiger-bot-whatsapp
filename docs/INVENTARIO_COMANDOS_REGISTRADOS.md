@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **195 comandos únicos registrados** em **9 categorias**.
+Total: **196 comandos únicos registrados** em **9 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -14,7 +14,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | minijogos | 17 |
 | perfil | 10 |
 | rpg | 56 |
-| utilidades | 45 |
+| utilidades | 46 |
 
 ## brincadeiras
 - verdadeoudesafio — Verdade ou desafio (com botões)
@@ -183,7 +183,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - perfil — Seu perfil: RPG, minijogos e brincadeiras
 
 ## utilidades
-- atalhos — Lista as abreviações dos comandos
+- ia — Conversa com IA opcional: #ia <pergunta> · #ia limpar · #ia status\n- atalhos — Lista as abreviações dos comandos
 - comandos — Lista todos os comandos por categoria
 - calc — Calculadora: #calc 25% de 80 · #calc (10+5)*3
 - converter — Converte unidades: #converter 10 km mi
