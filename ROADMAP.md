@@ -5,7 +5,7 @@
 - [x] 50 comandos de suporte de TI e gestão de ativos/incidentes.
 - [x] 50 comandos de RH e ciclo de vida de pessoas.
 - [x] 50 comandos de educação e gestão acadêmica.
-- [x] Atalhos principais #19, #20, #22 e #23 e inventário sem aliases.
+- [x] Atalhos principais #19, #20, #22 e #23 (o #21 existente permanece Blackjack) e inventário sem aliases.
 - [x] Testes dedicados e CI completa.
 
 
