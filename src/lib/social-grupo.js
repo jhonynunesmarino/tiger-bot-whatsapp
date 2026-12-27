@@ -13,7 +13,7 @@ const FUSO = 'America/Sao_Paulo'
 const MAX_POR_PESSOA = 5
 const BOAS_VINDAS = '👋 Bem-vindo(a) {nome} ao *{grupo}*!\nDigite *#menu* para ver o que eu faço.'
 
-const grupo = (id) => (db.data.grupos[id] ||= { regras: '', boasVindas: false, mensagem: '', aniversarios: {}, avisado: '' })
+const grupo = (id) => (db.data.grupos[id] ||= { regras: '', boasVindas: false, mensagem: '', imagemBoasVindas: '', aniversarios: {}, avisado: '' })
 
 function normalizarIdsLembretes() {
     let seq = Number(db.data.sequenciaLembrete) || 0
@@ -79,6 +79,24 @@ function lerDia(texto) {
     return conferida.getUTCDate() === d && conferida.getUTCMonth() === mes - 1 ? { d, m: mes } : null
 }
 
+function urlImagemValida(valor) {
+    const texto = String(valor || '').trim()
+    if (!texto || texto.length > 2048) return false
+    try {
+        const u = new URL(texto)
+        if (u.protocol !== 'https:' || !u.hostname || u.username || u.password) return false
+        const host = u.hostname.toLowerCase()
+        if (host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.local') || host.startsWith('[')) return false
+        if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
+            const p = host.split('.').map(Number)
+            if (p.some(n => n > 255) || p[0] === 10 || p[0] === 127 || p[0] === 0 ||
+                (p[0] === 169 && p[1] === 254) || (p[0] === 172 && p[1] >= 16 && p[1] <= 31) ||
+                (p[0] === 192 && p[1] === 168) || p[0] >= 224) return false
+        }
+        return true
+    } catch { return false }
+}
+
 const pode = (id, comando) => aluguel.liberado(id) && grupos.permitido(id, comando)
 
 // chamado a cada minuto pelo boot: devolve [chat, texto, mentions]
@@ -120,9 +138,18 @@ async function aoEntrar(sock, ev) {
     let nomeGrupo = 'grupo'
     try { nomeGrupo = (await sock.groupMetadata(ev.id)).subject || nomeGrupo } catch { /* sem dados do grupo */ }
     const nomes = jids.map((j) => `@${j.split('@')[0].split(':')[0]}`).join(' ')
-    let text = (g.mensagem || BOAS_VINDAS).split('{nome}').join(nomes).split('{grupo}').join(nomeGrupo)
-    if (g.regras) text += `\n\n📜 *Regras*\n${g.regras}`
-    await sock.sendMessage(ev.id, { text, mentions: jids })
+    let texto = (g.mensagem || BOAS_VINDAS).split('{nome}').join(nomes).split('{grupo}').join(nomeGrupo)
+    if (g.regras) texto += `\n\n📜 *Regras*\n${g.regras}`
+    const mentions = jids
+    if (urlImagemValida(g.imagemBoasVindas)) {
+        try {
+            await sock.sendMessage(ev.id, { image: { url: g.imagemBoasVindas }, caption: texto, mentions })
+            return
+        } catch (e) {
+            console.log(`⚠️ Imagem de boas-vindas indisponível; enviando texto: ${e.message}`)
+        }
+    }
+    await sock.sendMessage(ev.id, { text: texto, mentions })
 }
 
-module.exports = { db, grupo, lembrar, criarLembrete, listarLembretes, cancelarLembrete, adiarLembrete, lerDia, varrer, aoEntrar, MAX_POR_PESSOA }
+module.exports = { db, grupo, lembrar, criarLembrete, listarLembretes, cancelarLembrete, adiarLembrete, lerDia, varrer, aoEntrar, urlImagemValida, MAX_POR_PESSOA }
