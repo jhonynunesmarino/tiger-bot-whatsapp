@@ -1,4 +1,20 @@
-## [6.0.0] — correção de qualidade\n\n- Removidos módulos de comandos gerados em massa e etapas genéricas.\n- Inventário sem meta mínima, derivado do registro carregado e comparado com main na CI.\n- Carregador falha em nomes/aliases duplicados e colisões de atalhos.\n- Menu de administração sem entrada repetida do AntiLink.\n- Testes de qualidade para menus, aliases, advertências, anti-flood e filtro de palavras.\n- Comandos de moderação conectados ao processamento de mensagens e eventos de saída.\n\n# Changelog
+# Changelog
+
+## [Não lançado] — assistente IA opcional
+- Adicionado comando `#ia` com provedor compatível com OpenAI configurável por ambiente.
+- Chave opcional: sem `OPENAI_API_KEY`, o bot mantém fallback local e os demais comandos continuam disponíveis.
+- Histórico temporário isolado por conversa/usuário, limitado e apagável com `#ia limpar`.
+- Requisições com timeout, limite de entrada/saída e endpoint externo restrito a HTTPS.
+- Testes offline para fallback, autenticação, contexto, isolamento e falhas do provedor.
+
+## [6.0.0] — correção de qualidade
+
+- Removidos módulos de comandos gerados em massa e etapas genéricas.
+- Inventário sem meta mínima, derivado do registro carregado e comparado com main na CI.
+- Carregador falha em nomes/aliases duplicados e colisões de atalhos.
+- Menu de administração sem entrada repetida do AntiLink.
+- Testes de qualidade para menus, aliases, advertências, anti-flood e filtro de palavras.
+- Comandos de moderação conectados ao processamento de mensagens e eventos de saída.
 
 ## [5.0.0] — Fase 5 FINAL
 
