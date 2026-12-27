@@ -16,4 +16,8 @@ module.exports=async(_h,R)=>{
  teste('filtro remove mensagem de participante',apagou);M.zerarAdvertencias(id);M.configurarPalavras(id,false);M.configurarFlood(id,false,5,10)
  const ns=['remover','promover','rebaixar','advertir','advertencias','zeraradvertencias','fechargrupo','abrirgrupo','marcar','antiflood','antipalavrao','palavrao','despedida']
  teste('comandos administrativos têm implementação executável',ns.every(x=>c[x]&&typeof c[x].run==='function'))
+ let payload=null
+ const participantes=Array.from({length:30},(_,i)=>({id:'551100000'+String(i).padStart(4,'0')+'@s.whatsapp.net',admin:i===0?'admin':null}))
+ await c.marcar.run({sendMessage:async(_jid,p)=>{payload=p}},{},{from:id,participants:participantes,text:'Aviso geral',isGroup:true,isAdmin:true,isDono:false,isBotAdmin:true,reply:async()=>{}})
+ teste('marcar inclui admins e limita a 25 participantes',payload?.mentions?.length===25&&payload.mentions[0]===participantes[0].id)
 }
