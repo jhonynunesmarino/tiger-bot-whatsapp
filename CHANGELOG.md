@@ -1,5 +1,15 @@
 # Changelog
 
+## [8.0.0] — Lote 18: 200 comandos de restaurantes, turismo, oficina e construção
+
+- 50 comandos de restaurantes para cardápios, mesas, reservas, pedidos, cozinha, delivery e avaliações.
+- 50 comandos de turismo para pacotes, roteiros, viagens, hospedagens, guias, transfers, excursões e vouchers.
+- 50 comandos de oficina para veículos, ordens de serviço, diagnósticos, orçamentos, peças, revisões e garantias.
+- 50 comandos de construção para obras, etapas, equipes, materiais, inspeções, segurança, medições e custos.
+- Atalhos principais #32 a #35.
+- Inventário atualizado para 1.505 comandos únicos em 35 categorias.
+
+
 ## [7.9.0] — Lote 17: 200 comandos de comércio, agricultura, imobiliário e sustentabilidade
 
 - 50 comandos de comércio digital: catálogo, ofertas, carrinhos, pedidos, devoluções, reembolsos e frete.
