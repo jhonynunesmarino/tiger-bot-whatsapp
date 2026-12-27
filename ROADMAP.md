@@ -6,7 +6,7 @@ A contagem considera nomes principais únicos carregados pelo registro; aliases 
 |---|---:|---|---|
 | Fase 2 | 1.219 | Publicada | Base modular, comandos e inventário. |
 | Fase 3 | 1.800+ | Publicada | 1.802 comandos, campanha encadeada, chefes e eventos semanais. |
-| Fase 4 | 2.400+ | Implementada nesta branch | 2.436 comandos, 600 contratos RPG persistentes, moderação, salas multiplayer e utilidades locais. |
+| Fase 4 | 2.400+ | Implementada nesta branch | 2.444 comandos, 600 contratos RPG persistentes, moderação, salas multiplayer e utilidades locais. |
 | Fase 5 | 2.600+ | Planejada | Ledger de economia, torneios multiplayer e novas cadeias de raids. |
 | Fase 6 | 2.800+ | Planejada | Utilidades e mídia com validação de formatos e limites. |
 | Fase 7 | 3.000 | Planejada | Integrações opcionais, auditoria e otimização. |
