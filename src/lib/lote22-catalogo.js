@@ -835,7 +835,7 @@ module.exports = {
       "Lista concursos de mídia abertos e seus prazos."
     ],
     [
-      "concurs over",
+      "concursover",
       "concursos_midia",
       "view",
       "Consulta regras e inscrições de um concurso de mídia."
