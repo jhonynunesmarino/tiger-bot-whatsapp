@@ -17,7 +17,7 @@ const db = criarStore('grupos', { grupos: {} })
 
 // categoria → [rótulo, comandos (nome principal de cada um)]
 const CATEGORIAS = {
-    geral: ['🏠 Menus e ajuda', ['menu', 'rpg', 'menudados', 'menuperfil', 'menurank', 'ajuda', 'comandos', 'atalhos', 'ping', 'testebotao', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'menudiversao', 'menuadm']],
+    geral: ['🏠 Menus e ajuda', ['menu', 'rpg', 'menudados', 'menuperfil', 'menurank', 'ajuda', 'comandos', 'atalhos', 'ping', 'testebotao', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', 'menudiversao', 'menuadm']],
     personagem: ['🧙 Personagem', ['criar', 'ficha', 'classes', 'classe', 'racas', 'raca', 'habilidades', 'atributos', 'distribuir', 'descansar', 'personagem', 'perfil', 'inventario', 'equipamentos', 'equipar', 'desequipar', 'usar', 'pocoes', 'pets', 'pet', 'alimentar', 'guardarpet']],
     combate: ['⚔️ Combate', ['cacar', 'chefe', 'combate', 'atacar', 'habilidade', 'fugir']],
     dungeons: ['🏰 Dungeons', ['masmorra']],
