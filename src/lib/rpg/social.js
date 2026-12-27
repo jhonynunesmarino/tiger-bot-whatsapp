@@ -369,7 +369,8 @@ function doarGuilda(id, valor) {
     g.banco += valor
     g.contribuicoes[id] = (g.contribuicoes[id] || 0) + valor
     g.extrato ||= []
-    g.extrato.unshift({ id: 'X' + String(g.extrato.length + 1).padStart(5, '0'), tipo: 'deposito', autor: String(id), valor, detalhe: 'depósito livre', em: Date.now() })
+    g.seqExtrato = (Number(g.seqExtrato) || 0) + 1
+    g.extrato.unshift({ id: 'X' + String(g.seqExtrato).padStart(5, '0'), tipo: 'deposito', autor: String(id), valor, detalhe: 'depósito livre', em: Date.now() })
     g.extrato.length = Math.min(g.extrato.length, 100)
     jogador.salvar()
     return { ok: true, guilda: g, valor, saldo: g.banco }
@@ -386,7 +387,8 @@ function sacarGuilda(id, valor) {
     if (j.moedas + valor > 1_000_000_000) return { ok: false, erro: 'Seu saldo atingiria o limite de segurança.' }
     g.banco -= valor
     g.extrato ||= []
-    g.extrato.unshift({ id: 'X' + String(g.extrato.length + 1).padStart(5, '0'), tipo: 'saque', autor: String(id), valor, detalhe: 'saque do líder', em: Date.now() })
+    g.seqExtrato = (Number(g.seqExtrato) || 0) + 1
+    g.extrato.unshift({ id: 'X' + String(g.seqExtrato).padStart(5, '0'), tipo: 'saque', autor: String(id), valor, detalhe: 'saque do líder', em: Date.now() })
     g.extrato.length = Math.min(g.extrato.length, 100)
     economia.ganharMoedas(j, valor)
     jogador.salvar()
