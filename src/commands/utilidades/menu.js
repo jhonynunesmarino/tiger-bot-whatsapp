@@ -2,7 +2,7 @@
 // 🏰 #menu — menu principal e submenus (RPG, dados, minijogos...)
 // ------------------------------------------------------------
 //   #menu           menu principal           #menu 1..7 ou #menu rpg
-//   #1 ... #22       atalhos numéricos #1 a #22 (ocultos)
+//   #1 ... #23       atalhos numéricos #1 a #22 (ocultos)
 //   #ajuda          menu de ajuda            #comandos  lista completa
 // Botões interativos quando o Baileys aceitar; se falhar (ou se
 // "botoes": false na configuração), cai sozinho para texto puro.
