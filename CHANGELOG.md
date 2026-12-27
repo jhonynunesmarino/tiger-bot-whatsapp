@@ -1,5 +1,15 @@
 # Changelog
 
+## [7.8.0] — Lote 16: 200 comandos de produção, jurídico, eventos e qualidade
+
+- 50 comandos de produção para ordens, lotes, fichas técnicas, centros de trabalho, máquinas, inspeções, refugo e apontamentos.
+- 50 comandos jurídicos para controle administrativo de casos, contratos, prazos, audiências, evidências, pareceres e obrigações.
+- 50 comandos de eventos para programação, palestrantes, inscrições, check-in, credenciais, sessões, fornecedores, orçamento e tickets.
+- 50 comandos de qualidade para não conformidades, auditorias, checklists, inspeções, avaliação de fornecedores, documentos e calibração.
+- Atalhos principais #24 a #27; #21 continua sendo o comando Blackjack.
+- Inventário atualizado para 1.097 comandos únicos em 27 categorias, incluindo os quatro atalhos novos.
+
+
 ## [7.7.0] — Lote 15: 200 comandos funcionais em quatro categorias
 
 - Resgatados 50 comandos de votações e assembleias, com motor persistente, sigilo, quórum, prazos, cédulas, contestação e auditoria.
