@@ -53,6 +53,14 @@
 - [x] Retirada pelo autor enquanto estiver aberta.
 - [x] Isolamento por grupo, limites e testes offline.
 
+## v6.8.0 — Lote 7: guildas avançadas
+- [x] Recrutamento com convites e candidaturas com expiração.
+- [x] Governança por cargos, permissões, regras e auditoria.
+- [x] Metas financeiras, extrato e armazém compartilhado.
+- [x] Eventos com presença, tarefas com aprovação e mural.
+- [x] Métricas de atividade, perfil público e alianças bilaterais.
+- [x] Testes offline de autorização, limites, propriedade e persistência.
+
 ## Melhorias futuras
 - Confirmação confiável de pagamentos e renovação de aluguel.
 - Anti-spam com exceções por função, auditoria e limites configuráveis.
