@@ -20,7 +20,8 @@ const CATEGORIAS = [
     [8, 'admin', '🛠️', 'Administração', 'grupo e moderação'],
     [9, 'ferramentas', '🧰', 'Utilidades e pesquisa', 'clima, cotação, busca...'],
     [10, 'ajuda', '📚', 'Ajuda', 'como usar o bot'],
-    [11, 'projetos', '🗂️', 'Projetos', 'quadros Kanban, tarefas e sprints']
+    [11, 'projetos', '🗂️', 'Projetos', 'quadros Kanban, tarefas e sprints'],
+    [12, 'atendimento', '🎧', 'Atendimento', 'tickets, equipe, filas e satisfação']
 ]
 
 const MENUS = {
@@ -186,6 +187,34 @@ const MENUS = {
             ['Internet e assistente', [['ia', 'conversa com assistente opcional', '🤖'], ['menu pesquisa', 'menu de pesquisa', '🔎']]]
         ]
     },
+    atendimento: {
+        titulo: '🎧 CENTRAL DE ATENDIMENTO', pai: 'principal',
+        grupos: [["Áreas",[["menu atendimentoinicio","menu atendimentoinicio"],["menu atendimentoequipe","menu atendimentoequipe"],["menu atendimentogestao","menu atendimentogestao"],["menu atendimentoclassificacao","menu atendimentoclassificacao"],["menu atendimentorespostas","menu atendimentorespostas"],["menu atendimentoindicadores","menu atendimentoindicadores"]]]]
+    },
+    atendimentoinicio: {
+        titulo: '🎫 ABERTURA E CONSULTA', pai: 'atendimento',
+        grupos: [["Tickets",[["ticketabrir","ticketabrir"],["tickets","tickets"],["ticketmeus","ticketmeus"],["ticketver","ticketver"],["ticketresponder","ticketresponder"]]],["Central",[["atendimentoligar","atendimentoligar"],["atendimentodesligar","atendimentodesligar"],["atendimentostatus","atendimentostatus"]]]]
+    },
+    atendimentoequipe: {
+        titulo: '👥 EQUIPE E DISTRIBUIÇÃO', pai: 'atendimento',
+        grupos: [["Equipe",[["atendimentoagenteadd","atendimentoagenteadd"],["atendimentoagenteremover","atendimentoagenteremover"],["atendimentoequipe","atendimentoequipe"]]],["Distribuição",[["ticketassumir","ticketassumir"],["ticketatribuir","ticketatribuir"],["tickettransferir","tickettransferir"],["ticketpendentes","ticketpendentes"],["ticketbuscar","ticketbuscar"]]]]
+    },
+    atendimentogestao: {
+        titulo: '🛠️ CICLO DO TICKET', pai: 'atendimento',
+        grupos: [["Estados e atendimento",[["ticketfechar","ticketfechar"],["ticketreabrir","ticketreabrir"],["ticketresolver","ticketresolver"],["ticketcancelar","ticketcancelar"],["ticketpausar","ticketpausar"],["ticketretomar","ticketretomar"]]],["Tratamento",[["ticketprioridade","ticketprioridade"],["ticketnota","ticketnota"],["tickethistorico","tickethistorico"],["ticketestatisticas","ticketestatisticas"]]]]
+    },
+    atendimentoclassificacao: {
+        titulo: '🗂️ FILAS E CLASSIFICAÇÃO', pai: 'atendimento',
+        grupos: [["Categorias e filas",[["ticketcategoria","ticketcategoria"],["ticketcategorias","ticketcategorias"],["ticketcategoriaadd","ticketcategoriaadd"],["ticketcategoriaremover","ticketcategoriaremover"],["ticketfila","ticketfila"],["ticketfilas","ticketfilas"],["ticketfilaadd","ticketfilaadd"],["ticketfilaremover","ticketfilaremover"]]],["Organização",[["ticketmarcar","ticketmarcar"],["ticketdesmarcar","ticketdesmarcar"],["tickettags","tickettags"],["ticketobservar","ticketobservar"],["ticketdesobservar","ticketdesobservar"]]]]
+    },
+    atendimentorespostas: {
+        titulo: '💬 RESPOSTAS PRONTAS', pai: 'atendimento',
+        grupos: [["Macros",[["respostacriar","respostacriar"],["respostasprontas","respostasprontas"],["respostaeditar","respostaeditar"],["respostaremover","respostaremover"],["respostausar","respostausar"]]]]
+    },
+    atendimentoindicadores: {
+        titulo: '📊 SLA E INDICADORES', pai: 'atendimento',
+        grupos: [["SLA e satisfação",[["ticketsla","ticketsla"],["ticketslaeditar","ticketslaeditar"],["ticketatrasados","ticketatrasados"],["ticketavaliar","ticketavaliar"],["ticketavaliacoes","ticketavaliacoes"],["ticketcsat","ticketcsat"]]],["Relatórios",[["ticketrelatorio","ticketrelatorio"],["ticketexportar","ticketexportar"],["ticketlimpar","ticketlimpar"]]]]
+    },
     projetos: {
         titulo: '🗂️ PROJETOS E TAREFAS', pai: 'principal',
         intro: 'Quadros colaborativos por grupo. Abra uma área para ver os comandos.',
@@ -224,7 +253,7 @@ const APELIDOS = {
     loja: 'loja', mercado: 'loja', combate: 'combate', luta: 'combate', dungeons: 'dungeons', dungeon: 'dungeons', masmorras: 'dungeons', masmorra: 'dungeons',
     exploracao: 'exploracao', explorar: 'exploracao', economia: 'economia', profissoes: 'profissoes', profissao: 'profissoes', fabricacao: 'profissoes',
     pets: 'pets', pet: 'pets', social: 'social', dono: 'dono', midia: 'midia', musica: 'midia', figurinhas: 'midia',
-    ferramentas: 'ferramentas', utilidades: 'ferramentas', galera: 'ferramentas'
+    ferramentas: 'ferramentas', utilidades: 'ferramentas', galera: 'ferramentas', atendimento: 'atendimento', atendimentos: 'atendimento', suporte: 'atendimento'
 }
 
 function resolverMenu(texto) {
