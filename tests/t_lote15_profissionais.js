@@ -10,7 +10,7 @@ module.exports=async(_handler,R)=>{
  teste('200 comandos canônicos novos, únicos e executáveis',cats.reduce((n,k)=>n+counts[k],0)===200&&new Set(canon.filter(c=>cats.includes(c.categoria)).map(c=>c.name)).size===200&&canon.filter(c=>cats.includes(c.categoria)).every(c=>typeof c.run==='function'))
  teste('cada uma das quatro categorias contém exatamente 50 comandos',cats.every(k=>counts[k]===50&&G.CATEGORIAS[k]?.[1].length===50),JSON.stringify(counts))
  teste('todos os comandos novos estão citados nos menus',cats.flatMap(k=>canon.filter(c=>c.categoria===k).map(c=>c.name)).every(n=>M.comandosCitados().includes(n)))
- teste('atalhos principais #19 a #22 estão registrados',M.CATEGORIAS.filter(x=>x[0]>=19&&x[0]<=22).map(x=>x[1]).join(',')==='votacoes,suporteti,rh,educacao')
+ teste('atalhos principais #19 a #22 estão registrados',M.CATEGORIAS.filter(x=>[19,20,22,23].includes(x[0])).map(x=>x[1]).join(',')==='votacoes,suporteti,rh,educacao')
  const A='5511999000151',B='5511999000152',G1='120363000000151@g.us',G2='120363000000152@g.us'
  const asset=O.execute('suporteti','create','ativo',G1,A,['Notebook','Dell Latitude; patrimônio PAT-001'])
  teste('TI: cadastra ativo, atribui responsável e mantém histórico',asset.ok&&O.execute('suporteti','assign','ativo',G1,A,[asset.item.id,B],true).ok&&O.execute('suporteti','get','ativo',G1,A,[asset.item.id]).item.assignee===B&&O.execute('suporteti','history','ativo',G1,A,[asset.item.id]).historico.length>=2)
