@@ -80,7 +80,7 @@ A contagem de **1.219** corresponde a nomes principais únicos do registro; alia
 
 ## Desenvolvimento e testes
 
-A validação independente do Muse para a Fase 2 reportou **1.701 testes aprovados e zero falhas**. Uma execução local do ZIP de referência reproduziu 1.703 aprovações; a diferença de dois testes precisa ser reconciliada entre ambientes. Resultado de testes com mocks não substitui integração em grupo de teste.
+A validação independente do Muse para a Fase 2 reportou **1.701 testes aprovados e zero falhas**. Uma execução local limpa do ZIP de referência, após regenerar o inventário, reproduziu **1.702 aprovações e zero falhas**; a diferença de um teste precisa ser reconciliada entre ambientes. Resultado de testes com mocks não substitui integração em grupo de teste.
 
 ## Documentação
 
