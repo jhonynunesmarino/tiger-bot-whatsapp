@@ -1,21 +1,29 @@
 # Inventário real de comandos
 
-Total: **216 comandos únicos registrados** em **10 categorias**.
+Total: **216 comandos únicos registrados** em **11 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
 | Categoria | Comandos |
 |---|---:|
 | brincadeiras | 29 |
+| clans | 5 |
 | dados | 12 |
 | dono | 4 |
 | geral | 2 |
 | grupo | 25 |
 | minijogos | 17 |
 | perfil | 15 |
-| rpg | 61 |
+| rpg | 56 |
 | trocas | 5 |
 | utilidades | 46 |
+
+## clans
+- guildabanco — Consulta o saldo e as cinco maiores contribuições do banco da guilda.
+- guildadoar — Deposita moedas pessoais no banco coletivo e registra a contribuição.
+- guildasacar — Líder saca moedas da tesouraria, com validação de saldo e limites.
+- guildaexpulsar — Líder remove membro sem alterar o saldo coletivo.
+- guildaliderar — Transfere a liderança para outro membro existente.
 
 ## brincadeiras
 - verdadeoudesafio — Verdade ou desafio (com botões)
@@ -192,10 +200,6 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - conquistas — Suas conquistas
 - guilda — Guildas: criar <nome> · entrar <nome> · sair · info · membros
 - guildabanco — Consulta o saldo da tesouraria e as cinco maiores contribuições.
-- guildadoar — Deposita moedas pessoais no banco coletivo e registra a contribuição.
-- guildasacar — Líder saca moedas da tesouraria, com validação de saldo e limites.
-- guildaexpulsar — Líder remove membro sem alterar o saldo coletivo.
-- guildaliderar — Transfere a liderança para outro membro existente.
 - perfil — Seu perfil: RPG, minijogos e brincadeiras
 
 ## trocas
