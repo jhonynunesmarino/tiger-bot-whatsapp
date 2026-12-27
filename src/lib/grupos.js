@@ -33,22 +33,12 @@ const CATEGORIAS = {
     perfil: ['🪪 Perfil e social', ['cartao', 'estatisticas', 'historico', 'titulos', 'titulo', 'abraco', 'tocaaqui', 'aplaudir', 'parabenizar']],
     pesquisa: ['🔎 Pesquisa', ['pesquisar', 'resumo', 'videos', 'imagens', 'noticias', 'sites', 'wiki', 'codigo', 'verificar']],
     ferramentas: ['🧰 Ferramentas', ['calc', 'converter', 'senha', 'clima', 'cotacao', 'cep', 'traduzir', 'lembrete']],
-    galera: ['🤗 Galera do grupo', ['regras', 'boasvindas', 'enquete', 'aniversario']],
+    galera: ['🤗 Galera do grupo', ['regras', 'boasvindas', 'despedida', 'enquete', 'aniversario']],
+    grupo: ['🛡️ Moderação', ['remover', 'promover', 'rebaixar', 'advertir', 'advertencias', 'zeraradvertencias', 'fechargrupo', 'abrirgrupo', 'marcar', 'antiflood', 'antipalavrao', 'palavrao', 'antilink']],
     midia: ['🎵 Mídia', ['play', 'playaudio', 'playvideo', 'video', 'figsom', 'sticker', 'sanimado', 'ajudamidia']]
 }
-// comandos extras: uma categoria por etapa (ex.: #grupo restringir diversaoextra)
-for (const [cat, rotulo, arq] of require('./extras-indice')) CATEGORIAS[cat] = [rotulo, require(`../commands/extras/${arq}`).map((c) => c.name)]
-
-// Categorias da expansão Fase 2: registro único usado por permissões e inventário.
-const COMANDOS_FASE2 = require('../commands/expansao-fase2')
-for (const [cat, rotulo] of Object.entries({ rpg: '⚔️ RPG avançado', economia: '💰 Economia ampliada', grupo: '🛡️ Guias de grupo', minijogos: '🎮 Minijogos extras', utilidades: '🧰 Utilidades e mídia', matematica: '🧮 Matemática' })) {
-    const nomes = COMANDOS_FASE2.filter(c => c.categoria === cat).map(c => c.name)
-    if (CATEGORIAS[cat]) CATEGORIAS[cat][1].push(...nomes)
-    else CATEGORIAS[cat] = [rotulo, nomes]
-}
-
 // administração: tem checagem própria de permissão e nunca é bloqueada (senão o grupo "trancava")
-const SEMPRE = new Set(['grupo', 'aluguel', 'antilink', 'darmoedas', 'daritem', 'resetarrpg', 'backup'])
+const SEMPRE = new Set(['grupo', 'aluguel', 'antilink', 'darmoedas', 'daritem', 'resetarrpg', 'backup', 'remover', 'promover', 'rebaixar', 'advertir', 'advertencias', 'zeraradvertencias', 'fechargrupo', 'abrirgrupo', 'marcar', 'antiflood', 'antipalavrao', 'palavrao', 'despedida'])
 
 const PARTE_RPG = ['personagem', 'geral', 'perfil']
 const PERFIS = {

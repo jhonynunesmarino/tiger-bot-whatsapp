@@ -155,8 +155,9 @@ const MENUS = {
         titulo: '🛠️ ADMINISTRAÇÃO', pai: 'principal',
         intro: '👑 só o dono · 🛡️ admin do grupo',
         grupos: [
-            ['Grupo', [['regras', 'regras do grupo', '📜'], ['boasvindas', 'saudação de entrada 🛡️', '👋'], ['enquete', 'cria uma votação', '📊'], ['aniversario', 'aniversários', '🎂']]],
-            ['Moderação e acesso', [['antilink', 'liga/desliga 👑', '🔗'], ['grupo', 'restrições por grupo 👑', '👥'], ['aluguel', 'aluguel do bot', '💳']]],
+            ['Grupo', [['regras', 'regras do grupo', '📜'], ['boasvindas', 'saudação de entrada 🛡️', '👋'], ['despedida', 'mensagem de saída 🛡️', '👋'], ['enquete', 'cria uma votação', '📊'], ['aniversario', 'aniversários', '🎂']]],
+            ['Moderação', [['remover', 'remove participante 🛡️', '🚫'], ['promover', 'promove administrador 🛡️', '⬆️'], ['rebaixar', 'rebaixa administrador 🛡️', '⬇️'], ['advertir', 'advertência com limite 🛡️', '⚠️'], ['advertencias', 'consulta advertências 🛡️', '📋'], ['zeraradvertencias', 'zera advertências 🛡️', '♻️'], ['fechargrupo', 'somente admins enviam 🛡️', '🔒'], ['abrirgrupo', 'todos podem enviar 🛡️', '🔓'], ['marcar', 'menção limitada 🛡️', '📣'], ['antiflood', 'proteção contra flood 🛡️', '🌊'], ['antipalavrao', 'filtro configurável 🛡️', '🤬'], ['palavrao', 'gerencia palavras bloqueadas 🛡️', '📝'], ['antilink', 'bloqueio de links 🛡️', '🔗']]],
+            ['Acesso do bot', [['grupo', 'restrições por grupo 👑', '👥'], ['aluguel', 'aluguel do bot', '💳']]],
             ['Dono', [['menu dono', 'ferramentas do dono', '👑']]]
         ]
     },
@@ -187,48 +188,6 @@ const MENUS = {
     }
 }
 
-// Comandos extras: menu #menu extras → 5 etapas → páginas de 20 comandos
-const EXTRAS = require('./extras-indice')
-MENUS.extras = { titulo: '🧩 COMANDOS EXTRAS (500)', pai: 'principal', itens: EXTRAS.map(([chave, rotulo]) => [`menu ${chave}`, rotulo]) }
-for (const [chave, rotulo, arq] of EXTRAS) {
-    const cmds = require(`../commands/extras/${arq}`)
-    const paginas = []
-    for (let i = 0; i < cmds.length; i += 10) {
-        const p = `${chave}${paginas.length + 1}`
-        const parte = cmds.slice(i, i + 20)
-        MENUS[p] = { titulo: `${rotulo} ${paginas.length + 1}`, pai: chave, intro: 'Mande o comando sozinho para ver o exemplo de uso.', itens: parte.map((c) => [c.name, c.description.slice(0, 30).trim()]) }
-        paginas.push([`menu ${p}`, `${parte[0].name} … ${parte[parte.length - 1].name}`])
-    }
-    MENUS[chave] = { titulo: rotulo, pai: 'extras', itens: paginas }
-}
-MENUS.ferramentas.grupos.push(['Extras', [['menu extras', 'mais 500 comandos', '🧩']]])
-
-// Expansão Fase 2: páginas de até 20 comandos, geradas diretamente do registro real.
-const FASE2 = require('../commands/expansao-fase2')
-const ROTULOS_FASE2 = { rpg: 'RPG avançado', economia: 'Economia', grupo: 'Grupo e convivência', minijogos: 'Minijogos', utilidades: 'Utilidades, mídia e cotidiano', matematica: 'Matemática' }
-const PAGINAS_FASE2 = []
-for (const [categoria, rotulo] of Object.entries(ROTULOS_FASE2)) {
-    const comandos = FASE2.filter(c => c.categoria === categoria)
-    const paginas = []
-    for (let i = 0; i < comandos.length; i += 10) {
-        const chave = `fase2${categoria}${paginas.length + 1}`
-        const parte = comandos.slice(i, i + 10)
-        MENUS[chave] = { titulo: `FASE 2 · ${rotulo} ${paginas.length + 1}`, pai: `fase2${categoria}`, itens: parte.map(c => [c.name, c.description.slice(0, 48)]) }
-        paginas.push([`menu ${chave}`, `${parte[0].name} … ${parte[parte.length - 1].name}`])
-    }
-    const chaveCategoria = `fase2${categoria}`
-    const indices = []
-    for (let i = 0; i < paginas.length; i += 10) {
-        const chaveIndice = `${chaveCategoria}indice${indices.length + 1}`
-        MENUS[chaveIndice] = { titulo: `FASE 2 · ${rotulo} · páginas ${indices.length + 1}`, pai: chaveCategoria, itens: paginas.slice(i, i + 10) }
-        indices.push([`menu ${chaveIndice}`, `Páginas ${i + 1}–${Math.min(i + 10, paginas.length)}`])
-    }
-    MENUS[chaveCategoria] = { titulo: `FASE 2 · ${rotulo}`, pai: 'fase2', itens: indices }
-    PAGINAS_FASE2.push([`menu ${chaveCategoria}`, rotulo])
-}
-MENUS.fase2 = { titulo: '🧩 EXPANSÃO FASE 2 · 539 COMANDOS', pai: 'principal', itens: PAGINAS_FASE2 }
-MENUS.ferramentas.grupos.push(['Expansão Fase 2', [['menu fase2', '539 novos comandos por categoria', '🧩']]])
-
 // todo submenu ganha a lista de opções (até 10, o limite do WhatsApp)
 const itensDe = (m) => [...(m.itens || []), ...(m.grupos || []).flatMap(([, itens]) => itens)]
 for (const [chave, m] of Object.entries(MENUS)) {
@@ -251,12 +210,10 @@ const APELIDOS = {
     pets: 'pets', pet: 'pets', social: 'social', dono: 'dono', midia: 'midia', musica: 'midia', figurinhas: 'midia',
     ferramentas: 'ferramentas', utilidades: 'ferramentas', galera: 'ferramentas'
 }
-for (const chave of Object.keys(MENUS)) if (chave.startsWith('fase2')) APELIDOS[chave] = chave
 
 function resolverMenu(texto) {
     const t = String(texto || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim()
     if (!t) return 'principal'
-    if (t === 'extras' || /^(texto|contas|jogosextra|dia|organizar)[1-5]?$/.test(t)) return Object.hasOwn(MENUS, t) ? t : null
     if (NUMEROS[t]) return NUMEROS[t]
     return APELIDOS[t] || null
 }
