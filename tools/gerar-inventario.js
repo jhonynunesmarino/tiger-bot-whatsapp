@@ -11,8 +11,13 @@ try{
  for(const [cat,itens] of [...grupos].sort((a,b)=>a[0].localeCompare(b[0])))linhas.push('| '+cat+' | '+itens.length+' |')
  for(const [cat,itens] of [...grupos].sort((a,b)=>a[0].localeCompare(b[0]))){linhas.push('','## '+cat);for(const c of itens)linhas.push('- '+c.name+' — '+(c.description||'Sem descrição'))}
  linhas.push('','Aliases são atalhos e não aumentam o total.','')
- const out=linhas.join('\n');fs.writeFileSync(path.join(raiz,'docs','INVENTARIO_COMANDOS_QUALIDADE.md'),out);fs.writeFileSync(path.join(raiz,'docs','INVENTARIO_COMANDOS_REGISTRADOS.md'),out)
- console.log('Inventário atualizado: '+lista.length+' comandos únicos em '+grupos.size+' categorias.')
+ // Cabeçalho fixo e validado: não deriva de métricas nem de dados externos.
+ linhas[0]='# Inventário real de comandos'
+ const out=linhas.join('\n')
+ if(/NaN|undefined|null/.test(linhas[0])||!/^# Inventário real de comandos$/.test(linhas[0]))throw new Error('Cabeçalho do inventário inválido.')
+ if(lista.length<1905||grupos.size!==35)throw new Error('Inventário inesperado: '+lista.length+' comandos em '+grupos.size+' categorias.')
+ for(const destino of ['INVENTARIO_COMANDOS_QUALIDADE.md','INVENTARIO_COMANDOS_REGISTRADOS.md'])fs.writeFileSync(path.join(raiz,'docs',destino),out)
+ console.log('Inventário atualizado e validado: '+lista.length+' comandos únicos em '+grupos.size+' categorias.')
  console.log(out)
  try{require(path.join(raiz,'src/lib/store'))._esquecerTudo()}catch{}
 }finally{process.chdir(path.join(__dirname,'..'));fs.rmSync(tmp,{recursive:true,force:true})}
