@@ -34,7 +34,7 @@ module.exports=async(_handler,R)=>{
  const proposta=L.lista('','120363000000022@g.us','propostas_troca')[0]
  q=mk(buyer,[proposta?.id]);await c.propostatrocaaceitar.run(null,null,q.ctx)
  teste('aceite de proposta transfere os dois itens entre inventários',proposta?.status==='concluido'&&E.qtdDe(J.pegar(uid),req)>0&&E.qtdDe(J.pegar(buyer),of)>0)
- E.addItem(J.pegar(uid),of,1);J.salvar()
+ E.addItem(J.pegar(uid),of,1);E.ganharMoedas(J.pegar(buyer),1000);J.salvar()
  q=mk(uid,[of+' | 100 | 1'],{isGroup:true});await c.leilaocriar.run(null,null,q.ctx)
  const leilao=L.lista('','120363000000022@g.us','leiloes_itens')[0]
  q=mk(buyer,[leilao?.id,'150']);await c.leilaolance.run(null,null,q.ctx)
