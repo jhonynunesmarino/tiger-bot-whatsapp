@@ -41,7 +41,7 @@ c("ingredienteadd","Registra ingrediente e unidade de medida.","create","ingredi
 c("ingredientes","Lista ingredientes cadastrados.","list","ingrediente"),
 c("ingredientever","Consulta ingrediente e referência de estoque.","get","ingrediente"),
 c("receitaadd","Registra receita, rendimento e modo de preparo.","create","receita"),
-c("receitas","Lista receitas operacionais.","list","receita"),
+c("receitasrestaurante","Lista receitas operacionais.","list","receita"),
 c("receitaver","Consulta receita e ingredientes.","get","receita"),
 c("avaliacaorestauranteadd","Registra avaliação de atendimento ou refeição.","create","avaliacao_restaurante"),
 c("avaliacoesrestaurante","Lista avaliações recebidas.","list","avaliacao_restaurante"),
