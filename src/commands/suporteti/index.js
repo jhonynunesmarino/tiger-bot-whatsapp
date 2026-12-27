@@ -43,7 +43,7 @@ c("backupadd","Registra execução de backup com escopo e destino.","create","ba
 c("backups","Lista backups registrados.","list","backup"),
 c("backupver","Consulta metadados do backup.","get","backup"),
 c("backupvalidar","Marca backup como validado após teste.","validate","backup"),
-c("backuprestaurar","Registra restauração concluída a partir do backup.","complete","restauracao"),
+c("backuprestaurar","Registra restauração de backup: ID do backup e escopo.","restore","restauracao"),
 c("vulnerabilidadeadd","Registra vulnerabilidade com evidência e risco.","create","vulnerabilidade"),
 c("vulnerabilidades","Lista vulnerabilidades por estado.","list","vulnerabilidade"),
 c("vulnerabilidadever","Consulta vulnerabilidade e plano de correção.","get","vulnerabilidade"),
