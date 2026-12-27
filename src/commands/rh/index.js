@@ -48,7 +48,7 @@ c("metaadd","Registra meta de equipe ou colaborador.","create","meta"),
 c("metas","Lista metas acompanhadas.","list","meta"),
 c("metaatualizar","Atualiza progresso/descrição da meta.","edit","meta"),
 c("metaconcluir","Marca meta como concluída.","complete","meta"),
-c("holeriteprotocolo","Registra protocolo de entrega de documento salarial sem armazenar valores.","create","protocolo_documento"),
+c("ausenciaregistrar","Registra ausência com período e justificativa operacional.","create","ausencia"),
 c("rhrelatorio","Resume quadro, vagas, férias e treinamentos.","report",""),
 c("rhexportar","Exporta cadastro operacional de colaboradores em CSV.","export","colaborador")
 ]
