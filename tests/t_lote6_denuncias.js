@@ -16,7 +16,7 @@ module.exports = async (_handler, R) => {
     teste('cria denúncia com ID rastreável e estado aberto', criada.ok && /^D\d{5}$/.test(criada.denuncia.id) && criada.denuncia.estado === 'aberta')
     teste('denúncia aparece apenas no grupo correspondente', S.listarDenuncias(chat).some(d => d.id === criada.denuncia.id) && S.listarDenuncias(outroChat).length === 0)
     teste('bloqueia denúncia duplicada ainda aberta', !S.criarDenuncia(chat, R1, T1, 'Mesmo motivo novamente').ok)
-    teste('bloqueia auto-denúncia e motivo curto', !S.criarDenuncia(chat, R1, R1, 'motivo completo') && !S.criarDenuncia(chat, R1, R2, 'curto').ok)
+    teste('bloqueia auto-denúncia e motivo curto', !S.criarDenuncia(chat, R1, R1, 'motivo completo').ok && !S.criarDenuncia(chat, R1, R2, 'curto').ok)
     teste('somente autor pode retirar denúncia', !S.retirarDenuncia(chat, criada.denuncia.id, R2).ok)
     const resolvida = S.resolverDenuncia(chat, criada.denuncia.id, ADMIN, 'Analisado pela equipe')
     teste('admin resolve e registra responsável/nota', resolvida.ok && resolvida.denuncia.estado === 'resolvida' && resolvida.denuncia.resolvidaPor === ADMIN && resolvida.denuncia.nota === 'Analisado pela equipe')
