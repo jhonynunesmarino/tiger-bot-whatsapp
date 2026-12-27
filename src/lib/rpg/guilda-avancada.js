@@ -111,7 +111,7 @@ function convidar(id, alvoId) {
     return { ok: true, convite, guilda: g }
 }
 function listarConvites(id) {
-    const c = contexto(id); if (!c.ok) return c
+    if (!jogador.pegar(id)) return { ok: false, erro: 'Você precisa de personagem.' }
     const recebidos = [], enviados = []
     for (const g of Object.values(guildas())) {
         garantir(g); limparPendentes(g.convites)
