@@ -1099,7 +1099,7 @@ module.exports = {
   ],
   "comercio": [
     [
-      "lojaprodutoadd",
+      "produtoestoquecriar",
       "catalogo_produtos",
       "create",
       "Cadastra produto de catálogo com preço, descrição e estoque inicial."
@@ -1111,13 +1111,13 @@ module.exports = {
       "Lista produtos ativos do catálogo comercial do grupo."
     ],
     [
-      "lojaprodutover",
+      "produtoestoquever",
       "catalogo_produtos",
       "view",
       "Consulta preço, estoque e detalhes de um produto cadastrado."
     ],
     [
-      "lojaprodutoeditar",
+      "produtoestoqueeditar",
       "catalogo_produtos",
       "edit",
       "Atualiza descrição, preço ou estoque de um produto."
