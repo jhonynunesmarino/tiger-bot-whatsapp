@@ -2127,7 +2127,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 
 - figquadrada — Converte foto/vídeo respondido em figurinha quadrada.
 - figinteira — Converte mídia em figurinha sem cortar as bordas.
-- figanimada — Converte vídeo/GIF respondido em figurinha animada.
+- figvideoanimado — Converte vídeo/GIF respondido em figurinha animada.
 - midiaanalise — Analisa tipo, tamanho, resolução e duração da mídia.
 - midiaformato — Identifica formato real da mídia enviada.
 - midiasize — Mostra tamanho em bytes do arquivo enviado.
