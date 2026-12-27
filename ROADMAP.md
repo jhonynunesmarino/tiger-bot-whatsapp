@@ -1,5 +1,12 @@
 # Roadmap — qualidade antes de quantidade
 
+## v7.1.0 — agenda e reservas
+- [x] 50 comandos canônicos de agendamento, sem aliases duplicados.
+- [x] Reservas, disponibilidade, serviços, profissionais, expediente e bloqueios.
+- [x] Lista de espera, lembretes, presença, histórico, relatórios e exportação.
+- [x] Testes offline de privacidade, conflito de horários e permissões.
+
+
 ## v7.0.0 — central de atendimento e filas
 - [x] 53 comandos de suporte com registro persistente por grupo.
 - [x] Privacidade de chamados, equipe, filas, SLA, fila de triagem, histórico e avaliação.
