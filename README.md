@@ -12,8 +12,17 @@ Bot de WhatsApp em Node.js (CommonJS, Baileys) com dois sistemas integrados:
 
 Os dois sistemas são independentes mas compartilham a identidade do jogador (`senderId`) e o perfil.
 
-> **Versão 3.2.0 — Fase 3:** 1.802 comandos únicos, campanha RPG persistente de quatro etapas, cinco masmorras com chefes e eventos semanais com multiplicadores reais.
-> Inventário e testes: `npm run inventory`, `npm test` e [docs/RELATORIO_FASE3.md](docs/RELATORIO_FASE3.md).
+> **Versão 4.0.0 — Fase 4:** 2.444 comandos únicos, 600 contratos RPG persistentes, moderação administrativa, salas multiplayer e utilidades locais.
+> Inventário e testes: `npm run inventory`, `npm test` e [docs/RELATORIO_FASE4.md](docs/RELATORIO_FASE3.md).
+
+
+## Fase 4 — RPG profundo e ferramentas funcionais
+
+- **2.436 comandos únicos registrados**; aliases não entram na contagem. O inventário automático falha em duplicatas ou abaixo de 2.400.
+- 600 contratos persistentes em seis trilhas: caça, chefes, masmorras, ofícios, comércio e jornada. Os objetivos usam estatísticas reais da ficha e as recompensas só podem ser resgatadas uma vez.
+- Oito comandos administrativos de grupo com travas de permissão e chamadas à API do WhatsApp; oito atalhos para salas multiplayer já implementadas.
+- Dezoito utilidades locais de porcentagem, regra de três, conversões de unidades e transformação/análise de texto.
+- Validação: `npm run inventory`, `npm run check` e `npm test`; consulte `docs/RELATORIO_FASE4.md`.
 
 ## Fase 3 — campanha e expansão
 

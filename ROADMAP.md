@@ -5,12 +5,11 @@ A contagem considera nomes principais únicos carregados pelo registro; aliases 
 | Etapa | Meta acumulada | Situação | Escopo |
 |---|---:|---|---|
 | Fase 2 | 1.219 | Publicada | Base modular, comandos e inventário. |
-| Fase 3 | 1.800+ | Publicada na main | 1.802 comandos, campanha encadeada, chefes de masmorra, eventos semanais e economia persistente em JSON. |
-| Fase 4 | 2.050+ | Planejada | Moderação segura, auditoria e controles por grupo. |
-| Fase 5 | 2.300+ | Planejada | Novos jogos com estado, placares e testes. |
-| Fase 6 | 2.550+ | Planejada | Utilidades, texto, matemática e cotidiano. |
-| Fase 7 | 2.750+ | Planejada | Mídia/figurinhas com validação e direitos de uso. |
-| Fase 8 | 3.000 | Planejada | IA opcional, integrações, otimização e auditoria final. |
+| Fase 3 | 1.800+ | Publicada | 1.802 comandos, campanha encadeada, chefes e eventos semanais. |
+| Fase 4 | 2.400+ | Implementada nesta branch | 2.444 comandos, 600 contratos RPG persistentes, moderação, salas multiplayer e utilidades locais. |
+| Fase 5 | 2.600+ | Planejada | Ledger de economia, torneios multiplayer e novas cadeias de raids. |
+| Fase 6 | 2.800+ | Planejada | Utilidades e mídia com validação de formatos e limites. |
+| Fase 7 | 3.000 | Planejada | Integrações opcionais, auditoria e otimização. |
 
 ## Critérios de aceite
 
