@@ -47,7 +47,7 @@ c("lojafreteatribuir","Atribui modalidade de frete a um pedido.","link","frete")
 c("lojavendaadd","Registra venda concluída e referência do pedido.","create","venda_online"),
 c("lojavendas","Lista vendas online por período/estado.","list","venda_online"),
 c("lojavendaver","Consulta venda e referência comercial.","get","venda_online"),
-c("lojaestoquevincular","Vincula produto do catálogo ao item de estoque.","link","produto_loja"),
+c("lojaestoquevincular","Registra referência do SKU de estoque no produto.","note","produto_loja"),
 c("lojaindicadores","Resume pedidos, vendas, devoluções e reembolsos.","report",""),
 c("lojarelatorio","Gera relatório comercial do canal online.","report",""),
 c("lojaexportar","Exporta pedidos online em CSV.","export","pedido_online")
