@@ -1,13 +1,13 @@
 # Inventário real de comandos
 
-Total: **274 comandos únicos registrados** em **12 categorias**.
+Total: **324 comandos únicos registrados** em **12 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
 | Categoria | Comandos |
 |---|---:|
 | brincadeiras | 29 |
-| clans | 5 |
+| clans | 55 |
 | dados | 12 |
 | dono | 4 |
 | geral | 2 |
@@ -51,11 +51,61 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - historia — História coletiva: cada um escreve um pedaço
 
 ## clans
-- guildabanco — Consulta o saldo e as maiores contribuições do banco da guilda.
-- guildadoar — Deposita moedas pessoais no banco coletivo: #guildadoar <valor>.
-- guildasacar — Saca moedas do banco coletivo (somente líder): #guildasacar <valor>.
-- guildaexpulsar — Remove um membro da guilda (somente líder): #guildaexpulsar @pessoa.
-- guildaliderar — Transfere a liderança para um membro da guilda: #guildaliderar @pessoa.
+- guildabanco — Consulta o saldo e as cinco maiores contribuições do banco da guilda.
+- guildadoar — Deposita moedas pessoais no banco coletivo e registra a contribuição.
+- guildasacar — Líder saca moedas da tesouraria, com validação de saldo e limites.
+- guildaexpulsar — Líder remove membro sem alterar o saldo coletivo.
+- guildaliderar — Transfere a liderança para outro membro existente.
+- guildaconvidar — Convida jogador com personagem para a guilda.
+- guildaconvites — Lista convites recebidos e enviados pendentes.
+- guildaaceitarconvite — Aceita convite de guilda pelo ID.
+- guildarecusarconvite — Recusa convite de guilda recebido.
+- guildacancelarconvite — Cancela convite enviado pela própria guilda.
+- guildacandidatar — Envia candidatura para uma guilda aberta.
+- guildacandidaturas — Lista candidaturas pendentes para avaliação.
+- guildaaprovar — Aprova candidatura e adiciona o jogador à guilda.
+- guildareprovar — Reprova candidatura pendente.
+- guildasuspender — Suspende participação de membro sem expulsá-lo.
+- guildareativar — Reativa membro suspenso.
+- guildaexpulsos — Lista histórico recente de expulsões.
+- guildaregras — Consulta regras internas da guilda.
+- guildadefinirregras — Define regras internas da guilda (líder).
+- guildacargos — Lista cargos e cargos atuais dos membros.
+- guildaatribuircargo — Atribui cargo de oficial, recrutador, tesoureiro ou moderador.
+- guildarevogarcargo — Remove cargo especial de um membro.
+- guildapermissoes — Consulta permissões padrão e personalizadas por cargo.
+- guildadefinirpermissao — Altera permissão de um cargo (líder).
+- guildahistorico — Consulta trilha de auditoria das operações.
+- guildaextrato — Consulta entradas e saídas do banco da guilda.
+- guildacontribuicoes — Lista contribuições individuais por membro.
+- guildameta — Cria meta financeira com valor-alvo.
+- guildametas — Lista metas financeiras abertas e encerradas.
+- guildadoarmeta — Contribui com moedas pessoais para uma meta.
+- guildaencerrarmeta — Encerra meta e registra seu estado final.
+- guildaarmazem — Consulta itens no armazém compartilhado.
+- guildadoaritem — Deposita item não equipado no armazém.
+- guildaretiraritem — Retira item do armazém com permissão adequada.
+- guildalogitens — Consulta histórico de depósitos e retiradas de itens.
+- guildaevento — Agenda evento para membros da guilda.
+- guildaeventos — Lista eventos abertos e presenças confirmadas.
+- guildaconfirmar — Confirma presença em evento da guilda.
+- guildaencerrar — Encerra evento e registra participantes.
+- guildatarefa — Cria tarefa cooperativa para a guilda.
+- guildatarefas — Lista tarefas abertas e aguardando aprovação.
+- guildaconcluir — Envia tarefa concluída para revisão.
+- guildaverificar — Aprova tarefa e concede ponto de atividade.
+- guildacancelartarefa — Cancela tarefa cooperativa em andamento.
+- guildaanunciar — Publica comunicado no mural da guilda.
+- guildaavisos — Lista comunicados recentes da guilda.
+- guildaatividade — Consulta atividade registrada de um membro.
+- guildaranking — Ranking interno por pontos, contribuições e tarefas.
+- guildaperfil — Mostra perfil público e indicadores da guilda.
+- guildaeditar — Edita descrição pública da guilda (líder).
+- guildaalianca — Propõe aliança a outra guilda.
+- guildaaliancas — Lista alianças ativas e propostas recebidas.
+- guildaaceitaralianca — Aceita proposta de aliança (líder).
+- guildarecusaralianca — Recusa proposta de aliança (líder).
+- guildadesfazeralianca — Desfaz aliança ativa entre duas guildas (líder).
 
 ## dados
 - dado — Lança um dado de 6 lados
