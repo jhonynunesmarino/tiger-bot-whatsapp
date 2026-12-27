@@ -1,5 +1,4 @@
 // Motor persistente de votações e assembleias, isolado por grupo.
-const crypto = require('crypto')
 const { criarStore } = require('./store')
 const db = criarStore('votacoes', { grupos: {}, sequencia: 0, modelos: {} })
 const MODOS = ['unica', 'multipla', 'aprovacao', 'preferencial', 'pontuacao', 'orcamento']
@@ -42,12 +41,33 @@ function definirPrazo(g,id,ator,ms,isAdmin=false) { const r=buscar(g,id);if(!r.o
 function prorrogar(g,id,ator,ms,isAdmin=false) { const r=buscar(g,id);if(!r.ok)return r;const v=r.votacao,n=Number(ms);if(!gerir(v,ator,isAdmin)||v.estado!=='aberta'||!v.prazo)return{ok:false,erro:'Votação precisa estar aberta e ter prazo.'};if(!Number.isFinite(n)||n<60000||n>30*86400000)return{ok:false,erro:'Prorrogação deve ficar entre 1 minuto e 30 dias.'};v.prazo=Math.max(v.prazo,agora())+n;evento(v,ator,'prazo_prorrogado',String(n));salvar();return{ok:true,prazo:v.prazo} }
 function definirQuorum(g,id,ator,n,isAdmin=false) { const r=buscar(g,id);if(!r.ok)return r;const v=r.votacao,x=Number(n);if(!gerir(v,ator,isAdmin)||!editavel(v))return{ok:false,erro:'Sem permissão ou votação não editável.'};if(!Number.isInteger(x)||x<0||x>10000)return{ok:false,erro:'Quórum deve ser inteiro entre 0 e 10000.'};v.quorum=x;evento(v,ator,'quorum_definido',String(x));salvar();return{ok:true,quorum:x} }
 function definirLimite(g,id,ator,min,max,isAdmin=false) { const r=buscar(g,id);if(!r.ok)return r;const v=r.votacao,a=Number(min),b=Number(max);if(!gerir(v,ator,isAdmin)||!editavel(v))return{ok:false,erro:'Sem permissão ou votação não editável.'};if(!Number.isInteger(a)||!Number.isInteger(b)||a<1||b<a||b>v.opcoes.length)return{ok:false,erro:'Limites inválidos para a quantidade de opções.'};v.minimo=a;v.maximo=b;evento(v,ator,'limites_definidos',a+'-'+b);salvar();return{ok:true,minimo:a,maximo:b} }
-function validarVoto(v,escolhas) { const xs=[...new Set((Array.isArray(escolhas)?escolhas:[]).map(x=>String(x).toUpperCase()))];if(xs.length<v.minimo||xs.length>v.maximo)return{ok:false,erro:'Quantidade de escolhas fora do limite.'};if(xs.some(x=>!v.opcoes.some(o=>o.id===x)))return{ok:false,erro:'Uma ou mais opções não existem.'};if(v.modo==='unica'&&xs.length!==1)return{ok:false,erro:'Esta votação aceita uma opção por pessoa.'};if(['preferencial','pontuacao','orcamento'].includes(v.modo)&&xs.length<1)return{ok:false,erro:'Informe ao menos uma opção.'};return{ok:true,escolhas:xs} }
-function votar(g,id,ator,escolhas) { const r=buscar(g,id);if(!r.ok)return r;const v=r.votacao,u=String(ator);if(v.estado!=='aberta')return{ok:false,erro:'Votação não está aberta.'};if(v.prazo&&agora()>v.prazo)return{ok:false,erro:'Prazo de votação encerrado.'};if(!idValido(u))return{ok:false,erro:'Identificador de eleitor inválido.'};if(v.bloqueados.includes(u))return{ok:false,erro:'Você não pode votar nesta votação.'};if(v.elegiveis.length&&!v.elegiveis.includes(u))return{ok:false,erro:'Você não está na lista de eleitores habilitados.'};if(v.votos[u])return{ok:false,erro:'Você já votou. Use #votacaoalterar para mudar.'};const valid=validarVoto(v,escolhas);if(!valid.ok)return valid;v.votos[u]={escolhas:valid.escolhas,em:agora()};evento(v,u,'voto_registrado',v.anonima?'cédula sigilosa':valid.escolhas.join(','));salvar();return{ok:true,voto:v.anonima?'registrado':v.votos[u]} }
-function alterarVoto(g,id,ator,escolhas) { const r=buscar(g,id);if(!r.ok)return r;const v=r.votacao,u=String(ator);if(v.estado!=='aberta'||!v.votos[u])return{ok:false,erro:'Voto inexistente ou votação fechada.'};const valid=validarVoto(v,escolhas);if(!valid.ok)return valid;v.votos[u]={escolhas:valid.escolhas,em:agora(),alterado:true};evento(v,u,'voto_alterado');salvar();return{ok:true,voto:v.anonima?'atualizado':v.votos[u]} }
+function validarVoto(v,escolhas) {
+ if(v.modo==='pontuacao'||v.modo==='orcamento'){
+  if(!escolhas||typeof escolhas!=='object'||Array.isArray(escolhas))return{ok:false,erro:'Informe valores por opção no formato O01:5,O02:3.'};
+  const pares=Object.entries(escolhas).map(([k,val])=>[String(k).toUpperCase(),Number(val)]),ids=pares.map(x=>x[0]);
+  if(!ids.length||new Set(ids).size!==ids.length||ids.some(id=>!v.opcoes.some(o=>o.id===id)))return{ok:false,erro:'Opções inválidas.'};
+  if(pares.some(([,n])=>!Number.isInteger(n)||n<0||n>(v.modo==='pontuacao'?5:100)))return{ok:false,erro:'Notas devem ser 0–5 e orçamento deve usar inteiros de 0–100.'};
+  if(v.modo==='orcamento'&&pares.reduce((s,x)=>s+x[1],0)!==100)return{ok:false,erro:'A distribuição do orçamento precisa somar exatamente 100.'};
+  return{ok:true,notas:Object.fromEntries(pares),escolhas:ids};
+ }
+ const xs=[...new Set((Array.isArray(escolhas)?escolhas:[]).map(x=>String(x).toUpperCase()))];
+ if(xs.length<v.minimo||xs.length>v.maximo)return{ok:false,erro:'Quantidade de escolhas fora do limite.'};
+ if(xs.some(x=>!v.opcoes.some(o=>o.id===x)))return{ok:false,erro:'Uma ou mais opções não existem.'};
+ if(v.modo==='unica'&&xs.length!==1)return{ok:false,erro:'Esta votação aceita uma opção por pessoa.'};
+ if(v.modo==='preferencial'&&xs.length!==v.opcoes.length)return{ok:false,erro:'Ordene todas as opções, sem repetir, para a votação preferencial.'};
+ return{ok:true,escolhas:xs};
+}
+function votar(g,id,ator,escolhas) { const r=buscar(g,id);if(!r.ok)return r;const v=r.votacao,u=String(ator);if(v.estado!=='aberta')return{ok:false,erro:'Votação não está aberta.'};if(v.prazo&&agora()>v.prazo)return{ok:false,erro:'Prazo de votação encerrado.'};if(!idValido(u))return{ok:false,erro:'Identificador de eleitor inválido.'};if(v.bloqueados.includes(u))return{ok:false,erro:'Você não pode votar nesta votação.'};if(v.elegiveis.length&&!v.elegiveis.includes(u))return{ok:false,erro:'Você não está na lista de eleitores habilitados.'};if(v.votos[u])return{ok:false,erro:'Você já votou. Use #votacaoalterar para mudar.'};const valid=validarVoto(v,escolhas);if(!valid.ok)return valid;v.votos[u]={escolhas:valid.escolhas,notas:valid.notas||null,em:agora()};evento(v,u,'voto_registrado',v.anonima?'cédula sigilosa':valid.escolhas.join(','));salvar();return{ok:true,voto:v.anonima?'registrado':v.votos[u]} }
+function alterarVoto(g,id,ator,escolhas) { const r=buscar(g,id);if(!r.ok)return r;const v=r.votacao,u=String(ator);if(v.estado!=='aberta'||!v.votos[u])return{ok:false,erro:'Voto inexistente ou votação fechada.'};const valid=validarVoto(v,escolhas);if(!valid.ok)return valid;v.votos[u]={escolhas:valid.escolhas,notas:valid.notas||null,em:agora(),alterado:true};evento(v,u,'voto_alterado');salvar();return{ok:true,voto:v.anonima?'atualizado':v.votos[u]} }
 function retirarVoto(g,id,ator) { const r=buscar(g,id);if(!r.ok)return r;const v=r.votacao,u=String(ator);if(v.estado!=='aberta'||!v.votos[u])return{ok:false,erro:'Voto inexistente ou votação fechada.'};delete v.votos[u];evento(v,u,'voto_retirado');salvar();return{ok:true} }
 function meuVoto(g,id,ator) { const r=buscar(g,id);if(!r.ok)return r;const v=r.votacao,voto=v.votos[String(ator)];if(!voto)return{ok:false,erro:'Você ainda não votou.'};return{ok:true,voto:v.anonima?{sigiloso:true,registradoEm:voto.em}:voto} }
-function contagem(v) { const votos=Object.values(v.votos),totais=Object.fromEntries(v.opcoes.map(o=>[o.id,0]));for(const voto of votos)for(const id of voto.escolhas||[])if(totais[id]!==undefined)totais[id]++;const total=votos.length;return{total,quorum:v.quorum,quorumAtingido:total>=v.quorum,opcoes:v.opcoes.map(o=>({id:o.id,texto:o.texto,votos:totais[o.id],percentual:total?Math.round(totais[o.id]/total*1000)/10:0})).sort((a,b)=>b.votos-a.votos||a.texto.localeCompare(b.texto))} }
+function contagem(v) {
+ const votos=Object.values(v.votos),total=votos.length,totais=Object.fromEntries(v.opcoes.map(o=>[o.id,0]));
+ if(v.modo==='pontuacao'||v.modo==='orcamento'){for(const voto of votos)for(const [id,n] of Object.entries(voto.notas||{}))if(totais[id]!==undefined)totais[id]+=n;}
+ else if(v.modo==='preferencial'){for(const voto of votos){const id=(voto.escolhas||[])[0];if(totais[id]!==undefined)totais[id]++;}}
+ else {for(const voto of votos)for(const id of voto.escolhas||[])if(totais[id]!==undefined)totais[id]++;}
+ return{total,quorum:v.quorum,quorumAtingido:total>=v.quorum,modo:v.modo,opcoes:v.opcoes.map(o=>({id:o.id,texto:o.texto,votos:totais[o.id],percentual:total?Math.round(totais[o.id]/total*1000)/10:0})).sort((a,b)=>b.votos-a.votos||a.texto.localeCompare(b.texto))};
+}
 function resultado(g,id) { const r=buscar(g,id);if(!r.ok)return r;return{ok:true,resultado:v=>v}(r.votacao) }
 
 function apurar(g,id,ator,isAdmin=false) { const r=encerrar(g,id,ator,isAdmin);if(!r.ok)return r;return{ok:true,resultado:r.resultado,votacao:r.votacao} }
