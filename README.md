@@ -13,7 +13,7 @@ Bot de WhatsApp em Node.js (CommonJS, Baileys) com dois sistemas integrados:
 Os dois sistemas são independentes mas compartilham a identidade do jogador (`senderId`) e o perfil.
 
 > **Versão 5.0.0 — Fase 5 FINAL:** 3.003 comandos únicos registrados (aliases excluídos), com 567 novos comandos funcionais.
-> Inventário automático: `npm run inventory` · Testes: `npm test` · [Relatório Fase 5](docs/RELATORIO_FASE5.md).
+> Inventário: 3.003/78 categorias · Sintaxe: 143 arquivos/0 erros · Testes: 2.328/0 falhas. [Relatório Fase 5](docs/RELATORIO_FASE5.md) · [CI aprovado](https://github.com/jhonynunesmarino/tiger-bot-whatsapp/actions/runs/52136956171).
 
 
 
