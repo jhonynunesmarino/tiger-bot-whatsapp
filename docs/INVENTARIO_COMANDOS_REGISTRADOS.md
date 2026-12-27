@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **211 comandos únicos registrados** em **9 categorias**.
+Total: **216 comandos únicos registrados** em **9 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -13,7 +13,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | grupo | 25 |
 | minijogos | 17 |
 | perfil | 15 |
-| rpg | 61 |
+| rpg | 66 |
 | utilidades | 46 |
 
 ## brincadeiras
@@ -195,6 +195,11 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - rank — Rankings: #rank [nivel|moedas|vitorias|monstros|conquistas|guildas|jogos]
 - conquistas — Suas conquistas
 - guilda — Guildas: criar <nome> · entrar <nome> · sair · info · membros
+- guildabanco — Consulta saldo e maiores contribuições da tesouraria da guilda.
+- guildadoar — Deposita moedas pessoais no banco coletivo.
+- guildasacar — Líder saca moedas do banco da guilda.
+- guildaexpulsar — Líder remove um membro da guilda.
+- guildaliderar — Transfere liderança para outro membro.
 - perfil — Seu perfil: RPG, minijogos e brincadeiras
 
 ## utilidades
