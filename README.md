@@ -1,17 +1,17 @@
-# Tiger Bot WhatsApp — v6.6.0
+# Tiger Bot WhatsApp — v6.8.0
 
 Bot de WhatsApp em Node.js com Baileys. Esta versão prioriza comandos distintos, implementações verificáveis e controles de qualidade; não há meta artificial de quantidade.
 
 ## Recursos disponíveis
 
-- Administração de grupos: moderação, regras, enquetes, nome e descrição, geração/revogação de convite e mensagens temporárias (24h, 7d ou 90d), além de boas-vindas com foto opcional por grupo. Os novos comandos administrativos exigem permissão de admin.
+- Administração de grupos: moderação, regras, enquetes, nome e descrição, geração/revogação de convite e mensagens temporárias (24h, 7d ou 90d), boas-vindas com foto opcional e denúncias privadas com triagem/resolução por administradores. Os comandos de gestão exigem permissão adequada.
 - RPG e economia persistentes: personagem, classes, combate, chefes, masmorras, missões, inventário, loja, profissões, trocas, guildas e rankings. Transferência segura de itens entre jogadores com reserva, aceite, recusa e cancelamento.
 - Diversão: brincadeiras, dados, quizzes e minijogos.
 - Perfil social: pedidos de amizade com consentimento, lista bilateral, recusa e remoção mútua.
 - Projetos colaborativos por grupo: quadros Kanban, atribuição de tarefas, prazos, dependências, comentários, histórico e sprints.
 - Guildas cooperativas: tesouraria persistente, histórico das maiores contribuições, depósitos de membros, saques restritos ao líder, expulsão e transferência de liderança.
 - Assistente conversacional opcional: `#ia <pergunta>`, `#ia status` e `#ia limpar`; sem chave usa fallback local, com histórico temporário isolado por usuário/conversa.
-- Mídia e utilidades existentes: figurinhas, música/vídeo, pesquisa, notícias, clima, CEP, cotação, tradução, calculadora e lembretes.
+- Mídia e utilidades existentes: figurinhas, música/vídeo, pesquisa, notícias, clima, CEP, cotação, tradução, calculadora e lembretes. Lembretes podem ser listados, cancelados e reagendados pelo próprio criador.
 - Aluguel por grupo e comandos de administração do bot existentes.
 
 ## Catálogo e qualidade
