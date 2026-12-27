@@ -1,11 +1,12 @@
 # Inventário real de comandos
 
-Total: **274 comandos únicos registrados** em **12 categorias**.
+Total: **328 comandos únicos registrados** em **13 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
 | Categoria | Comandos |
 |---|---:|
+| atendimento | 53 |
 | brincadeiras | 29 |
 | clans | 5 |
 | dados | 12 |
@@ -17,7 +18,62 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | projetos | 50 |
 | rpg | 56 |
 | trocas | 5 |
-| utilidades | 50 |
+| utilidades | 51 |
+
+## atendimento
+- atendimentoligar — Ativa a central de atendimento do grupo (admin): #atendimentoligar.
+- atendimentodesligar — Desativa a abertura de novos tickets (admin), preservando os existentes.
+- atendimentostatus — Mostra estado da central, agentes, tickets e SLA.
+- atendimentoagenteadd — Adiciona participante marcado à equipe (admin): #atendimentoagenteadd @pessoa.
+- atendimentoagenteremover — Remove agente marcado e libera tickets atribuídos (admin).
+- atendimentoequipe — Lista agentes cadastrados na central.
+- ticketabrir — Abre chamado: #ticketabrir assunto | descrição opcional.
+- tickets — Lista seus tickets ou a fila visível aos agentes: #tickets [estado].
+- ticketver — Mostra detalhes e mensagens: #ticketver <id>. Notas internas nunca são exibidas.
+- ticketassumir — Agente assume ticket sem responsável: #ticketassumir <id>.
+- ticketatribuir — Admin atribui ticket a agente marcado: #ticketatribuir <id> @agente.
+- tickettransferir — Responsável transfere ticket para outro agente: #tickettransferir <id> @agente.
+- ticketresponder — Envia resposta pública: #ticketresponder <id> <mensagem>.
+- ticketfechar — Fecha ticket após atendimento: #ticketfechar <id>.
+- ticketreabrir — Reabre ticket resolvido, fechado ou pausado: #ticketreabrir <id>.
+- ticketresolver — Agente marca ticket como resolvido: #ticketresolver <id>.
+- ticketcancelar — Autor ou admin cancela ticket: #ticketcancelar <id>.
+- ticketpausar — Agente pausa ticket aguardando ação interna: #ticketpausar <id>.
+- ticketretomar — Agente retoma ticket pausado: #ticketretomar <id>.
+- ticketprioridade — Agente define prioridade baixa|normal|alta|urgente: #ticketprioridade <id> <nível>.
+- ticketcategoria — Agente classifica ticket: #ticketcategoria <id> <categoria>.
+- ticketcategorias — Lista categorias disponíveis para classificação.
+- ticketcategoriaadd — Admin cria categoria: #ticketcategoriaadd <nome>.
+- ticketcategoriaremover — Admin remove categoria sem tickets ativos: #ticketcategoriaremover <nome>.
+- ticketfila — Agente move ticket para fila: #ticketfila <id> <fila>.
+- ticketfilas — Lista filas de atendimento.
+- ticketfilaadd — Admin cria fila de atendimento: #ticketfilaadd <nome>.
+- ticketfilaremover — Admin remove fila vazia: #ticketfilaremover <id>.
+- ticketnota — Agente registra nota interna não visível ao cliente: #ticketnota <id> <texto>.
+- ticketmarcar — Agente adiciona marcador: #ticketmarcar <id> <tag>.
+- ticketdesmarcar — Agente remove marcador: #ticketdesmarcar <id> <tag>.
+- tickettags — Lista marcadores de ticket: #tickettags <id>.
+- ticketobservar — Agente adiciona observador marcado: #ticketobservar <id> @pessoa.
+- ticketdesobservar — Agente remove observador marcado: #ticketdesobservar <id> @pessoa.
+- ticketbuscar — Agente pesquisa tickets por ID, assunto, descrição ou marcador.
+- ticketmeus — Lista todos os seus tickets, inclusive encerrados.
+- ticketpendentes — Agente vê fila de tickets ativos ordenada por prioridade e idade.
+- ticketatrasados — Lista tickets que ultrapassaram o SLA da primeira resposta.
+- tickethistorico — Consulta trilha de eventos do ticket: #tickethistorico <id>.
+- ticketsla — Mostra prazo atual de primeira resposta.
+- ticketslaeditar — Admin define SLA de 5 a 10080 minutos: #ticketslaeditar <minutos>.
+- respostacriar — Admin salva resposta pronta: #respostacriar <atalho> | <texto>.
+- respostasprontas — Lista atalhos de respostas prontas.
+- respostaeditar — Admin edita resposta pronta: #respostaeditar <atalho> | <texto>.
+- respostaremover — Admin remove resposta pronta: #respostaremover <atalho>.
+- respostausar — Agente envia macro em ticket: #respostausar <ticket> <atalho>.
+- ticketavaliar — Autor avalia ticket resolvido de 1 a 5: #ticketavaliar <id> <nota>.
+- ticketavaliacoes — Agente consulta avaliações recentes.
+- ticketcsat — Calcula média CSAT e distribuição de avaliações.
+- ticketrelatorio — Relatório de volume, estados e tempo médio da primeira resposta.
+- ticketexportar — Agente exporta tickets em CSV textual: #ticketexportar.
+- ticketlimpar — Admin remove tickets fechados/cancelados antigos: #ticketlimpar [30-365 dias].
+- ticketestatisticas — Agente consulta volume e carga de tickets por responsável.
 
 ## brincadeiras
 - verdadeoudesafio — Verdade ou desafio (com botões)
@@ -300,6 +356,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - 9 — Atalho do menu principal (ferramentas)
 - 10 — Atalho do menu principal (ajuda)
 - 11 — Atalho do menu principal (projetos)
+- 12 — Atalho do menu principal (atendimento)
 - pesquisar — Pesquisa na internet e escolhe o tipo sozinho: #pesquisar <o que você quer>
 - videos — Pesquisa vídeos: #videos <termos>
 - imagens — Pesquisa imagens: #imagens <termos>
