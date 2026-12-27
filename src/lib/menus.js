@@ -19,7 +19,8 @@ const CATEGORIAS = [
     [7, 'midia', '🎵', 'Música e mídia', 'play, figurinhas, vídeo'],
     [8, 'admin', '🛠️', 'Administração', 'grupo e moderação'],
     [9, 'ferramentas', '🧰', 'Utilidades e pesquisa', 'clima, cotação, busca...'],
-    [10, 'ajuda', '📚', 'Ajuda', 'como usar o bot']
+    [10, 'ajuda', '📚', 'Ajuda', 'como usar o bot'],
+    [11, 'projetos', '🗂️', 'Projetos', 'quadros Kanban, tarefas e sprints']
 ]
 
 const MENUS = {
@@ -185,6 +186,16 @@ const MENUS = {
             ['Internet e assistente', [['ia', 'conversa com assistente opcional', '🤖'], ['menu pesquisa', 'menu de pesquisa', '🔎']]]
         ]
     },
+    projetos: {
+        titulo: '🗂️ PROJETOS E TAREFAS', pai: 'principal',
+        intro: 'Quadros colaborativos por grupo. Abra uma área para ver os comandos.',
+        grupos: [['Áreas', [['menu projetoscad', 'projetos e membros'], ['menu projetosboard', 'quadro Kanban'], ['menu projetosequipe', 'equipe e colaboração'], ['menu projetosplanejamento', 'planejamento e qualidade'], ['menu projetossprints', 'ciclos de entrega']]]]
+    },
+    projetoscad: { titulo: '🗂️ PROJETOS E MEMBROS', pai: 'projetos', grupos: [['Projetos', [['projetocriar', 'cria quadro'], ['projetos', 'lista seus quadros'], ['projetoinfo', 'detalhes'], ['projetorenomear', 'renomeia'], ['projetoarquivar', 'arquiva'], ['projetoreabrir', 'reabre'], ['projetodeletar', 'exclui arquivado'], ['projetomembros', 'lista membros'], ['projetoconvidar', 'convida'], ['projetoremovermembro', 'remove membro'], ['projetoexportar', 'exporta CSV'], ['projetobuscar', 'busca quadros']]] ] },
+    projetosboard: { titulo: '📋 QUADRO KANBAN', pai: 'projetos', grupos: [['Tarefas', [['tarefacriar', 'cria tarefa'], ['tarefas', 'lista por coluna'], ['tarefaver', 'detalhes'], ['tarefarenomear', 'renomeia'], ['tarefadescricao', 'descrição'], ['tarefamover', 'move coluna'], ['tarefaconcluir', 'conclui'], ['tarefareabrir', 'reabre'], ['tarefaremover', 'remove'], ['tarefaprioridade', 'prioridade'], ['tarefaprazo', 'prazo']]] ] },
+    projetosequipe: { titulo: '👥 EQUIPE E COLABORAÇÃO', pai: 'projetos', grupos: [['Equipe', [['tarefaatribuir', 'define responsável'], ['tarefadesatribuir', 'libera responsável'], ['tarefacomentar', 'comenta'], ['tarefacomentarios', 'lê comentários'], ['tarefahistorico', 'histórico'], ['tarefaobservador', 'alterna observador'], ['tarefaobservadores', 'lista observadores']]] ] },
+    projetosplanejamento: { titulo: '🧭 PLANEJAMENTO E QUALIDADE', pai: 'projetos', grupos: [['Planejamento', [['tarefadepender', 'cria dependência'], ['tarefadependencias', 'lista dependências'], ['tarefabloquear', 'registra bloqueio'], ['tarefadesbloquear', 'remove bloqueio'], ['tarefamarcador', 'adiciona etiqueta'], ['tarefadesmarcador', 'remove etiqueta'], ['tarefaestimativa', 'estima esforço'], ['tarefaprogresso', 'progresso'], ['tarefasatrasadas', 'vencidas'], ['tarefasminhas', 'minhas tarefas'], ['tarefasconcluidas', 'concluídas'], ['tarefaspendentes', 'pendentes']]] ] },
+    projetossprints: { titulo: '🏃 SPRINTS', pai: 'projetos', grupos: [['Ciclos', [['sprintcriar', 'cria sprint'], ['sprints', 'lista sprints'], ['sprintiniciar', 'inicia'], ['sprintencerrar', 'encerra'], ['sprintadicionar', 'inclui tarefa'], ['sprintremover', 'retira tarefa'], ['sprintrelatorio', 'relatório'], ['sprintcancelar', 'cancela']]] ] },
     ajuda: {
         titulo: '📚 AJUDA', pai: 'principal',
         intro: '• Comandos começam com *{p}*.\n• Cada categoria tem seu menu.\n• Botões não apareceram? Digite o comando.',

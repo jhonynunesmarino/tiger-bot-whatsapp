@@ -53,6 +53,14 @@
 - [x] Retirada pelo autor enquanto estiver aberta.
 - [x] Isolamento por grupo, limites e testes offline.
 
+## v6.8.0 — Lote 5: projetos Kanban colaborativos
+- [x] 50 comandos canônicos de projetos, tarefas e sprints.
+- [x] Projetos isolados por grupo com gestão de membros.
+- [x] Quadro Kanban, atribuições, prazos, prioridade, estimativas e progresso.
+- [x] Dependências sem ciclos, bloqueios, comentários e histórico auditável.
+- [x] Sprints com controle de estado, composição e relatórios.
+- [x] Testes offline de integridade e autorização.
+
 ## Melhorias futuras
 - Confirmação confiável de pagamentos e renovação de aluguel.
 - Anti-spam com exceções por função, auditoria e limites configuráveis.

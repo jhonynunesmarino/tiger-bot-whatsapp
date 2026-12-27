@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **223 comandos únicos registrados** em **11 categorias**.
+Total: **274 comandos únicos registrados** em **12 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -14,16 +14,10 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | grupo | 29 |
 | minijogos | 17 |
 | perfil | 15 |
+| projetos | 50 |
 | rpg | 56 |
 | trocas | 5 |
-| utilidades | 49 |
-
-## clans
-- guildabanco — Consulta o saldo e as cinco maiores contribuições do banco da guilda.
-- guildadoar — Deposita moedas pessoais no banco coletivo e registra a contribuição.
-- guildasacar — Líder saca moedas da tesouraria, com validação de saldo e limites.
-- guildaexpulsar — Líder remove membro sem alterar o saldo coletivo.
-- guildaliderar — Transfere a liderança para outro membro existente.
+| utilidades | 50 |
 
 ## brincadeiras
 - verdadeoudesafio — Verdade ou desafio (com botões)
@@ -56,6 +50,13 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - acusar — Acusa um suspeito do caso
 - historia — História coletiva: cada um escreve um pedaço
 
+## clans
+- guildabanco — Consulta o saldo e as maiores contribuições do banco da guilda.
+- guildadoar — Deposita moedas pessoais no banco coletivo: #guildadoar <valor>.
+- guildasacar — Saca moedas do banco coletivo (somente líder): #guildasacar <valor>.
+- guildaexpulsar — Remove um membro da guilda (somente líder): #guildaexpulsar @pessoa.
+- guildaliderar — Transfere a liderança para um membro da guilda: #guildaliderar @pessoa.
+
 ## dados
 - dado — Lança um dado de 6 lados
 - d4 — Lança 1d4 (aceita modificador, ex.: +3)
@@ -87,10 +88,10 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - linkgrupo — Gera e mostra o link de convite atual do grupo.
 - revogarlink — Revoga o link de convite atual e gera um novo código.
 - mensagenstemporarias — Configura mensagens temporárias: off, 24h, 7d ou 90d.
-- denunciar — Registra denúncia privada contra participante do grupo.
-- denuncias — Envia ao administrador, no privado, a fila de denúncias abertas.
-- resolverdenuncia — Marca denúncia como resolvida com responsável e nota interna.
-- retirardenuncia — Permite ao autor retirar a própria denúncia aberta.
+- denunciar — Registra denúncia privada contra participante: #denunciar @pessoa <motivo>.
+- denuncias — Envia no privado do administrador a lista de denúncias abertas do grupo.
+- resolverdenuncia — Resolve denúncia aberta: #resolverdenuncia <id> [nota interna].
+- retirardenuncia — Retira uma denúncia aberta criada por você: #retirardenuncia <id>.
 - grupo — Restrições por grupo (só o dono)
 - remover — Remove participante mencionado/respondido.
 - promover — Promove participante a administrador.
@@ -146,6 +147,58 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - tocaaqui — Interação: toca aqui alguém (marque com @)
 - aplaudir — Interação: aplaudir alguém (marque com @)
 - parabenizar — Interação: parabenizar alguém (marque com @)
+
+## projetos
+- projetocriar — Cria um quadro Kanban privado ao grupo: #projetocriar <nome>.
+- projetos — Lista projetos ativos dos quais você participa neste grupo.
+- projetoinfo — Mostra membros, estado e resumo de um projeto: #projetoinfo <id>.
+- projetorenomear — Renomeia um projeto (somente criador): #projetorenomear <id> <novo nome>.
+- projetoarquivar — Arquiva um projeto sem apagar seu histórico: #projetoarquivar <id>.
+- projetoreabrir — Reabre projeto arquivado: #projetoreabrir <id>.
+- projetodeletar — Exclui projeto arquivado somente quando todas as tarefas estão concluídas/canceladas.
+- projetomembros — Lista participantes de um projeto: #projetomembros <id>.
+- projetoconvidar — Convida participante marcado: #projetoconvidar <projeto> @pessoa.
+- projetoremovermembro — Remove participante marcado (criador ou admin): #projetoremovermembro <projeto> @pessoa.
+- projetoexportar — Exporta tarefas do projeto em texto CSV: #projetoexportar <id>.
+- projetobuscar — Busca projetos pelo nome ou descrição neste grupo: #projetobuscar <termo>.
+- tarefacriar — Cria tarefa no backlog: #tarefacriar <projeto> <título>.
+- tarefas — Lista tarefas do projeto: #tarefas <projeto> [backlog|todo|doing|review|done|blocked].
+- tarefaver — Mostra todos os detalhes de uma tarefa: #tarefaver <projeto> <tarefa>.
+- tarefarenomear — Altera o título de uma tarefa: #tarefarenomear <projeto> <tarefa> <título>.
+- tarefadescricao — Atualiza a descrição detalhada: #tarefadescricao <projeto> <tarefa> <texto>.
+- tarefaatribuir — Atribui tarefa a participante marcado: #tarefaatribuir <projeto> <tarefa> @pessoa.
+- tarefadesatribuir — Remove o responsável atual: #tarefadesatribuir <projeto> <tarefa>.
+- tarefaconcluir — Conclui tarefa se todas as dependências estiverem concluídas: #tarefaconcluir <projeto> <tarefa>.
+- tarefareabrir — Reabre tarefa concluída: #tarefareabrir <projeto> <tarefa>.
+- tarefamover — Move tarefa no Kanban: #tarefamover <projeto> <tarefa> <status>.
+- tarefaprioridade — Define prioridade baixa, normal, alta ou urgente: #tarefaprioridade <projeto> <tarefa> <prioridade>.
+- tarefaprazo — Define prazo AAAA-MM-DD ou DD/MM/AAAA: #tarefaprazo <projeto> <tarefa> <data>.
+- tarefaremover — Remove tarefa concluída ou ainda no backlog: #tarefaremover <projeto> <tarefa>.
+- tarefacomentar — Registra comentário em tarefa: #tarefacomentar <projeto> <tarefa> <texto>.
+- tarefacomentarios — Consulta os últimos comentários: #tarefacomentarios <projeto> <tarefa>.
+- tarefahistorico — Consulta trilha de auditoria da tarefa: #tarefahistorico <projeto> <tarefa>.
+- tarefadepender — Adiciona dependência: #tarefadepender <projeto> <tarefa> <tarefa prévia>.
+- tarefadependencias — Lista dependências de uma tarefa: #tarefadependencias <projeto> <tarefa>.
+- tarefabloquear — Marca tarefa bloqueada e registra motivo: #tarefabloquear <projeto> <tarefa> <motivo>.
+- tarefadesbloquear — Remove bloqueio de tarefa: #tarefadesbloquear <projeto> <tarefa>.
+- tarefamarcador — Adiciona marcador para classificar tarefa: #tarefamarcador <projeto> <tarefa> <tag>.
+- tarefadesmarcador — Remove marcador de tarefa: #tarefadesmarcador <projeto> <tarefa> <tag>.
+- tarefaestimativa — Registra esforço estimado em minutos: #tarefaestimativa <projeto> <tarefa> <minutos>.
+- tarefaprogresso — Atualiza progresso percentual: #tarefaprogresso <projeto> <tarefa> <0-100>.
+- tarefaobservador — Adiciona/remove observador marcado em uma tarefa: #tarefaobservador <projeto> <tarefa> @pessoa.
+- tarefaobservadores — Lista observadores de tarefa: #tarefaobservadores <projeto> <tarefa>.
+- tarefasatrasadas — Lista tarefas vencidas e ainda não concluídas: #tarefasatrasadas <projeto>.
+- tarefasminhas — Lista tarefas atribuídas a você: #tarefasminhas <projeto>.
+- tarefasconcluidas — Lista tarefas concluídas: #tarefasconcluidas <projeto>.
+- tarefaspendentes — Lista tarefas ainda não concluídas: #tarefaspendentes <projeto>.
+- sprintcriar — Cria sprint com meta: #sprintcriar <projeto> <nome da sprint>.
+- sprints — Lista sprints do projeto e seus estados: #sprints <projeto>.
+- sprintiniciar — Inicia sprint planejada: #sprintiniciar <projeto> <sprint>.
+- sprintencerrar — Encerra sprint ativa: #sprintencerrar <projeto> <sprint>.
+- sprintadicionar — Inclui tarefa em sprint: #sprintadicionar <projeto> <sprint> <tarefa>.
+- sprintremover — Retira tarefa de sprint: #sprintremover <projeto> <sprint> <tarefa>.
+- sprintrelatorio — Relatório de execução da sprint: #sprintrelatorio <projeto> <sprint>.
+- sprintcancelar — Cancela sprint planejada ou ativa sem apagar tarefas: #sprintcancelar <projeto> <sprint>.
 
 ## rpg
 - campanha — Campanha encadeada persistente com quatro etapas e recompensas únicas
@@ -203,7 +256,6 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - rank — Rankings: #rank [nivel|moedas|vitorias|monstros|conquistas|guildas|jogos]
 - conquistas — Suas conquistas
 - guilda — Guildas: criar <nome> · entrar <nome> · sair · info · membros
-- guildabanco — Consulta o saldo da tesouraria e as cinco maiores contribuições.
 - perfil — Seu perfil: RPG, minijogos e brincadeiras
 
 ## trocas
@@ -225,6 +277,9 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - traduzir — Traduz: #traduzir en bom dia (ou responda uma mensagem)
 - figsom — Vídeo vira figurinha com som: responda um vídeo com #figsom
 - ia — Conversa com IA opcional: #ia <pergunta> · #ia limpar · #ia status
+- meuslembretes — Lista seus lembretes pendentes com ID, destino e prazo restante.
+- cancelarlembrete — Cancela um lembrete seu ainda pendente: #cancelarlembrete <id>.
+- adiarlembrete — Reagenda um lembrete seu a partir de agora: #adiarlembrete <id> <tempo>.
 - ajudamidia — Como usar música, figurinhas e vídeo
 - menu — Menu principal (ou #menu rpg, #menu 3...)
 - rpg — Menu do RPG
@@ -244,6 +299,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - 8 — Atalho do menu principal (admin)
 - 9 — Atalho do menu principal (ferramentas)
 - 10 — Atalho do menu principal (ajuda)
+- 11 — Atalho do menu principal (projetos)
 - pesquisar — Pesquisa na internet e escolhe o tipo sozinho: #pesquisar <o que você quer>
 - videos — Pesquisa vídeos: #videos <termos>
 - imagens — Pesquisa imagens: #imagens <termos>
@@ -260,8 +316,5 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - sticker — Foto ou vídeo vira figurinha
 - sanimado — Vídeo ou GIF vira figurinha animada
 - video — Baixa o vídeo ou a foto de um link: #link <link> (ou responda uma mensagem com o link)
-- meuslembretes — Lista seus lembretes pendentes com ID e prazo restante.
-- cancelarlembrete — Cancela um lembrete pendente do próprio usuário.
-- adiarlembrete — Reagenda um lembrete próprio entre 1 minuto e 7 dias.
 
 Aliases são atalhos e não aumentam o total.

@@ -17,7 +17,7 @@ const db = criarStore('grupos', { grupos: {} })
 
 // categoria → [rótulo, comandos (nome principal de cada um)]
 const CATEGORIAS = {
-    geral: ['🏠 Menus e ajuda', ['menu', 'rpg', 'menudados', 'menuperfil', 'menurank', 'ajuda', 'comandos', 'atalhos', 'ping', 'testebotao', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'menudiversao', 'menuadm']],
+    geral: ['🏠 Menus e ajuda', ['menu', 'rpg', 'menudados', 'menuperfil', 'menurank', 'ajuda', 'comandos', 'atalhos', 'ping', 'testebotao', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', 'menudiversao', 'menuadm']],
     personagem: ['🧙 Personagem', ['criar', 'ficha', 'classes', 'classe', 'racas', 'raca', 'habilidades', 'atributos', 'distribuir', 'descansar', 'personagem', 'perfil', 'inventario', 'equipamentos', 'equipar', 'desequipar', 'usar', 'pocoes', 'pets', 'pet', 'alimentar', 'guardarpet']],
     combate: ['⚔️ Combate', ['cacar', 'chefe', 'combate', 'atacar', 'habilidade', 'fugir']],
     dungeons: ['🏰 Dungeons', ['masmorra']],
@@ -35,6 +35,7 @@ const CATEGORIAS = {
     ferramentas: ['🧰 Ferramentas', ['calc', 'converter', 'senha', 'clima', 'cotacao', 'cep', 'traduzir', 'lembrete', 'meuslembretes', 'cancelarlembrete', 'adiarlembrete', 'ia']],
     galera: ['🤗 Galera do grupo', ['regras', 'boasvindas', 'despedida', 'enquete', 'aniversario']],
     grupo: ['🛡️ Moderação', ['remover', 'promover', 'rebaixar', 'advertir', 'advertencias', 'zeraradvertencias', 'fechargrupo', 'abrirgrupo', 'marcar', 'antiflood', 'antipalavrao', 'palavrao', 'antilink', 'nomegrupo', 'descricaogrupo', 'linkgrupo', 'revogarlink', 'mensagenstemporarias', 'denunciar', 'denuncias', 'resolverdenuncia', 'retirardenuncia']],
+    projetos: ['🗂️ Projetos Kanban', ['projetocriar', 'projetos', 'projetoinfo', 'projetorenomear', 'projetoarquivar', 'projetoreabrir', 'projetodeletar', 'projetomembros', 'projetoconvidar', 'projetoremovermembro', 'projetoexportar', 'projetobuscar', 'tarefacriar', 'tarefas', 'tarefaver', 'tarefarenomear', 'tarefadescricao', 'tarefaatribuir', 'tarefadesatribuir', 'tarefaconcluir', 'tarefareabrir', 'tarefamover', 'tarefaprioridade', 'tarefaprazo', 'tarefaremover', 'tarefacomentar', 'tarefacomentarios', 'tarefahistorico', 'tarefadepender', 'tarefadependencias', 'tarefabloquear', 'tarefadesbloquear', 'tarefamarcador', 'tarefadesmarcador', 'tarefaestimativa', 'tarefaprogresso', 'tarefaobservador', 'tarefaobservadores', 'tarefasatrasadas', 'tarefasminhas', 'tarefasconcluidas', 'tarefaspendentes', 'sprintcriar', 'sprints', 'sprintiniciar', 'sprintencerrar', 'sprintadicionar', 'sprintremover', 'sprintrelatorio', 'sprintcancelar']],
     midia: ['🎵 Mídia', ['play', 'playaudio', 'playvideo', 'video', 'figsom', 'sticker', 'sanimado', 'ajudamidia']]
 }
 // administração: tem checagem própria de permissão e nunca é bloqueada (senão o grupo "trancava")

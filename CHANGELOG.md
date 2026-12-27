@@ -1,5 +1,15 @@
 # Changelog
 
+## [6.8.0] — Lote 5: projetos Kanban colaborativos
+
+- 50 comandos canônicos para projetos por grupo, tarefas e sprints, sem aliases contabilizados.
+- Quadros com membros, atribuições, estados Kanban, prioridade, prazo, estimativa, progresso e etiquetas.
+- Dependências sem ciclos e bloqueio de conclusão enquanto tarefas prévias estiverem abertas.
+- Comentários, observadores e trilha de auditoria por tarefa.
+- Sprints planejadas/ativas/concluídas/canceladas com relatório de entregas.
+- Persistência JSON independente por grupo, limites de volume e testes offline de integridade.
+
+
 ## [6.7.0] — Lote 6: denúncias privadas de grupo
 
 - `#denunciar`: registra ocorrência contra participante sem publicar o motivo no grupo.
