@@ -4,7 +4,7 @@ const file=path.join(process.cwd(),'dados','moderacao-grupos.json')
 let db={};try{db=JSON.parse(fs.readFileSync(file,'utf8'))||{}}catch{}
 const memory=new Map()
 const defaults=()=>({advertencias:{},flood:{ativo:false,limite:5,janelaMs:10000},palavras:{ativo:false,lista:[]},despedida:false,mensagemSaida:''})
-const grupo=id=>db[id]||(db[id]=defaults())
+const grupo=id=>{const g=db[id]||(db[id]={});const d=defaults();g.advertencias ||= {};g.flood ||= d.flood;g.palavras ||= d.palavras;g.palavras.lista ||= [];if(typeof g.despedida!=='boolean')g.despedida=false;if(typeof g.mensagemSaida!=='string')g.mensagemSaida='';return g}
 const save=()=>{fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file+'.tmp',JSON.stringify(db,null,2));fs.renameSync(file+'.tmp',file)}
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 function adicionarAdvertencia(id,alvo){const g=grupo(id),n=Math.min(3,(g.advertencias[alvo]||0)+1);g.advertencias[alvo]=n;save();return n}

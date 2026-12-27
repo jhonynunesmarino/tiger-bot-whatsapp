@@ -157,7 +157,7 @@ const MENUS = {
         grupos: [
             ['Grupo', [['regras', 'regras do grupo', '📜'], ['boasvindas', 'saudação de entrada 🛡️', '👋'], ['despedida', 'mensagem de saída 🛡️', '👋'], ['enquete', 'cria uma votação', '📊'], ['aniversario', 'aniversários', '🎂']]],
             ['Moderação', [['remover', 'remove participante 🛡️', '🚫'], ['promover', 'promove administrador 🛡️', '⬆️'], ['rebaixar', 'rebaixa administrador 🛡️', '⬇️'], ['advertir', 'advertência com limite 🛡️', '⚠️'], ['advertencias', 'consulta advertências 🛡️', '📋'], ['zeraradvertencias', 'zera advertências 🛡️', '♻️'], ['fechargrupo', 'somente admins enviam 🛡️', '🔒'], ['abrirgrupo', 'todos podem enviar 🛡️', '🔓'], ['marcar', 'menção limitada 🛡️', '📣'], ['antiflood', 'proteção contra flood 🛡️', '🌊'], ['antipalavrao', 'filtro configurável 🛡️', '🤬'], ['palavrao', 'gerencia palavras bloqueadas 🛡️', '📝'], ['antilink', 'bloqueio de links 🛡️', '🔗']]],
-            ['Moderação e acesso', [['antilink', 'liga/desliga 👑', '🔗'], ['grupo', 'restrições por grupo 👑', '👥'], ['aluguel', 'aluguel do bot', '💳']]],
+            ['Acesso do bot', [['grupo', 'restrições por grupo 👑', '👥'], ['aluguel', 'aluguel do bot', '💳']]],
             ['Dono', [['menu dono', 'ferramentas do dono', '👑']]]
         ]
     },
