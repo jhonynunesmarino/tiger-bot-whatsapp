@@ -30,8 +30,8 @@ const CATEGORIAS = [
     [18, 'logistica', '🚚', 'Logística', 'entregas, frota e rotas'],
     [19, 'votacoes', '🗳️', 'Votações', 'consultas, assembleias e eleições'],
     [20, 'suporteti', '🖥️', 'Suporte de TI', 'ativos, incidentes e mudanças'],
-    [21, 'rh', '🧑‍💼', 'Recursos Humanos', 'pessoas, vagas e desenvolvimento'],
-    [22, 'educacao', '🎓', 'Educação', 'cursos, turmas e avaliações']
+    [22, 'rh', '🧑‍💼', 'Recursos Humanos', 'pessoas, vagas e desenvolvimento'],
+    [23, 'educacao', '🎓', 'Educação', 'cursos, turmas e avaliações']
 ]
 
 const MENUS = {
