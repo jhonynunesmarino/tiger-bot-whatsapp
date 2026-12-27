@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **889 comandos únicos registrados** em **23 categorias**.
+Total: **893 comandos únicos registrados** em **23 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -27,7 +27,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | rpg | 56 |
 | suporteti | 50 |
 | trocas | 5 |
-| utilidades | 57 |
+| utilidades | 61 |
 | votacoes | 50 |
 
 ## agendamentos
@@ -855,6 +855,10 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - cancelaritem — Cancela um envio ainda pendente e recupera os itens reservados: #cancelaritem <id>.
 
 ## utilidades
+- 19 — Atalho do menu principal (votacoes)
+- 20 — Atalho do menu principal (suporteti)
+- 22 — Atalho do menu principal (rh)
+- 23 — Atalho do menu principal (educacao)
 - atalhos — Lista as abreviações dos comandos
 - comandos — Lista todos os comandos por categoria
 - calc — Calculadora: #calc 25% de 80 · #calc (10+5)*3
