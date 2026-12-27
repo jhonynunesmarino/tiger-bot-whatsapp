@@ -17,10 +17,11 @@ module.exports = async (_handler, R) => {
     const a = jogador.pegar(A), b = jogador.pegar(B)
     E.addItem(a, 'pocao-vida-p', 12)
     jogador.salvar()
+    const saldoInicialA = E.qtdDe(a, 'pocao-vida-p')
 
     let r = T.oferecer(A, B, 'pocao-vida-p', 3)
     const id1 = r.oferta?.id
-    teste('oferta reserva a quantidade no inventário do remetente', r.ok && E.qtdDe(a, 'pocao-vida-p') === 9)
+    teste('oferta reserva a quantidade no inventário do remetente', r.ok && E.qtdDe(a, 'pocao-vida-p') === saldoInicialA - 3)
     teste('oferta aparece nas listas de remetente e destinatário', T.listar(A).some(x => x.id === id1) && T.listar(B).some(x => x.id === id1))
     teste('terceiro não pode aceitar oferta alheia', !T.aceitar(id1, C).ok && r.oferta.estado === 'pendente')
     b.inventario['pocao-vida-p'] = 997
@@ -35,12 +36,12 @@ module.exports = async (_handler, R) => {
     teste('recusa de quantidade inválida e de saldo insuficiente', !T.oferecer(A, B, 'pocao-vida-p', 0).ok && !T.oferecer(A, B, 'pocao-vida-p', 99).ok)
     teste('somente destinatário pode recusar', !T.recusar(recusa.oferta.id, A).ok)
     const rr = T.recusar(recusa.oferta.id, B)
-    teste('recusa devolve a reserva integral ao remetente', rr.ok && E.qtdDe(a, 'pocao-vida-p') === 4 && rr.oferta.estado === 'recusada')
+    teste('recusa devolve a reserva integral ao remetente', rr.ok && E.qtdDe(a, 'pocao-vida-p') === saldoInicialA + 1 && rr.oferta.estado === 'recusada')
 
     const cancel = T.oferecer(A, B, 'pocao-vida-p', 1)
     teste('somente remetente pode cancelar', !T.cancelar(cancel.oferta.id, B).ok)
     const cr = T.cancelar(cancel.oferta.id, A)
-    teste('cancelamento devolve item ao remetente', cr.ok && E.qtdDe(a, 'pocao-vida-p') === 4 && cr.oferta.estado === 'cancelada')
+    teste('cancelamento devolve item ao remetente', cr.ok && E.qtdDe(a, 'pocao-vida-p') === saldoInicialA + 1 && cr.oferta.estado === 'cancelada')
 
     const cheio = T.oferecer(A, B, 'pocao-vida-p', 1)
     a.inventario['pocao-vida-p'] = 999
