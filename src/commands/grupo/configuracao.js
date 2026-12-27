@@ -26,7 +26,7 @@ const comandos = [
             if (!texto) {
                 try {
                     const meta = await sock.groupMetadata(ctx.from)
-                    return ctx.reply(meta.desc ? `📝 *DESCRIÇÃO DO GRUPO*\\n\\n${meta.desc}` : 'Este grupo ainda não tem descrição.')
+                    return ctx.reply(meta.desc ? `📝 *DESCRIÇÃO DO GRUPO*\n\n${meta.desc}` : 'Este grupo ainda não tem descrição.')
                 } catch {
                     return ctx.reply('❌ Não consegui consultar a descrição do grupo.')
                 }
@@ -47,7 +47,7 @@ const comandos = [
             try {
                 const codigo = await sock.groupInviteCode(ctx.from)
                 if (!codigo) return ctx.reply('❌ O WhatsApp não retornou um código de convite.')
-                return ctx.reply('🔗 Link de convite do grupo:\\nhttps://chat.whatsapp.com/' + codigo)
+                return ctx.reply('🔗 Link de convite do grupo:\nhttps://chat.whatsapp.com/' + codigo)
             } catch {
                 return ctx.reply('❌ Não consegui obter o link. Verifique minhas permissões de administrador.')
             }
@@ -61,7 +61,7 @@ const comandos = [
             try {
                 const codigo = await sock.groupRevokeInvite(ctx.from)
                 if (!codigo) return ctx.reply('❌ O WhatsApp não retornou o novo código.')
-                return ctx.reply('🔒 Link anterior revogado. Novo link:\\nhttps://chat.whatsapp.com/' + codigo)
+                return ctx.reply('🔒 Link anterior revogado. Novo link:\nhttps://chat.whatsapp.com/' + codigo)
             } catch {
                 return ctx.reply('❌ Não consegui revogar o convite. Verifique minhas permissões de administrador.')
             }
