@@ -12,7 +12,7 @@ module.exports = async (_handler, R) => {
     const dono = '5577555500001', outro = '5577555500002'
     const agora = Date.now()
     const criado = S.criarLembrete('120363000000000000@g.us', dono, 'Enviar relatório', 60000, agora)
-    teste('cria lembrete com ID estável e prazo', Boolean(criado?.id) && /^L\\d{5}$/.test(criado.id) && criado.em === agora + 60000)
+    teste('cria lembrete com ID estável e prazo', Boolean(criado?.id) && /^L\d{5}$/.test(criado.id) && criado.em === agora + 60000)
     teste('lista apenas lembretes do próprio usuário', S.listarLembretes(dono).some(x => x.id === criado.id) && S.listarLembretes(outro).length === 0)
     teste('outro usuário não pode cancelar nem adiar lembrete', !S.cancelarLembrete(outro, criado.id).ok && !S.adiarLembrete(outro, criado.id, 120000).ok)
     const adiado = S.adiarLembrete(dono, criado.id, 3600000, agora + 1000)
@@ -25,7 +25,7 @@ module.exports = async (_handler, R) => {
     const legado = { chat: '5511999999999@s.whatsapp.net', dono: outro, texto: 'Lembrete legado', em: agora + 90000 }
     S.db.data.lembretes.push(legado)
     const migrados = S.listarLembretes(outro)
-    teste('lembretes antigos recebem ID automaticamente', migrados.some(x => x.texto === 'Lembrete legado' && /^L\\d{5}$/.test(x.id)))
+    teste('lembretes antigos recebem ID automaticamente', migrados.some(x => x.texto === 'Lembrete legado' && /^L\d{5}$/.test(x.id)))
     const idLegado = migrados.find(x => x.texto === 'Lembrete legado').id
     teste('lembrete legado pode ser cancelado pelo dono', S.cancelarLembrete(outro, idLegado).ok)
 
