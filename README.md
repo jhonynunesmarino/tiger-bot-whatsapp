@@ -1,4 +1,4 @@
-# Tiger Bot WhatsApp — v6.0.0
+# Tiger Bot WhatsApp — v6.1.0
 
 Bot de WhatsApp em Node.js com Baileys. Esta versão prioriza comandos distintos, implementações verificáveis e controles de qualidade; não há meta artificial de quantidade.
 
@@ -7,7 +7,8 @@ Bot de WhatsApp em Node.js com Baileys. Esta versão prioriza comandos distintos
 - Administração de grupos: remover, promover, rebaixar, advertir, consultar/zerar advertências, abrir/fechar grupo, marcar até 25 participantes, anti-link, anti-flood, filtro configurável de palavras, regras, boas-vindas, despedida e enquetes.
 - RPG e economia persistentes: personagem, classes, combate, chefes, masmorras, missões, inventário, loja, profissões, trocas, guildas e rankings.
 - Diversão: brincadeiras, dados, quizzes e minijogos.
-- Assistente conversacional opcional: `#ia <pergunta>`, `#ia status` e `#ia limpar`; sem chave usa fallback local, com histórico temporário isolado por usuário/conversa.\n- Mídia e utilidades existentes: figurinhas, música/vídeo, pesquisa, notícias, clima, CEP, cotação, tradução, calculadora e lembretes.
+- Assistente conversacional opcional: `#ia <pergunta>`, `#ia status` e `#ia limpar`; sem chave usa fallback local, com histórico temporário isolado por usuário/conversa.
+- Mídia e utilidades existentes: figurinhas, música/vídeo, pesquisa, notícias, clima, CEP, cotação, tradução, calculadora e lembretes.
 - Aluguel por grupo e comandos de administração do bot existentes.
 
 ## Catálogo e qualidade
@@ -43,4 +44,6 @@ npm run inventory
 npm start
 ```
 
-Configure `BOT_OWNERS` com DDI+DDD+número no arquivo `.env`. Para ativar IA generativa, preencha `OPENAI_API_KEY` (opcional); `OPENAI_MODEL` e `OPENAI_BASE_URL` também podem ser ajustados. Sem chave, o bot continua operando no modo local. Não compartilhe `.env`, sessão do WhatsApp ou dados/.\n\nO comando `#ia` só envia o texto digitado explicitamente ao provedor configurado. O histórico fica apenas em memória, separado por conversa/usuário, limitado às últimas quatro trocas e pode ser apagado com `#ia limpar`.
+Configure `BOT_OWNERS` com DDI+DDD+número no arquivo `.env`. Para ativar IA generativa, preencha `OPENAI_API_KEY` (opcional); `OPENAI_MODEL` e `OPENAI_BASE_URL` também podem ser ajustados. Sem chave, o bot continua operando no modo local. Não compartilhe `.env`, sessão do WhatsApp ou dados/.
+
+O comando `#ia` só envia o texto digitado explicitamente ao provedor configurado. O histórico fica apenas em memória, separado por conversa/usuário, limitado às últimas quatro trocas e pode ser apagado com `#ia limpar`.
