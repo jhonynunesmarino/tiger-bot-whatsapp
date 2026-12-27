@@ -1,4 +1,4 @@
-# Tiger Bot WhatsApp — v7.9.0
+# Tiger Bot WhatsApp — v8.0.0
 
 Bot de WhatsApp em Node.js com Baileys. Esta versão prioriza comandos distintos, implementações verificáveis e controles de qualidade; não há meta artificial de quantidade.
 
@@ -70,3 +70,8 @@ O comando `#ia` só envia o texto digitado explicitamente ao provedor configurad
 - Agricultura: talhões, safras, plantio, irrigação, solo, pragas, colheita e custos.
 - Imobiliário: imóveis, unidades, locações, vistorias, visitas, cobranças e manutenção.
 - Sustentabilidade: consumo de água/energia, resíduos, emissões, metas, iniciativas ESG e licenças.
+
+- Restaurantes: cardápios, mesas, reservas, pedidos, cozinha, delivery e avaliações.
+- Turismo: pacotes, roteiros, viagens, hospedagem, guias, transfers, excursões e vouchers.
+- Oficina: veículos, ordens de serviço, diagnósticos, orçamentos, peças, revisões e garantias.
+- Construção: obras, cronogramas, equipes, materiais, inspeções, segurança, medições e custos.
