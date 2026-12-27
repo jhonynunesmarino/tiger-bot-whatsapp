@@ -6,7 +6,8 @@ module.exports=async(_handler,R)=>{
  const canon=commands[Symbol.for('garcom.lista')],cats=['comercio','agricultura','imobiliario','sustentabilidade']
  const counts=Object.fromEntries(cats.map(k=>[k,canon.filter(c=>c.categoria===k).length]))
  teste('220 comandos acumulados, únicos e executáveis',cats.reduce((n,k)=>n+counts[k],0)===220&&new Set(canon.filter(c=>cats.includes(c.categoria)).map(c=>c.name)).size===220&&canon.filter(c=>cats.includes(c.categoria)).every(c=>typeof c.run==='function'))
- const esperados={comercio:70,agricultura:50,imobiliario:50,sustentabilidade:50}\n teste('totais acumulados por categoria e regra de grupo',cats.every(k=>counts[k]===esperados[k]&&G.CATEGORIAS[k]?.[1].length===esperados[k]),JSON.stringify(counts))
+ const esperados={comercio:70,agricultura:50,imobiliario:50,sustentabilidade:50}
+ teste('totais acumulados por categoria e regra de grupo',cats.every(k=>counts[k]===esperados[k]&&G.CATEGORIAS[k]?.[1].length===esperados[k]),JSON.stringify(counts))
  teste('todos os comandos do lote aparecem nos submenus',cats.flatMap(k=>canon.filter(c=>c.categoria===k).map(c=>c.name)).every(n=>M.comandosCitados().includes(n)))
  teste('atalhos 28–31 estão registrados',[[28,'comercio'],[29,'agricultura'],[30,'imobiliario'],[31,'sustentabilidade']].every(([n,k])=>M.CATEGORIAS.some(x=>x[0]===n&&x[1]===k)))
  const A='5511999000171',B='5511999000172',G1='120363000000171@g.us',G2='120363000000172@g.us'
