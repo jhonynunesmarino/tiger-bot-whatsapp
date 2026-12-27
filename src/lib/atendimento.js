@@ -21,7 +21,16 @@ function grupo(id) {
 function equipe(g, uid, admin) { return Boolean(admin || g.staff.includes(String(uid))) }
 function localizar(g, id) { return g.tickets[String(id || '').toUpperCase()] || null }
 function auditar(g, tipo, uid, id, detalhe = '') {
-    g.audit.push({ tipo, autor: String(uid), ticket: id || null, detalhe: texto(detalhe).slice(0, 240), em: Date.now() })
+    const evento = { tipo, autor: String(uid), detalhe: texto(detalhe).slice(0, 240), em: Date.now() }
+    g.audit.push({ ...evento, ticket: id || null })
+    if (id) {
+        const t = localizar(g, id)
+        if (t) {
+            t.historico ||= []
+            t.historico.push(evento)
+            if (t.historico.length > 500) t.historico.splice(0, t.historico.length - 500)
+        }
+    }
     if (g.audit.length > 1000) g.audit.splice(0, g.audit.length - 1000)
 }
 function salvar(g) { db.salvar(); return g }
