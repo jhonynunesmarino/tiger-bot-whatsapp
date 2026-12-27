@@ -5,7 +5,7 @@ A contagem considera nomes principais únicos carregados pelo registro; aliases 
 | Etapa | Meta acumulada | Situação | Escopo |
 |---|---:|---|---|
 | Fase 2 | 1.219 | Publicada | Base modular, comandos e inventário. |
-| Fase 3 | 1.800+ | Implementada; publicação em andamento | 1.802 comandos, campanha encadeada, chefes de masmorra, eventos semanais e economia persistente em JSON. |
+| Fase 3 | 1.800+ | Publicada na main | 1.802 comandos, campanha encadeada, chefes de masmorra, eventos semanais e economia persistente em JSON. |
 | Fase 4 | 2.050+ | Planejada | Moderação segura, auditoria e controles por grupo. |
 | Fase 5 | 2.300+ | Planejada | Novos jogos com estado, placares e testes. |
 | Fase 6 | 2.550+ | Planejada | Utilidades, texto, matemática e cotidiano. |

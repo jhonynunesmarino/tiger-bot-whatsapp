@@ -12,8 +12,15 @@ Bot de WhatsApp em Node.js (CommonJS, Baileys) com dois sistemas integrados:
 
 Os dois sistemas são independentes mas compartilham a identidade do jogador (`senderId`) e o perfil.
 
-> **Versão 3.0.0:** menus novos, tela de inicialização, jogos, perfil social e expansão do RPG.
-> Comandos, atualização, backup e testes: [docs/VERSAO_3.md](docs/VERSAO_3.md).
+> **Versão 3.2.0 — Fase 3:** 1.802 comandos únicos, campanha RPG persistente de quatro etapas, cinco masmorras com chefes e eventos semanais com multiplicadores reais.
+> Inventário e testes: `npm run inventory`, `npm test` e [docs/RELATORIO_FASE3.md](docs/RELATORIO_FASE3.md).
+
+## Fase 3 — campanha e expansão
+
+- **1.802 comandos únicos** registrados; aliases não entram na contagem. O inventário é conferido automaticamente por `npm run inventory` e falha em duplicatas ou abaixo de 1.800.
+- Campanha encadeada: `#campanha iniciar`, acompanhar com `#campanha` e resgatar com `#campanha resgatar`. As etapas pedem exploração, vitórias, chefe e masmorra; o progresso é salvo na ficha.
+- Eventos semanais: `#evento-semanal` exibe os multiplicadores de XP, moedas e exploração aplicados ao jogo.
+- Cinco masmorras têm chefe final real; a recompensa é paga ao concluir o último andar.
 
 ## Instalação (Termux)
 
