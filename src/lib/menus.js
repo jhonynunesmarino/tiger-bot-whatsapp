@@ -20,14 +20,15 @@ const CATEGORIAS = [
     [8, 'admin', '🛠️', 'Administração', 'grupo e moderação'],
     [9, 'ferramentas', '🧰', 'Utilidades e pesquisa', 'clima, cotação, busca...'],
     [10, 'ajuda', '📚', 'Ajuda', 'como usar o bot'],
-    [11, 'projetos', '🗂️', 'Projetos', 'quadros Kanban, tarefas e sprints']
+    [11, 'projetos', '🗂️', 'Projetos', 'quadros Kanban, tarefas e sprints'],
+    [12, 'atendimento', '🎫', 'Atendimento', 'central de suporte e chamados']
 ]
 
 const MENUS = {
     principal: {
         titulo: 'MENU PRINCIPAL',
-        itens: [...CATEGORIAS.map(([n, chave, emoji, nome, resumo]) => [`menu ${chave}`, `*${n}* ${emoji} ${nome}\n      _${resumo}_`]), ['menu atendimento', '*🎫 Atendimento\n      _central de suporte e chamados_']],
-        rapidos: [...CATEGORIAS.map(([n, chave, emoji, nome]) => [`${emoji} ${nome}`, `menu ${chave}`]), ['🎫 Atendimento', 'menu atendimento']]
+        itens: CATEGORIAS.map(([n, chave, emoji, nome, resumo]) => [`menu ${chave}`, `*${n}* ${emoji} ${nome}\n      _${resumo}_`]),
+        rapidos: CATEGORIAS.map(([n, chave, emoji, nome]) => [`${emoji} ${nome}`, `menu ${chave}`])
     },
     brincadeiras: {
         titulo: '🎭 DIVERSÃO', pai: 'principal',
@@ -61,7 +62,7 @@ const MENUS = {
             ['💰 Economia', [['menu loja', 'comprar e vender'], ['menu economia', 'trabalho, diário e moedas'], ['menu profissoes', 'fabricação e aprimoramento']]],
             ['🤝 Social', [['duelo', 'desafia um jogador'], ['guilda', 'guildas'], ['guildabanco', 'consulta tesouraria e contribuições'], ['guildadoar', 'contribui com moedas'], ['guildasacar', 'líder saca do banco'], ['guildaexpulsar', 'líder remove membro'], ['guildaliderar', 'transfere liderança'], ['menu guildaadmin', 'recrutamento e cargos'], ['menu guildafinancas', 'metas, extrato e armazém'], ['menu guildaeventos', 'eventos e tarefas'], ['menu guildacomunidade', 'avisos e atividade'], ['menu guildadiplomacia', 'perfil e alianças'], ['conquistas', 'suas conquistas'], ['npcs', 'NPCs e pedidos'], ['enviaritem', 'reserva e envia itens a outro jogador'], ['itenspendentes', 'lista envios aguardando resposta'], ['aceitaritem', 'recebe item enviado'], ['recusaritem', 'recusa e devolve item'], ['cancelaritem', 'cancela envio ainda pendente']]]
         ],
-        rapidos: [['🧙 Personagem', 'menu personagem'], ['🎒 Inventário', 'menu inventario'], ['🐾 Pets', 'menu pets'], ['⚔️ Combate', 'menu combate'], ['🏰 Dungeons', 'menu dungeons'], ['🗺️ Exploração', 'menu exploracao'], ['🏪 Loja', 'menu loja'], ['💰 Economia', 'menu economia'], ['⚒️ Profissões', 'menu profissoes'], ['🤝 Duelo/Guilda', 'menu social']],
+        rapidos: CATEGORIAS.map(([n, chave, emoji, nome]) => [`${emoji} ${nome}`, `menu ${chave}`])
         botoes: [{ text: '🧙 Ficha', id: 'ficha' }]
     },
     guildaadmin: { titulo: '🏰 GESTÃO E RECRUTAMENTO', pai: 'rpg', grupos: [['🏰 GESTÃO E RECRUTAMENTO', [['guildaconvidar', 'convida jogador', '🏰'], ['guildaconvites', 'lista convites', '🏰'], ['guildaaceitarconvite', 'aceita convite', '🏰'], ['guildarecusarconvite', 'recusa convite', '🏰'], ['guildacancelarconvite', 'cancela convite', '🏰'], ['guildacandidatar', 'candidata-se', '🏰'], ['guildacandidaturas', 'lista candidaturas', '🏰'], ['guildaaprovar', 'aprova candidatura', '🏰'], ['guildareprovar', 'reprova candidatura', '🏰'], ['guildasuspender', 'suspende membro', '🏰'], ['guildareativar', 'reativa membro', '🏰'], ['guildaexpulsos', 'histórico de expulsões', '🏰'], ['guildaregras', 'consulta regras', '🏰'], ['guildadefinirregras', 'define regras', '🏰'], ['guildacargos', 'lista cargos', '🏰'], ['guildaatribuircargo', 'atribui cargo', '🏰'], ['guildarevogarcargo', 'remove cargo', '🏰'], ['guildapermissoes', 'consulta permissões', '🏰'], ['guildadefinirpermissao', 'altera permissão', '🏰']]]] },
@@ -71,56 +72,56 @@ const MENUS = {
     guildadiplomacia: { titulo: '🤝 DIPLOMACIA', pai: 'rpg', grupos: [['🤝 DIPLOMACIA', [['guildaalianca', 'propõe aliança', '🏰'], ['guildaaliancas', 'lista alianças', '🏰'], ['guildaaceitaralianca', 'aceita proposta', '🏰'], ['guildarecusaralianca', 'recusa proposta', '🏰'], ['guildadesfazeralianca', 'desfaz aliança', '🏰']]]] },
     personagem: {
         titulo: '🧙 PERSONAGEM', pai: 'rpg',
-        itens: [['criar', 'cria seu herói (12 classes · 12 raças)'], ['personagem', 'central do herói com todas as seções'], ['ficha', 'sua ficha'], ['racas', 'as 12 raças (ex.: racas elfo)'], ['raca', 'escolhe/troca sua raça'], ['classe', 'detalhes de uma classe (ex.: classe monge)'], ['atributos', 'atributos e pontos livres'], ['distribuir', 'gasta pontos (ex.: distribuir força 2)'], ['habilidades', 'habilidades e passivas da classe'], ['classes', 'lista de classes'], ['descansar', 'recupera 100% de vida e mana (a cada 10 min)'], ['perfil', 'perfil completo']],
-        rapidos: [['🧙 Central', 'personagem'], ['🧙 Ficha', 'ficha'], ['📊 Atributos', 'atributos'], ['✨ Habilidades', 'habilidades'], ['🏛️ Classes', 'classes'], ['🧬 Raças', 'racas'], ['😴 Descansar', 'descansar'], ['👤 Perfil', 'perfil']]
+        itens: CATEGORIAS.map(([n, chave, emoji, nome, resumo]) => [`menu ${chave}`, `*${n}* ${emoji} ${nome}\n      _${resumo}_`]),
+        rapidos: CATEGORIAS.map(([n, chave, emoji, nome]) => [`${emoji} ${nome}`, `menu ${chave}`])
     },
     inventario: {
         titulo: '🎒 INVENTÁRIO E EQUIPAMENTOS', pai: 'rpg',
-        itens: [['inventario', 'sua mochila (ou inventario pocoes)'], ['equipamentos', 'o que você veste e bônus'], ['equipar', 'equipa um item'], ['desequipar', 'guarda um equipamento'], ['comparar', 'compara um item com o que você veste'], ['usar', 'usa poção/pergaminho/ovo'], ['pocoes', 'suas poções']],
-        rapidos: [['🎒 Mochila', 'inventario'], ['🛡️ Equipamentos', 'equipamentos'], ['🔧 Equipar', 'equipar'], ['🧤 Desequipar', 'desequipar'], ['🧪 Usar item', 'usar'], ['🧪 Poções', 'pocoes']]
+        itens: CATEGORIAS.map(([n, chave, emoji, nome, resumo]) => [`menu ${chave}`, `*${n}* ${emoji} ${nome}\n      _${resumo}_`]),
+        rapidos: CATEGORIAS.map(([n, chave, emoji, nome]) => [`${emoji} ${nome}`, `menu ${chave}`])
     },
     loja: {
         titulo: '🏪 LOJA', pai: 'rpg',
         intro: 'Categorias: armas, armaduras, acessorios, pocoes, exclusivos, pergaminhos, materiais, especiais. Filtros: classe, raridade e slot — *{p}loja armaduras raro capacete*.',
-        itens: [['loja', 'categorias da loja'], ['item', 'detalhes de um item (ex.: item espada de ferro)'], ['comprar', 'compra (ex.: comprar pocao-vida-m 3)'], ['vender', 'vende (ex.: vender osso 2 · vender tudo)']],
-        rapidos: [['🏪 Loja', 'loja'], ['⚔️ Armas', 'loja armas'], ['🛡️ Armaduras', 'loja armaduras'], ['💍 Acessórios', 'loja acessorios'], ['🧪 Poções', 'loja pocoes'], ['🏆 Exclusivos', 'loja exclusivos'], ['📜 Pergaminhos', 'loja pergaminhos'], ['📦 Materiais', 'loja materiais'], ['🎁 Especiais', 'loja especiais']]
+        itens: CATEGORIAS.map(([n, chave, emoji, nome, resumo]) => [`menu ${chave}`, `*${n}* ${emoji} ${nome}\n      _${resumo}_`]),
+        rapidos: CATEGORIAS.map(([n, chave, emoji, nome]) => [`${emoji} ${nome}`, `menu ${chave}`])
     },
     combate: {
         titulo: '⚔️ COMBATE', pai: 'rpg',
-        itens: [['cacar', 'caça um monstro (cacar caverna)'], ['chefe', 'enfrenta o chefe da área'], ['atacar', 'ataque básico'], ['habilidade', 'usa habilidade (sem número abre a lista)'], ['usar', 'poção/pergaminho (gasta o turno)'], ['fugir', 'tenta fugir'], ['combate', 'reabre o painel da luta']],
-        rapidos: [['🗡️ Caçar', 'cacar'], ['👑 Chefe', 'chefe'], ['⚔️ Painel da luta', 'combate'], ['✨ Habilidades', 'habilidade'], ['🧪 Poções', 'pocoes'], ['😴 Descansar', 'descansar']]
+        itens: CATEGORIAS.map(([n, chave, emoji, nome, resumo]) => [`menu ${chave}`, `*${n}* ${emoji} ${nome}\n      _${resumo}_`]),
+        rapidos: CATEGORIAS.map(([n, chave, emoji, nome]) => [`${emoji} ${nome}`, `menu ${chave}`])
     },
     dungeons: {
         titulo: '🏰 DUNGEONS (MASMORRAS)', pai: 'rpg',
-        itens: [['masmorra', 'lista as masmorras'], ['combate', 'reabre a luta em andamento'], ['descansar', 'recupere antes de entrar']],
+        itens: CATEGORIAS.map(([n, chave, emoji, nome, resumo]) => [`menu ${chave}`, `*${n}* ${emoji} ${nome}\n      _${resumo}_`]),
         intro: 'Entre com *{p}masmorra <nome>*. Os andares seguem sem recuperar vida: prepare poções!',
-        rapidos: [['🏰 Masmorras', 'masmorra'], ['⚔️ Painel da luta', 'combate'], ['🧪 Poções', 'pocoes'], ['😴 Descansar', 'descansar']]
+        rapidos: CATEGORIAS.map(([n, chave, emoji, nome]) => [`${emoji} ${nome}`, `menu ${chave}`])
     },
     exploracao: {
         titulo: '🗺️ EXPLORAÇÃO', pai: 'rpg',
-        itens: [['areas', 'áreas e chefes'], ['npcs', 'personagens e pedidos'], ['falar', 'conversa com um NPC'], ['entregar', 'entrega o pedido'], ['explorar', 'eventos de exploração (5 min)'], ['missoes', 'missões diárias'], ['evento', 'evento do dia']],
-        rapidos: [['🗺️ Áreas', 'areas'], ['🧭 Explorar', 'explorar'], ['📜 Missões', 'missoes'], ['🎉 Evento do dia', 'evento']]
+        itens: CATEGORIAS.map(([n, chave, emoji, nome, resumo]) => [`menu ${chave}`, `*${n}* ${emoji} ${nome}\n      _${resumo}_`]),
+        rapidos: CATEGORIAS.map(([n, chave, emoji, nome]) => [`${emoji} ${nome}`, `menu ${chave}`])
     },
     economia: {
         titulo: '💰 ECONOMIA', pai: 'rpg',
-        itens: [['trabalhar', 'ganha moedas e XP (1h)'], ['diario', 'recompensa diária'], ['transferir', 'envia moedas (taxa 5%)'], ['loja', 'loja'], ['vender', 'vende itens']],
-        rapidos: [['💼 Trabalhar', 'trabalhar'], ['🎁 Diário', 'diario'], ['🏪 Loja', 'loja'], ['🎒 Mochila', 'inventario'], ['🏆 Mais ricos', 'rank moedas']]
+        itens: CATEGORIAS.map(([n, chave, emoji, nome, resumo]) => [`menu ${chave}`, `*${n}* ${emoji} ${nome}\n      _${resumo}_`]),
+        rapidos: CATEGORIAS.map(([n, chave, emoji, nome]) => [`${emoji} ${nome}`, `menu ${chave}`])
     },
     profissoes: {
         titulo: '⚒️ PROFISSÕES E FABRICAÇÃO', pai: 'rpg',
-        itens: [['profissoes', 'ferreiro e alquimista'], ['receitas', 'lista de receitas'], ['fabricar', 'fabrica (ex.: fabricar vida-m 3)'], ['aprimorar', 'aprimora equipamentos (+1 a +10)']],
-        rapidos: [['⚒️ Profissões', 'profissoes'], ['📖 Receitas', 'receitas'], ['🔨 Aprimorar', 'aprimorar'], ['📦 Materiais', 'loja materiais']]
+        itens: CATEGORIAS.map(([n, chave, emoji, nome, resumo]) => [`menu ${chave}`, `*${n}* ${emoji} ${nome}\n      _${resumo}_`]),
+        rapidos: CATEGORIAS.map(([n, chave, emoji, nome]) => [`${emoji} ${nome}`, `menu ${chave}`])
     },
     pets: {
         titulo: '🐾 PETS', pai: 'rpg',
-        itens: [['pets', 'seus pets'], ['pet', 'ativa um pet (ex.: pet lobinho)'], ['alimentar', 'evolui um pet com rações'], ['guardarpet', 'guarda o pet ativo']],
+        itens: CATEGORIAS.map(([n, chave, emoji, nome, resumo]) => [`menu ${chave}`, `*${n}* ${emoji} ${nome}\n      _${resumo}_`]),
         intro: 'Ovos: *{p}loja especiais* → *{p}usar ovo*. Rações: *{p}loja especiais*.',
-        rapidos: [['🐾 Meus pets', 'pets'], ['🥚 Ovos e rações', 'loja especiais'], ['🍖 Evoluir pet', 'alimentar'], ['🧪 Usar ovo', 'usar']]
+        rapidos: CATEGORIAS.map(([n, chave, emoji, nome]) => [`${emoji} ${nome}`, `menu ${chave}`])
     },
     social: {
         titulo: '🤝 SOCIAL', pai: 'rpg',
-        itens: [['duelo', 'desafia um jogador'], ['aceitar', 'aceita um duelo'], ['recusar', 'recusa um duelo'], ['guilda', 'guildas'], ['conquistas', 'suas conquistas'], ['rank nivel', 'ranking de níveis']],
-        rapidos: [['⚔️ Duelo', 'duelo'], ['🏰 Guilda', 'guilda'], ['🏅 Conquistas', 'conquistas'], ['🏆 Ranking', 'rank nivel']]
+        itens: CATEGORIAS.map(([n, chave, emoji, nome, resumo]) => [`menu ${chave}`, `*${n}* ${emoji} ${nome}\n      _${resumo}_`]),
+        rapidos: CATEGORIAS.map(([n, chave, emoji, nome]) => [`${emoji} ${nome}`, `menu ${chave}`])
     },
     dados: {
         titulo: '🎲 MENU DE DADOS', pai: 'principal',
@@ -175,7 +176,7 @@ const MENUS = {
     pesquisa: {
         titulo: '🔎 PESQUISA NA INTERNET', pai: 'ferramentas',
         grupos: [['Buscar', [['pesquisar <pergunta>', 'escolhe o tipo', '🔎'], ['videos <termos>', 'vídeos', '🎬'], ['imagens <termos>', 'imagens', '🖼️'], ['noticias <assunto>', 'notícias', '📰'], ['sites <termos>', 'sites', '🌐'], ['wiki <assunto>', 'informações', '📚'], ['resumo <assunto>', 'explica o assunto', '📝'], ['codigo <termos>', 'repositórios', '💻'], ['verificar <link>', 'link é seguro?', '🛡️']]]],
-        rapidos: [['📰 Notícias do dia', 'noticias Brasil hoje'], ['🔎 Como pesquisar', 'pesquisar']]
+        rapidos: CATEGORIAS.map(([n, chave, emoji, nome]) => [`${emoji} ${nome}`, `menu ${chave}`])
     },
     dono: {
         titulo: '👑 MENU DO DONO', pai: 'admin',
