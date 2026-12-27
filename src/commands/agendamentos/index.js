@@ -49,6 +49,7 @@ module.exports = [
     cmd('agendamentobloquear','Bloqueia horário: #agendamentobloquear AAAA-MM-DD HH:MM <minutos> [motivo].',async c=>{const a=args(c);return resposta(c,A.bloquear(gid(c),uid(c),admin(c),a[0],a[1],a[2],a.slice(3).join(' ')),x=>'Horário bloqueado: '+x.bloqueio.id+'.')}),
     cmd('agendamentodesbloquear','Remove bloqueio: #agendamentodesbloquear <id>.',async c=>resposta(c,A.desbloquear(gid(c),uid(c),admin(c),args(c)[0]),x=>'Bloqueio removido.')),
     cmd('agendamentorecursos','Lista recursos compartilhados da agenda.',async c=>lista(c,A.recursos(gid(c)),'🧰 *RECURSOS*',x=>x)),
+    cmd('agendamentorecursoatribuir','Atribui recurso a uma reserva: #agendamentorecursoatribuir <id> <recurso>.',async c=>resposta(c,A.recursoAtribuir(gid(c),uid(c),admin(c),args(c)[0],args(c)[1]),x=>'Recurso '+x.agendamento.recurso+' atribuído à reserva '+x.agendamento.id+'.')),
     cmd('agendamentorecursoadd','Cadastra recurso: #agendamentorecursoadd <nome>.',async c=>resposta(c,A.recursoAdicionar(gid(c),uid(c),admin(c),args(c).join(' ')),x=>'Recursos: '+x.itens.join(', '))),
     cmd('agendamentorecursoremover','Remove recurso cadastrado.',async c=>resposta(c,A.recursoRemover(gid(c),uid(c),admin(c),args(c).join(' ')),x=>'Recurso removido.')),
     cmd('agendamentolistaespera','Lista pessoas aguardando vaga.',async c=>lista(c,A.listaEspera(gid(c),uid(c),admin(c)),'⏳ *LISTA DE ESPERA*',x=>x.id+' · '+x.data+' · '+x.servico+' · '+x.cliente)),
