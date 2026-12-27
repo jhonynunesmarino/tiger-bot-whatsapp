@@ -2,9 +2,9 @@
 
 Bot modular de WhatsApp em **Node.js 20+ / CommonJS**, baseado em Baileys. Integra RPG, economia, minijogos, brincadeiras, ferramentas de grupo, utilidades, texto, matemática, cotidiano e ferramentas de mídia.
 
-> **Versão publicada:** Fase 2 · v3.1.0  
-> **Inventário de referência:** 1.219 comandos únicos no registro (`src/commands/index.js`); aliases não entram na contagem.  
-> **Projeto em evolução:** consulte [CHANGELOG.md](CHANGELOG.md), [ROADMAP.md](ROADMAP.md) e `docs/`.
+> **Release de referência:** Fase 2 · v3.1.0  
+> **Inventário validado pelo Muse:** 1.219 comandos únicos (aliases não contam).  
+> **Estado deste repositório:** documentação inicial publicada; o código-fonte integral da Fase 2 ainda não foi enviado. Portanto, os comandos de instalação abaixo só funcionarão depois que a árvore de código for publicada.
 
 ## Requisitos
 
@@ -14,7 +14,7 @@ Bot modular de WhatsApp em **Node.js 20+ / CommonJS**, baseado em Baileys. Integ
 - Conexão estável com a internet
 - Uma conta WhatsApp que você controla e autorização para conectá-la
 
-## Instalação no Termux
+## Instalação no Termux (após publicação do código)
 
 ```bash
 pkg update -y && pkg upgrade -y
@@ -29,7 +29,7 @@ npm test
 npm start
 ```
 
-## Instalação no PC
+## Instalação no PC (após publicação do código)
 
 Instale Node.js 20+ e Git. Em seguida:
 
@@ -54,57 +54,35 @@ Use `.env.example` como modelo. Configure os valores somente no arquivo `.env` l
 - `BOT_OWNERS`: números dos donos separados por vírgula, com DDI + DDD, sem `+`.
 - `BOT_PIX`: chave Pix opcional para o módulo de aluguel; deixe vazia se não usar.
 
-**Nunca publique `.env`, credenciais, sessão, arquivos de `database/`, logs ou dados pessoais.** O `.gitignore` bloqueia esses itens. Não compartilhe a pasta de sessão do WhatsApp.
+**Nunca publique `.env`, credenciais, sessão, arquivos de `database/`, logs ou dados pessoais.** Não compartilhe a pasta de sessão do WhatsApp.
 
 ## Conectar ao WhatsApp
 
 Na primeira execução, o conector pede o número da conta em formato internacional (somente dígitos) e solicita um **código de pareamento**. No WhatsApp, abra **Aparelhos conectados → Conectar com número de telefone** e informe o código exibido no terminal. A sessão fica em `database/nero-qr/`, ignorada pelo Git. Não compartilhe essa pasta.
 
-Este projeto usa o fluxo de código de pareamento implementado em `connect.js`; não anuncia QR como método suportado por este conector.
+O conector da versão de referência usa código de pareamento; QR não está documentado como método suportado.
 
 ## Categorias e comandos
 
-O carregador percorre `src/commands/` recursivamente. As subpastas definem categorias; cada módulo registra nome, descrição, função e, quando aplicável, permissões (`ownerOnly`, `adminOnly`, `groupOnly`, `botAdmin`). Consulte `docs/INVENTARIO_COMANDOS_FASE2.md` para a listagem nominal gerada a partir do registro.
+O carregador da versão de referência percorre `src/commands/` recursivamente. Cada módulo registra nome, descrição, função e permissões quando aplicável (`ownerOnly`, `adminOnly`, `groupOnly`, `botAdmin`). Categorias: RPG, economia, grupo/moderação, brincadeiras, minijogos, dados, utilidades, mídia/figurinhas, texto, matemática e cotidiano.
 
-Categorias abrangidas: RPG, economia, grupo/moderação, brincadeiras, minijogos, dados, utilidades, mídia/figurinhas, texto, matemática e cotidiano. A contagem de **1.219** é de nomes principais registrados; aliases não são somados.
-
-Gerar novamente o inventário:
-
-```bash
-npm run inventory
-```
+A contagem de **1.219** corresponde a nomes principais únicos do registro; aliases não são somados. O inventário completo está planejado em `docs/INVENTARIO_COMANDOS_FASE2.md` e é gerado por `npm run inventory` quando o código estiver publicado.
 
 ## Segurança e uso responsável
 
 - O bot responde a comandos com prefixo; não faz disparo em massa.
-- Há deduplicação, limitação de velocidade e controles por remetente.
-- Não há ferramenta para travar números, coletar listas de contatos ou marcar todos os participantes.
+- A versão de referência possui deduplicação, limitação de velocidade e controles por remetente.
+- Não deve coletar listas de contatos, travar números ou marcar indiscriminadamente participantes.
 - Recursos administrativos dependem das permissões do grupo e do bot.
 - Use downloads apenas para conteúdo público que você tenha direito de baixar.
 - A análise de links é indicativa, não substitui antivírus ou avaliação humana.
-- Respeite os Termos do WhatsApp e evite automação abusiva. Use uma conta sob seu controle.
+- Respeite os Termos do WhatsApp e use uma conta sob seu controle.
 
 ## Desenvolvimento e testes
 
-```bash
-npm ci
-npm run check
-npm test
-npm run inventory
-```
+A validação independente do Muse para a Fase 2 reportou **1.701 testes aprovados e zero falhas**. Uma execução local do ZIP de referência reproduziu 1.703 aprovações; a diferença de dois testes precisa ser reconciliada entre ambientes. Resultado de testes com mocks não substitui integração em grupo de teste.
 
-O teste automatizado usa mocks e cenários locais; um resultado verde não substitui teste de integração em um grupo de teste nem garante disponibilidade contínua do WhatsApp/Baileys. Na validação independente do Muse foram reportados **1.701 testes aprovados e zero falhas**; uma execução local do ZIP de referência reproduziu 1.703, diferença que precisa ser reconciliada entre ambientes.
+## Documentação
 
-## Estrutura
-
-- `index.js`, `connect.js`, `handler.js`: inicialização, conexão e roteamento.
-- `src/commands/`: registro e módulos de comandos.
-- `src/lib/`: regras de negócio, RPG, economia, segurança e persistência.
-- `src/data/`: conteúdo estático do jogo e utilidades.
-- `tests/`: testes automatizados.
-- `tools/`: verificações e geração do inventário.
-- `docs/`: auditorias, arquitetura e inventários.
-
-## Licença
-
-Consulte `LICENSE` (a definir pelo mantenedor) e verifique licenças de dependências e fontes de mídia antes de redistribuir ou habilitar downloads.
+- [CHANGELOG](CHANGELOG.md)
+- [ROADMAP até 3.000 comandos](ROADMAP.md)
