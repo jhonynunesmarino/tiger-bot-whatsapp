@@ -1,5 +1,15 @@
 # Changelog
 
+## [7.7.0] — Lote 15: 200 comandos funcionais em quatro categorias
+
+- Resgatados 50 comandos de votações e assembleias, com motor persistente, sigilo, quórum, prazos, cédulas, contestação e auditoria.
+- Adicionados 50 comandos de suporte de TI: ativos, incidentes, mudanças, acessos, backups e vulnerabilidades.
+- Adicionados 50 comandos de RH: colaboradores, recrutamento, onboarding, férias, treinamento e avaliações.
+- Adicionados 50 comandos de educação: cursos, turmas, matrículas, aulas, atividades, provas, notas e frequência.
+- Novos atalhos principais: `#19` Votações, `#20` Suporte de TI, `#21` RH e `#22` Educação.
+- Testes dedicados para isolamento por grupo, autorização, transições, registros, relatórios e exportação.
+
+
 ## [7.6.0] — Lote 14: logística e entregas (51 comandos)
 
 - Cadastro e acompanhamento de entregas vinculadas a contatos CRM.
