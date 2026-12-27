@@ -183,16 +183,14 @@ const MENUS = {
     },
     projetos: {
         titulo: '🗂️ PROJETOS E TAREFAS', pai: 'principal',
-        intro: 'Quadros colaborativos por grupo. Crie um projeto, convide membros e acompanhe o fluxo Kanban.',
-        grupos: [
-            ['Projetos', [['projetocriar', 'cria um quadro'], ['projetos', 'seus projetos ativos'], ['projetoinfo', 'detalhes e progresso'], ['projetorenomear', 'renomeia projeto'], ['projetoarquivar', 'arquiva sem perder histórico'], ['projetoreabrir', 'reabre projeto'], ['projetodeletar', 'exclui projeto arquivado'], ['projetomembros', 'participantes'], ['projetoconvidar', 'convida participante'], ['projetoremovermembro', 'remove participante'], ['projetoexportar', 'exporta CSV'], ['projetobuscar', 'busca projetos']]],
-            ['Quadro Kanban', [['tarefacriar', 'cria tarefa'], ['tarefas', 'lista por coluna'], ['tarefaver', 'detalhes'], ['tarefarenomear', 'altera título'], ['tarefadescricao', 'descrição'], ['tarefamover', 'move entre colunas'], ['tarefaconcluir', 'conclui tarefa'], ['tarefareabrir', 'reabre tarefa'], ['tarefaremover', 'remove tarefa'], ['tarefaprioridade', 'define prioridade'], ['tarefaprazo', 'define prazo']]],
-            ['Equipe', [['tarefaatribuir', 'define responsável'], ['tarefadesatribuir', 'libera responsável'], ['tarefacomentar', 'comenta tarefa'], ['tarefacomentarios', 'lê comentários'], ['tarefahistorico', 'trilha de auditoria'], ['tarefaobservador', 'alterna observador'], ['tarefaobservadores', 'lista observadores']]],
-            ['Planejamento', [['tarefadepender', 'adiciona dependência'], ['tarefadependencias', 'consulta dependências'], ['tarefabloquear', 'registra impedimento'], ['tarefadesbloquear', 'remove impedimento'], ['tarefamarcador', 'adiciona etiqueta'], ['tarefadesmarcador', 'remove etiqueta'], ['tarefaestimativa', 'estima esforço'], ['tarefaprogresso', 'progresso percentual'], ['tarefasatrasadas', 'tarefas vencidas'], ['tarefasminhas', 'suas tarefas'], ['tarefasconcluidas', 'concluídas'], ['tarefaspendentes', 'não concluídas']]],
-            ['Sprints', [['sprintcriar', 'cria ciclo'], ['sprints', 'lista ciclos'], ['sprintiniciar', 'inicia sprint'], ['sprintencerrar', 'encerra sprint'], ['sprintadicionar', 'inclui tarefa'], ['sprintremover', 'retira tarefa'], ['sprintrelatorio', 'relatório de entrega'], ['sprintcancelar', 'cancela sprint']]]
-        ],
-        botoes: [{ text: '🗂️ Projetos', id: 'projetos' }, { text: '📝 Criar tarefa', id: 'tarefacriar' }]
+        intro: 'Quadros colaborativos por grupo. Abra uma área para ver os comandos.',
+        grupos: [['Áreas', [['menu projetoscad', 'projetos e membros'], ['menu projetosboard', 'quadro Kanban'], ['menu projetosequipe', 'equipe e colaboração'], ['menu projetosplanejamento', 'planejamento e qualidade'], ['menu projetossprints', 'ciclos de entrega']]]]
     },
+    projetoscad: { titulo: '🗂️ PROJETOS E MEMBROS', pai: 'projetos', grupos: [['Projetos', [['projetocriar', 'cria quadro'], ['projetos', 'lista seus quadros'], ['projetoinfo', 'detalhes'], ['projetorenomear', 'renomeia'], ['projetoarquivar', 'arquiva'], ['projetoreabrir', 'reabre'], ['projetodeletar', 'exclui arquivado'], ['projetomembros', 'lista membros'], ['projetoconvidar', 'convida'], ['projetoremovermembro', 'remove membro'], ['projetoexportar', 'exporta CSV'], ['projetobuscar', 'busca quadros']]] ] },
+    projetosboard: { titulo: '📋 QUADRO KANBAN', pai: 'projetos', grupos: [['Tarefas', [['tarefacriar', 'cria tarefa'], ['tarefas', 'lista por coluna'], ['tarefaver', 'detalhes'], ['tarefarenomear', 'renomeia'], ['tarefadescricao', 'descrição'], ['tarefamover', 'move coluna'], ['tarefaconcluir', 'conclui'], ['tarefareabrir', 'reabre'], ['tarefaremover', 'remove'], ['tarefaprioridade', 'prioridade'], ['tarefaprazo', 'prazo']]] ] },
+    projetosequipe: { titulo: '👥 EQUIPE E COLABORAÇÃO', pai: 'projetos', grupos: [['Equipe', [['tarefaatribuir', 'define responsável'], ['tarefadesatribuir', 'libera responsável'], ['tarefacomentar', 'comenta'], ['tarefacomentarios', 'lê comentários'], ['tarefahistorico', 'histórico'], ['tarefaobservador', 'alterna observador'], ['tarefaobservadores', 'lista observadores']]] ] },
+    projetosplanejamento: { titulo: '🧭 PLANEJAMENTO E QUALIDADE', pai: 'projetos', grupos: [['Planejamento', [['tarefadepender', 'cria dependência'], ['tarefadependencias', 'lista dependências'], ['tarefabloquear', 'registra bloqueio'], ['tarefadesbloquear', 'remove bloqueio'], ['tarefamarcador', 'adiciona etiqueta'], ['tarefadesmarcador', 'remove etiqueta'], ['tarefaestimativa', 'estima esforço'], ['tarefaprogresso', 'progresso'], ['tarefasatrasadas', 'vencidas'], ['tarefasminhas', 'minhas tarefas'], ['tarefasconcluidas', 'concluídas'], ['tarefaspendentes', 'pendentes']]] ] },
+    projetossprints: { titulo: '🏃 SPRINTS', pai: 'projetos', grupos: [['Ciclos', [['sprintcriar', 'cria sprint'], ['sprints', 'lista sprints'], ['sprintiniciar', 'inicia'], ['sprintencerrar', 'encerra'], ['sprintadicionar', 'inclui tarefa'], ['sprintremover', 'retira tarefa'], ['sprintrelatorio', 'relatório'], ['sprintcancelar', 'cancela']]] ] },
     ajuda: {
         titulo: '📚 AJUDA', pai: 'principal',
         intro: '• Comandos começam com *{p}*.\n• Cada categoria tem seu menu.\n• Botões não apareceram? Digite o comando.',
@@ -221,7 +219,7 @@ const APELIDOS = {
     loja: 'loja', mercado: 'loja', combate: 'combate', luta: 'combate', dungeons: 'dungeons', dungeon: 'dungeons', masmorras: 'dungeons', masmorra: 'dungeons',
     exploracao: 'exploracao', explorar: 'exploracao', economia: 'economia', profissoes: 'profissoes', profissao: 'profissoes', fabricacao: 'profissoes',
     pets: 'pets', pet: 'pets', social: 'social', dono: 'dono', midia: 'midia', musica: 'midia', figurinhas: 'midia',
-    ferramentas: 'ferramentas', utilidades: 'ferramentas', galera: 'ferramentas', projetos: 'projetos', projeto: 'projetos', kanban: 'projetos', tarefas: 'projetos'
+    ferramentas: 'ferramentas', utilidades: 'ferramentas', galera: 'ferramentas', projetos: 'projetos', projeto: 'projetos', kanban: 'projetos', tarefas: 'projetos', projetoscad: 'projetoscad', projetosboard: 'projetosboard', projetosequipe: 'projetosequipe', projetosplanejamento: 'projetosplanejamento', projetossprints: 'projetossprints'
 }
 
 function resolverMenu(texto) {
