@@ -1,4 +1,4 @@
-# Tiger Bot WhatsApp — v6.8.0
+# Tiger Bot WhatsApp — v6.9.0
 
 Bot de WhatsApp em Node.js com Baileys. Esta versão prioriza comandos distintos, implementações verificáveis e controles de qualidade; não há meta artificial de quantidade.
 
@@ -6,10 +6,10 @@ Bot de WhatsApp em Node.js com Baileys. Esta versão prioriza comandos distintos
 
 - Administração de grupos: moderação, regras, enquetes, nome e descrição, geração/revogação de convite e mensagens temporárias (24h, 7d ou 90d), boas-vindas com foto opcional e denúncias privadas com triagem/resolução por administradores. Os comandos de gestão exigem permissão adequada.
 - RPG e economia persistentes: personagem, classes, combate, chefes, masmorras, missões, inventário, loja, profissões, trocas, guildas e rankings. Transferência segura de itens entre jogadores com reserva, aceite, recusa e cancelamento.
-- Guildas avançadas: recrutamento por convites/candidaturas, cargos e permissões, auditoria financeira, metas, armazém compartilhado, eventos, tarefas, comunicados, métricas e alianças bilaterais.
 - Diversão: brincadeiras, dados, quizzes e minijogos.
 - Perfil social: pedidos de amizade com consentimento, lista bilateral, recusa e remoção mútua.
-- Guildas cooperativas: tesouraria persistente, histórico das maiores contribuições, depósitos de membros, saques restritos ao líder, expulsão e transferência de liderança.
+- Projetos colaborativos por grupo: quadros Kanban, atribuição de tarefas, prazos, dependências, comentários, histórico e sprints.
+- Guildas avançadas: recrutamento, cargos e permissões, auditoria, metas financeiras, armazém compartilhado, eventos, tarefas, mural, métricas, perfis e alianças bilaterais.
 - Assistente conversacional opcional: `#ia <pergunta>`, `#ia status` e `#ia limpar`; sem chave usa fallback local, com histórico temporário isolado por usuário/conversa.
 - Mídia e utilidades existentes: figurinhas, música/vídeo, pesquisa, notícias, clima, CEP, cotação, tradução, calculadora e lembretes. Lembretes podem ser listados, cancelados e reagendados pelo próprio criador.
 - Aluguel por grupo e comandos de administração do bot existentes.
