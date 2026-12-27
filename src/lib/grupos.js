@@ -23,7 +23,7 @@ const CATEGORIAS = {
     dungeons: ['🏰 Dungeons', ['masmorra']],
     exploracao: ['🗺️ Exploração', ['areas', 'explorar', 'missoes', 'evento', 'npcs', 'falar', 'entregar']],
     economia: ['💰 Economia', ['trabalhar', 'diario', 'profissoes', 'receitas', 'fabricar', 'aprimorar']],
-    trocas: ['🤝 Trocas e loja', ['loja', 'item', 'comprar', 'vender', 'transferir', 'comparar']],
+    trocas: ['🤝 Trocas e loja', ['loja', 'item', 'comprar', 'vender', 'transferir', 'comparar', 'enviaritem', 'itenspendentes', 'aceitaritem', 'recusaritem', 'cancelaritem']],
     clans: ['🛡️ Clans (guildas)', ['guilda']],
     duelos: ['🥊 Duelos', ['duelo', 'aceitar', 'recusar']],
     rankings: ['🏆 Rankings', ['rank', 'conquistas', 'rankgeral']],

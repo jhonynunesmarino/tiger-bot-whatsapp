@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **201 comandos únicos registrados** em **9 categorias**.
+Total: **206 comandos únicos registrados** em **9 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -13,7 +13,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | grupo | 25 |
 | minijogos | 17 |
 | perfil | 10 |
-| rpg | 56 |
+| rpg | 61 |
 | utilidades | 46 |
 
 ## brincadeiras
@@ -145,6 +145,11 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - comprar — Compra um item: #comprar <item> [qtd]
 - vender — Vende itens: #vender <item> [qtd] ou #vender tudo (materiais)
 - transferir — Transfere moedas: #transferir @pessoa <valor> (taxa de 5%)
+- enviaritem — Reserva e oferece itens do inventário a outro personagem.
+- itenspendentes — Lista envios de itens aguardando decisão ou resposta.
+- aceitaritem — Aceita envio pendente e recebe itens reservados.
+- recusaritem — Recusa envio e devolve os itens ao remetente.
+- cancelaritem — Cancela envio pendente e recupera os itens reservados.
 - racas — Lista as 12 raças ou mostra uma: #racas [nome]
 - raca — Escolhe/troca sua raça: #raca <nome> (1ª troca grátis para fichas sem escolha)
 - classe — Detalhes de uma classe: #classe <nome>
