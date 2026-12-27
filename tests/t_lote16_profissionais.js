@@ -5,8 +5,9 @@ module.exports=async(_handler,R)=>{
  const commands=require(path.join(R,'src/commands')),G=require(path.join(R,'src/lib/grupos')),M=require(path.join(R,'src/lib/menus')),O=require(path.join(R,'src/lib/operacoes'))
  const canon=commands[Symbol.for('garcom.lista')],cats=['producao','juridico','eventos','qualidade']
  const counts=Object.fromEntries(cats.map(k=>[k,canon.filter(c=>c.categoria===k).length]))
- teste('200 comandos canônicos novos, únicos e executáveis',cats.reduce((n,k)=>n+counts[k],0)===200&&new Set(canon.filter(c=>cats.includes(c.categoria)).map(c=>c.name)).size===200&&canon.filter(c=>cats.includes(c.categoria)).every(c=>typeof c.run==='function'))
- teste('cada categoria contém 50 comandos e tem regra de grupo',cats.every(k=>counts[k]===50&&G.CATEGORIAS[k]?.[1].length===50),JSON.stringify(counts))
+ teste('240 comandos acumulados, únicos e executáveis',cats.reduce((n,k)=>n+counts[k],0)===240&&new Set(canon.filter(c=>cats.includes(c.categoria)).map(c=>c.name)).size===240&&canon.filter(c=>cats.includes(c.categoria)).every(c=>typeof c.run==='function'))
+ const esperados={producao:70,juridico:50,eventos:70,qualidade:50}
+ teste('totais acumulados por categoria e regra de grupo',cats.every(k=>counts[k]===esperados[k]&&G.CATEGORIAS[k]?.[1].length===esperados[k]),JSON.stringify(counts))
  teste('todos os comandos estão disponíveis em menus',cats.flatMap(k=>canon.filter(c=>c.categoria===k).map(c=>c.name)).every(n=>M.comandosCitados().includes(n)))
  teste('atalhos 24–27 estão registrados',[[24,'producao'],[25,'juridico'],[26,'eventos'],[27,'qualidade']].every(([n,k])=>M.CATEGORIAS.some(x=>x[0]===n&&x[1]===k)))
  const A='5511999000161',B='5511999000162',G1='120363000000161@g.us',G2='120363000000162@g.us'

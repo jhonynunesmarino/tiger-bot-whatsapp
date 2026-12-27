@@ -4,7 +4,7 @@
 // Cada item é [comando, descrição, emoji]. O PRIMEIRO termo do comando precisa
 // existir de verdade, e todo comando visível precisa estar em algum menu
 // (os testes conferem os dois). Visual em src/ui/whatsapp.js.
-// Botões: no máximo 3 por mensagem. O texto SEMPRE traz a lista completa.
+// Botões: no máximo 3 por mensagem. Menus longos usam listagem compacta;
 // ============================================================
 const { painel } = require('../ui/whatsapp')
 
@@ -393,6 +393,1033 @@ const APELIDOS = {
     atendimento: 'atendimento', suporte: 'atendimento', atendimentogeral: 'atendimentogeral', atendimentogestao: 'atendimentogestao', atendimentoadmin: 'atendimentoadmin', atendimentobase: 'atendimentobase'
 }
 
+// Recursos adicionais do lote 19: permanecem dentro dos menus existentes.
+const EXTENSOES_LOTE19 = {
+  "estoque": [
+    [
+      "extestoqueloteadd",
+      "registra lotes e rastreabilidade",
+      "➕"
+    ],
+    [
+      "extestoquelotes",
+      "lista lotes e rastreabilidade",
+      "📋"
+    ],
+    [
+      "extestoquevalidadeadd",
+      "registra validade e vencimento",
+      "➕"
+    ],
+    [
+      "extestoquevalidades",
+      "lista validade e vencimento",
+      "📋"
+    ],
+    [
+      "extestoquegarantiaadd",
+      "registra garantias de produtos",
+      "➕"
+    ],
+    [
+      "extestoquegarantias",
+      "lista garantias de produtos",
+      "📋"
+    ],
+    [
+      "extestoquedevolucaoadd",
+      "registra devoluções ao fornecedor",
+      "➕"
+    ],
+    [
+      "extestoquedevolucaos",
+      "lista devoluções ao fornecedor",
+      "📋"
+    ],
+    [
+      "extestoqueinventariociclicoadd",
+      "registra contagens cíclicas",
+      "➕"
+    ],
+    [
+      "extestoqueinventariociclicos",
+      "lista contagens cíclicas",
+      "📋"
+    ],
+    [
+      "extestoquelocalizacaoadd",
+      "registra endereços de armazenagem",
+      "➕"
+    ],
+    [
+      "extestoquelocalizacaos",
+      "lista endereços de armazenagem",
+      "📋"
+    ],
+    [
+      "extestoquekitsadd",
+      "registra kits e composição",
+      "➕"
+    ],
+    [
+      "extestoquekitss",
+      "lista kits e composição",
+      "📋"
+    ],
+    [
+      "extestoqueavariaadd",
+      "registra avarias e perdas",
+      "➕"
+    ],
+    [
+      "extestoqueavarias",
+      "lista avarias e perdas",
+      "📋"
+    ],
+    [
+      "extestoquetransferenciaadd",
+      "registra transferências entre locais",
+      "➕"
+    ],
+    [
+      "extestoquetransferencias",
+      "lista transferências entre locais",
+      "📋"
+    ],
+    [
+      "extestoquereabastecimentoadd",
+      "registra ordens de reposição",
+      "➕"
+    ],
+    [
+      "extestoquereabastecimentos",
+      "lista ordens de reposição",
+      "📋"
+    ]
+  ],
+  "crm": [
+    [
+      "extcrminteracaoadd",
+      "registra interações e contatos realizados",
+      "➕"
+    ],
+    [
+      "extcrminteracaos",
+      "lista interações e contatos realizados",
+      "📋"
+    ],
+    [
+      "extcrmpropostaadd",
+      "registra propostas comerciais",
+      "➕"
+    ],
+    [
+      "extcrmpropostas",
+      "lista propostas comerciais",
+      "📋"
+    ],
+    [
+      "extcrmvisitaadd",
+      "registra visitas comerciais",
+      "➕"
+    ],
+    [
+      "extcrmvisitas",
+      "lista visitas comerciais",
+      "📋"
+    ],
+    [
+      "extcrmindicacaoadd",
+      "registra indicações recebidas",
+      "➕"
+    ],
+    [
+      "extcrmindicacaos",
+      "lista indicações recebidas",
+      "📋"
+    ],
+    [
+      "extcrmconsentimentoadd",
+      "registra comprovantes de consentimento",
+      "➕"
+    ],
+    [
+      "extcrmconsentimentos",
+      "lista comprovantes de consentimento",
+      "📋"
+    ],
+    [
+      "extcrmpreferenciaadd",
+      "registra preferências de contato",
+      "➕"
+    ],
+    [
+      "extcrmpreferencias",
+      "lista preferências de contato",
+      "📋"
+    ],
+    [
+      "extcrmconcorrenteadd",
+      "registra informações de concorrentes",
+      "➕"
+    ],
+    [
+      "extcrmconcorrentes",
+      "lista informações de concorrentes",
+      "📋"
+    ],
+    [
+      "extcrmmotivoperdaadd",
+      "registra motivos de perda de oportunidades",
+      "➕"
+    ],
+    [
+      "extcrmmotivoperdas",
+      "lista motivos de perda de oportunidades",
+      "📋"
+    ],
+    [
+      "extcrmposvendaadd",
+      "registra acompanhamentos de pós-venda",
+      "➕"
+    ],
+    [
+      "extcrmposvendas",
+      "lista acompanhamentos de pós-venda",
+      "📋"
+    ],
+    [
+      "extcrmrenovacaoadd",
+      "registra renovações de relacionamento",
+      "➕"
+    ],
+    [
+      "extcrmrenovacaos",
+      "lista renovações de relacionamento",
+      "📋"
+    ]
+  ],
+  "marketing": [
+    [
+      "extmarketingcalendarioadd",
+      "registra publicações do calendário editorial",
+      "➕"
+    ],
+    [
+      "extmarketingcalendarios",
+      "lista publicações do calendário editorial",
+      "📋"
+    ],
+    [
+      "extmarketingcriativoadd",
+      "registra peças criativas e versões",
+      "➕"
+    ],
+    [
+      "extmarketingcriativos",
+      "lista peças criativas e versões",
+      "📋"
+    ],
+    [
+      "extmarketingbriefingadd",
+      "registra briefings de campanha",
+      "➕"
+    ],
+    [
+      "extmarketingbriefings",
+      "lista briefings de campanha",
+      "📋"
+    ],
+    [
+      "extmarketingparceriaadd",
+      "registra parcerias e permutas",
+      "➕"
+    ],
+    [
+      "extmarketingparcerias",
+      "lista parcerias e permutas",
+      "📋"
+    ],
+    [
+      "extmarketinginfluenciadoradd",
+      "registra criadores parceiros",
+      "➕"
+    ],
+    [
+      "extmarketinginfluenciadors",
+      "lista criadores parceiros",
+      "📋"
+    ],
+    [
+      "extmarketingeventoadd",
+      "registra ações promocionais presenciais",
+      "➕"
+    ],
+    [
+      "extmarketingeventos",
+      "lista ações promocionais presenciais",
+      "📋"
+    ],
+    [
+      "extmarketingexperimentoadd",
+      "registra experimentos a/b planejados",
+      "➕"
+    ],
+    [
+      "extmarketingexperimentos",
+      "lista experimentos a/b planejados",
+      "📋"
+    ],
+    [
+      "extmarketingmetricasadd",
+      "registra medições de campanha",
+      "➕"
+    ],
+    [
+      "extmarketingmetricass",
+      "lista medições de campanha",
+      "📋"
+    ],
+    [
+      "extmarketingreclamacaoadd",
+      "registra feedback e reclamações recebidas",
+      "➕"
+    ],
+    [
+      "extmarketingreclamacaos",
+      "lista feedback e reclamações recebidas",
+      "📋"
+    ],
+    [
+      "extmarketingrecompensaadd",
+      "registra resgates de fidelidade",
+      "➕"
+    ],
+    [
+      "extmarketingrecompensas",
+      "lista resgates de fidelidade",
+      "📋"
+    ]
+  ],
+  "financas": [
+    [
+      "extfinancascentrocustoadd",
+      "registra centros de custo",
+      "➕"
+    ],
+    [
+      "extfinancascentrocustos",
+      "lista centros de custo",
+      "📋"
+    ],
+    [
+      "extfinancasadiantamentoadd",
+      "registra adiantamentos a colaboradores",
+      "➕"
+    ],
+    [
+      "extfinancasadiantamentos",
+      "lista adiantamentos a colaboradores",
+      "📋"
+    ],
+    [
+      "extfinancasreembolsoadd",
+      "registra solicitações de reembolso",
+      "➕"
+    ],
+    [
+      "extfinancasreembolsos",
+      "lista solicitações de reembolso",
+      "📋"
+    ],
+    [
+      "extfinancasnotafiscaladd",
+      "registra referências de notas fiscais",
+      "➕"
+    ],
+    [
+      "extfinancasnotafiscals",
+      "lista referências de notas fiscais",
+      "📋"
+    ],
+    [
+      "extfinancascomprovanteadd",
+      "registra comprovantes financeiros",
+      "➕"
+    ],
+    [
+      "extfinancascomprovantes",
+      "lista comprovantes financeiros",
+      "📋"
+    ],
+    [
+      "extfinancasauditoriaadd",
+      "registra registros de auditoria financeira",
+      "➕"
+    ],
+    [
+      "extfinancasauditorias",
+      "lista registros de auditoria financeira",
+      "📋"
+    ],
+    [
+      "extfinancasdividaadd",
+      "registra obrigações e parcelamentos",
+      "➕"
+    ],
+    [
+      "extfinancasdividas",
+      "lista obrigações e parcelamentos",
+      "📋"
+    ],
+    [
+      "extfinancasativoadd",
+      "registra ativos e bens patrimoniais",
+      "➕"
+    ],
+    [
+      "extfinancasativos",
+      "lista ativos e bens patrimoniais",
+      "📋"
+    ],
+    [
+      "extfinancasprevisaoadd",
+      "registra previsões de fluxo de caixa",
+      "➕"
+    ],
+    [
+      "extfinancasprevisaos",
+      "lista previsões de fluxo de caixa",
+      "📋"
+    ],
+    [
+      "extfinancasfechamentoadd",
+      "registra fechamentos mensais",
+      "➕"
+    ],
+    [
+      "extfinancasfechamentos",
+      "lista fechamentos mensais",
+      "📋"
+    ]
+  ],
+  "logistica": [
+    [
+      "extlogisticacoletaadd",
+      "registra coletas programadas",
+      "➕"
+    ],
+    [
+      "extlogisticacoletas",
+      "lista coletas programadas",
+      "📋"
+    ],
+    [
+      "extlogisticaocorrenciaadd",
+      "registra ocorrências de transporte",
+      "➕"
+    ],
+    [
+      "extlogisticaocorrencias",
+      "lista ocorrências de transporte",
+      "📋"
+    ],
+    [
+      "extlogisticadevolucaoadd",
+      "registra logística reversa",
+      "➕"
+    ],
+    [
+      "extlogisticadevolucaos",
+      "lista logística reversa",
+      "📋"
+    ],
+    [
+      "extlogisticajanelaadd",
+      "registra janelas de recebimento",
+      "➕"
+    ],
+    [
+      "extlogisticajanelas",
+      "lista janelas de recebimento",
+      "📋"
+    ],
+    [
+      "extlogisticadocumentoadd",
+      "registra documentos de transporte",
+      "➕"
+    ],
+    [
+      "extlogisticadocumentos",
+      "lista documentos de transporte",
+      "📋"
+    ],
+    [
+      "extlogisticacombustiveladd",
+      "registra abastecimentos da frota",
+      "➕"
+    ],
+    [
+      "extlogisticacombustivels",
+      "lista abastecimentos da frota",
+      "📋"
+    ],
+    [
+      "extlogisticapedagioadd",
+      "registra despesas de pedágio",
+      "➕"
+    ],
+    [
+      "extlogisticapedagios",
+      "lista despesas de pedágio",
+      "📋"
+    ],
+    [
+      "extlogisticatemperaturaadd",
+      "registra registros de temperatura da carga",
+      "➕"
+    ],
+    [
+      "extlogisticatemperaturas",
+      "lista registros de temperatura da carga",
+      "📋"
+    ],
+    [
+      "extlogisticaembalagemadd",
+      "registra embalagens retornáveis",
+      "➕"
+    ],
+    [
+      "extlogisticaembalagems",
+      "lista embalagens retornáveis",
+      "📋"
+    ],
+    [
+      "extlogisticaavariaadd",
+      "registra avarias em trânsito",
+      "➕"
+    ],
+    [
+      "extlogisticaavarias",
+      "lista avarias em trânsito",
+      "📋"
+    ]
+  ],
+  "comercio": [
+    [
+      "extcomerciofornecedoradd",
+      "registra fornecedores comerciais",
+      "➕"
+    ],
+    [
+      "extcomerciofornecedors",
+      "lista fornecedores comerciais",
+      "📋"
+    ],
+    [
+      "extcomerciogarantiaadd",
+      "registra garantias de vendas",
+      "➕"
+    ],
+    [
+      "extcomerciogarantias",
+      "lista garantias de vendas",
+      "📋"
+    ],
+    [
+      "extcomerciotrocaadd",
+      "registra trocas de produtos",
+      "➕"
+    ],
+    [
+      "extcomerciotrocas",
+      "lista trocas de produtos",
+      "📋"
+    ],
+    [
+      "extcomercioreservaadd",
+      "registra reservas de mercadoria",
+      "➕"
+    ],
+    [
+      "extcomercioreservas",
+      "lista reservas de mercadoria",
+      "📋"
+    ],
+    [
+      "extcomercioorcamentoadd",
+      "registra orçamentos de clientes",
+      "➕"
+    ],
+    [
+      "extcomercioorcamentos",
+      "lista orçamentos de clientes",
+      "📋"
+    ],
+    [
+      "extcomerciocomissaoadd",
+      "registra comissões de vendas",
+      "➕"
+    ],
+    [
+      "extcomerciocomissaos",
+      "lista comissões de vendas",
+      "📋"
+    ],
+    [
+      "extcomerciocondicaoadd",
+      "registra condições comerciais",
+      "➕"
+    ],
+    [
+      "extcomerciocondicaos",
+      "lista condições comerciais",
+      "📋"
+    ],
+    [
+      "extcomercioposvendaadd",
+      "registra atendimentos de pós-venda",
+      "➕"
+    ],
+    [
+      "extcomercioposvendas",
+      "lista atendimentos de pós-venda",
+      "📋"
+    ],
+    [
+      "extcomercioavaliacaoadd",
+      "registra avaliações de pedidos",
+      "➕"
+    ],
+    [
+      "extcomercioavaliacaos",
+      "lista avaliações de pedidos",
+      "📋"
+    ],
+    [
+      "extcomercioretiradaadd",
+      "registra retiradas em loja",
+      "➕"
+    ],
+    [
+      "extcomercioretiradas",
+      "lista retiradas em loja",
+      "📋"
+    ]
+  ],
+  "rh": [
+    [
+      "extrhcandidatoadd",
+      "registra candidatos em processo seletivo",
+      "➕"
+    ],
+    [
+      "extrhcandidatos",
+      "lista candidatos em processo seletivo",
+      "📋"
+    ],
+    [
+      "extrhentrevistaadd",
+      "registra entrevistas agendadas",
+      "➕"
+    ],
+    [
+      "extrhentrevistas",
+      "lista entrevistas agendadas",
+      "📋"
+    ],
+    [
+      "extrhadmissaoadd",
+      "registra checklists de admissão",
+      "➕"
+    ],
+    [
+      "extrhadmissaos",
+      "lista checklists de admissão",
+      "📋"
+    ],
+    [
+      "extrhintegracaoadd",
+      "registra planos de integração",
+      "➕"
+    ],
+    [
+      "extrhintegracaos",
+      "lista planos de integração",
+      "📋"
+    ],
+    [
+      "extrhferiasadd",
+      "registra solicitações de férias",
+      "➕"
+    ],
+    [
+      "extrhferiass",
+      "lista solicitações de férias",
+      "📋"
+    ],
+    [
+      "extrhtreinamentoadd",
+      "registra treinamentos internos",
+      "➕"
+    ],
+    [
+      "extrhtreinamentos",
+      "lista treinamentos internos",
+      "📋"
+    ],
+    [
+      "extrhfeedbackadd",
+      "registra feedbacks de desenvolvimento",
+      "➕"
+    ],
+    [
+      "extrhfeedbacks",
+      "lista feedbacks de desenvolvimento",
+      "📋"
+    ],
+    [
+      "extrhdocumentoadd",
+      "registra documentos funcionais pendentes",
+      "➕"
+    ],
+    [
+      "extrhdocumentos",
+      "lista documentos funcionais pendentes",
+      "📋"
+    ],
+    [
+      "extrhdesligamentoadd",
+      "registra checklists de desligamento",
+      "➕"
+    ],
+    [
+      "extrhdesligamentos",
+      "lista checklists de desligamento",
+      "📋"
+    ],
+    [
+      "extrhbeneficioadd",
+      "registra solicitações de benefícios",
+      "➕"
+    ],
+    [
+      "extrhbeneficios",
+      "lista solicitações de benefícios",
+      "📋"
+    ]
+  ],
+  "educacao": [
+    [
+      "exteducacaomatriculaadd",
+      "registra matrículas e inscrições",
+      "➕"
+    ],
+    [
+      "exteducacaomatriculas",
+      "lista matrículas e inscrições",
+      "📋"
+    ],
+    [
+      "exteducacaofrequenciaadd",
+      "registra registros de frequência",
+      "➕"
+    ],
+    [
+      "exteducacaofrequencias",
+      "lista registros de frequência",
+      "📋"
+    ],
+    [
+      "exteducacaomaterialadd",
+      "registra materiais didáticos",
+      "➕"
+    ],
+    [
+      "exteducacaomaterials",
+      "lista materiais didáticos",
+      "📋"
+    ],
+    [
+      "exteducacaoatividadeadd",
+      "registra atividades complementares",
+      "➕"
+    ],
+    [
+      "exteducacaoatividades",
+      "lista atividades complementares",
+      "📋"
+    ],
+    [
+      "exteducacaorecuperacaoadd",
+      "registra planos de recuperação",
+      "➕"
+    ],
+    [
+      "exteducacaorecuperacaos",
+      "lista planos de recuperação",
+      "📋"
+    ],
+    [
+      "exteducacaocertificadoadd",
+      "registra certificados emitidos",
+      "➕"
+    ],
+    [
+      "exteducacaocertificados",
+      "lista certificados emitidos",
+      "📋"
+    ],
+    [
+      "exteducacaotutoriaadd",
+      "registra sessões de tutoria",
+      "➕"
+    ],
+    [
+      "exteducacaotutorias",
+      "lista sessões de tutoria",
+      "📋"
+    ],
+    [
+      "exteducacaoequipamentoadd",
+      "registra empréstimos de equipamentos",
+      "➕"
+    ],
+    [
+      "exteducacaoequipamentos",
+      "lista empréstimos de equipamentos",
+      "📋"
+    ],
+    [
+      "exteducacaoocorrenciaadd",
+      "registra ocorrências acadêmicas",
+      "➕"
+    ],
+    [
+      "exteducacaoocorrencias",
+      "lista ocorrências acadêmicas",
+      "📋"
+    ],
+    [
+      "exteducacaoestagioadd",
+      "registra acompanhamentos de estágio",
+      "➕"
+    ],
+    [
+      "exteducacaoestagios",
+      "lista acompanhamentos de estágio",
+      "📋"
+    ]
+  ],
+  "producao": [
+    [
+      "extproducaoordemmanutencaoadd",
+      "registra ordens de manutenção",
+      "➕"
+    ],
+    [
+      "extproducaoordemmanutencaos",
+      "lista ordens de manutenção",
+      "📋"
+    ],
+    [
+      "extproducaosetupadd",
+      "registra preparações de máquina",
+      "➕"
+    ],
+    [
+      "extproducaosetups",
+      "lista preparações de máquina",
+      "📋"
+    ],
+    [
+      "extproducaoparadaadd",
+      "registra paradas de linha",
+      "➕"
+    ],
+    [
+      "extproducaoparadas",
+      "lista paradas de linha",
+      "📋"
+    ],
+    [
+      "extproducaoamostraadd",
+      "registra amostras de produção",
+      "➕"
+    ],
+    [
+      "extproducaoamostras",
+      "lista amostras de produção",
+      "📋"
+    ],
+    [
+      "extproducaoloteadd",
+      "registra lotes produzidos",
+      "➕"
+    ],
+    [
+      "extproducaolotes",
+      "lista lotes produzidos",
+      "📋"
+    ],
+    [
+      "extproducaoconsumoadd",
+      "registra consumo de insumos",
+      "➕"
+    ],
+    [
+      "extproducaoconsumos",
+      "lista consumo de insumos",
+      "📋"
+    ],
+    [
+      "extproducaorefugoadd",
+      "registra registros de refugo",
+      "➕"
+    ],
+    [
+      "extproducaorefugos",
+      "lista registros de refugo",
+      "📋"
+    ],
+    [
+      "extproducaocalibracaoadd",
+      "registra calibrações de instrumentos",
+      "➕"
+    ],
+    [
+      "extproducaocalibracaos",
+      "lista calibrações de instrumentos",
+      "📋"
+    ],
+    [
+      "extproducaoturnoadd",
+      "registra passagem de turno",
+      "➕"
+    ],
+    [
+      "extproducaoturnos",
+      "lista passagem de turno",
+      "📋"
+    ],
+    [
+      "extproducaoexpedicaoadd",
+      "registra liberações para expedição",
+      "➕"
+    ],
+    [
+      "extproducaoexpedicaos",
+      "lista liberações para expedição",
+      "📋"
+    ]
+  ],
+  "eventos": [
+    [
+      "exteventospatrocinioadd",
+      "registra cotas de patrocínio",
+      "➕"
+    ],
+    [
+      "exteventospatrocinios",
+      "lista cotas de patrocínio",
+      "📋"
+    ],
+    [
+      "exteventosfornecedoradd",
+      "registra fornecedores do evento",
+      "➕"
+    ],
+    [
+      "exteventosfornecedors",
+      "lista fornecedores do evento",
+      "📋"
+    ],
+    [
+      "exteventospalestranteadd",
+      "registra palestrantes e convidados",
+      "➕"
+    ],
+    [
+      "exteventospalestrantes",
+      "lista palestrantes e convidados",
+      "📋"
+    ],
+    [
+      "exteventossalaadd",
+      "registra salas e espaços reservados",
+      "➕"
+    ],
+    [
+      "exteventossalas",
+      "lista salas e espaços reservados",
+      "📋"
+    ],
+    [
+      "exteventosequipamentoadd",
+      "registra equipamentos de evento",
+      "➕"
+    ],
+    [
+      "exteventosequipamentos",
+      "lista equipamentos de evento",
+      "📋"
+    ],
+    [
+      "exteventoscredencialadd",
+      "registra credenciais emitidas",
+      "➕"
+    ],
+    [
+      "exteventoscredencials",
+      "lista credenciais emitidas",
+      "📋"
+    ],
+    [
+      "exteventosvoluntarioadd",
+      "registra escalas de voluntários",
+      "➕"
+    ],
+    [
+      "exteventosvoluntarios",
+      "lista escalas de voluntários",
+      "📋"
+    ],
+    [
+      "exteventosincidenteadd",
+      "registra incidentes operacionais",
+      "➕"
+    ],
+    [
+      "exteventosincidentes",
+      "lista incidentes operacionais",
+      "📋"
+    ],
+    [
+      "exteventospesquisaadd",
+      "registra pesquisas pós-evento",
+      "➕"
+    ],
+    [
+      "exteventospesquisas",
+      "lista pesquisas pós-evento",
+      "📋"
+    ],
+    [
+      "exteventosprestacaoadd",
+      "registra prestações de contas do evento",
+      "➕"
+    ],
+    [
+      "exteventosprestacaos",
+      "lista prestações de contas do evento",
+      "📋"
+    ]
+  ]
+}
+for (const [menu, itens] of Object.entries(EXTENSOES_LOTE19)) {
+    if (MENUS[menu]) MENUS[menu].grupos.push(['Controles adicionais', itens])
+}
+
 function resolverMenu(texto) {
     const t = String(texto || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim()
     if (!t) return 'principal'
@@ -437,7 +1464,40 @@ function montarTexto(chave, prefix = '#', pode) {
         const volta = m.pai && m.pai !== 'principal' ? `menu ${m.pai}` : 'menu'
         secoes.push({ linhas: [`↩️ *${prefix}${volta}*`] })
     }
-    return painel(m.titulo, secoes)
+    const texto = painel(m.titulo, secoes)
+    if (texto.length <= 1500) return texto
+
+    // Menus extensos usam uma visão compacta: preserva os comandos no menu
+    // estrutural e no registro, mas troca descrições por nomes para caber no WhatsApp.
+    const compactas = []
+    if (m.intro) compactas.push({ linhas: [p(m.intro)] })
+    if (chave === 'principal') {
+        compactas.push({ linhas: m.itens.map(([, d]) => d) })
+    } else {
+        for (const [titulo, itens] of m.grupos || []) {
+            const nomes = itens.map(([c]) => `${prefix}${c}`)
+            compactas.push({ titulo, linhas: nomes.length ? [nomes.join(' · ')] : [] })
+        }
+        if (m.itens) compactas.push({ titulo: 'Comandos', linhas: [m.itens.map(([c]) => `${prefix}${c}`).join(' · ')] })
+        const volta = m.pai && m.pai !== 'principal' ? `menu ${m.pai}` : 'menu'
+        compactas.push({ linhas: [`↩️ *${prefix}${volta}*`] })
+    }
+    const compacto = painel(m.titulo, compactas)
+    if (compacto.length <= 1500) return compacto
+
+    // Último fallback: mantém grupos e comandos inteiros até o limite, com
+    // orientação de busca; nenhum comando é removido do registro ou da permissão.
+    const cabecalho = topo(m.titulo) + '\n' + linha()
+    const rodape = '\n' + linha('Lista resumida. Use *' + prefix + 'comandos* para localizar outros comandos.') + '\n' + base()
+    let corpo = ''
+    for (const secao of compactas) {
+        const tituloSecao = secao.titulo ? linha(`◆ *${secao.titulo}*`) + '\n' : ''
+        const linhas = secao.linhas.join(' ')
+        const bloco = (corpo ? separador() + '\n' : '') + tituloSecao + linha(linhas)
+        if ((cabecalho + '\n' + corpo + bloco + rodape).length > 1500) break
+        corpo += (corpo ? separador() + '\n' : '') + tituloSecao + linha(linhas)
+    }
+    return cabecalho + '\n' + corpo + rodape
 }
 
 // Todos os "primeiros termos" de comando citados nos menus (para o teste de consistência)

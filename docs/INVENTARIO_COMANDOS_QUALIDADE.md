@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **1505 comandos únicos registrados** em **35 categorias**.
+Total: **1705 comandos únicos registrados** em **35 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -11,29 +11,29 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | atendimento | 53 |
 | brincadeiras | 29 |
 | clans | 55 |
-| comercio | 50 |
+| comercio | 70 |
 | construcao | 50 |
-| crm | 51 |
+| crm | 71 |
 | dados | 12 |
 | dono | 4 |
-| educacao | 50 |
-| estoque | 50 |
-| eventos | 50 |
-| financas | 51 |
+| educacao | 70 |
+| estoque | 70 |
+| eventos | 70 |
+| financas | 71 |
 | geral | 2 |
 | grupo | 29 |
 | imobiliario | 50 |
 | juridico | 50 |
-| logistica | 51 |
-| marketing | 51 |
+| logistica | 71 |
+| marketing | 71 |
 | minijogos | 17 |
 | oficina | 50 |
 | perfil | 15 |
-| producao | 50 |
+| producao | 70 |
 | projetos | 50 |
 | qualidade | 50 |
 | restaurantes | 50 |
-| rh | 50 |
+| rh | 70 |
 | rpg | 56 |
 | suporteti | 50 |
 | sustentabilidade | 50 |
@@ -291,6 +291,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - guildaliderar — Transfere a liderança para um membro da guilda: #guildaliderar @pessoa.
 
 ## comercio
+- extcomerciofornecedoradd — Registra fornecedores comerciais.
+- extcomerciofornecedors — Lista fornecedores comerciais cadastrados no grupo.
+- extcomerciogarantiaadd — Registra garantias de vendas.
+- extcomerciogarantias — Lista garantias de vendas cadastrados no grupo.
+- extcomerciotrocaadd — Registra trocas de produtos.
+- extcomerciotrocas — Lista trocas de produtos cadastrados no grupo.
+- extcomercioreservaadd — Registra reservas de mercadoria.
+- extcomercioreservas — Lista reservas de mercadoria cadastrados no grupo.
+- extcomercioorcamentoadd — Registra orçamentos de clientes.
+- extcomercioorcamentos — Lista orçamentos de clientes cadastrados no grupo.
+- extcomerciocomissaoadd — Registra comissões de vendas.
+- extcomerciocomissaos — Lista comissões de vendas cadastrados no grupo.
+- extcomerciocondicaoadd — Registra condições comerciais.
+- extcomerciocondicaos — Lista condições comerciais cadastrados no grupo.
+- extcomercioposvendaadd — Registra atendimentos de pós-venda.
+- extcomercioposvendas — Lista atendimentos de pós-venda cadastrados no grupo.
+- extcomercioavaliacaoadd — Registra avaliações de pedidos.
+- extcomercioavaliacaos — Lista avaliações de pedidos cadastrados no grupo.
+- extcomercioretiradaadd — Registra retiradas em loja.
+- extcomercioretiradas — Lista retiradas em loja cadastrados no grupo.
 - lojaofertaadd — Cria oferta comercial com vigência e regras.
 - lojaofertas — Lista ofertas por estado.
 - lojaofertaver — Consulta regras e vigência da oferta.
@@ -395,6 +415,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - obraexportar — Exporta obras e etapas em CSV.
 
 ## crm
+- extcrminteracaoadd — Registra interações e contatos realizados.
+- extcrminteracaos — Lista interações e contatos realizados cadastrados no grupo.
+- extcrmpropostaadd — Registra propostas comerciais.
+- extcrmpropostas — Lista propostas comerciais cadastrados no grupo.
+- extcrmvisitaadd — Registra visitas comerciais.
+- extcrmvisitas — Lista visitas comerciais cadastrados no grupo.
+- extcrmindicacaoadd — Registra indicações recebidas.
+- extcrmindicacaos — Lista indicações recebidas cadastrados no grupo.
+- extcrmconsentimentoadd — Registra comprovantes de consentimento.
+- extcrmconsentimentos — Lista comprovantes de consentimento cadastrados no grupo.
+- extcrmpreferenciaadd — Registra preferências de contato.
+- extcrmpreferencias — Lista preferências de contato cadastrados no grupo.
+- extcrmconcorrenteadd — Registra informações de concorrentes.
+- extcrmconcorrentes — Lista informações de concorrentes cadastrados no grupo.
+- extcrmmotivoperdaadd — Registra motivos de perda de oportunidades.
+- extcrmmotivoperdas — Lista motivos de perda de oportunidades cadastrados no grupo.
+- extcrmposvendaadd — Registra acompanhamentos de pós-venda.
+- extcrmposvendas — Lista acompanhamentos de pós-venda cadastrados no grupo.
+- extcrmrenovacaoadd — Registra renovações de relacionamento.
+- extcrmrenovacaos — Lista renovações de relacionamento cadastrados no grupo.
 - contatoadd — Cadastra contato: #contatoadd <nome> <telefone> [origem].
 - contatos — Lista contatos e filtra por etapa: #contatos [etapa].
 - contatover — Mostra cadastro completo por ID ou telefone.
@@ -468,6 +508,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - backup — Copia os dados (dados/*.json) para dados/backups/<data>
 
 ## educacao
+- exteducacaomatriculaadd — Registra matrículas e inscrições.
+- exteducacaomatriculas — Lista matrículas e inscrições cadastrados no grupo.
+- exteducacaofrequenciaadd — Registra registros de frequência.
+- exteducacaofrequencias — Lista registros de frequência cadastrados no grupo.
+- exteducacaomaterialadd — Registra materiais didáticos.
+- exteducacaomaterials — Lista materiais didáticos cadastrados no grupo.
+- exteducacaoatividadeadd — Registra atividades complementares.
+- exteducacaoatividades — Lista atividades complementares cadastrados no grupo.
+- exteducacaorecuperacaoadd — Registra planos de recuperação.
+- exteducacaorecuperacaos — Lista planos de recuperação cadastrados no grupo.
+- exteducacaocertificadoadd — Registra certificados emitidos.
+- exteducacaocertificados — Lista certificados emitidos cadastrados no grupo.
+- exteducacaotutoriaadd — Registra sessões de tutoria.
+- exteducacaotutorias — Lista sessões de tutoria cadastrados no grupo.
+- exteducacaoequipamentoadd — Registra empréstimos de equipamentos.
+- exteducacaoequipamentos — Lista empréstimos de equipamentos cadastrados no grupo.
+- exteducacaoocorrenciaadd — Registra ocorrências acadêmicas.
+- exteducacaoocorrencias — Lista ocorrências acadêmicas cadastrados no grupo.
+- exteducacaoestagioadd — Registra acompanhamentos de estágio.
+- exteducacaoestagios — Lista acompanhamentos de estágio cadastrados no grupo.
 - cursoadd — Cadastra curso, ementa e objetivos.
 - cursos — Lista cursos publicados e rascunhos.
 - cursover — Consulta ementa, objetivos e estado do curso.
@@ -505,7 +565,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - provaencerrar — Encerra prova e impede novas entregas.
 - questaoadd — Adiciona questão ao banco da avaliação.
 - questoes — Lista questões cadastradas.
-- notaadd — Registra nota acadêmica de 0 a 100.
+- notaadd — Registra nota acadêmica: identificação | nota 0 a 100 | observação.
 - notas — Lista notas por turma/avaliação.
 - frequencia — Consulta registros de frequência.
 - frequenciaregistrar — Registra presença/falta com justificativa.
@@ -520,6 +580,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - educacaorelatorio — Resume cursos, matrículas, atividades e frequência.
 
 ## estoque
+- extestoqueloteadd — Registra lotes e rastreabilidade.
+- extestoquelotes — Lista lotes e rastreabilidade cadastrados no grupo.
+- extestoquevalidadeadd — Registra validade e vencimento.
+- extestoquevalidades — Lista validade e vencimento cadastrados no grupo.
+- extestoquegarantiaadd — Registra garantias de produtos.
+- extestoquegarantias — Lista garantias de produtos cadastrados no grupo.
+- extestoquedevolucaoadd — Registra devoluções ao fornecedor.
+- extestoquedevolucaos — Lista devoluções ao fornecedor cadastrados no grupo.
+- extestoqueinventariociclicoadd — Registra contagens cíclicas.
+- extestoqueinventariociclicos — Lista contagens cíclicas cadastrados no grupo.
+- extestoquelocalizacaoadd — Registra endereços de armazenagem.
+- extestoquelocalizacaos — Lista endereços de armazenagem cadastrados no grupo.
+- extestoquekitsadd — Registra kits e composição.
+- extestoquekitss — Lista kits e composição cadastrados no grupo.
+- extestoqueavariaadd — Registra avarias e perdas.
+- extestoqueavarias — Lista avarias e perdas cadastrados no grupo.
+- extestoquetransferenciaadd — Registra transferências entre locais.
+- extestoquetransferencias — Lista transferências entre locais cadastrados no grupo.
+- extestoquereabastecimentoadd — Registra ordens de reposição.
+- extestoquereabastecimentos — Lista ordens de reposição cadastrados no grupo.
 - produtoadd — Cadastra produto: #produtoadd SKU nome categoria preço custo saldo [mínimo] [local] [validade].
 - produtos — Lista produtos ativos e seus saldos.
 - produtover — Mostra produto por SKU ou ID.
@@ -572,6 +652,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - estoquedashboard — Painel: produtos, ruptura, alertas e valores totais.
 
 ## eventos
+- exteventospatrocinioadd — Registra cotas de patrocínio.
+- exteventospatrocinios — Lista cotas de patrocínio cadastrados no grupo.
+- exteventosfornecedoradd — Registra fornecedores do evento.
+- exteventosfornecedors — Lista fornecedores do evento cadastrados no grupo.
+- exteventospalestranteadd — Registra palestrantes e convidados.
+- exteventospalestrantes — Lista palestrantes e convidados cadastrados no grupo.
+- exteventossalaadd — Registra salas e espaços reservados.
+- exteventossalas — Lista salas e espaços reservados cadastrados no grupo.
+- exteventosequipamentoadd — Registra equipamentos de evento.
+- exteventosequipamentos — Lista equipamentos de evento cadastrados no grupo.
+- exteventoscredencialadd — Registra credenciais emitidas.
+- exteventoscredencials — Lista credenciais emitidas cadastrados no grupo.
+- exteventosvoluntarioadd — Registra escalas de voluntários.
+- exteventosvoluntarios — Lista escalas de voluntários cadastrados no grupo.
+- exteventosincidenteadd — Registra incidentes operacionais.
+- exteventosincidentes — Lista incidentes operacionais cadastrados no grupo.
+- exteventospesquisaadd — Registra pesquisas pós-evento.
+- exteventospesquisas — Lista pesquisas pós-evento cadastrados no grupo.
+- exteventosprestacaoadd — Registra prestações de contas do evento.
+- exteventosprestacaos — Lista prestações de contas do evento cadastrados no grupo.
 - eventoadd — Cria evento com nome, local e objetivo.
 - eventos — Lista eventos e seus estados.
 - eventover — Consulta detalhes e agenda do evento.
@@ -624,6 +724,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - eventoexportar — Exporta inscrições do evento em CSV.
 
 ## financas
+- extfinancascentrocustoadd — Registra centros de custo.
+- extfinancascentrocustos — Lista centros de custo cadastrados no grupo.
+- extfinancasadiantamentoadd — Registra adiantamentos a colaboradores.
+- extfinancasadiantamentos — Lista adiantamentos a colaboradores cadastrados no grupo.
+- extfinancasreembolsoadd — Registra solicitações de reembolso.
+- extfinancasreembolsos — Lista solicitações de reembolso cadastrados no grupo.
+- extfinancasnotafiscaladd — Registra referências de notas fiscais.
+- extfinancasnotafiscals — Lista referências de notas fiscais cadastrados no grupo.
+- extfinancascomprovanteadd — Registra comprovantes financeiros.
+- extfinancascomprovantes — Lista comprovantes financeiros cadastrados no grupo.
+- extfinancasauditoriaadd — Registra registros de auditoria financeira.
+- extfinancasauditorias — Lista registros de auditoria financeira cadastrados no grupo.
+- extfinancasdividaadd — Registra obrigações e parcelamentos.
+- extfinancasdividas — Lista obrigações e parcelamentos cadastrados no grupo.
+- extfinancasativoadd — Registra ativos e bens patrimoniais.
+- extfinancasativos — Lista ativos e bens patrimoniais cadastrados no grupo.
+- extfinancasprevisaoadd — Registra previsões de fluxo de caixa.
+- extfinancasprevisaos — Lista previsões de fluxo de caixa cadastrados no grupo.
+- extfinancasfechamentoadd — Registra fechamentos mensais.
+- extfinancasfechamentos — Lista fechamentos mensais cadastrados no grupo.
 - finlancamentoadd — Lançamento pago: #finlancamentoadd <receita|despesa> <valor> <categoria> <conta> <descrição>.
 - finlancamentos — Lista lançamentos por tipo/status: #finlancamentos [receita|despesa] [pago|pendente].
 - finlancamentover — Consulta lançamento por ID.
@@ -816,6 +936,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - juridicoexportar — Exporta metadados de casos em CSV.
 
 ## logistica
+- extlogisticacoletaadd — Registra coletas programadas.
+- extlogisticacoletas — Lista coletas programadas cadastrados no grupo.
+- extlogisticaocorrenciaadd — Registra ocorrências de transporte.
+- extlogisticaocorrencias — Lista ocorrências de transporte cadastrados no grupo.
+- extlogisticadevolucaoadd — Registra logística reversa.
+- extlogisticadevolucaos — Lista logística reversa cadastrados no grupo.
+- extlogisticajanelaadd — Registra janelas de recebimento.
+- extlogisticajanelas — Lista janelas de recebimento cadastrados no grupo.
+- extlogisticadocumentoadd — Registra documentos de transporte.
+- extlogisticadocumentos — Lista documentos de transporte cadastrados no grupo.
+- extlogisticacombustiveladd — Registra abastecimentos da frota.
+- extlogisticacombustivels — Lista abastecimentos da frota cadastrados no grupo.
+- extlogisticapedagioadd — Registra despesas de pedágio.
+- extlogisticapedagios — Lista despesas de pedágio cadastrados no grupo.
+- extlogisticatemperaturaadd — Registra registros de temperatura da carga.
+- extlogisticatemperaturas — Lista registros de temperatura da carga cadastrados no grupo.
+- extlogisticaembalagemadd — Registra embalagens retornáveis.
+- extlogisticaembalagems — Lista embalagens retornáveis cadastrados no grupo.
+- extlogisticaavariaadd — Registra avarias em trânsito.
+- extlogisticaavarias — Lista avarias em trânsito cadastrados no grupo.
 - logentregaadd — Cria entrega: #logentregaadd <contatoCRM> <endereço> <descrição> [data] [áreaID].
 - logentregas — Lista entregas por estado: #logentregas [status].
 - logentregaver — Consulta entrega por ID.
@@ -869,6 +1009,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - logdashboard — Painel de entregas atrasadas, em trânsito, rotas e frota.
 
 ## marketing
+- extmarketingcalendarioadd — Registra publicações do calendário editorial.
+- extmarketingcalendarios — Lista publicações do calendário editorial cadastrados no grupo.
+- extmarketingcriativoadd — Registra peças criativas e versões.
+- extmarketingcriativos — Lista peças criativas e versões cadastrados no grupo.
+- extmarketingbriefingadd — Registra briefings de campanha.
+- extmarketingbriefings — Lista briefings de campanha cadastrados no grupo.
+- extmarketingparceriaadd — Registra parcerias e permutas.
+- extmarketingparcerias — Lista parcerias e permutas cadastrados no grupo.
+- extmarketinginfluenciadoradd — Registra criadores parceiros.
+- extmarketinginfluenciadors — Lista criadores parceiros cadastrados no grupo.
+- extmarketingeventoadd — Registra ações promocionais presenciais.
+- extmarketingeventos — Lista ações promocionais presenciais cadastrados no grupo.
+- extmarketingexperimentoadd — Registra experimentos a/b planejados.
+- extmarketingexperimentos — Lista experimentos a/b planejados cadastrados no grupo.
+- extmarketingmetricasadd — Registra medições de campanha.
+- extmarketingmetricass — Lista medições de campanha cadastrados no grupo.
+- extmarketingreclamacaoadd — Registra feedback e reclamações recebidas.
+- extmarketingreclamacaos — Lista feedback e reclamações recebidas cadastrados no grupo.
+- extmarketingrecompensaadd — Registra resgates de fidelidade.
+- extmarketingrecompensas — Lista resgates de fidelidade cadastrados no grupo.
 - campanhaadd — Cria rascunho: #campanhaadd <segmento> <título> <mensagem>.
 - campanhas — Lista campanhas e estados.
 - campanhaver — Consulta campanha por ID.
@@ -1010,6 +1170,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - parabenizar — Interação: parabenizar alguém (marque com @)
 
 ## producao
+- extproducaoordemmanutencaoadd — Registra ordens de manutenção.
+- extproducaoordemmanutencaos — Lista ordens de manutenção cadastrados no grupo.
+- extproducaosetupadd — Registra preparações de máquina.
+- extproducaosetups — Lista preparações de máquina cadastrados no grupo.
+- extproducaoparadaadd — Registra paradas de linha.
+- extproducaoparadas — Lista paradas de linha cadastrados no grupo.
+- extproducaoamostraadd — Registra amostras de produção.
+- extproducaoamostras — Lista amostras de produção cadastrados no grupo.
+- extproducaoloteadd — Registra lotes produzidos.
+- extproducaolotes — Lista lotes produzidos cadastrados no grupo.
+- extproducaoconsumoadd — Registra consumo de insumos.
+- extproducaoconsumos — Lista consumo de insumos cadastrados no grupo.
+- extproducaorefugoadd — Registra registros de refugo.
+- extproducaorefugos — Lista registros de refugo cadastrados no grupo.
+- extproducaocalibracaoadd — Registra calibrações de instrumentos.
+- extproducaocalibracaos — Lista calibrações de instrumentos cadastrados no grupo.
+- extproducaoturnoadd — Registra passagem de turno.
+- extproducaoturnos — Lista passagem de turno cadastrados no grupo.
+- extproducaoexpedicaoadd — Registra liberações para expedição.
+- extproducaoexpedicaos — Lista liberações para expedição cadastrados no grupo.
 - ordemproducaoadd — Abre ordem de produção com produto, lote e quantidade.
 - ordensproducao — Lista ordens de produção por estado.
 - ordemproducaover — Consulta ordem, lote, quantidade e responsáveis.
@@ -1218,6 +1398,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - restauranteexportar — Exporta pedidos do restaurante em CSV.
 
 ## rh
+- extrhcandidatoadd — Registra candidatos em processo seletivo.
+- extrhcandidatos — Lista candidatos em processo seletivo cadastrados no grupo.
+- extrhentrevistaadd — Registra entrevistas agendadas.
+- extrhentrevistas — Lista entrevistas agendadas cadastrados no grupo.
+- extrhadmissaoadd — Registra checklists de admissão.
+- extrhadmissaos — Lista checklists de admissão cadastrados no grupo.
+- extrhintegracaoadd — Registra planos de integração.
+- extrhintegracaos — Lista planos de integração cadastrados no grupo.
+- extrhferiasadd — Registra solicitações de férias.
+- extrhferiass — Lista solicitações de férias cadastrados no grupo.
+- extrhtreinamentoadd — Registra treinamentos internos.
+- extrhtreinamentos — Lista treinamentos internos cadastrados no grupo.
+- extrhfeedbackadd — Registra feedbacks de desenvolvimento.
+- extrhfeedbacks — Lista feedbacks de desenvolvimento cadastrados no grupo.
+- extrhdocumentoadd — Registra documentos funcionais pendentes.
+- extrhdocumentos — Lista documentos funcionais pendentes cadastrados no grupo.
+- extrhdesligamentoadd — Registra checklists de desligamento.
+- extrhdesligamentos — Lista checklists de desligamento cadastrados no grupo.
+- extrhbeneficioadd — Registra solicitações de benefícios.
+- extrhbeneficios — Lista solicitações de benefícios cadastrados no grupo.
 - colaboradoradd — Cadastra colaborador por nome e função.
 - colaboradores — Lista colaboradores ativos ou filtrados.
 - colaboradorver — Consulta ficha operacional de colaborador.
@@ -1370,7 +1570,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - backups — Lista backups registrados.
 - backupver — Consulta metadados do backup.
 - backupvalidar — Marca backup como validado após teste.
-- backuprestaurar — Registra restauração concluída a partir do backup.
+- backuprestaurar — Registra restauração de backup: ID do backup e escopo.
 - vulnerabilidadeadd — Registra vulnerabilidade com evidência e risco.
 - vulnerabilidades — Lista vulnerabilidades por estado.
 - vulnerabilidadever — Consulta vulnerabilidade e plano de correção.
@@ -1491,10 +1691,6 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - turismoexportar — Exporta reservas de turismo em CSV.
 
 ## utilidades
-- 19 — Atalho do menu principal (votacoes)
-- 20 — Atalho do menu principal (suporteti)
-- 22 — Atalho do menu principal (rh)
-- 23 — Atalho do menu principal (educacao)
 - atalhos — Lista as abreviações dos comandos
 - comandos — Lista todos os comandos por categoria
 - calc — Calculadora: #calc 25% de 80 · #calc (10+5)*3
@@ -1536,6 +1732,22 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - 16 — Atalho do menu principal (marketing)
 - 17 — Atalho do menu principal (financas)
 - 18 — Atalho do menu principal (logistica)
+- 19 — Atalho do menu principal (votacoes)
+- 20 — Atalho do menu principal (suporteti)
+- 22 — Atalho do menu principal (rh)
+- 23 — Atalho do menu principal (educacao)
+- 24 — Atalho do menu principal (producao)
+- 25 — Atalho do menu principal (juridico)
+- 26 — Atalho do menu principal (eventos)
+- 27 — Atalho do menu principal (qualidade)
+- 28 — Atalho do menu principal (comercio)
+- 29 — Atalho do menu principal (agricultura)
+- 30 — Atalho do menu principal (imobiliario)
+- 31 — Atalho do menu principal (sustentabilidade)
+- 32 — Atalho do menu principal (restaurantes)
+- 33 — Atalho do menu principal (turismo)
+- 34 — Atalho do menu principal (oficina)
+- 35 — Atalho do menu principal (construcao)
 - pesquisar — Pesquisa na internet e escolhe o tipo sozinho: #pesquisar <o que você quer>
 - videos — Pesquisa vídeos: #videos <termos>
 - imagens — Pesquisa imagens: #imagens <termos>
@@ -1552,18 +1764,6 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - sticker — Foto ou vídeo vira figurinha
 - sanimado — Vídeo ou GIF vira figurinha animada
 - video — Baixa o vídeo ou a foto de um link: #link <link> (ou responda uma mensagem com o link)
-- 24 — Atalho do menu principal (producao)
-- 25 — Atalho do menu principal (juridico)
-- 26 — Atalho do menu principal (eventos)
-- 27 — Atalho do menu principal (qualidade)
-- 28 — Atalho do menu principal (comercio)
-- 29 — Atalho do menu principal (agricultura)
-- 30 — Atalho do menu principal (imobiliario)
-- 31 — Atalho do menu principal (sustentabilidade)
-- 32 — Atalho do menu principal (restaurantes)
-- 33 — Atalho do menu principal (turismo)
-- 34 — Atalho do menu principal (oficina)
-- 35 — Atalho do menu principal (construcao)
 
 ## votacoes
 - votacaocriar — Cria votação: #votacaocriar pergunta | opção 1 | opção 2.
