@@ -1,6 +1,6 @@
 # Inventário automático de comandos — Fase 4
 
-Total: **2436 comandos únicos registrados** em **76 categorias**.
+Total: **2444 comandos únicos registrados** em **77 categorias**.
 
 Aliases não entram na contagem. Gerado por npm run inventory a partir de src/commands/index.js. O processo falha se houver nomes duplicados ou menos de 2.400 comandos.
 
@@ -78,6 +78,7 @@ Aliases não entram na contagem. Gerado por npm run inventory a partir de src/co
 | geral | 2 |
 | grupo | 75 |
 | matematica | 70 |
+| midia | 8 |
 | minijogos | 85 |
 | perfil | 10 |
 | rpg | 121 |
