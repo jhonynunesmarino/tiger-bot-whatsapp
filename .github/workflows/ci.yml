@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main, fase4-expansao-profunda, fase5-final-3000, correcao-qualidade-profissional, feature/lote-2-trocas-rpg, feature/lote-3-amizades-perfil, feature/lote-4-guildas-cooperativas]
+    branches: [main, fase4-expansao-profunda, fase5-final-3000, correcao-qualidade-profissional, feature/lote-2-trocas-rpg, feature/lote-3-amizades-perfil, feature/lote-4-guildas-cooperativas, feature/lote-5-lembretes-utilidades]
   pull_request:
     branches: [main]
 jobs:
