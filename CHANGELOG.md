@@ -1,5 +1,14 @@
 # Changelog
 
+## [Não lançado] — boas-vindas com foto por grupo
+
+- Adicionada configuração de imagem HTTPS independente por grupo ao comando existente `#boasvindas foto <URL|off>`.
+- O evento de entrada envia a imagem com legenda e menções; URL ausente/inválida ou falha no envio usa fallback em texto.
+- Testes offline cobrem validação de URL, isolamento por grupo, configuração e fallback sem WhatsApp/internet.
+- Inventário mantém a contagem de comandos: recurso integrado ao comando `boasvindas`, sem novo comando canônico.
+
+# Changelog
+
 ## [6.1.0] — assistente IA opcional
 
 - Adicionado comando `#ia` com provedor compatível com OpenAI configurável por ambiente.
