@@ -31,7 +31,7 @@ Module._load = function(request, parent, isMain) {
 const H = require('./_helpers')
 const { teste, secao, placar } = H
 
-const SUITES = (process.argv[2] ? process.argv.slice(2) : ['t_base', 't_dados', 't_brincadeiras', 't_minijogos', 't_rpg', 't_menus', 't_robustez', 't_global', 't_expansao', 't_video', 't_pesquisa', 't_play', 't_parte1', 't_grupos', 't_aluguel', 't_atalhos', 't_midia', 't_novidades', 't_v3', 't_security_v1', 't_ia', 't_lote1_grupo', 't_boasvindas_foto', 't_lote2_trocas', 't_lote3_amizades', 't_lote4_guildas', 't_lote5_lembretes', 't_lote6_denuncias', 't_lote5_projetos', 't_qualidade', 't_lote7_guildas_avancadas', 't_lote8_atendimento', 't_lote9_agendamentos', 't_lote10_estoque', 't_lote11_crm', 't_lote12_marketing'])
+const SUITES = (process.argv[2] ? process.argv.slice(2) : ['t_base', 't_dados', 't_brincadeiras', 't_minijogos', 't_rpg', 't_menus', 't_robustez', 't_global', 't_expansao', 't_video', 't_pesquisa', 't_play', 't_parte1', 't_grupos', 't_aluguel', 't_atalhos', 't_midia', 't_novidades', 't_v3', 't_security_v1', 't_ia', 't_lote1_grupo', 't_boasvindas_foto', 't_lote2_trocas', 't_lote3_amizades', 't_lote4_guildas', 't_lote5_lembretes', 't_lote6_denuncias', 't_lote5_projetos', 't_qualidade', 't_lote7_guildas_avancadas', 't_lote8_atendimento', 't_lote9_agendamentos', 't_lote10_estoque', 't_lote11_crm', 't_lote12_marketing', 't_lote13_financas'])
 ;(async () => {
     const logOriginal = console.log
     const quieto = (f) => { console.log = () => {}; try { return f() } finally { console.log = logOriginal } }

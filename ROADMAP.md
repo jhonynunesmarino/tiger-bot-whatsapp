@@ -1,5 +1,12 @@
 # Roadmap — qualidade antes de quantidade
 
+## v7.5.0 — finanças e caixa
+- [x] 51 comandos canônicos financeiros, sem aliases duplicados.
+- [x] Contas, lançamentos, transferências, caixa e conciliação.
+- [x] Recebíveis, pagamentos pendentes, recorrências e orçamentos.
+- [x] Testes de saldo, prevenção de saldo negativo e isolamento por grupo.
+
+
 ## v7.4.0 — marketing consentido
 - [x] 51 comandos canônicos de marketing, sem aliases duplicados.
 - [x] Campanhas planejadas com audiência opt-in, sem disparo automático.
