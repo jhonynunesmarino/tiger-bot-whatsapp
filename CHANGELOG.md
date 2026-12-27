@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.7.0] — Lote 6: denúncias privadas de grupo
+
+- `#denunciar`: registra ocorrência contra participante sem publicar o motivo no grupo.
+- `#denuncias`: envia a fila aberta ao administrador por mensagem privada.
+- `#resolverdenuncia`: registra resolução, responsável e nota interna.
+- `#retirardenuncia`: autor retira denúncia ainda aberta.
+- Limites por grupo e autor, prevenção de duplicatas e testes de isolamento entre grupos.
+
 ## [6.6.0] — Lote 5: gestão de lembretes
 
 - `#meuslembretes`: lista lembretes próprios com ID, destino e tempo restante.
