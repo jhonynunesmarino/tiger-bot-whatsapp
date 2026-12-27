@@ -40,7 +40,7 @@ module.exports = [
             if (acao === 'on' || acao === 'off') g.boasVindas = acao === 'on'
             else if (acao === 'texto') g.mensagem = corpoDe(ctx).replace(/^texto\s*/i, '').trim().slice(0, 700)
             else if (acao === 'foto') {
-                const valor = corpoDe(ctx).replace(/^foto\s*/i, '').trim()
+                const valor = (ctx.args || []).slice(1).join(' ').trim()
                 if (valor.toLowerCase() === 'off') g.imagemBoasVindas = ''
                 else if (!S.urlImagemValida(valor)) return ctx.reply(`❌ URL inválida. Use uma URL HTTPS pública de imagem: *${ctx.prefix}boasvindas foto https://exemplo.com/imagem.jpg* ou *${ctx.prefix}boasvindas foto off*.`)
                 else g.imagemBoasVindas = valor
