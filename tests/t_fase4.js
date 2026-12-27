@@ -40,6 +40,7 @@ module.exports = async (_handler, RAIZ) => {
   teste('utilidade de texto conta palavras e caracteres', resposta.includes('Palavras: 2') && resposta.includes('Caracteres: 9'))
   teste('atalhos de sala multiplayer chamam modos existentes', ['sala-forca','sala-adivinha','sala-ligue4','sala-21','sala-batalha','sala-velha','sala-memoria','sala-impostor'].every(n => novos.some(c => c.name === n && c.categoria === 'minijogos')))
   teste('moderação expõe comandos administrativos com travas', ['remover-membro','promover-membro','rebaixar-membro','marcar-membros','marcar-admins','link-convite','revogar-link','info-grupo'].every(n => novos.some(c => c.name === n && c.adminOnly && c.groupOnly)))
+  teste('atalhos de mídia delegam às funções reais existentes', ['figura-rapida','figura-animada','video-publico','buscar-musica','enviar-audio','enviar-video','ajuda-midia','som-figura'].every(n => novos.some(c => c.name === n && c.categoria === 'midia')))
   const inv = require('fs').readFileSync(path.join(RAIZ, 'docs/INVENTARIO_COMANDOS_FASE4.md'), 'utf8')
   teste('inventário Fase 4 gerado confere o total real', inv.includes('**'+lista.length+' comandos únicos registrados**') && lista.length >= 2400)
 }
