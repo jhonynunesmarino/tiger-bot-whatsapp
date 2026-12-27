@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **196 comandos únicos registrados** em **9 categorias**.
+Total: **201 comandos únicos registrados** em **9 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -10,7 +10,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | dados | 12 |
 | dono | 4 |
 | geral | 2 |
-| grupo | 20 |
+| grupo | 25 |
 | minijogos | 17 |
 | perfil | 10 |
 | rpg | 56 |
@@ -91,6 +91,11 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - boasvindas — Liga/desliga, personaliza texto e configura foto HTTPS por grupo: #boasvindas on|off | texto <msg> | foto <URL|off>
 - enquete — Cria enquete: #enquete Pizza ou lanche? | Pizza | Lanche
 - aniversario — Aniversários do grupo: #aniversario 25/12
+- nomegrupo — Altera o nome/assunto do grupo: #nomegrupo <novo nome>.
+- descricaogrupo — Consulta ou altera a descrição do grupo.
+- linkgrupo — Gera e mostra o link de convite atual do grupo.
+- revogarlink — Revoga o link de convite atual e gera um novo código.
+- mensagenstemporarias — Configura mensagens temporárias: off, 24h, 7d ou 90d.
 - lembrete — Lembrete: #lembrete 30m tirar o bolo
 
 ## minijogos
