@@ -32,7 +32,7 @@ module.exports = async (_handler, R) => {
     teste('serviços são listados e removidos após encerrar reservas',A.servicos(G).itens.some(x=>x.nome==='corte')&&A.alterarEstado(G,ADMIN,true,'A000002','cancelado').ok&&A.servicoRemover(G,ADMIN,true,'corte').ok)
     teste('profissionais são listados e removidos',A.profissionais(G).itens.includes('ana')&&A.profissionalRemover(G,ADMIN,true,'ana').ok)
     teste('disponibilidade gera horários dentro do expediente',A.disponibilidade(G,data).ok&&A.disponibilidade(G,data).slots.length>0)
-    teste('bloqueio impede disponibilidade e pode ser removido',(()=>{const b=A.bloquear(G,ADMIN,true,data,'16:00',60,'manutenção');return b.ok&&!A.bloquear(G,USER,false,data,'17:30',30).ok&&A.desbloquear(G,ADMIN,true,b.bloqueio.id).ok})())
+    teste('bloqueio impede disponibilidade e pode ser removido',(()=>{const b=A.bloquear(G,ADMIN,true,data,'16:00',60,'manutenção');return b.ok&&!A.bloquear(G,USER,false,data,'16:30',30).ok&&A.desbloquear(G,ADMIN,true,b.bloqueio.id).ok})())
     teste('recursos podem ser cadastrados, listados e removidos',A.recursoAdicionar(G,ADMIN,true,'sala-azul').ok&&A.recursos(G).itens.includes('sala-azul')&&A.recursoRemover(G,ADMIN,true,'sala-azul').ok)
     teste('lista de espera permite entrada, consulta e saída pelo dono',(()=>{const w=A.esperaAdicionar(G,USER,data,'consulta','horário da tarde');return w.ok&&A.listaEspera(G).itens.some(x=>x.id===w.item.id)&&A.esperaRemover(G,USER,false,w.item.id).ok})())
     teste('lista de espera bloqueia duplicação',(()=>{const w=A.esperaAdicionar(G,USER,data,'consulta');return w.ok&&!A.esperaAdicionar(G,USER,data,'consulta').ok&&A.esperaRemover(G,USER,false,w.item.id).ok})())
