@@ -8,6 +8,14 @@
 - Inventário mantém a contagem de comandos: recurso integrado ao comando `boasvindas`, sem novo comando canônico.
 
 
+## [6.2.0] — Lote 1: ferramentas administrativas de grupo
+
+- `#nomegrupo`: altera o assunto do grupo pela API do WhatsApp.
+- `#descricaogrupo`: consulta ou atualiza a descrição.
+- `#linkgrupo`: obtém o convite atual; `#revogarlink` invalida o anterior.
+- `#mensagenstemporarias`: configura expiração em off, 24h, 7d ou 90d.
+- Todos exigem grupo e administrador; testes automatizados offline cobrem operações, validação e autorização.
+
 ## [6.1.0] — assistente IA opcional
 
 - Adicionado comando `#ia` com provedor compatível com OpenAI configurável por ambiente.
