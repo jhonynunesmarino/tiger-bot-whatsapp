@@ -19,6 +19,12 @@
 - [x] Configurar mensagens temporárias com durações válidas.
 - [x] Testes automatizados e inclusão nos menus.
 
+## v6.3.0 — Lote 2: transferência de itens entre jogadores
+- [x] Reservar itens no envio para evitar gasto/duplicação antes da resposta.
+- [x] Listar envios pendentes recebidos e enviados.
+- [x] Aceitar, recusar ou cancelar com devolução segura.
+- [x] Persistir escrow junto aos dados do RPG e testar limites de inventário.
+
 ## Melhorias futuras
 - Confirmação confiável de pagamentos e renovação de aluguel.
 - Anti-spam com exceções por função, auditoria e limites configuráveis.
