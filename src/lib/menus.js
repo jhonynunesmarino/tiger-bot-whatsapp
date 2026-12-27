@@ -20,7 +20,8 @@ const CATEGORIAS = [
     [8, 'admin', '🛠️', 'Administração', 'grupo e moderação'],
     [9, 'ferramentas', '🧰', 'Utilidades e pesquisa', 'clima, cotação, busca...'],
     [10, 'ajuda', '📚', 'Ajuda', 'como usar o bot'],
-    [11, 'projetos', '🗂️', 'Projetos', 'quadros Kanban, tarefas e sprints']
+    [11, 'projetos', '🗂️', 'Projetos', 'quadros Kanban, tarefas e sprints'],
+    [12, 'votacoes', '🗳️', 'Votações', 'consultas, assembleias e eleições']
 ]
 
 const MENUS = {
@@ -201,6 +202,16 @@ const MENUS = {
     projetosequipe: { titulo: '👥 EQUIPE E COLABORAÇÃO', pai: 'projetos', grupos: [['Equipe', [['tarefaatribuir', 'define responsável'], ['tarefadesatribuir', 'libera responsável'], ['tarefacomentar', 'comenta'], ['tarefacomentarios', 'lê comentários'], ['tarefahistorico', 'histórico'], ['tarefaobservador', 'alterna observador'], ['tarefaobservadores', 'lista observadores']]] ] },
     projetosplanejamento: { titulo: '🧭 PLANEJAMENTO E QUALIDADE', pai: 'projetos', grupos: [['Planejamento', [['tarefadepender', 'cria dependência'], ['tarefadependencias', 'lista dependências'], ['tarefabloquear', 'registra bloqueio'], ['tarefadesbloquear', 'remove bloqueio'], ['tarefamarcador', 'adiciona etiqueta'], ['tarefadesmarcador', 'remove etiqueta'], ['tarefaestimativa', 'estima esforço'], ['tarefaprogresso', 'progresso'], ['tarefasatrasadas', 'vencidas'], ['tarefasminhas', 'minhas tarefas'], ['tarefasconcluidas', 'concluídas'], ['tarefaspendentes', 'pendentes']]] ] },
     projetossprints: { titulo: '🏃 SPRINTS', pai: 'projetos', grupos: [['Ciclos', [['sprintcriar', 'cria sprint'], ['sprints', 'lista sprints'], ['sprintiniciar', 'inicia'], ['sprintencerrar', 'encerra'], ['sprintadicionar', 'inclui tarefa'], ['sprintremover', 'retira tarefa'], ['sprintrelatorio', 'relatório'], ['sprintcancelar', 'cancela']]] ] },
+    votacoes: {
+        titulo: '🗳️ VOTAÇÕES E ASSEMBLEIAS', pai: 'principal',
+        intro: 'Consultas formais por grupo, com regras, quórum, sigilo e auditoria.',
+        grupos: [['Áreas', [['menu votacoescriacao', 'criar e configurar'], ['menu votacoesurna', 'votos e resultados'], ['menu votacoeseleitores', 'eleitores e candidaturas'], ['menu votacoesdebate', 'debate e contestações'], ['menu votacoesgestao', 'agenda, modelos e arquivo']]]]
+    },
+    votacoescriacao: { titulo: '🗳️ CRIAÇÃO E REGRAS', pai: 'votacoes', grupos: [['Configuração', [['votacao','cria votação'],['votacoes','lista votações'],['votacaover','detalhes'],['votacaoabrir','abre votação'],['votacaoencerrar','encerra'],['votacaocancelar','cancela'],['votacaoreabrir','reabre'],['votacaoeditar','edita pergunta'],['votacaoopcao','adiciona opção'],['votacaoexcluir','remove opção'],['votacaoreordenar','reordena opções'],['votacaomodo','define método de voto'],['votacaoanonima','ativa sigilo'],['votacaoprazo','define prazo'],['votacaoprorrogar','prorroga prazo'],['votacaoquorum','define quórum'],['votacaolimite','limita escolhas']]] ] },
+    votacoesurna: { titulo: '🗳️ CÉDULAS E APURAÇÃO', pai: 'votacoes', grupos: [['Votos', [['votacaovotar','registra voto'],['votacaoalterar','altera seu voto'],['votacaoretirar','retira voto'],['votacaomeuvoto','consulta sua cédula'],['votacaocontagem','contagem parcial'],['votacaoresultado','resultado'],['votacaoapuracao','fecha e apura'],['votacaoexportar','exporta CSV'],['votacaoparticipacao','participação']]] ] },
+    votacoeseleitores: { titulo: '👥 ELEITORES E CANDIDATOS', pai: 'votacoes', grupos: [['Elegibilidade', [['votacaoelegiveis','lista eleitores'],['votacaoaddmembro','inclui eleitor'],['votacaoremovermembro','remove eleitor'],['votacaobloquear','bloqueia eleitor'],['votacaodesbloquear','desbloqueia eleitor'],['votacaocandidato','adiciona candidato'],['votacaocandidatos','lista candidatos'],['votacaoretirarcandidato','retira candidato']]] ] },
+    votacoesdebate: { titulo: '💬 DEBATE E REVISÃO', pai: 'votacoes', grupos: [['Discussão', [['votacaodebate','configura debate'],['votacaocomentar','comenta'],['votacaocomentarios','lista comentários'],['votacaocontestar','contesta resultado'],['votacaoresolver','resolve contestação'],['votacaoauditoria','auditoria'],['votacaohistorico','histórico']]] ] },
+    votacoesgestao: { titulo: '📅 AGENDA E MODELOS', pai: 'votacoes', grupos: [['Gestão', [['votacaoagendar','agenda abertura'],['votacaoagenda','lista agenda'],['votacaocancelaragendamento','cancela agenda'],['votacaoduplicar','duplica votação'],['votacaoarquivar','arquiva'],['votacaoarquivadas','lista arquivo'],['votacaomodelo','salva modelo'],['votacaomodelos','lista modelos'],['votacaousarmodelo','usa modelo']]] ] },
     ajuda: {
         titulo: '📚 AJUDA', pai: 'principal',
         intro: '• Comandos começam com *{p}*.\n• Cada categoria tem seu menu.\n• Botões não apareceram? Digite o comando.',
