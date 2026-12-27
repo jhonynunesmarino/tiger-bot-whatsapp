@@ -54,6 +54,6 @@ module.exports = async (_handler, RAIZ) => {
   teste('evento semanal é determinístico e tem multiplicadores válidos', evA.id === evB.id && [evA.xp, evA.moedas, evA.exploracao].every(n => Number.isFinite(n) && n > 0))
   const masmorras = R('src/data/masmorras.json'), monstros = R('src/data/monstros.json')
   teste('todas as masmorras terminam em um chefe real', Object.values(masmorras).every(m => m.andares.length > 1 && monstros[m.andares[m.andares.length - 1]]?.chefe === true))
-  const inventario = require('fs').readFileSync(path.join(RAIZ, 'docs/INVENTARIO_COMANDOS_FASE4.md'), 'utf8')
-  teste('inventário gerado declara total registrado e meta de 2.400+', inventario.includes(`**${lista.length} comandos únicos registrados**`) && lista.length >= 1800)
+  const inventario = require('fs').readFileSync(path.join(RAIZ, 'docs/INVENTARIO_COMANDOS_FASE5.md'), 'utf8')
+  teste('inventário gerado declara total registrado e meta de 2.400+', inventario.includes(`**${lista.length} comandos únicos registrados**`) && lista.length >= 3000)
 }
