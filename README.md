@@ -1,4 +1,4 @@
-# Tiger Bot WhatsApp — v6.5.0
+# Tiger Bot WhatsApp — v6.6.0
 
 Bot de WhatsApp em Node.js com Baileys. Esta versão prioriza comandos distintos, implementações verificáveis e controles de qualidade; não há meta artificial de quantidade.
 
