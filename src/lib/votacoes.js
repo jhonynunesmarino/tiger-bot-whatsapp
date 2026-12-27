@@ -72,7 +72,7 @@ function contagem(v) {
  } else {for(const voto of votos)for(const id of voto.escolhas||[])if(totais[id]!==undefined)totais[id]++;}
  return{total,quorum:v.quorum,quorumAtingido:total>=v.quorum,modo:v.modo,rodadas,opcoes:v.opcoes.map(o=>({id:o.id,texto:o.texto,votos:totais[o.id],percentual:total?Math.round(totais[o.id]/total*1000)/10:0})).sort((a,b)=>b.votos-a.votos||a.texto.localeCompare(b.texto))};
 }
-function resultado(g,id) { const r=buscar(g,id);if(!r.ok)return r;return{ok:true,resultado:v=>v}(r.votacao) }
+function resultado(g,id) { const r=buscar(g,id);if(!r.ok)return r;return{ok:true,resultado:contagem(r.votacao)} }
 
 function apurar(g,id,ator,isAdmin=false) { const r=encerrar(g,id,ator,isAdmin);if(!r.ok)return r;return{ok:true,resultado:r.resultado,votacao:r.votacao} }
 function participacao(g,id) { const r=buscar(g,id);if(!r.ok)return r;const v=r.votacao,total=Object.keys(v.votos).length,base=v.elegiveis.length;return{ok:true,votos:total,elegiveis:base||null,percentual:base?Math.round(total/base*1000)/10:null} }
