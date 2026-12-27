@@ -24,7 +24,7 @@ const CATEGORIAS = {
     exploracao: ['🗺️ Exploração', ['areas', 'explorar', 'missoes', 'evento', 'npcs', 'falar', 'entregar']],
     economia: ['💰 Economia', ['trabalhar', 'diario', 'profissoes', 'receitas', 'fabricar', 'aprimorar']],
     trocas: ['🤝 Trocas e loja', ['loja', 'item', 'comprar', 'vender', 'transferir', 'comparar', 'enviaritem', 'itenspendentes', 'aceitaritem', 'recusaritem', 'cancelaritem']],
-    clans: ['🛡️ Clans (guildas)', ['guilda']],
+    clans: ['🛡️ Clans (guildas)', ['guilda', 'guildabanco', 'guildadoar', 'guildasacar', 'guildaexpulsar', 'guildaliderar']],
     duelos: ['🥊 Duelos', ['duelo', 'aceitar', 'recusar']],
     rankings: ['🏆 Rankings', ['rank', 'conquistas', 'rankgeral']],
     dados: ['🎲 Dados', ['dado', 'd4', 'd6', 'd8', 'd10', 'd12', 'd20', 'd100', 'rolar', 'moeda', 'sorteio', 'dados']],
