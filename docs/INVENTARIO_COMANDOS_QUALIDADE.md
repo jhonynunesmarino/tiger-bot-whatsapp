@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **219 comandos únicos registrados** em **9 categorias**.
+Total: **223 comandos únicos registrados** em **9 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -10,7 +10,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | dados | 12 |
 | dono | 4 |
 | geral | 2 |
-| grupo | 25 |
+| grupo | 29 |
 | minijogos | 17 |
 | perfil | 15 |
 | rpg | 66 |
@@ -96,6 +96,10 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - linkgrupo — Gera e mostra o link de convite atual do grupo.
 - revogarlink — Revoga o link de convite atual e gera um novo código.
 - mensagenstemporarias — Configura mensagens temporárias: off, 24h, 7d ou 90d.
+- denunciar — Registra denúncia privada contra participante do grupo.
+- denuncias — Envia ao administrador, no privado, a fila de denúncias abertas.
+- resolverdenuncia — Marca denúncia como resolvida com responsável e nota interna.
+- retirardenuncia — Permite ao autor retirar a própria denúncia aberta.
 - lembrete — Lembrete: #lembrete 30m tirar o bolo
 - meuslembretes — Lista seus lembretes pendentes com ID e prazo restante.
 - cancelarlembrete — Cancela um lembrete pendente do próprio usuário.
