@@ -32,7 +32,7 @@ const CATEGORIAS = {
     brincadeiras: ['😂 Brincadeiras', ['verdadeoudesafio', 'verdade', 'desafio', 'eununca', 'provavel', 'escolha', 'pergunta', 'desafiorapido', 'roleta', 'quiz', 'resp', 'adivinhequem', 'chute', 'dica', 'desistir', 'brincadeiras', 'bola', 'ship', 'chance', 'nota', 'piada', 'curiosidade', 'elogio', 'frase', 'sorte', 'detetive', 'pista', 'acusar', 'historia']],
     perfil: ['🪪 Perfil e social', ['cartao', 'estatisticas', 'historico', 'titulos', 'titulo', 'abraco', 'tocaaqui', 'aplaudir', 'parabenizar', 'solicitaramizade', 'amizades', 'aceitaramizade', 'recusaramizade', 'removeramigo']],
     pesquisa: ['🔎 Pesquisa', ['pesquisar', 'resumo', 'videos', 'imagens', 'noticias', 'sites', 'wiki', 'codigo', 'verificar']],
-    ferramentas: ['🧰 Ferramentas', ['calc', 'converter', 'senha', 'clima', 'cotacao', 'cep', 'traduzir', 'lembrete', 'ia']],
+    ferramentas: ['🧰 Ferramentas', ['calc', 'converter', 'senha', 'clima', 'cotacao', 'cep', 'traduzir', 'lembrete', 'meuslembretes', 'cancelarlembrete', 'adiarlembrete', 'ia']],
     galera: ['🤗 Galera do grupo', ['regras', 'boasvindas', 'despedida', 'enquete', 'aniversario']],
     grupo: ['🛡️ Moderação', ['remover', 'promover', 'rebaixar', 'advertir', 'advertencias', 'zeraradvertencias', 'fechargrupo', 'abrirgrupo', 'marcar', 'antiflood', 'antipalavrao', 'palavrao', 'antilink', 'nomegrupo', 'descricaogrupo', 'linkgrupo', 'revogarlink', 'mensagenstemporarias']],
     midia: ['🎵 Mídia', ['play', 'playaudio', 'playvideo', 'video', 'figsom', 'sticker', 'sanimado', 'ajudamidia']]
