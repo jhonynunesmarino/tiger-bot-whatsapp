@@ -177,7 +177,7 @@ const MENUS = {
         titulo: '🧰 UTILIDADES E PESQUISA', pai: 'principal',
         grupos: [
             ['Úteis', [['calc', 'calculadora', '🧮'], ['converter', 'unidades', '📏'], ['clima', 'previsão do tempo', '🌦️'], ['cotacao', 'dólar, euro, bitcoin', '💱'], ['cep', 'endereço pelo CEP', '📮'], ['traduzir', 'tradutor', '🌍'], ['senha', 'senha forte', '🔐'], ['lembrete', 'aviso depois', '⏰']]],
-            ['Internet', [['menu pesquisa', 'menu de pesquisa', '🔎']]]
+            ['Internet e assistente', [['ia', 'conversa com assistente opcional', '🤖'], ['menu pesquisa', 'menu de pesquisa', '🔎']]]
         ]
     },
     ajuda: {
