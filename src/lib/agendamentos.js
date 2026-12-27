@@ -133,7 +133,7 @@ function removerNome(gid, uid, admin, campo, nome) {
 }
 function profissionais(gid) { return lista(gid, 'profissionais') }
 function profissionalAdicionar(gid, uid, admin, nome) { return adicionarNome(gid, uid, admin, 'profissionais', nome) }
-function profissionalRemover(gid, uid, admin, nome) { return removerNome(gid, uid, admin, 'profissionais', nome) }
+function profissionalRemover(gid, uid, admin, nome) { const g = grupo(gid); if (!g) return erro('Use em um grupo.'); const n = texto(nome).toLowerCase(); if (Object.values(g.agendamentos).some(a => a.profissional === n && ATIVOS.has(a.estado))) return erro('Profissional possui reservas ativas.'); return removerNome(gid, uid, admin, 'profissionais', nome) }
 function servicos(gid) {
     const g = grupo(gid); if (!g) return erro('Use em um grupo.')
     return ok({ itens: g.servicos.map(x => ({ ...x })) })
@@ -183,10 +183,12 @@ function desbloquear(gid, uid, admin, id) {
 }
 function recursos(gid) { return lista(gid, 'recursos') }
 function recursoAdicionar(gid, uid, admin, nome) { return adicionarNome(gid, uid, admin, 'recursos', nome) }
-function recursoRemover(gid, uid, admin, nome) { return removerNome(gid, uid, admin, 'recursos', nome) }
+function recursoRemover(gid, uid, admin, nome) { const g = grupo(gid); if (!g) return erro('Use em um grupo.'); const n = texto(nome).toLowerCase(); if (Object.values(g.agendamentos).some(a => a.recurso === n && ATIVOS.has(a.estado))) return erro('Recurso está vinculado a reservas ativas.'); return removerNome(gid, uid, admin, 'recursos', nome) }
+function recursoAtribuir(gid, uid, admin, id, nome) { const g = grupo(gid); if (!g) return erro('Use em um grupo.'); if (!staff(g, uid, admin)) return erro('Somente equipe pode atribuir recursos.'); const a = buscar(g, id), n = texto(nome).toLowerCase(); if (!a) return erro('Agendamento não encontrado.'); if (!ATIVOS.has(a.estado)) return erro('Somente reservas ativas recebem recursos.'); if (!g.recursos.includes(n)) return erro('Recurso inexistente.'); for (const x of Object.values(g.agendamentos)) if (x.id !== a.id && x.recurso === n && ATIVOS.has(x.estado) && sobrepoe(a, x)) return erro('Recurso já está reservado nesse horário.'); a.recurso = n; evento(g, 'recurso_atribuido', uid, id, n); salvar(g); return ok({ agendamento: { ...a } }) }
 function esperaAdicionar(gid, uid, data, servico, observacao = '') {
     const g = grupo(gid); if (!g) return erro('Use em um grupo.')
     const inicio = dataHora(data, '12:00'); if (!Number.isFinite(inicio) || inicio < Date.now()) return erro('Informe uma data futura válida.')
+    if (!g.servicos.some(x => x.nome === texto(servico).toLowerCase())) return erro('Serviço inexistente.')
     const item = { id: 'E' + String(g.listaEspera.length + 1).padStart(5,'0'), cliente: String(uid), data, servico: texto(servico).toLowerCase(), observacao: texto(observacao).slice(0,180), criadoEm: Date.now() }
     if (g.listaEspera.some(x => x.cliente === item.cliente && x.data === data && x.servico === item.servico)) return erro('Você já está na lista de espera para esse serviço/data.')
     g.listaEspera.push(item); evento(g, 'lista_espera_adicionada', uid, null, item.id); salvar(g); return ok({ item: { ...item } })
@@ -300,7 +302,7 @@ function exportar(gid, uid, admin) {
 module.exports = {
     _db: db, criar, listar, ver, alterarEstado, reagendar, profissionais, profissionalAdicionar, profissionalRemover,
     servicos, servicoAdicionar, servicoRemover, disponibilidade, bloquear, desbloquear, recursos, recursoAdicionar,
-    recursoRemover, esperaAdicionar, listaEspera, esperaRemover, configuracao, configurar, horarios, horarioAdicionar, horarioRemover,
+    recursoRemover, recursoAtribuir, esperaAdicionar, listaEspera, esperaRemover, configuracao, configurar, horarios, horarioAdicionar, horarioRemover,
     lembrete, lembretes, tags, campo, presenca, historico, liberar, categoria, categoriaAdicionar, categoriaRemover,
     estatisticas, relatorio, exportar
 }
