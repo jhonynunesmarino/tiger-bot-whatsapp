@@ -51,7 +51,7 @@ module.exports = [
     cmd('agendamentorecursos','Lista recursos compartilhados da agenda.',async c=>lista(c,A.recursos(gid(c)),'🧰 *RECURSOS*',x=>x)),
     cmd('agendamentorecursoadd','Cadastra recurso: #agendamentorecursoadd <nome>.',async c=>resposta(c,A.recursoAdicionar(gid(c),uid(c),admin(c),args(c).join(' ')),x=>'Recursos: '+x.itens.join(', '))),
     cmd('agendamentorecursoremover','Remove recurso cadastrado.',async c=>resposta(c,A.recursoRemover(gid(c),uid(c),admin(c),args(c).join(' ')),x=>'Recurso removido.')),
-    cmd('agendamentolistaespera','Lista pessoas aguardando vaga.',async c=>lista(c,A.listaEspera(gid(c)),'⏳ *LISTA DE ESPERA*',x=>x.id+' · '+x.data+' · '+x.servico+' · '+x.cliente)),
+    cmd('agendamentolistaespera','Lista pessoas aguardando vaga.',async c=>lista(c,A.listaEspera(gid(c),uid(c),admin(c)),'⏳ *LISTA DE ESPERA*',x=>x.id+' · '+x.data+' · '+x.servico+' · '+x.cliente)),
     cmd('agendamentoesperaadd','Entra na lista de espera: #agendamentoesperaadd AAAA-MM-DD <serviço> [observação].',async c=>{const a=args(c);return resposta(c,A.esperaAdicionar(gid(c),uid(c),a[0],a[1],a.slice(2).join(' ')),x=>'Você entrou na lista de espera: '+x.item.id+'.')}),
     cmd('agendamentoesperaremover','Remove registro da lista de espera pelo ID.',async c=>resposta(c,A.esperaRemover(gid(c),uid(c),admin(c),args(c)[0]),x=>'Registro removido da lista de espera.')),
     cmd('agendamentoconfiguracao','Consulta as regras da agenda do grupo.',async c=>resposta(c,A.configuracao(gid(c)),x=>'⚙️ '+JSON.stringify(x.config))),
