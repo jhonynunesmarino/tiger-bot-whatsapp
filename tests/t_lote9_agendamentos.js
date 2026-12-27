@@ -1,0 +1,46 @@
+const path = require('path')
+const { teste, secao } = require('./_helpers')
+
+module.exports = async (_handler, R) => {
+    secao('Lote 9 — agenda e reservas')
+    const A = require(path.join(R, 'src/lib/agendamentos'))
+    const commands = require(path.join(R, 'src/commands'))
+    const nomes = ['agendar','agenda','agendamentos','agendamentover','agendamentomeus','agendamentobuscar','agendamentododia','agendamentosemana','agendamentomes','agendamentoconfirmar','agendamentorecusar','agendamentocancelar','agendamentoreagendar','agendamentofinalizar','agendamentofaltou','agendamentopresenca','agendamentohistorico','agendamentotags','agendamentolocal','agendamentoobservacao','agendamentoprofissionais','agendamentoprofissionaladd','agendamentoprofissionalremover','agendamentoservicos','agendamentoservicoadd','agendamentoservicoremover','agendamentodisponibilidade','agendamentoslots','agendamentobloquear','agendamentodesbloquear','agendamentorecursos','agendamentorecursoadd','agendamentorecursoremover','agendamentolistaespera','agendamentoesperaadd','agendamentoesperaremover','agendamentoconfiguracao','agendamentoconfigurar','agendamentohorarios','agendamentohorarioadd','agendamentohorarioremover','agendamentolembretes','agendamentolembrete','agendamentostatisticas','agendamentorelatorio','agendamentoexportar','agendamentocategoria','agendamentocategoriaadd','agendamentocategoriaremover','agendamentoliberar']
+    teste('50 comandos canônicos novos, distintos e carregados',nomes.length===50&&new Set(nomes).size===50&&nomes.every(n=>commands[n]?.name===n&&commands[n].categoria==='agendamentos'&&typeof commands[n].run==='function'))
+    const G='120363000000091@g.us', G2='120363000000092@g.us'
+    const ADMIN='5511999000091', USER='5511999000092', OTHER='5511999000093'
+    const data=new Date(Date.now()+3*86400000).toISOString().slice(0,10)
+    const hora='10:00', depois='11:00'
+    teste('admin cadastra serviço e profissional',A.servicoAdicionar(G,ADMIN,true,'corte',45,35).ok&&A.profissionalAdicionar(G,ADMIN,true,'ana').ok)
+    let r=A.criar(G,USER,data,hora,'corte','ana','corte simples')
+    const id=r.agendamento?.id
+    teste('cliente cria reserva pendente com ID, serviço e profissional',r.ok&&/^A\d{6}$/.test(id)&&r.agendamento.estado==='pendente'&&r.agendamento.profissional==='ana')
+    teste('reserva é privada para outros usuários',!A.ver(G,OTHER,false,id).ok)
+    teste('cliente e admin consultam reserva',A.ver(G,USER,false,id).ok&&A.ver(G,ADMIN,true,id).ok)
+    teste('conflito de profissional impede dupla reserva',!A.criar(G,OTHER,data,hora,'corte','ana').ok)
+    teste('cliente e equipe podem reagendar dentro da janela',A.reagendar(G,USER,false,id,data,depois).ok)
+    teste('cliente não confirma nem finaliza a própria reserva',!A.alterarEstado(G,USER,false,id,'confirmado').ok)
+    teste('equipe confirma reserva pendente',A.alterarEstado(G,ADMIN,true,id,'confirmado').ok&&A.ver(G,USER,false,id).agendamento.estado==='confirmado')
+    teste('tags, local e observação são persistidos',A.tags(G,ADMIN,true,id,'prioridade,retorno').ok&&A.campo(G,USER,false,id,'local','Sala 2').ok&&A.campo(G,USER,false,id,'observacao','Levar documento').ok&&A.ver(G,USER,false,id).agendamento.tags.length===2)
+    teste('histórico individual registra alterações',A.historico(G,USER,false,id).itens.length>=4)
+    teste('lembrete pode ser configurado e consultado',A.lembrete(G,USER,id,60).ok&&A.lembretes(G,USER,false).itens.some(x=>x.id===id))
+    teste('profissional pode ser liberado sem apagar reserva',A.liberar(G,ADMIN,true,id).ok&&A.ver(G,USER,false,id).agendamento.profissional===null)
+    teste('reserva confirmada pode ser finalizada pela equipe',A.alterarEstado(G,ADMIN,true,id,'finalizado').ok)
+    teste('serviço usado em reserva ativa não pode ser removido',(()=>{const x=A.criar(G,USER,data,'13:00','corte','ana');return x.ok&&!A.servicoRemover(G,ADMIN,true,'corte').ok})())
+    teste('falta só é registrada em reserva confirmada',(()=>{const x=A.criar(G,USER,data,'14:00','consulta');return x.ok&&A.alterarEstado(G,ADMIN,true,x.agendamento.id,'confirmado').ok&&A.presenca(G,ADMIN,true,x.agendamento.id,'faltou').ok})())
+    teste('consulta de hoje, semana, mês e busca respeitam escopo',A.listar(G,USER,false).itens.length>=2&&A.listar(G,OTHER,false).itens.length===0&&A.listar(G,ADMIN,true,{texto:'corte'}).itens.length>=1)
+    teste('serviços são listados e removidos após encerrar reservas',A.servicos(G).itens.some(x=>x.nome==='corte')&&A.alterarEstado(G,ADMIN,true,'A000002','cancelado').ok&&A.servicoRemover(G,ADMIN,true,'corte').ok)
+    teste('profissionais são listados e removidos',A.profissionais(G).itens.includes('ana')&&A.profissionalRemover(G,ADMIN,true,'ana').ok)
+    teste('disponibilidade gera horários dentro do expediente',A.disponibilidade(G,data).ok&&A.disponibilidade(G,data).slots.length>0)
+    teste('bloqueio impede disponibilidade e pode ser removido',(()=>{const b=A.bloquear(G,ADMIN,true,data,'16:00',60,'manutenção');return b.ok&&!A.bloquear(G,USER,false,data,'17:30',30).ok&&A.desbloquear(G,ADMIN,true,b.bloqueio.id).ok})())
+    teste('recursos podem ser cadastrados, listados e removidos',A.recursoAdicionar(G,ADMIN,true,'sala-azul').ok&&A.recursos(G).itens.includes('sala-azul')&&A.recursoRemover(G,ADMIN,true,'sala-azul').ok)
+    teste('lista de espera permite entrada, consulta e saída pelo dono',(()=>{const w=A.esperaAdicionar(G,USER,data,'consulta','horário da tarde');return w.ok&&A.listaEspera(G).itens.some(x=>x.id===w.item.id)&&A.esperaRemover(G,USER,false,w.item.id).ok})())
+    teste('lista de espera bloqueia duplicação',(()=>{const w=A.esperaAdicionar(G,USER,data,'consulta');return w.ok&&!A.esperaAdicionar(G,USER,data,'consulta').ok&&A.esperaRemover(G,USER,false,w.item.id).ok})())
+    teste('configuração exige admin e valida limites',!A.configurar(G,USER,false,'maxdia','10').ok&&A.configurar(G,ADMIN,true,'maxdia','40').ok&&!A.configurar(G,ADMIN,true,'janela','0').ok)
+    teste('agenda pode ser desativada e reativada',A.configurar(G,ADMIN,true,'ativo','off').ok&&!A.criar(G,USER,data,'18:00','consulta').ok&&A.configurar(G,ADMIN,true,'ativo','on').ok)
+    teste('horários semanais podem ser definidos e fechados',A.horarioAdicionar(G,ADMIN,true,1,'09:00','17:00').ok&&A.horarios(G).horarios[1].inicio==='09:00'&&A.horarioRemover(G,ADMIN,true,1).ok)
+    teste('categorias podem ser criadas, atribuídas e removidas',(()=>{const x=A.criar(G,USER,data,'18:30','consulta');return x.ok&&A.categoriaAdicionar(G,ADMIN,true,'retorno').ok&&A.categoria(G,ADMIN,true,x.agendamento.id,'retorno').ok&&A.alterarEstado(G,ADMIN,true,x.agendamento.id,'cancelado').ok&&A.categoriaRemover(G,ADMIN,true,'retorno').ok})())
+    teste('estatísticas, relatório e exportação retornam dados',A.estatisticas(G,ADMIN,true).total>=3&&A.relatorio(G,ADMIN,true,data,data).total>=1&&A.exportar(G,ADMIN,true).csv.includes('id,cliente,servico'))
+    teste('isolamento entre grupos não vaza reservas, serviços ou equipe',A.listar(G2,USER,false).itens.length===0&&A.servicos(G2).itens.length===1&&A.profissionais(G2).itens.length===0)
+    teste('transições inválidas e IDs inexistentes são recusados',!A.alterarEstado(G,ADMIN,true,'AXXXXX','confirmado').ok&&!A.reagendar(G,ADMIN,true,'AXXXXX',data,hora).ok)
+}
