@@ -1,5 +1,14 @@
 # Changelog
 
+## [6.8.0] — Lote 7: guildas avançadas (50 comandos)
+
+- Recrutamento: convites, candidaturas, aceite, recusa, cancelamento e controle de vagas.
+- Governança: regras, cargos, permissões, suspensão, reativação e auditoria.
+- Economia: extrato, contribuições, metas financeiras e armazém compartilhado de itens.
+- Coordenação: eventos, presença, tarefas com aprovação, mural e métricas de atividade.
+- Diplomacia: perfil público e alianças bilaterais com aceite explícito dos dois líderes.
+- Testes offline para permissões, propriedade, limites, persistência e operações entre guildas.
+
 ## [6.7.0] — Lote 6: denúncias privadas de grupo
 
 - `#denunciar`: registra ocorrência contra participante sem publicar o motivo no grupo.
