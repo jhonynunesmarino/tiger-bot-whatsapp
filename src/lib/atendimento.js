@@ -9,12 +9,12 @@ function grupo(id) {
     if (!id || !String(id).endsWith('@g.us')) return null
     const key = String(id)
     if (!db.data.grupos[key]) db.data.grupos[key] = {
-        seq: 1, tickets: {}, staff: [], categorias: ['geral', 'financeiro', 'tecnico', 'comercial'], filas: ['geral'],
+        seq: 1, tickets: {}, staff: [], filas: ['geral'], categorias: ['geral', 'financeiro', 'tecnico', 'comercial'], filas: ['geral'],
         macros: {}, respostas: {}, artigos: {}, config: { enabled: true, slaHoras: 24, maxAbertos: 20 },
         audit: []
     }
     const g = db.data.grupos[key]
-    g.tickets ||= {}; g.staff ||= []; g.categorias ||= ['geral']; g.filas ||= ['geral']; g.macros ||= {}; g.respostas ||= {}; g.artigos ||= {}; g.audit ||= []
+    g.tickets ||= {}; g.staff ||= []; g.filas ||= ['geral']; g.categorias ||= ['geral']; g.filas ||= ['geral']; g.macros ||= {}; g.respostas ||= {}; g.artigos ||= {}; g.audit ||= []
     g.config = { enabled: true, slaHoras: 24, maxAbertos: 20, ...(g.config || {}) }
     return g
 }
@@ -219,6 +219,20 @@ function configurar(gid, uid, admin, chave, valor) {
     else if (k === 'equipedel') { g.staff = g.staff.filter(x => x !== v); for (const t of Object.values(g.tickets)) if (t.responsavel === v) t.responsavel = null }
     else return resultado(false, { erro: 'Chaves: ativo, sla, limite, equipeadd, equipedel.' })
     auditar(g, 'config_atualizada', uid, null, k + '=' + v); salvar(g); return resultado(true, { config: g.config, staff: g.staff })
+}
+function filas(gid) { const g = grupo(gid); return g ? resultado(true, { itens: g.filas }) : resultado(false, { erro: 'Use em um grupo.' }) }
+function filaAdicionar(gid, uid, admin, nome) {
+    const g = grupo(gid); if (!g) return resultado(false, { erro: 'Use em um grupo.' })
+    if (!admin) return resultado(false, { erro: 'Somente administrador cria filas.' })
+    const n = texto(nome).toLowerCase().replace(/\\s+/g, '-')
+    if (!/^[a-z0-9-]{3,24}$/.test(n) || g.filas.includes(n) || g.filas.length >= 20) return resultado(false, { erro: 'Nome inválido, duplicado ou limite de 20 filas atingido.' })
+    g.filas.push(n); auditar(g, 'fila_criada', uid, null, n); salvar(g); return resultado(true, { itens: g.filas })
+}
+function moverFila(gid, uid, admin, id, nome) {
+    const r = exigirTicket(gid, id); if (r.erro) return resultado(false, r)
+    const erro = exigirEquipe(r.g, uid, admin); if (erro) return resultado(false, { erro })
+    if (!r.g.filas.includes(nome)) return resultado(false, { erro: 'Fila inexistente. Consulte #ticketfilas.' })
+    return alterar(r.g, r.t, uid, 'fila_alterada', nome, () => { r.t.fila = nome })
 }
 function categorias(gid) { const g = grupo(gid); return g ? resultado(true, { itens: g.categorias }) : resultado(false, { erro: 'Use em um grupo.' }) }
 function categoriaAdicionar(gid, uid, admin, nome) {
