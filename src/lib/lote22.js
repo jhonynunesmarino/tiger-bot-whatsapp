@@ -173,9 +173,11 @@ async function executar(nome,sock,msg,ctx){
   if(recurso==='pedidos_comerciais'&&item.autor!==autor&&!ctx.isAdmin&&!ctx.isDono)return responder(ctx,'Somente cliente ou admin pode concluir a entrega.')
   if(!autorizado(item,ctx))return responder(ctx,'Somente autor ou admin pode concluir este registro.')
   if(item.status==='encerrado'||item.status==='concluido')return responder(ctx,'Este registro já foi finalizado.')
-  if(recurso==='pedidos_comerciais'&&item.status==='cancelado')return responder(ctx,'Pedido cancelado não pode ser entregue.')\n  item.status=recurso==='pedidos_comerciais'?'entregue':'concluido';item.resultado=args.slice(1).join(' ').slice(0,300);atualizar(item,'concluído',autor,item.resultado);return responder(ctx,'🏁 '+item.id+' concluído. Resultado registrado.')
+  if(recurso==='pedidos_comerciais'&&item.status==='cancelado')return responder(ctx,'Pedido cancelado não pode ser entregue.')
+  item.status=recurso==='pedidos_comerciais'?'entregue':'concluido';item.resultado=args.slice(1).join(' ').slice(0,300);atualizar(item,'concluído',autor,item.resultado);return responder(ctx,'🏁 '+item.id+' concluído. Resultado registrado.')
  }
  return responder(ctx,'Operação não disponível para este registro.')
 }
-const registrosFor=(scope,recurso)=>lista('',scope,recurso)\nfunction bloqueado(id){return lista('','global','bloqueios_bot').some(x=>x.status==='aberto'&&x.usuario===String(id))}
+const registrosFor=(scope,recurso)=>lista('',scope,recurso)
+function bloqueado(id){return lista('','global','bloqueios_bot').some(x=>x.status==='aberto'&&x.usuario===String(id))}
 module.exports={db,executar,metadados,escopo,lista,bloqueado}
