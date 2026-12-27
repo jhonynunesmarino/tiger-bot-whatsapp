@@ -23,7 +23,7 @@ module.exports = [
         description: 'Cancela um lembrete seu ainda pendente: #cancelarlembrete <id>.',
         run: async (sock, msg, ctx) => {
             const id = String(ctx.args?.[0] || '').toUpperCase()
-            if (!/^L\\d{5}$/.test(id)) return ctx.reply(`Use: *${ctx.prefix}cancelarlembrete L00001*.`)
+            if (!/^L\d{5}$/.test(id)) return ctx.reply(`Use: *${ctx.prefix}cancelarlembrete L00001*.`)
             const r = S.cancelarLembrete(ctx.senderId, id)
             if (!r.ok) return ctx.reply('❌ ' + r.erro)
             return ctx.reply(`🗑️ Lembrete *${id}* cancelado: ${r.lembrete.texto}`)
@@ -36,7 +36,7 @@ module.exports = [
         run: async (sock, msg, ctx) => {
             const id = String(ctx.args?.[0] || '').toUpperCase()
             const ms = parseDuracao(ctx.args?.[1])
-            if (!/^L\\d{5}$/.test(id) || !ms || ms < 60000 || ms > 7 * 86400000) {
+            if (!/^L\d{5}$/.test(id) || !ms || ms < 60000 || ms > 7 * 86400000) {
                 return ctx.reply(`Use: *${ctx.prefix}adiarlembrete L00001 30m* (de 1m até 7d).`)
             }
             const r = S.adiarLembrete(ctx.senderId, id, ms)
