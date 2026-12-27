@@ -17,7 +17,7 @@ for (const c of lista) {
   if (!grupos.has(categoria)) grupos.set(categoria, [])
   grupos.get(categoria).push(c)
 }
-const linhas = ['# Inventário automático de comandos — Fase 4', '', `Total: **${lista.length} comandos únicos registrados** em **${grupos.size} categorias**.`, '', 'Aliases não entram na contagem. Gerado por `npm run inventory` a partir de `src/commands/index.js`. O processo falha se houver nomes duplicados ou menos de 1.800 comandos.', '', '| Categoria | Comandos |', '|---|---:|']
+const linhas = ['# Inventário automático de comandos — Fase 4', '', `Total: **${lista.length} comandos únicos registrados** em **${grupos.size} categorias**.`, '', 'Aliases não entram na contagem. Gerado por `npm run inventory` a partir de `src/commands/index.js`. O processo falha se houver nomes duplicados ou menos de 2.400 comandos.', '', '| Categoria | Comandos |', '|---|---:|']
 for (const [categoria, itens] of [...grupos].sort((a, b) => a[0].localeCompare(b[0]))) linhas.push(`| ${categoria} | ${itens.length} |`)
 linhas.push('', 'O registro carregado em `src/commands/index.js` é a fonte de verdade para os nomes e aliases. A listagem nominal completa é composta diretamente pelo registro carregado; aliases são resolvidos pelo carregador e não somados como comandos distintos.', '')
 const texto = linhas.join('\n')
