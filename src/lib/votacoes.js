@@ -108,6 +108,7 @@ function processarAgendadas() {
   if(v.estado==='aberta'&&v.prazo&&v.prazo<=agora()){v.estado='encerrada';v.encerradaEm=agora();v.resultado=contagem(v);evento(v,'sistema','prazo_encerrado');mudou=true;}
  }
  if(mudou)salvar();
+ return mudou;
 }
 const timerAgendamentos=setInterval(processarAgendadas,30000);timerAgendamentos.unref?.();
 function resetar() { db.data.grupos={};db.data.sequencia=0;db.data.modelos={};db.salvarAgora() }
