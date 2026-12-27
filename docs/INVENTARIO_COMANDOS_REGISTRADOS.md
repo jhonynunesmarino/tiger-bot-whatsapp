@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **1905 comandos únicos registrados** em **35 categorias**.
+Total: **2105 comandos únicos registrados** em **35 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -9,8 +9,8 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | agendamentos | 51 |
 | agricultura | 50 |
 | atendimento | 53 |
-| brincadeiras | 29 |
-| clans | 55 |
+| brincadeiras | 49 |
+| clans | 75 |
 | comercio | 90 |
 | construcao | 50 |
 | crm | 91 |
@@ -20,26 +20,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | estoque | 90 |
 | eventos | 90 |
 | financas | 91 |
-| geral | 2 |
-| grupo | 29 |
+| geral | 22 |
+| grupo | 49 |
 | imobiliario | 50 |
 | juridico | 50 |
 | logistica | 91 |
 | marketing | 91 |
-| minijogos | 17 |
+| minijogos | 37 |
 | oficina | 50 |
-| perfil | 15 |
+| perfil | 35 |
 | producao | 90 |
 | projetos | 50 |
 | qualidade | 50 |
 | restaurantes | 50 |
 | rh | 90 |
-| rpg | 56 |
+| rpg | 76 |
 | suporteti | 50 |
 | sustentabilidade | 50 |
-| trocas | 5 |
+| trocas | 25 |
 | turismo | 50 |
-| utilidades | 73 |
+| utilidades | 113 |
 | votacoes | 50 |
 
 ## agendamentos
@@ -233,6 +233,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - acusar — Acusa um suspeito do caso
 - historia — História coletiva: cada um escreve um pedaço
 
+- rodadeperguntas — Abre roda de perguntas e respostas para o grupo.
+- rodaparticipar — Entra na roda de perguntas aberta.
+- rodainiciar — Sorteia participante para iniciar a roda.
+- rodavotar — Registra resposta curta na roda em andamento.
+- rodaresultado — Mostra respostas registradas na roda do grupo.
+- bingogrupo — Cria bingo de grupo com lista de participantes.
+- bingoparticipar — Inscreve usuário no bingo com inscrições abertas.
+- bingosortear — Sorteia número de bingo pelo criador.
+- bingoresultado — Mostra números sorteados e total de inscritos.
+- amigosecretocriar — Abre inscrições para amigo secreto do grupo.
+- amigosecretoparticipar — Inscreve participante no amigo secreto.
+- amigosecretosortear — Sorteia pares de amigo secreto com três ou mais pessoas.
+- amigosecretolista — Consulta no grupo o par individual sorteado.
+- duplacriar — Abre lista de participantes para sorteio de duplas.
+- duplaparticipar — Entra na lista de participantes de duplas.
+- duplasorteio — Sorteia duplas sem repetir participante na mesma rodada.
+- desafiogrupo — Cria desafio social para o grupo participar.
+- desafioparticipar — Registra participação no desafio social aberto.
+- desafiosorteio — Sorteia destaque entre participantes e concede prêmio virtual.
+- desafioranking — Mostra quantidade de participantes do desafio atual.
 ## clans
 - guildaconvidar — Convida um jogador com personagem para a guilda: #guildaconvidar @pessoa.
 - guildaconvites — Lista convites de guilda recebidos e enviados ainda pendentes.
@@ -290,6 +310,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - guildaexpulsar — Remove um membro da guilda (somente líder): #guildaexpulsar @pessoa.
 - guildaliderar — Transfere a liderança para um membro da guilda: #guildaliderar @pessoa.
 
+- torneiocriar — Cria torneio de RPG no grupo com inscrições abertas.
+- torneios — Lista torneios ainda ativos no grupo atual.
+- torneioentrar — Inscreve personagem em torneio pelo ID.
+- torneiostatus — Consulta estado, rodada e participantes do torneio.
+- torneiocancelar — Cancela torneio aberto criado pelo próprio usuário.
+- torneioiniciar — Gera chaves iniciais para torneio com dois ou mais inscritos.
+- torneioproxima — Avança rodada e registra vencedores do torneio.
+- torneioresultado — Mostra rodadas e vencedores registrados.
+- torneioranking — Lista campeões dos torneios encerrados.
+- temporadastatus — Consulta temporada competitiva do grupo.
+- temporadainiciar — Inicia temporada com duração de 1 a 90 dias (admin).
+- temporadaencerrar — Encerra temporada ativa (admin).
+- temporadapremios — Mostra participação e informações de premiação da temporada.
+- desafioxp — Desafia usuário para disputa amistosa por XP virtual.
+- desafiomoedas — Desafia usuário para disputa amistosa por moedas virtuais.
+- desafiospendentes — Lista desafios recebidos e enviados ainda pendentes.
+- desafioaceitar — Aceita desafio recebido e aplica a recompensa declarada.
+- desafiorecusar — Recusa desafio recebido sem movimentar moedas.
+- desafiocancelar — Cancela desafios enviados ainda pendentes.
+- duelorevanche — Mostra como iniciar revanche sem alterar resultado anterior.
 ## comercio
 - extcomerciofornecedoradd — Registra fornecedores comerciais.
 - extcomerciofornecedors — Lista fornecedores comerciais cadastrados no grupo.
@@ -920,6 +960,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - antilink — Sem descrição
 - testebotao — Exemplo de mensagem com botões (máx. 3)
 
+- planosbot — Mostra planos de uso e limites sem cobrança automática.
+- aluguelativos — Lista grupos com licença de aluguel vigente.
+- aluguelvencidos — Lista grupos com licença vencida ou sem validade.
+- aluguelproximos — Lista aluguéis que vencem nos próximos sete dias.
+- aluguelresumo — Resume status global, grupos vigentes e vencidos.
+- alugueltrial — Libera período de teste para um grupo: JID dias.
+- aluguelrenovar — Renova prazo de um grupo: JID dias.
+- aluguelrevogar — Revoga licença de um grupo pelo JID.
+- aluguelpreco — Atualiza o preço público do aluguel do bot.
+- aluguelpix — Atualiza a chave Pix exibida nas informações de contratação.
+- aluguelcontato — Atualiza o contato comercial exibido no aluguel.
+- premiumativar — Ativa premium para um usuário: @pessoa dias (0 ilimitado).
+- premiumrevogar — Revoga premium de um usuário mencionado ou informado.
+- premiumstatus — Consulta o status premium do próprio usuário.
+- premiumlista — Lista assinaturas premium vigentes.
+- premiumvalidade — Mostra a data de expiração do premium pessoal.
+- premiumbeneficios — Explica benefícios e limites do plano premium.
+- premiumlimites — Consulta os multiplicadores premium configurados.
+- premiumhistorico — Consulta últimas alterações de premium feitas pelo dono.
+- premiumcupomcriar — Cria cupom de assinatura: CODIGO dias (1-365).
 ## grupo
 - aluguel — Aluguel do bot no grupo
 - nomegrupo — Altera o nome/assunto do grupo: #nomegrupo <novo nome>.
@@ -951,6 +1011,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - aniversario — Aniversários do grupo: #aniversario 25/12
 - lembrete — Lembrete: #lembrete 30m tirar o bolo
 
+- grupostatus — Resume participantes, admins e proteções ativas do grupo.
+- grupoadmins — Lista administradores atuais do grupo.
+- grupolimparavisos — Zera advertências do grupo ou do participante marcado.
+- grupofloodstatus — Consulta limite e janela atuais do anti-flood.
+- grupofloodlimite — Configura anti-flood: quantidade segundos.
+- grupopalavraadd — Adiciona expressão ao filtro de palavras do grupo.
+- grupopalavradel — Remove expressão do filtro de palavras do grupo.
+- grupodescricao — Atualiza descrição do grupo com texto informado.
+- gruponome — Atualiza o nome do grupo.
+- grupolink — Obtém o link de convite atual do grupo.
+- gruporevogarlink — Revoga link anterior e gera novo convite.
+- grupotemporarias — Configura expiração: 0, 86400, 604800 ou 7776000 segundos.
+- grupopromover — Promove participante mencionado a administrador.
+- gruporebaixar — Remove privilégio de administrador do participante.
+- gruporemover — Remove participante mencionado do grupo.
+- grupomencionaradmins — Menciona os administradores disponíveis no grupo.
+- grupomodelosalvar — Salva um modelo das proteções atuais do grupo.
+- grupomodelos — Consulta se há modelo de moderação salvo.
+- grupomodeloaplicar — Reaplica o modelo de proteção salvo para este grupo.
+- gruporegrasstatus — Mostra as regras cadastradas para o grupo.
 ## imobiliario
 - imoveladd — Cadastra imóvel com endereço e características.
 - imoveis — Lista imóveis por estado e finalidade.
@@ -1260,6 +1340,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - pptls — Pedra, papel, tesoura, lagarto, Spock
 - rankjogos — Ranking dos minijogos (opcional: #rankjogos forca)
 
+- caixamisterio — Abre baú diário com recompensa aleatória limitada.
+- roletarecompensa — Gira roleta diária de XP e moedas virtuais.
+- quizpremiado — Inicia pergunta relâmpago com prêmio por acerto.
+- memoriaflash — Exibe sequência curta para memorizar e responder.
+- memoriaresponder — Valida resposta da rodada de memória ativa.
+- numerosecreto — Gera número secreto de 1 a 20 para adivinhação.
+- numeropalpite — Envia palpite para o número secreto em andamento.
+- matematicarelampago — Gera conta de multiplicação com tempo limitado.
+- matematicaresponder — Confere resposta da rodada matemática ativa.
+- palavraoculta — Inicia palavra oculta com letras removidas.
+- palavraresponder — Confere palavra enviada na rodada ativa.
+- desafiodiario — Abre desafio diário de participação em minijogos.
+- desafioresgatar — Resgata prêmio do desafio diário após participação.
+- dueloquiz — Inicia pergunta de conhecimento com tempo limitado.
+- dueloquizresponder — Confere resposta da pergunta de conhecimento ativa.
+- ranksemanal — Mostra ranking de XP acumulado como placar semanal.
+- recordespessoais — Consulta os melhores resultados de progressão do jogador.
+- jogosrecompensas — Explica regras e limites das recompensas dos minijogos.
+- jogosstatus — Consulta status resumido das recompensas do grupo.
+- jogosresgatar — Explica quais prêmios são creditados automaticamente.
 ## oficina
 - veiculooficinaadd — Cadastra veículo atendido pela oficina.
 - veiculosoficina — Lista veículos atendidos.
@@ -1329,6 +1429,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - aplaudir — Interação: aplaudir alguém (marque com @)
 - parabenizar — Interação: parabenizar alguém (marque com @)
 
+- xpstatus — Mostra nível, XP acumulado e progresso até o próximo nível.
+- xpdiario — Resgata bônus diário de XP e moedas uma vez por dia.
+- nivelstatus — Consulta requisitos de XP e progresso do personagem.
+- rankxp — Mostra ranking dos personagens por XP acumulado.
+- rankstreak — Mostra ranking de sequência de atividade diária.
+- streakstatus — Consulta a sequência pessoal de resgates diários.
+- streakresgatar — Resgata recompensa diária e mantém a sequência de dias.
+- perfilbio — Define uma biografia curta no perfil: texto.
+- perfilvisibilidade — Define perfil como publico ou privado.
+- perfilbadge — Equipa selo desbloqueado por nível ou assinatura.
+- perfilbadges — Lista selos disponíveis e requisitos de desbloqueio.
+- perfilprogresso — Mostra barra de progresso de XP e próximo nível.
+- perfilmissao — Gera missão diária individual com objetivo.
+- perfilmissaoresgatar — Resgata prêmio da missão diária concluída.
+- perfilbonus — Consulta bônus de XP e moedas habilitados.
+- perfillimite — Mostra limites de perfil, XP diário e sequência.
+- perfilmedalhas — Consulta medalhas e selo atualmente equipado.
+- perfilhistorico — Mostra atividade recente registrada neste módulo.
+- perfilmeta — Define meta de nível pessoal: 1 a 100.
+- perfilmetaresgatar — Resgata prêmio ao atingir a meta de nível definida.
 ## producao
 - extproducaoordemmanutencaoadd — Registra ordens de manutenção.
 - extproducaoordemmanutencaos — Lista ordens de manutenção cadastrados no grupo.
@@ -1727,6 +1847,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - guilda — Guildas: criar <nome> · entrar <nome> · sair · info · membros
 - perfil — Seu perfil: RPG, minijogos e brincadeiras
 
+- vipstatus — Consulta se a assinatura VIP está ativa e sua validade.
+- vipassinar — Compra 30 dias VIP com moedas virtuais do RPG.
+- viprenovar — Renova VIP por 30 dias usando moedas virtuais.
+- vipcancelar — Cancela benefícios VIP pessoais.
+- vipbeneficios — Lista benefícios e condições do plano VIP.
+- vipbonus — Resgata bônus periódico disponível a assinantes VIP.
+- vipexpira — Consulta quando termina o período VIP.
+- viptransferir — Presenteia sete dias VIP a usuário mencionado, mediante taxa.
+- vipcupons — Consulta informações sobre cupons promocionais.
+- vipresgatar — Resgata cupom VIP válido, se houver campanha ativa.
+- economiacarteira — Consulta saldo de moedas na carteira do RPG.
+- economiabanco — Consulta saldo armazenado no banco virtual.
+- economiadepositar — Transfere moedas da carteira para o banco virtual.
+- economiasacar — Retira moedas do banco virtual para a carteira.
+- economiaextrato — Consulta saldo e informações do extrato bancário.
+- economiapoupanca — Reserva moedas na poupança virtual.
+- economiaresgatar — Resgata saldo reservado na poupança.
+- economiainvestir — Reserva moedas em carteira de investimento virtual.
+- economiainvestimentos — Consulta valores reservados em poupança e investimento.
+- economiaregras — Explica regras da economia virtual e ausência de valor real.
 ## suporteti
 - itativoadd — Cadastra ativo de TI: patrimônio e descrição.
 - itativos — Lista ativos de TI por estado opcional.
@@ -1838,6 +1978,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - recusaritem — Recusa um envio pendente e devolve os itens reservados ao remetente: #recusaritem <id>.
 - cancelaritem — Cancela um envio ainda pendente e recupera os itens reservados: #cancelaritem <id>.
 
+- mercadocatalogo — Lista anúncios disponíveis no mercado do RPG.
+- mercadopublicar — Publica item do inventário com preço em moedas virtuais.
+- mercadoanuncios — Lista os anúncios ativos do mercado.
+- mercadoofertar — Envia oferta de preço para um anúncio específico.
+- mercadoofertas — Lista ofertas recebidas nos seus anúncios.
+- mercadoaceitar — Compra anúncio pelo ID e transfere item e moedas.
+- mercadorecusar — Remove oferta recebida de um anúncio seu.
+- mercadoretirar — Retira anúncio e devolve o item reservado ao inventário.
+- mercadocomprar — Compra anúncio ativo pelo ID.
+- mercadovender — Mostra instruções de venda com reserva de inventário.
+- mercadomeus — Lista anúncios próprios e situação de cada um.
+- mercadobuscar — Busca anúncios pelo nome do item.
+- mercadohistorico — Consulta transações e anúncios anteriores do jogador.
+- mercadoreputacao — Mostra vendas concluídas registradas pelo mercado.
+- mercadodenunciar — Denuncia anúncio com ID e justificativa para revisão.
+- mercadobloquear — Bloqueia usuário de interações no mercado.
+- mercadodesbloquear — Remove usuário da lista de bloqueio do mercado.
+- mercadotaxa — Consulta taxa aplicada às vendas concluídas.
+- mercadolimite — Consulta limite de anúncios e faixa de preço.
+- mercadoregras — Mostra regras de escrow, itens e moedas virtuais.
 ## turismo
 - turismopacoteadd — Cadastra pacote turístico com duração e inclusões.
 - turismopacotes — Lista pacotes turísticos.
@@ -1965,6 +2125,46 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - sanimado — Vídeo ou GIF vira figurinha animada
 - video — Baixa o vídeo ou a foto de um link: #link <link> (ou responda uma mensagem com o link)
 
+- figquadrada — Converte foto/vídeo respondido em figurinha quadrada.
+- figinteira — Converte mídia em figurinha sem cortar as bordas.
+- figanimada — Converte vídeo/GIF respondido em figurinha animada.
+- midiaanalise — Analisa tipo, tamanho, resolução e duração da mídia.
+- midiaformato — Identifica formato real da mídia enviada.
+- midiasize — Mostra tamanho em bytes do arquivo enviado.
+- midiaduracao — Mostra duração do vídeo enviado ou respondido.
+- midiaresolucao — Mostra largura e altura da mídia.
+- midiaimagem — Verifica se o arquivo é uma imagem compatível.
+- midiaaudio — Informa opções de áudio quando o arquivo é vídeo.
+- midiavideo — Verifica se o arquivo contém vídeo compatível.
+- midiaautor — Explica limites de identificação de autoria do arquivo.
+- midiaorigem — Informa a origem conversacional da mídia analisada.
+- midialinkvalidar — Explica validação de links HTTPS e uso autorizado.
+- midiaformatos — Lista formatos aceitos para conversão em figurinha.
+- midialimite — Mostra limites de tamanho e duração do conversor.
+- midiafigstatus — Verifica se a mídia pode seguir para conversão em figurinha.
+- midiafigajuda — Mostra como enviar e responder mídia para converter.
+- midiafiginfo — Mostra metadados técnicos antes de criar figurinha.
+- midiafigconverter — Valida mídia e orienta conversão para figurinha.
+- iaresumir — Resume texto ou conteúdo fornecido em tópicos claros.
+- iarevisar — Revisa gramática, ortografia e clareza sem inventar fatos.
+- iaexplicar — Explica assunto com linguagem didática e exemplo.
+- iaideias — Gera ideias práticas variadas sobre o tema informado.
+- iaplanejar — Monta plano em etapas com prioridades e riscos.
+- iatraduzir — Traduz texto mantendo tom e sentido.
+- iaformal — Reescreve texto em tom profissional e formal.
+- iasimples — Reescreve conteúdo em linguagem simples e acessível.
+- iaobjetivo — Produz resposta direta e curta sobre o conteúdo.
+- iaemail — Estrutura rascunho de e-mail sem inventar dados.
+- iamensagem — Adapta conteúdo para mensagem curta de WhatsApp.
+- iacodigo — Analisa código e sugere correção segura.
+- iaquiz — Cria perguntas de múltipla escolha sobre o tema.
+- iaflashcards — Cria cartões de estudo em formato pergunta/resposta.
+- iaestudar — Monta roteiro progressivo de estudo com exercícios.
+- iaargumentos — Compara argumentos favoráveis e contrários com equilíbrio.
+- iaorganizar — Organiza texto em checklist e categorias.
+- iafeedback — Fornece feedback construtivo com pontos fortes e melhorias.
+- iaalternativas — Compara alternativas e seus trade-offs.
+- iafontes — Sugere fontes verificáveis e pontos que precisam de checagem.
 ## votacoes
 - votacaocriar — Cria votação: #votacaocriar pergunta | opção 1 | opção 2.
 - votacoes — Lista votações abertas, rascunhos e agendadas.
