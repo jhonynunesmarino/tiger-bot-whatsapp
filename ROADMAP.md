@@ -18,6 +18,7 @@
 - [x] Consultar e revogar link de convite.
 - [x] Configurar mensagens temporárias com durações válidas.
 - [x] Testes automatizados e inclusão nos menus.
+- [x] Foto de boas-vindas HTTPS opcional por grupo, com fallback em texto.
 
 ## v6.3.0 — Lote 2: transferência de itens entre jogadores
 - [x] Reservar itens no envio para evitar gasto/duplicação antes da resposta.
@@ -30,12 +31,6 @@
 - [x] Listagem de amigos, pedidos recebidos e enviados.
 - [x] Aceitar, recusar e remover relações nos dois perfis.
 - [x] Persistência, limite por perfil e testes automatizados.
-
-## v6.5.0 — Lote 4: guildas cooperativas
-- [x] Tesouraria persistente e consulta de contribuições.
-- [x] Depósitos por membros e saques exclusivos do líder.
-- [x] Expulsão de membros e transferência de liderança.
-- [x] Testes de integridade de saldo e autorização.
 
 ## Melhorias futuras
 - Confirmação confiável de pagamentos e renovação de aluguel.
