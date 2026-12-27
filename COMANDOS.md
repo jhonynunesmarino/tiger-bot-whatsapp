@@ -20,6 +20,14 @@ A contagem não inclui aliases. A CI confere:
 
 Os cinco comandos de administração exigem grupo e administrador; usam as operações reais do WhatsApp/Baileys e têm testes offline com socket simulado.
 
+## Denúncias privadas do grupo
+- `#denunciar @pessoa <motivo>` — registra ocorrência sem expor o motivo no grupo.
+- `#denuncias` — administrador recebe no privado a fila aberta.
+- `#resolverdenuncia <id> [nota]` — encerra a ocorrência e registra responsável/nota.
+- `#retirardenuncia <id>` — autor pode retirar denúncia ainda aberta.
+
+Há limites contra duplicação e excesso de denúncias; a consulta detalhada é enviada por mensagem privada ao administrador.
+
 ## Transferência de itens no RPG
 - `#enviaritem @pessoa <item> [quantidade]` — reserva itens e oferece ao destinatário.
 - `#itenspendentes` — lista envios recebidos e enviados aguardando resposta.
