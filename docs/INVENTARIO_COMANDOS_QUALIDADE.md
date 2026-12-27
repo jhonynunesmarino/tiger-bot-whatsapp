@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **206 comandos únicos registrados** em **9 categorias**.
+Total: **211 comandos únicos registrados** em **9 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -12,7 +12,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | geral | 2 |
 | grupo | 25 |
 | minijogos | 17 |
-| perfil | 10 |
+| perfil | 15 |
 | rpg | 61 |
 | utilidades | 46 |
 
@@ -128,6 +128,11 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - tocaaqui — Interação: toca aqui alguém (marque com @)
 - aplaudir — Interação: aplaudir alguém (marque com @)
 - parabenizar — Interação: parabenizar alguém (marque com @)
+- amizades — Lista amigos e pedidos recebidos/enviados.
+- solicitaramizade — Envia pedido de amizade a outro jogador.
+- aceitaramizade — Aceita pedido recebido e cria relação nos dois perfis.
+- recusaramizade — Recusa pedido sem criar amizade.
+- removeramigo — Remove a amizade dos dois perfis.
 
 ## rpg
 - campanha — Campanha encadeada persistente com quatro etapas e recompensas únicas
