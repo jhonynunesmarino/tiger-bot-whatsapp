@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **216 comandos únicos registrados** em **9 categorias**.
+Total: **219 comandos únicos registrados** em **9 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -14,7 +14,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | minijogos | 17 |
 | perfil | 15 |
 | rpg | 66 |
-| utilidades | 46 |
+| utilidades | 49 |
 
 ## brincadeiras
 - verdadeoudesafio — Verdade ou desafio (com botões)
@@ -97,6 +97,9 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - revogarlink — Revoga o link de convite atual e gera um novo código.
 - mensagenstemporarias — Configura mensagens temporárias: off, 24h, 7d ou 90d.
 - lembrete — Lembrete: #lembrete 30m tirar o bolo
+- meuslembretes — Lista seus lembretes pendentes com ID e prazo restante.
+- cancelarlembrete — Cancela um lembrete pendente do próprio usuário.
+- adiarlembrete — Reagenda um lembrete próprio entre 1 minuto e 7 dias.
 
 ## minijogos
 - ppt — Pedra, papel e tesoura (contra o bot ou duelo com @alguém)
