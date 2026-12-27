@@ -15,8 +15,8 @@ module.exports = async (handler, RAIZ, { tmp }) => {
 
     const enviar = async (texto, de, grupo = G1, { mencoes = [], chave = {}, mensagem } = {}) => {
         limite._limpar(); handler._resetar()
-        const s = criarSock(admins(ADM))
-        s.groupMetadata = async (id) => ({ ...meta[id], participants: admins(ADM) })
+        const s = criarSock(admins(ADM, '5500000000000'))
+        s.groupMetadata = async (id) => ({ ...meta[id], participants: admins(ADM, '5500000000000') })
         s.groupFetchAllParticipating = async () => meta
         const m = msgDe(texto, { grupo: !!grupo, de, mencoes })
         if (grupo) m.key.remoteJid = grupo
@@ -38,8 +38,9 @@ module.exports = async (handler, RAIZ, { tmp }) => {
     teste('sem configuração tudo funciona', !bloqueado(await enviar('#dado', USER)))
     teste('usuário comum não configura', /exclusivo do dono/.test(await enviar('#grupo restringir tudo', USER)) && !G.configurado(G1))
     teste('admin do grupo também não', /exclusivo do dono/.test(await enviar('#grupo restringir tudo', ADM)) && !G.configurado(G1))
-    teste('admin não liga o antilink', /exclusivo do dono/.test(await enviar('#antilink on', ADM)))
-    teste('o dono liga o antilink', /ATIVADO|já está/.test(await enviar('#antilink on', DONO)))
+    teste('admin do grupo pode ligar o antilink', /ATIVADO|já está/.test(await enviar('#antilink on', ADM)))
+    await enviar('#antilink off', ADM)
+    teste('o dono também pode ligar o antilink', /ATIVADO|já está/.test(await enviar('#antilink on', DONO)))
     await enviar('#antilink off', DONO)
     await enviar('#grupo restringir minijogos #transferir', DONO)
     teste('dono restringe categoria e comando', !G.permitido(G1, 'forca') && !G.permitido(G1, 'transferir') && G.permitido(G1, 'loja'))

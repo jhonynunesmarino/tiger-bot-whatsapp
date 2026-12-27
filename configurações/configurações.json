@@ -1,13 +1,8 @@
 {
   "prefix": "#",
   "NomeDoBot": "BOT DIVERSÃO",
-  "numerodono": [
-    "5544920067157"
-  ],
-  "bot": {
-    "timezone": "America/Sao_Paulo",
-    "idioma": "pt-BR"
-  },
+  "numerodono": ["5500000000000"],
+  "bot": { "timezone": "America/Sao_Paulo", "idioma": "pt-BR" },
   "botoes": true,
   "animacao": true,
   "pix": ""
