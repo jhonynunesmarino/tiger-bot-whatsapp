@@ -38,4 +38,13 @@ A reserva fica persistida junto aos dados do RPG; o envio só é concluído com 
 
 A lista é privada por usuário, persistente e limitada a 50 amizades por perfil; pedidos não criam amizade sem aceite.
 
+## Gestão cooperativa de guildas
+- `#guildabanco` — consulta saldo e maiores contribuições.
+- `#guildadoar <valor>` — deposita moedas pessoais na tesouraria.
+- `#guildasacar <valor>` — saque exclusivo do líder.
+- `#guildaexpulsar @pessoa` — remove membro, exclusivo do líder.
+- `#guildaliderar @pessoa` — transfere a liderança a um membro.
+
+A tesouraria é persistente; depósitos registram contribuições e os comandos de gestão validam o cargo do líder.
+
 Recursos de IA generativa, boas-vindas com foto, conversão de figurinha para imagem e renomeação de pacote não são anunciados como implementados.
