@@ -29,4 +29,13 @@ Os cinco comandos de administração exigem grupo e administrador; usam as opera
 
 A reserva fica persistida junto aos dados do RPG; o envio só é concluído com aceite, e recusa/cancelamento devolvem o item sem duplicação.
 
+## Rede de amizades do perfil
+- `#solicitaramizade @pessoa` — envia pedido que depende de consentimento.
+- `#amizades` — lista amigos e pedidos recebidos/enviados.
+- `#aceitaramizade <id>` — confirma amizade nos dois perfis.
+- `#recusaramizade <id>` — recusa pedido recebido.
+- `#removeramigo @pessoa` — remove a relação dos dois lados.
+
+A lista é privada por usuário, persistente e limitada a 50 amizades por perfil; pedidos não criam amizade sem aceite.
+
 A foto de boas-vindas é configurável por grupo via `#boasvindas foto <URL HTTPS pública|off>`; falhas de mídia usam fallback em texto. Recursos de IA generativa, conversão de figurinha para imagem e renomeação de pacote não são anunciados como implementados.

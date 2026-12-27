@@ -1,5 +1,15 @@
 # Changelog
 
+## [6.4.0] — Lote 3: rede de amizades do perfil
+
+- `#solicitaramizade`: envia pedido de amizade a outro jogador.
+- `#amizades`: lista amigos e pedidos recebidos/enviados.
+- `#aceitaramizade`: confirma amizade nos dois perfis.
+- `#recusaramizade`: recusa pedido sem criar relação.
+- `#removeramigo`: desfaz a relação nos dois perfis.
+- Pedidos exigem consentimento, persistem no banco de personagens e respeitam limite de 50 amigos por perfil.
+
+
 ## [6.3.0] — Lote 2: transferência de itens entre jogadores
 
 - `#enviaritem`: reserva itens do inventário e cria uma oferta ao destinatário.

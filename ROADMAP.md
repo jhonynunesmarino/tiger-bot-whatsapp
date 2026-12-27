@@ -26,6 +26,12 @@
 - [x] Aceitar, recusar ou cancelar com devolução segura.
 - [x] Persistir escrow junto aos dados do RPG e testar limites de inventário.
 
+## v6.4.0 — Lote 3: rede de amizades do perfil
+- [x] Pedidos de amizade com consentimento bilateral.
+- [x] Listagem de amigos, pedidos recebidos e enviados.
+- [x] Aceitar, recusar e remover relações nos dois perfis.
+- [x] Persistência, limite por perfil e testes automatizados.
+
 ## Melhorias futuras
 - Confirmação confiável de pagamentos e renovação de aluguel.
 - Anti-spam com exceções por função, auditoria e limites configuráveis.
