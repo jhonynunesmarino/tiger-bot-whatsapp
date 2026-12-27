@@ -1,7 +1,7 @@
 # Roadmap — qualidade antes de quantidade
 
 ## v7.1.0 — agenda e reservas
-- [x] 50 comandos canônicos de agendamento, sem aliases duplicados.
+- [x] 51 comandos canônicos de agendamento, sem aliases duplicados.
 - [x] Reservas, disponibilidade, serviços, profissionais, expediente e bloqueios.
 - [x] Lista de espera, lembretes, presença, histórico, relatórios e exportação.
 - [x] Testes offline de privacidade, conflito de horários e permissões.
