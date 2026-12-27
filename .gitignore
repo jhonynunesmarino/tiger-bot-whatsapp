@@ -1,0 +1,10 @@
+node_modules/
+database/*
+!database/.gitkeep
+dados/*
+!dados/.gitkeep
+
+.env
+.env.*
+!.env.example
+logs/*.log

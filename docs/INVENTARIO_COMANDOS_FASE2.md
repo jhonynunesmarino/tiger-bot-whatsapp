@@ -1,0 +1,1272 @@
+# Inventário automático de comandos
+
+Total: **1219 comandos únicos registrados**.
+
+Aliases não entram na contagem. Este arquivo é gerado por `npm run inventory` a partir de `src/commands/index.js`.
+
+## brincadeiras (29)
+
+- **#acusar** — Acusa um suspeito do caso · permissão: membro
+- **#adivinhequem** — Adivinhe quem sou eu (dicas progressivas) · permissão: membro
+- **#bola** — Bola 8 mágica: #bola vou passar? · permissão: membro
+- **#brincadeiras** — Menu de brincadeiras · permissão: membro
+- **#chance** — Qual a chance? #chance de chover · permissão: membro
+- **#chute** — Chuta a resposta do Adivinhe quem · permissão: membro
+- **#curiosidade** — Uma curiosidade · permissão: membro
+- **#desafio** — Um desafio leve e divertido · permissão: membro
+- **#desafiorapido** — Desafio relâmpago de palavras · permissão: membro
+- **#desistir** — Revela a resposta do Adivinhe quem e encerra a rodada · permissão: admin
+- **#detetive** — Resolva um mistério com pistas · permissão: membro
+- **#dica** — Mais uma dica do Adivinhe quem · permissão: membro
+- **#elogio** — Elogia alguém: #elogio @pessoa · permissão: membro
+- **#escolha** — Você prefere A ou B? · permissão: membro
+- **#eununca** — Eu nunca... (quem já fez, conta!) · permissão: membro
+- **#frase** — Frase para animar o dia · permissão: membro
+- **#historia** — História coletiva: cada um escreve um pedaço · permissão: membro
+- **#nota** — Dá uma nota: #nota meu time · permissão: membro
+- **#pergunta** — Pergunta aleatória para puxar assunto · permissão: membro
+- **#piada** — Conta uma piada · permissão: membro
+- **#pista** — Mais uma pista do caso do detetive · permissão: membro
+- **#provavel** — Quem é mais provável de...? (o bot aponta alguém) · permissão: membro
+- **#quiz** — Quiz de conhecimentos gerais (responda com #resp A) · permissão: membro
+- **#resp** — Responde ao quiz (A, B, C ou D) · permissão: membro
+- **#roleta** — Roleta de atividades (ou de opções suas) · permissão: membro
+- **#ship** — Combina duas pessoas: #ship @a @b · permissão: membro
+- **#sorte** — Sua sorte de hoje · permissão: membro
+- **#verdade** — Uma pergunta de verdade · permissão: membro
+- **#verdadeoudesafio** — Verdade ou desafio (com botões) · permissão: membro
+
+## dados (12)
+
+- **#d10** — Lança 1d10 (aceita modificador, ex.: +3) · permissão: membro
+- **#d100** — Lança 1d100 (aceita modificador, ex.: +3) · permissão: membro
+- **#d12** — Lança 1d12 (aceita modificador, ex.: +3) · permissão: membro
+- **#d20** — Lança 1d20 (aceita modificador, ex.: +3) · permissão: membro
+- **#d4** — Lança 1d4 (aceita modificador, ex.: +3) · permissão: membro
+- **#d6** — Lança 1d6 (aceita modificador, ex.: +3) · permissão: membro
+- **#d8** — Lança 1d8 (aceita modificador, ex.: +3) · permissão: membro
+- **#dado** — Lança um dado de 6 lados · permissão: membro
+- **#dados** — Menu e ajuda do sistema de dados · permissão: membro
+- **#moeda** — Cara ou coroa · permissão: membro
+- **#rolar** — Rola dados. Ex.: #rolar 2d6 ou #rolar 1d20+5 · permissão: membro
+- **#sorteio** — Sorteia um participante ou uma opção · permissão: membro
+
+## dono (4)
+
+- **#backup** — Copia os dados (dados/*.json) para dados/backups/<data> · permissão: dono
+- **#daritem** — Dá um item: #daritem @pessoa <item> [qtd] · permissão: dono
+- **#darmoedas** — Dá moedas: #darmoedas @pessoa <valor> · permissão: dono
+- **#resetarrpg** — Apaga o personagem de alguém: #resetarrpg @pessoa · permissão: dono
+
+## economia (54)
+
+- **#ecof2acrescimo** — Acréscimo percentual — calcula preço com aumento · permissão: membro
+- **#ecof2amortizacao** — Amortização linear — calcula parcela de principal · permissão: membro
+- **#ecof2basepercentual** — Valor base — descobre base a partir de percentual · permissão: membro
+- **#ecof2cambio** — Conversão monetária — multiplica valor por cotação informada · permissão: membro
+- **#ecof2combustivel** — Custo de combustível — calcula custo de viagem · permissão: membro
+- **#ecof2comissao** — Comissão — calcula comissão sobre venda · permissão: membro
+- **#ecof2comparaplanos** — Comparador de planos — compara custo por mês · permissão: membro
+- **#ecof2compararpreco** — Comparar preços — indica menor preço unitário · permissão: membro
+- **#ecof2consumo** — Custo de consumo — estima gasto por uso · permissão: membro
+- **#ecof2custoanual** — Custo anual — projeta gasto mensal em 12 meses · permissão: membro
+- **#ecof2custohora** — Custo por hora — divide custo mensal por horas · permissão: membro
+- **#ecof2customensal** — Custo mensal — multiplica custo diário por dias · permissão: membro
+- **#ecof2depreciacao** — Depreciação linear — estima valor residual · permissão: membro
+- **#ecof2desconto** — Desconto percentual — calcula preço após desconto · permissão: membro
+- **#ecof2descontoduplo** — Descontos sucessivos — aplica duas taxas sucessivas · permissão: membro
+- **#ecof2dividirconta** — Divisão de conta — divide valor por pessoas · permissão: membro
+- **#ecof2dobroprazo** — Regra do dobro — calcula duplicação por períodos · permissão: membro
+- **#ecof2economiameta** — Economia necessária — calcula economia restante por período · permissão: membro
+- **#ecof2entrada** — Entrada de compra — calcula saldo após entrada · permissão: membro
+- **#ecof2frete** — Frete por item — divide frete proporcionalmente · permissão: membro
+- **#ecof2gorjeta** — Gorjeta — calcula gorjeta e total · permissão: membro
+- **#ecof2horaextra** — Hora extra — estima pagamento por hora · permissão: membro
+- **#ecof2inflacao** — Correção inflacionária — aplica taxa acumulada · permissão: membro
+- **#ecof2jurosatraso** — Juros por atraso — estima juros simples por dias · permissão: membro
+- **#ecof2juroscompostos** — Juros compostos — projeta capital com capitalização · permissão: membro
+- **#ecof2jurossimples** — Juros simples — calcula juros simples · permissão: membro
+- **#ecof2kmlitro** — Eficiência do veículo — calcula km por litro · permissão: membro
+- **#ecof2lucro** — Lucro líquido — calcula receita menos custos · permissão: membro
+- **#ecof2maiorgasto** — Maior despesa — identifica maior valor · permissão: membro
+- **#ecof2margem** — Margem de lucro — calcula margem sobre venda · permissão: membro
+- **#ecof2markup** — Markup — calcula preço por multiplicador · permissão: membro
+- **#ecof2mediagasto** — Média de gastos — calcula média de valores · permissão: membro
+- **#ecof2medianagasto** — Mediana de gastos — encontra valor central · permissão: membro
+- **#ecof2menorgasto** — Menor despesa — identifica menor valor · permissão: membro
+- **#ecof2metadiaria** — Meta diária — divide meta pelo número de dias · permissão: membro
+- **#ecof2metasemanal** — Meta semanal — divide meta em semanas · permissão: membro
+- **#ecof2multaatraso** — Multa por atraso — calcula multa percentual · permissão: membro
+- **#ecof2orcamento** — Orçamento disponível — subtrai despesas da renda · permissão: membro
+- **#ecof2parcelas** — Parcelamento — estima valor de parcela sem juros · permissão: membro
+- **#ecof2podercompra** — Poder de compra — estima valor real após inflação · permissão: membro
+- **#ecof2pontoequilibrio** — Ponto de equilíbrio — calcula unidades para cobrir custo · permissão: membro
+- **#ecof2poupanca** — Meta de poupança — calcula aporte mensal necessário · permissão: membro
+- **#ecof2precofinal** — Preço final — soma custo e margem informada · permissão: membro
+- **#ecof2precounidade** — Preço unitário — compara custo por unidade · permissão: membro
+- **#ecof2rateio** — Rateio proporcional — divide custo por pesos · permissão: membro
+- **#ecof2reserva** — Reserva de emergência — estima meses de cobertura · permissão: membro
+- **#ecof2roi** — Retorno percentual — calcula retorno sobre investimento · permissão: membro
+- **#ecof2salarioliquido** — Salário após desconto — estima valor com percentual informado · permissão: membro
+- **#ecof2saldo** — Saldo projetado — soma entradas e saídas · permissão: membro
+- **#ecof2somagastos** — Soma de despesas — totaliza valores · permissão: membro
+- **#ecof2taxa** — Taxa percentual — calcula percentual de um valor · permissão: membro
+- **#ecof2taxamensal** — Taxa mensal equivalente — converte taxa anual aproximada · permissão: membro
+- **#ecof2triploprazo** — Regra do triplo — calcula triplicação por períodos · permissão: membro
+- **#ecof2variacao** — Variação percentual — compara valor inicial e final · permissão: membro
+
+## etapa1 (100)
+
+- **#acrostico** — Monta um acróstico com a palavra · permissão: membro
+- **#aleatoriocaixa** — Maiúsculas aleatórias · permissão: membro
+- **#alternado** — aLtErNa maiúsculas · permissão: membro
+- **#anagramas** — Verifica se duas palavras são anagramas · permissão: membro
+- **#asciicod** — Mostra os códigos dos caracteres · permissão: membro
+- **#atbash** — Cifra Atbash (A↔Z) · permissão: membro
+- **#base64** — Codifica em Base64 · permissão: membro
+- **#binario** — Texto para binário · permissão: membro
+- **#caixaalerta** — Destaca o texto numa caixa · permissão: membro
+- **#camelcase** — Formato camelCase · permissão: membro
+- **#capitalizar** — Primeira letra de cada palavra maiúscula · permissão: membro
+- **#centralizar** — Centraliza as linhas (fonte fixa) · permissão: membro
+- **#cesar** — Cifra de César: passos texto · permissão: membro
+- **#checklist** — Transforma em checklist · permissão: membro
+- **#circulos** — Letras em círculos · permissão: membro
+- **#citacaotexto** — Formata como citação do WhatsApp · permissão: membro
+- **#comparar2** — Compara dois textos: a | b · permissão: membro
+- **#contar** — Conta caracteres, palavras e linhas · permissão: membro
+- **#contarconsoantes** — Conta as consoantes · permissão: membro
+- **#contarpalavra** — Conta quantas vezes a palavra aparece: palavra | texto · permissão: membro
+- **#contarvogais** — Conta as vogais · permissão: membro
+- **#cortar** — Corta o texto em N caracteres: N texto · permissão: membro
+- **#cursiva** — Letras cursivas · permissão: membro
+- **#deascii** — Códigos para texto · permissão: membro
+- **#debase64** — Decodifica Base64 · permissão: membro
+- **#debinario** — Binário para texto · permissão: membro
+- **#decesar** — Decifra César: passos texto · permissão: membro
+- **#dehexa** — Hexadecimal para texto · permissão: membro
+- **#demorse** — Código Morse para texto · permissão: membro
+- **#embaralharletras** — Embaralha as letras de cada palavra · permissão: membro
+- **#embaralharpalavras** — Embaralha a ordem das palavras · permissão: membro
+- **#emoletras** — Letras em emoji · permissão: membro
+- **#espacado** — T e x t o  espaçado · permissão: membro
+- **#extrairemails** — Extrai e-mails de um texto · permissão: membro
+- **#frasear** — Maiúscula só no início das frases · permissão: membro
+- **#frequencia** — Palavras mais usadas · permissão: membro
+- **#frequencialetras** — Letras mais usadas · permissão: membro
+- **#gago** — Versão gaguejada · permissão: membro
+- **#gotico** — Letras góticas · permissão: membro
+- **#hashtag** — Transforma palavras em hashtags · permissão: membro
+- **#hexa** — Texto para hexadecimal · permissão: membro
+- **#iniciais** — Iniciais com pontos · permissão: membro
+- **#inverter** — Texto de trás para frente · permissão: membro
+- **#invertercaixa** — Troca maiúsculas por minúsculas · permissão: membro
+- **#inverterletras** — Inverte as letras de cada palavra · permissão: membro
+- **#inverterpalavras** — Inverte a ordem das palavras · permissão: membro
+- **#invertido** — Texto de cabeça para baixo · permissão: membro
+- **#largo** — Letras largas (fullwidth) · permissão: membro
+- **#leet** — Escrita l33t · permissão: membro
+- **#limparespacos** — Remove espaços sobrando · permissão: membro
+- **#maiorpalavra** — Mostra a maior palavra · permissão: membro
+- **#maiusculo** — TUDO EM MAIÚSCULAS · permissão: membro
+- **#marcadores** — Coloca marcadores nos itens · permissão: membro
+- **#menorpalavra** — Mostra a menor palavra · permissão: membro
+- **#miguxes** — Escrita "miguxa" · permissão: membro
+- **#minusculo** — tudo em minúsculas · permissão: membro
+- **#monoespaco** — Letras monoespaçadas · permissão: membro
+- **#morse** — Texto para código Morse · permissão: membro
+- **#nato** — Alfabeto fonético (Alfa, Bravo...) · permissão: membro
+- **#negativo** — Letras em quadrados preenchidos · permissão: membro
+- **#negrito2** — Letras em negrito Unicode · permissão: membro
+- **#numerar** — Numera os itens · permissão: membro
+- **#ordenarletras** — Ordena as letras · permissão: membro
+- **#ordenarlinhas** — Ordena as linhas (ou itens) de A a Z · permissão: membro
+- **#ordenarpalavras** — Ordena as palavras · permissão: membro
+- **#ordenarreverso** — Ordena itens de Z a A · permissão: membro
+- **#palindromo** — Verifica se é palíndromo · permissão: membro
+- **#palmas** — Palmas 👏 entre as palavras · permissão: membro
+- **#pangrama** — Verifica se usa todas as letras · permissão: membro
+- **#pig** — Língua do P · permissão: membro
+- **#quadrados** — Letras em quadrados · permissão: membro
+- **#quebrarpalavras** — Uma palavra por linha · permissão: membro
+- **#remover** — Remove uma palavra: palavra | texto · permissão: membro
+- **#repetidos** — Mostra só os itens repetidos · permissão: membro
+- **#repetir** — Repete o texto: vezes texto · permissão: membro
+- **#riscado** — Texto riscado · permissão: membro
+- **#rot13** — Cifra ROT13 · permissão: membro
+- **#semacento** — Remove acentos · permissão: membro
+- **#semconsoantes** — Deixa só vogais · permissão: membro
+- **#semespacos** — Remove todos os espaços · permissão: membro
+- **#semnumeros** — Remove os números · permissão: membro
+- **#sempontuacao** — Remove pontuação · permissão: membro
+- **#semrepetidas** — Remove palavras repetidas · permissão: membro
+- **#semvogais** — Remove as vogais · permissão: membro
+- **#sigla** — Cria sigla com as iniciais · permissão: membro
+- **#silabasep** — Separa as vogais e consoantes · permissão: membro
+- **#slug** — Cria slug para link · permissão: membro
+- **#snakecase** — Formato snake_case · permissão: membro
+- **#soletrar** — Soletra letra por letra · permissão: membro
+- **#soletras** — Deixa só letras e espaços · permissão: membro
+- **#sonumeros** — Extrai só os números · permissão: membro
+- **#sublinhado** — Texto sublinhado · permissão: membro
+- **#substituir** — Troca trechos: velho | novo | texto · permissão: membro
+- **#tempoleitura** — Estima o tempo de leitura · permissão: membro
+- **#titulo2** — Formata como título em negrito · permissão: membro
+- **#unicos** — Remove itens repetidos da lista · permissão: membro
+- **#unirlinhas** — Junta as linhas em uma só · permissão: membro
+- **#urlcod** — Codifica texto para URL · permissão: membro
+- **#urldec** — Decodifica texto de URL · permissão: membro
+- **#uwu** — Versão uwu · permissão: membro
+
+## etapa2 (100)
+
+- **#absoluto** — Valor absoluto · permissão: membro
+- **#alqueire** — Converte alqueires paulistas para hectares · permissão: membro
+- **#amplitude** — Diferença entre maior e menor · permissão: membro
+- **#areacirculo** — Área do círculo pelo raio · permissão: membro
+- **#arearetangulo** — Área: base altura · permissão: membro
+- **#areatrapezio** — Área: base maior, menor, altura · permissão: membro
+- **#areatriangulo** — Área: base altura · permissão: membro
+- **#arredondar** — Arredonda: número casas · permissão: membro
+- **#aumentar** — Aplica aumento: valor % · permissão: membro
+- **#bhaskara** — Resolve ax² + bx + c = 0: a b c · permissão: membro
+- **#bindec** — Binário para decimal · permissão: membro
+- **#cf** — Converte °C para °F · permissão: membro
+- **#circunferencia** — Comprimento pelo raio · permissão: membro
+- **#ck** — Converte °C para K · permissão: membro
+- **#cmpol** — Converte cm para polegadas · permissão: membro
+- **#cosseno** — Cosseno (graus) · permissão: membro
+- **#crescente** — Ordena números · permissão: membro
+- **#cubo** — Número ao cubo · permissão: membro
+- **#decbin** — Decimal para binário · permissão: membro
+- **#dechex** — Decimal para hexadecimal · permissão: membro
+- **#decoct** — Decimal para octal · permissão: membro
+- **#decrescente** — Ordena do maior ao menor · permissão: membro
+- **#deromano** — Romano para número · permissão: membro
+- **#desviopadrao** — Desvio padrão populacional · permissão: membro
+- **#distancia** — Distância entre pontos: x1 y1 x2 y2 · permissão: membro
+- **#dividir** — Divide o primeiro pelo segundo · permissão: membro
+- **#divisores** — Lista os divisores · permissão: membro
+- **#equacao1** — Resolve ax + b = 0: a b · permissão: membro
+- **#exponencial** — e elevado a x · permissão: membro
+- **#fahrenheit** — Converte °F para °C · permissão: membro
+- **#fatorar** — Fatores primos · permissão: membro
+- **#fatorial** — Fatorial (até 500) · permissão: membro
+- **#fibonacci** — N primeiros de Fibonacci (até 80) · permissão: membro
+- **#gbmb** — Converte GB para MB · permissão: membro
+- **#goz** — Converte gramas para onças · permissão: membro
+- **#hectare** — Converte hectares para m² · permissão: membro
+- **#heron** — Área do triângulo pelos 3 lados · permissão: membro
+- **#hexdec** — Hexadecimal para decimal · permissão: membro
+- **#hipotenusa** — Hipotenusa dos catetos · permissão: membro
+- **#inversomult** — Inverso (1/x) · permissão: membro
+- **#kglb** — Converte kg para libras · permissão: membro
+- **#kmhms** — Converte km/h para m/s · permissão: membro
+- **#kmmi** — Converte km para milhas · permissão: membro
+- **#knkmh** — Converte nós para km/h · permissão: membro
+- **#lbkg** — Converte libras para kg · permissão: membro
+- **#log10** — Logaritmo base 10 · permissão: membro
+- **#logaritmo** — Logaritmo: valor base · permissão: membro
+- **#lognatural** — Logaritmo natural · permissão: membro
+- **#ltgal** — Converte litros para galões (EUA) · permissão: membro
+- **#maximo** — Maior número · permissão: membro
+- **#mdc** — Máximo divisor comum · permissão: membro
+- **#media** — Média aritmética · permissão: membro
+- **#mediageometrica** — Média geométrica · permissão: membro
+- **#mediaharmonica** — Média harmônica · permissão: membro
+- **#mediana** — Mediana · permissão: membro
+- **#mediaponderada** — Pares nota peso · permissão: membro
+- **#mikm** — Converte milhas para km · permissão: membro
+- **#minimo** — Menor número · permissão: membro
+- **#mmc** — Mínimo múltiplo comum · permissão: membro
+- **#moda** — Valor que mais se repete · permissão: membro
+- **#mpes** — Converte metros para pés · permissão: membro
+- **#mskmh** — Converte m/s para km/h · permissão: membro
+- **#multiplicar** — Multiplica vários números · permissão: membro
+- **#octdec** — Octal para decimal · permissão: membro
+- **#perfeito** — É número perfeito? · permissão: membro
+- **#pesm** — Converte pés para metros · permissão: membro
+- **#pg** — Progressão geométrica: início razão termos · permissão: membro
+- **#piso** — Arredonda para baixo · permissão: membro
+- **#polcm** — Converte polegadas para cm · permissão: membro
+- **#porcento** — Quanto é X% de Y · permissão: membro
+- **#potencia** — Base elevada ao expoente · permissão: membro
+- **#primo** — É número primo? · permissão: membro
+- **#primos** — Primos até N (máx. 2000) · permissão: membro
+- **#proximoprimo** — Próximo primo depois de N · permissão: membro
+- **#quadrado** — Número ao quadrado · permissão: membro
+- **#quantoporcento** — X é quantos % de Y · permissão: membro
+- **#quociente** — Quociente inteiro e resto · permissão: membro
+- **#raiz** — Raiz quadrada · permissão: membro
+- **#raizcubica** — Raiz cúbica · permissão: membro
+- **#raizn** — Raiz de índice n: valor n · permissão: membro
+- **#reduzir** — Aplica redução: valor % · permissão: membro
+- **#regra3** — Regra de três: A está p/ B assim como C p/ X · permissão: membro
+- **#regra3inv** — Regra de três inversa · permissão: membro
+- **#resto** — Resto da divisão · permissão: membro
+- **#romano** — Número para romano (1 a 3999) · permissão: membro
+- **#seno** — Seno (graus) · permissão: membro
+- **#sequencia** — Progressão aritmética: início razão termos · permissão: membro
+- **#simplificar** — Simplifica fração: num den · permissão: membro
+- **#somadigitos** — Soma os dígitos de um número · permissão: membro
+- **#somar** — Soma vários números · permissão: membro
+- **#subtrair** — Subtrai do primeiro os demais · permissão: membro
+- **#tabuada** — Tabuada de um número · permissão: membro
+- **#tangente** — Tangente (graus) · permissão: membro
+- **#teto** — Arredonda para cima · permissão: membro
+- **#variacao** — Variação % entre dois valores · permissão: membro
+- **#variancia** — Variância populacional · permissão: membro
+- **#volumecaixa** — Volume em cm → litros: c l a · permissão: membro
+- **#volumecilindro** — Volume: raio altura · permissão: membro
+- **#volumecubo** — Volume do cubo pela aresta · permissão: membro
+- **#volumeesfera** — Volume da esfera pelo raio · permissão: membro
+
+## etapa3 (100)
+
+- **#amigosecreto** — Sorteia quem tira quem (lista visível) · permissão: membro
+- **#animacao** — Medidor de animação (brincadeira) · permissão: membro
+- **#animal** — Adivinhe o animal · permissão: membro
+- **#animalsecreto** — Seu animal do dia · permissão: membro
+- **#antonimo** — Diga o antônimo · permissão: membro
+- **#apelido** — Sorteia um apelido divertido · permissão: membro
+- **#atividade2** — Ideia contra o tédio · permissão: membro
+- **#atleta** — Medidor de espírito atleta (brincadeira) · permissão: membro
+- **#bandeira** — Que país é essa bandeira? · permissão: membro
+- **#biscoito** — Biscoito da sorte · permissão: membro
+- **#cacaniquel** — Caça-níquel sem aposta · permissão: membro
+- **#cantada** — Cantada leve e boba · permissão: membro
+- **#cantor** — Medidor de talento pra cantar (brincadeira) · permissão: membro
+- **#capital** — Adivinhe a capital · permissão: membro
+- **#carisma** — Medidor de carisma (brincadeira) · permissão: membro
+- **#carta** — Tira uma carta do baralho · permissão: membro
+- **#categorias** — Adedonha: letra e temas · permissão: membro
+- **#charada** — Charada para o grupo · permissão: membro
+- **#charadacasa** — Charada sobre objetos de casa · permissão: membro
+- **#chef** — Medidor de talento na cozinha (brincadeira) · permissão: membro
+- **#chuteaogol** — Cobre um pênalti: esquerda, meio, direita · permissão: membro
+- **#coletivo** — Qual é o coletivo? · permissão: membro
+- **#comida** — O que comer agora? · permissão: membro
+- **#compatibilidade** — Compatibilidade entre dois nomes · permissão: membro
+- **#conselho** — Um conselho rápido · permissão: membro
+- **#contamult** — Desafio de multiplicação · permissão: membro
+- **#contarapida** — Conta rápida para resolver · permissão: membro
+- **#coragem** — Medidor de coragem (brincadeira) · permissão: membro
+- **#cordodia** — Sua cor do dia · permissão: membro
+- **#corhex** — Cor aleatória em HEX · permissão: membro
+- **#corridacavalo** — Corrida: aposte de 1 a 4 · permissão: membro
+- **#criatividade** — Medidor de criatividade (brincadeira) · permissão: membro
+- **#dancarino** — Medidor de talento na dança (brincadeira) · permissão: membro
+- **#desculpa** — Gerador de desculpas engraçadas · permissão: membro
+- **#desenhar** — Sorteia algo para desenhar · permissão: membro
+- **#detetive2** — Medidor de faro de detetive (brincadeira) · permissão: membro
+- **#digitacao** — Desafio de digitar rápido · permissão: membro
+- **#drama** — Medidor de drama (brincadeira) · permissão: membro
+- **#duplas** — Forma duplas · permissão: membro
+- **#elogioaleatorio** — Elogia o texto/nome · permissão: membro
+- **#embaralhada** — Leia a palavra ao contrário · permissão: membro
+- **#emojiditado** — Adivinhe a palavra pelos emojis · permissão: membro
+- **#emojifilme** — Adivinhe o filme pelos emojis · permissão: membro
+- **#entregarresposta** — Revela a resposta e encerra · permissão: membro
+- **#escolher** — Escolhe uma opção · permissão: membro
+- **#filme** — Sugere um gênero de filme · permissão: membro
+- **#foco** — Medidor de foco (brincadeira) · permissão: membro
+- **#fofoca** — Medidor de curiosidade sobre fofoca (brincadeira) · permissão: membro
+- **#fome** — Medidor de fome (brincadeira) · permissão: membro
+- **#gamer** — Medidor de nível gamer (brincadeira) · permissão: membro
+- **#ganhadores** — Sorteia N vencedores: N nomes · permissão: membro
+- **#gostosura** — Medidor de fofura (brincadeira) · permissão: membro
+- **#grupos3** — Divide nomes em 3 equipes · permissão: membro
+- **#guerracartas** — Sua carta contra a do bot · permissão: membro
+- **#historinha** — Gera uma mini-história com um nome · permissão: membro
+- **#horoscopo** — Horóscopo de brincadeira: seu signo · permissão: membro
+- **#humor** — Medidor de bom humor (brincadeira) · permissão: membro
+- **#inteligencia** — Medidor de esperteza (brincadeira) · permissão: membro
+- **#lotofacil** — Sorteia 15 números de 1 a 25 · permissão: membro
+- **#maiormenor** — O próximo número é maior ou menor que 50? · permissão: membro
+- **#mao** — Recebe 5 cartas · permissão: membro
+- **#megasena** — Sorteia 6 números de 1 a 60 · permissão: membro
+- **#memoriaemoji** — Decore a sequência de emojis · permissão: membro
+- **#mimica** — Sorteia algo para mímica · permissão: membro
+- **#mina** — Campo minado: escolha de 1 a 9 · permissão: membro
+- **#moedas3** — Lança várias moedas (1 a 20) · permissão: membro
+- **#motivo** — Um motivo pra sorrir · permissão: membro
+- **#nomebanda** — Cria nome de banda · permissão: membro
+- **#nomeempresa** — Sugere nomes para negócio · permissão: membro
+- **#numero** — Número aleatório: min max · permissão: membro
+- **#numerosorte** — Seu número da sorte de hoje · permissão: membro
+- **#ordemsorteio** — Sorteia a ordem dos nomes · permissão: membro
+- **#paciencia** — Medidor de paciência (brincadeira) · permissão: membro
+- **#palito** — Palitinho: quem perde? · permissão: membro
+- **#parouimpar** — Par ou ímpar: par 3 · permissão: membro
+- **#personagemrpg** — Cria ideia de personagem · permissão: membro
+- **#pescar** — Vá pescar · permissão: membro
+- **#pin** — PIN aleatório de N dígitos · permissão: membro
+- **#placarcharada** — Placar das charadas neste chat · permissão: membro
+- **#pontualidade** — Medidor de pontualidade (brincadeira) · permissão: membro
+- **#porta** — Escolha 1 de 3 portas · permissão: membro
+- **#preguica** — Medidor de preguiça (brincadeira) · permissão: membro
+- **#quando** — Quando vai acontecer? · permissão: membro
+- **#quem** — Sorteia e marca alguém do grupo · permissão: grupo
+- **#quina** — Sorteia 5 números de 1 a 80 · permissão: membro
+- **#roletarussa2** — Roleta do mico: quem paga a prenda · permissão: membro
+- **#romantismo** — Medidor de romantismo (brincadeira) · permissão: membro
+- **#rsp** — Responde a charada atual · permissão: membro
+- **#semvogal** — Complete a palavra sem vogais · permissão: membro
+- **#senhapalavras** — Senha fácil de lembrar · permissão: membro
+- **#sequencialogica** — Descubra o próximo número · permissão: membro
+- **#simnao** — Responde sim ou não · permissão: membro
+- **#sono** — Medidor de sono (brincadeira) · permissão: membro
+- **#sortudo** — Medidor de sorte (brincadeira) · permissão: membro
+- **#superpoder** — Qual seu superpoder hoje? · permissão: membro
+- **#teimosia** — Medidor de teimosia (brincadeira) · permissão: membro
+- **#tema** — Tema para conversar no grupo · permissão: membro
+- **#times** — Divide nomes em 2 times · permissão: membro
+- **#trocadilho** — Um trocadilho · permissão: membro
+- **#vicio** — Medidor de vício em celular (brincadeira) · permissão: membro
+
+## etapa4 (100)
+
+- **#agorahora** — Hora atual de Brasília · permissão: membro
+- **#aniversariocasamento** — Nome das bodas por anos · permissão: membro
+- **#anonovo** — Quantos dias faltam para o Ano-Novo · permissão: membro
+- **#aporte** — Guardando por mês: valor taxa% meses · permissão: membro
+- **#arroz** — Arroz cru por pessoas · permissão: membro
+- **#avista** — Vale pagar à vista? preço desconto% parcelas rendimento% · permissão: membro
+- **#bissexto** — O ano é bissexto? · permissão: membro
+- **#calendario** — Calendário do mês: mm/aaaa · permissão: membro
+- **#carnaval** — Data de Carnaval (terça) (opcional: ano) · permissão: membro
+- **#churrasco** — Quantidades para churrasco: pessoas · permissão: membro
+- **#colheres** — Colheres de sopa para ml · permissão: membro
+- **#compostos** — Juros compostos: capital taxa% meses · permissão: membro
+- **#consciencia** — Quantos dias faltam para o Dia da Consciência Negra · permissão: membro
+- **#consumo** — km por litro: km litros · permissão: membro
+- **#corpuschristi** — Data de Corpus Christi (opcional: ano) · permissão: membro
+- **#criancas** — Quantos dias faltam para o Dia das Crianças · permissão: membro
+- **#ddd** — Estado de um DDD · permissão: membro
+- **#desconto** — Preço com desconto: preço % · permissão: membro
+- **#descontoduplo** — Dois descontos seguidos: preço % % · permissão: membro
+- **#diadasmaes** — Data de Dia das Mães (opcional: ano) · permissão: membro
+- **#diadoano** — Que dia do ano é a data · permissão: membro
+- **#diadospais** — Data de Dia dos Pais (opcional: ano) · permissão: membro
+- **#diasemana** — Dia da semana de uma data · permissão: membro
+- **#diasuteis** — Dias de semana entre datas (sem feriados) · permissão: membro
+- **#diferencadatas** — Dias entre duas datas · permissão: membro
+- **#dobrar** — Tempo para dobrar o dinheiro: taxa% · permissão: membro
+- **#duracaohoras** — Tempo entre dois horários · permissão: membro
+- **#energia** — Custo na conta: watts horas/dia preço-kWh · permissão: membro
+- **#extenso** — Data por extenso · permissão: membro
+- **#feriados** — Feriados nacionais do ano · permissão: membro
+- **#festinha** — Salgados e bolo para festa: pessoas · permissão: membro
+- **#fimdesemana** — Quanto falta para o fim de semana · permissão: membro
+- **#finados** — Quantos dias faltam para Finados · permissão: membro
+- **#flex** — Álcool ou gasolina: preçoÁlcool preçoGasolina · permissão: membro
+- **#forcasenha** — Avalia uma senha de exemplo · permissão: membro
+- **#frequenciaescolar** — Presença: faltas total-de-aulas · permissão: membro
+- **#fuso** — Hora em uma cidade: tóquio, londres... · permissão: membro
+- **#geracao** — Geração pelo ano de nascimento · permissão: membro
+- **#gorjeta** — Conta com gorjeta: valor % · permissão: membro
+- **#hojee** — Data de hoje por extenso · permissão: membro
+- **#horaacordar** — Horários para acordar: hora de deitar · permissão: membro
+- **#idade** — Calcula a idade · permissão: membro
+- **#idadedias** — Quantos dias você já viveu · permissão: membro
+- **#independencia** — Quantos dias faltam para a Independência · permissão: membro
+- **#inflacao** — Valor corrigido: valor inflação%/ano anos · permissão: membro
+- **#jornada** — Horas trabalhadas: entrada saída-almoço volta saída · permissão: membro
+- **#juros** — Juros simples: capital taxa% meses · permissão: membro
+- **#linkzap** — Cria link wa.me: número | mensagem · permissão: membro
+- **#lucro** — Lucro: custo venda · permissão: membro
+- **#markup** — Preço com markup: custo % · permissão: membro
+- **#mediaescolar** — Média e situação (mínimo 6) · permissão: membro
+- **#meta** — Meses para juntar: meta valor-por-mês · permissão: membro
+- **#minutosemhoras** — Minutos para horas · permissão: membro
+- **#namorados** — Quantos dias faltam para o Dia dos Namorados · permissão: membro
+- **#natal** — Quantos dias faltam para o Natal · permissão: membro
+- **#notafinal** — Quanto preciso tirar: média n1 n2 ... (falta 1 prova) · permissão: membro
+- **#orcamento** — Regra 50-30-20 da renda · permissão: membro
+- **#parcela** — Prestação (Price): valor taxa% meses · permissão: membro
+- **#pascoa** — Data de Páscoa (opcional: ano) · permissão: membro
+- **#piso2** — Caixas de piso: área m²-por-caixa · permissão: membro
+- **#pomodoro** — Plano de estudo em blocos: minutos · permissão: membro
+- **#precounidade** — Qual compensa: preço qtd preço qtd · permissão: membro
+- **#precovenda** — Preço para margem desejada: custo margem% · permissão: membro
+- **#progressoano** — Quanto do ano já passou · permissão: membro
+- **#proximoaniversario** — Dias até o próximo aniversário · permissão: membro
+- **#proximosdias** — Próximos 7 dias com as datas · permissão: membro
+- **#rachar** — Divide a conta: valor pessoas · permissão: membro
+- **#racharcom** — Acerto de quem pagou: Ana 50, Bia 0 · permissão: membro
+- **#receitaescala** — Ajusta receita: porções-originais novas quantidade · permissão: membro
+- **#republica** — Quantos dias faltam para a Proclamação da República · permissão: membro
+- **#reserva** — Reserva de emergência: gasto mensal · permissão: membro
+- **#sac** — Primeira e última parcela SAC: valor taxa% meses · permissão: membro
+- **#salariohora** — Valor da hora: salário horas-mês · permissão: membro
+- **#saojoao** — Quantos dias faltam para o São João · permissão: membro
+- **#segundos** — Segundos em dias, horas e minutos · permissão: membro
+- **#semanaano** — Número da semana (ISO) · permissão: membro
+- **#sextasanta** — Data de Sexta-feira Santa (opcional: ano) · permissão: membro
+- **#sextatreze** — Próximas sextas-feiras 13 · permissão: membro
+- **#signo** — Signo pela data de nascimento · permissão: membro
+- **#signochines** — Animal do horóscopo chinês pelo ano · permissão: membro
+- **#somardias** — Soma dias a uma data · permissão: membro
+- **#somarhoras** — Soma horários · permissão: membro
+- **#somarmeses** — Soma meses a uma data · permissão: membro
+- **#subtrairdias** — Subtrai dias de uma data · permissão: membro
+- **#telefonebr** — Formata um telefone brasileiro · permissão: membro
+- **#tempoviagem** — Duração: km velocidade · permissão: membro
+- **#tinta** — Litros de tinta: largura altura demãos · permissão: membro
+- **#tiradentes** — Quantos dias faltam para Tiradentes · permissão: membro
+- **#trabalhador** — Quantos dias faltam para o Dia do Trabalho · permissão: membro
+- **#troco** — Troco em notas e moedas: conta pago · permissão: membro
+- **#uf** — Capital de um estado · permissão: membro
+- **#validarcartao** — Confere número pelo algoritmo de Luhn (use teste) · permissão: membro
+- **#validarcnpj** — Confere os dígitos de um CNPJ · permissão: membro
+- **#validarcpf** — Confere os dígitos de um CPF · permissão: membro
+- **#validarean** — Confere código de barras EAN-13 · permissão: membro
+- **#validaremail** — Confere o formato de um e-mail · permissão: membro
+- **#validarisbn** — Confere um ISBN-13 · permissão: membro
+- **#velocidade** — Velocidade média: km hh:mm · permissão: membro
+- **#viagem** — Custo de combustível: km km/L preço · permissão: membro
+- **#xicaras** — Xícaras para ml · permissão: membro
+
+## etapa5 (100)
+
+- **#abrirgrupo** — Todos podem enviar · permissão: admin
+- **#addcompra** — Adiciona à lista de compras · permissão: membro
+- **#adddesejo** — Adiciona à lista de desejos · permissão: membro
+- **#addgratidao** — Adiciona à lista de gratidões · permissão: membro
+- **#addideia** — Adiciona à lista de ideias · permissão: membro
+- **#addlivro** — Adiciona à lista de livros · permissão: membro
+- **#addmusicafav** — Adiciona à lista de músicas favoritas · permissão: membro
+- **#addnota** — Adiciona à lista de notas · permissão: membro
+- **#addpresente** — Adiciona à lista de presentes a dar · permissão: membro
+- **#addtarefa** — Adiciona à lista de tarefas · permissão: membro
+- **#addvfilme** — Adiciona à lista de filmes · permissão: membro
+- **#adicionar** — Adiciona um número ao grupo · permissão: admin
+- **#advertencias** — Mostra advertências (sua ou @) · permissão: grupo
+- **#advertir** — Dá advertência: @pessoa motivo · permissão: admin
+- **#apagarbio** — Apaga o seu perfil salvo · permissão: membro
+- **#apagarhabito** — Apaga um hábito · permissão: membro
+- **#apagarmsg** — Apaga a mensagem respondida · permissão: admin
+- **#ban** — Remove a pessoa marcada · permissão: admin
+- **#buscargasto** — Procura lançamentos pela descrição · permissão: membro
+- **#caixahoje** — Resumo de hoje · permissão: membro
+- **#caixames** — Resumo do mês · permissão: membro
+- **#chamaradmins** — Avisa os admins: motivo · permissão: grupo
+- **#criarhabito** — Cria um hábito para acompanhar · permissão: membro
+- **#delcompra** — Apaga um item de compras pelo número · permissão: membro
+- **#deldesejo** — Apaga um item de desejos pelo número · permissão: membro
+- **#delgratidao** — Apaga um item de gratidões pelo número · permissão: membro
+- **#delideia** — Apaga um item de ideias pelo número · permissão: membro
+- **#dellivro** — Apaga um item de livros pelo número · permissão: membro
+- **#delmusicafav** — Apaga um item de músicas favoritas pelo número · permissão: membro
+- **#delnota** — Apaga um item de notas pelo número · permissão: membro
+- **#delpresente** — Apaga um item de presentes a dar pelo número · permissão: membro
+- **#deltarefa** — Apaga um item de tarefas pelo número · permissão: membro
+- **#delvfilme** — Apaga um item de filmes pelo número · permissão: membro
+- **#desfazercaixa** — Apaga o último lançamento · permissão: membro
+- **#diminuircontador** — Tira 1 de um contador do chat · permissão: membro
+- **#entrada** — Anota dinheiro que entrou: valor descrição · permissão: membro
+- **#extrato** — Últimos 15 lançamentos · permissão: membro
+- **#fechargrupo** — Só admins enviam mensagens · permissão: admin
+- **#infogrupo** — Informações do grupo · permissão: grupo
+- **#liberardados** — Todos editam nome e foto · permissão: admin
+- **#limparcompra** — Apaga toda a lista de compras · permissão: membro
+- **#limpardesejo** — Apaga toda a lista de desejos · permissão: membro
+- **#limpargratidao** — Apaga toda a lista de gratidões · permissão: membro
+- **#limparideia** — Apaga toda a lista de ideias · permissão: membro
+- **#limparlivro** — Apaga toda a lista de livros · permissão: membro
+- **#limparmusicafav** — Apaga toda a lista de músicas favoritas · permissão: membro
+- **#limparnota** — Apaga toda a lista de notas · permissão: membro
+- **#limparpresente** — Apaga toda a lista de presentes a dar · permissão: membro
+- **#limpartarefa** — Apaga toda a lista de tarefas · permissão: membro
+- **#limparvfilme** — Apaga toda a lista de filmes · permissão: membro
+- **#linkgrupo** — Mostra o link de convite · permissão: admin
+- **#listaadmins** — Lista os administradores · permissão: grupo
+- **#maioresgastos** — Seus 5 maiores gastos · permissão: membro
+- **#marcarfeito** — Marca uma tarefa como concluída · permissão: membro
+- **#marcarhabito** — Marca o hábito como feito hoje · permissão: membro
+- **#meuhobby** — Salva Hobby no seu perfil · permissão: membro
+- **#meunome** — Salva Nome no seu perfil · permissão: membro
+- **#meushabitos** — Lista hábitos e sequências · permissão: membro
+- **#meustatus** — Salva Status no seu perfil · permissão: membro
+- **#minhabio** — Salva Bio no seu perfil · permissão: membro
+- **#minhacidade** — Salva Cidade no seu perfil · permissão: membro
+- **#mudardesc** — Muda a descrição do grupo · permissão: admin
+- **#mudarnome** — Muda o nome do grupo · permissão: admin
+- **#pendentes** — Só as tarefas que faltam · permissão: membro
+- **#perdoar** — Zera as advertências de @pessoa · permissão: admin
+- **#promover** — Torna a pessoa marcada admin · permissão: admin
+- **#rebaixar** — Tira o admin da pessoa marcada · permissão: admin
+- **#revogarlink** — Gera um novo link de convite · permissão: admin
+- **#saida** — Anota um gasto: valor descrição · permissão: membro
+- **#saldocaixa** — Seu saldo anotado · permissão: membro
+- **#somarcontador** — Soma 1 em um contador do chat · permissão: membro
+- **#sortearcompra** — Sorteia um item de compras · permissão: membro
+- **#sorteardesejo** — Sorteia um item de desejos · permissão: membro
+- **#sorteargratidao** — Sorteia um item de gratidões · permissão: membro
+- **#sortearideia** — Sorteia um item de ideias · permissão: membro
+- **#sortearlivro** — Sorteia um item de livros · permissão: membro
+- **#sortearmusicafav** — Sorteia um item de músicas favoritas · permissão: membro
+- **#sortearnota** — Sorteia um item de notas · permissão: membro
+- **#sortearpresente** — Sorteia um item de presentes a dar · permissão: membro
+- **#sorteartarefa** — Sorteia um item de tarefas · permissão: membro
+- **#sortearvfilme** — Sorteia um item de filmes · permissão: membro
+- **#temp24h** — Mensagens temporárias de 24 horas · permissão: admin
+- **#temp7d** — Mensagens temporárias de 7 dias · permissão: admin
+- **#tempoff** — Desliga mensagens temporárias · permissão: admin
+- **#travardados** — Só admins editam nome e foto · permissão: admin
+- **#verbio** — Mostra o perfil salvo (seu ou de @alguém) · permissão: membro
+- **#vercompra** — Mostra sua lista de compras · permissão: membro
+- **#vercontadores** — Mostra os contadores do chat · permissão: membro
+- **#verdesc** — Mostra a descrição do grupo · permissão: grupo
+- **#verdesejo** — Mostra sua lista de desejos · permissão: membro
+- **#vergratidao** — Mostra sua lista de gratidões · permissão: membro
+- **#verideia** — Mostra sua lista de ideias · permissão: membro
+- **#verlivro** — Mostra sua lista de livros · permissão: membro
+- **#vermusicafav** — Mostra sua lista de músicas favoritas · permissão: membro
+- **#vernota** — Mostra sua lista de notas · permissão: membro
+- **#verpresente** — Mostra sua lista de presentes a dar · permissão: membro
+- **#vertarefa** — Mostra sua lista de tarefas · permissão: membro
+- **#vervfilme** — Mostra sua lista de filmes · permissão: membro
+- **#zerarcaixa** — Zera o caderno (confirme: sim) · permissão: membro
+- **#zerarcontador** — Apaga um contador · permissão: membro
+
+## geral (2)
+
+- **#antilink** — Sem descrição · permissão: dono
+- **#testebotao** — Exemplo de mensagem com botões (máx. 3) · permissão: membro
+
+## grupo (67)
+
+- **#aluguel** — Aluguel do bot no grupo · permissão: membro
+- **#aniversario** — Aniversários do grupo: #aniversario 25/12 · permissão: grupo
+- **#boasvindas** — Liga/desliga boas-vindas: #boasvindas on | off | texto <msg> · permissão: admin
+- **#enquete** — Cria enquete: #enquete Pizza ou lanche? | Pizza | Lanche · permissão: grupo
+- **#grf2admins** — Guia de admins — orientação e modelo de procedimento · permissão: membro
+- **#grf2advertencia** — Guia de advertencia — orientação e modelo de procedimento · permissão: membro
+- **#grf2ameaas** — Guia de ameaças — orientação e modelo de procedimento · permissão: membro
+- **#grf2aniversarios** — Guia de aniversarios — orientação e modelo de procedimento · permissão: membro
+- **#grf2apelo** — Guia de apelo — orientação e modelo de procedimento · permissão: membro
+- **#grf2assedio** — Guia de assedio — orientação e modelo de procedimento · permissão: membro
+- **#grf2audios** — Guia de audios — orientação e modelo de procedimento · permissão: membro
+- **#grf2backup** — Guia de backup — orientação e modelo de procedimento · permissão: membro
+- **#grf2boasvindas** — Guia de boas vindas — orientação e modelo de procedimento · permissão: membro
+- **#grf2capslock** — Guia de capslock — orientação e modelo de procedimento · permissão: membro
+- **#grf2classificados** — Guia de classificados — orientação e modelo de procedimento · permissão: membro
+- **#grf2codigoconduta** — Guia de codigo conduta — orientação e modelo de procedimento · permissão: membro
+- **#grf2conflitos** — Guia de conflitos — orientação e modelo de procedimento · permissão: membro
+- **#grf2consenso** — Guia de consenso — orientação e modelo de procedimento · permissão: membro
+- **#grf2contasfalsas** — Guia de contas falsas — orientação e modelo de procedimento · permissão: membro
+- **#grf2conteudosensivel** — Guia de conteudo sensivel — orientação e modelo de procedimento · permissão: membro
+- **#grf2convites** — Guia de convites — orientação e modelo de procedimento · permissão: membro
+- **#grf2convivencia** — Guia de convivencia — orientação e modelo de procedimento · permissão: membro
+- **#grf2denuncias** — Guia de denuncias — orientação e modelo de procedimento · permissão: membro
+- **#grf2divulgacao** — Guia de divulgacao — orientação e modelo de procedimento · permissão: membro
+- **#grf2doacoes** — Guia de doacoes — orientação e modelo de procedimento · permissão: membro
+- **#grf2documentos** — Guia de documentos — orientação e modelo de procedimento · permissão: membro
+- **#grf2duvidas** — Guia de duvidas — orientação e modelo de procedimento · permissão: membro
+- **#grf2enquetes** — Guia de enquetes — orientação e modelo de procedimento · permissão: membro
+- **#grf2escala** — Guia de escala — orientação e modelo de procedimento · permissão: membro
+- **#grf2eventos** — Guia de eventos — orientação e modelo de procedimento · permissão: membro
+- **#grf2fakenews** — Guia de fake news — orientação e modelo de procedimento · permissão: membro
+- **#grf2figurinhas** — Guia de figurinhas — orientação e modelo de procedimento · permissão: membro
+- **#grf2flood** — Guia de flood — orientação e modelo de procedimento · permissão: membro
+- **#grf2golpes** — Guia de golpes — orientação e modelo de procedimento · permissão: membro
+- **#grf2horarios** — Guia de horarios — orientação e modelo de procedimento · permissão: membro
+- **#grf2limpeza** — Guia de limpeza — orientação e modelo de procedimento · permissão: membro
+- **#grf2linguagem** — Guia de linguagem — orientação e modelo de procedimento · permissão: membro
+- **#grf2links** — Guia de links — orientação e modelo de procedimento · permissão: membro
+- **#grf2linkssuspeitos** — Guia de links suspeitos — orientação e modelo de procedimento · permissão: membro
+- **#grf2menores** — Guia de menores — orientação e modelo de procedimento · permissão: membro
+- **#grf2mensagens** — Guia de mensagens — orientação e modelo de procedimento · permissão: membro
+- **#grf2midia** — Guia de midia — orientação e modelo de procedimento · permissão: membro
+- **#grf2moderacao** — Guia de moderacao — orientação e modelo de procedimento · permissão: membro
+- **#grf2novatos** — Guia de novatos — orientação e modelo de procedimento · permissão: membro
+- **#grf2offtopic** — Guia de off topic — orientação e modelo de procedimento · permissão: membro
+- **#grf2permissoes** — Guia de permissoes — orientação e modelo de procedimento · permissão: membro
+- **#grf2phishing** — Guia de phishing — orientação e modelo de procedimento · permissão: membro
+- **#grf2plantao** — Guia de plantao — orientação e modelo de procedimento · permissão: membro
+- **#grf2politica** — Guia de politica — orientação e modelo de procedimento · permissão: membro
+- **#grf2privacidade** — Guia de privacidade — orientação e modelo de procedimento · permissão: membro
+- **#grf2recurso** — Guia de recurso — orientação e modelo de procedimento · permissão: membro
+- **#grf2registro** — Guia de registro — orientação e modelo de procedimento · permissão: membro
+- **#grf2regras** — Guia de regras — orientação e modelo de procedimento · permissão: membro
+- **#grf2religiao** — Guia de religiao — orientação e modelo de procedimento · permissão: membro
+- **#grf2respeito** — Guia de respeito — orientação e modelo de procedimento · permissão: membro
+- **#grf2saida** — Guia de saida — orientação e modelo de procedimento · permissão: membro
+- **#grf2seguranca** — Guia de seguranca — orientação e modelo de procedimento · permissão: membro
+- **#grf2silenciar** — Guia de silenciar — orientação e modelo de procedimento · permissão: membro
+- **#grf2spam** — Guia de spam — orientação e modelo de procedimento · permissão: membro
+- **#grf2suporte** — Guia de suporte — orientação e modelo de procedimento · permissão: membro
+- **#grf2transparencia** — Guia de transparencia — orientação e modelo de procedimento · permissão: membro
+- **#grf2vaquinha** — Guia de vaquinha — orientação e modelo de procedimento · permissão: membro
+- **#grf2vendas** — Guia de vendas — orientação e modelo de procedimento · permissão: membro
+- **#grf2votacao** — Guia de votacao — orientação e modelo de procedimento · permissão: membro
+- **#grupo** — Restrições por grupo (só o dono) · permissão: dono
+- **#lembrete** — Lembrete: #lembrete 30m tirar o bolo · permissão: membro
+- **#regras** — Mostra as regras do grupo (admin: #regras definir <texto>) · permissão: grupo
+
+## matematica (60)
+
+- **#matf2arcocosseno** — Matemática: arcocosseno — calcula a expressão correspondente · permissão: membro
+- **#matf2arcoseno** — Matemática: arcoseno — calcula a expressão correspondente · permissão: membro
+- **#matf2arcotangente** — Matemática: arcotangente — calcula a expressão correspondente · permissão: membro
+- **#matf2areacirculo** — Matemática: areacirculo — calcula a expressão correspondente · permissão: membro
+- **#matf2arealosango** — Matemática: area losango — calcula a expressão correspondente · permissão: membro
+- **#matf2areaparalelogramo** — Matemática: area paralelogramo — calcula a expressão correspondente · permissão: membro
+- **#matf2areaquadrado** — Matemática: areaquadrado — calcula a expressão correspondente · permissão: membro
+- **#matf2arearetangulo** — Matemática: arearetangulo — calcula a expressão correspondente · permissão: membro
+- **#matf2areatrapezio** — Matemática: area trapezio — calcula a expressão correspondente · permissão: membro
+- **#matf2areatriangulo** — Matemática: areatriangulo — calcula a expressão correspondente · permissão: membro
+- **#matf2arranjo** — Matemática: arranjo — calcula a expressão correspondente · permissão: membro
+- **#matf2arredondamento** — Matemática: arredondamento — calcula a expressão correspondente · permissão: membro
+- **#matf2aumentopercentual** — Matemática: aumento percentual — calcula a expressão correspondente · permissão: membro
+- **#matf2bhaskaradelta** — Matemática: bhaskara delta — calcula a expressão correspondente · permissão: membro
+- **#matf2bhaskararaiz** — Matemática: bhaskara raiz — calcula a expressão correspondente · permissão: membro
+- **#matf2combinacao** — Matemática: combinacao — calcula a expressão correspondente · permissão: membro
+- **#matf2conversaograus** — Matemática: conversao graus — calcula a expressão correspondente · permissão: membro
+- **#matf2cosseno** — Matemática: cosseno — calcula a expressão correspondente · permissão: membro
+- **#matf2desvioamplitude** — Matemática: desvio amplitude — calcula a expressão correspondente · permissão: membro
+- **#matf2desviopadrao** — Matemática: desvio padrao — calcula a expressão correspondente · permissão: membro
+- **#matf2divisao** — Matemática: divisao — calcula a expressão correspondente · permissão: membro
+- **#matf2fatorial** — Matemática: fatorial — calcula a expressão correspondente · permissão: membro
+- **#matf2hipotenusa** — Matemática: hipotenusa — calcula a expressão correspondente · permissão: membro
+- **#matf2log10** — Matemática: log10 — calcula a expressão correspondente · permissão: membro
+- **#matf2logaritmo** — Matemática: logaritmo — calcula a expressão correspondente · permissão: membro
+- **#matf2mdc** — Matemática: mdc — calcula a expressão correspondente · permissão: membro
+- **#matf2mediaaritmetica** — Matemática: media aritmetica — calcula a expressão correspondente · permissão: membro
+- **#matf2mediana** — Matemática: mediana — calcula a expressão correspondente · permissão: membro
+- **#matf2mediaponderada** — Matemática: media ponderada — calcula a expressão correspondente · permissão: membro
+- **#matf2mmc** — Matemática: mmc — calcula a expressão correspondente · permissão: membro
+- **#matf2moda** — Matemática: moda — calcula a expressão correspondente · permissão: membro
+- **#matf2multiplicacao** — Matemática: multiplicacao — calcula a expressão correspondente · permissão: membro
+- **#matf2notacaocientifica** — Matemática: notacao cientifica — calcula a expressão correspondente · permissão: membro
+- **#matf2perimetrocirculo** — Matemática: perimetrocirculo — calcula a expressão correspondente · permissão: membro
+- **#matf2perimetroquadrado** — Matemática: perimetroquadrado — calcula a expressão correspondente · permissão: membro
+- **#matf2perimetroretangulo** — Matemática: perimetroretangulo — calcula a expressão correspondente · permissão: membro
+- **#matf2permutacao** — Matemática: permutacao — calcula a expressão correspondente · permissão: membro
+- **#matf2pitagoras** — Matemática: pitagoras — calcula a expressão correspondente · permissão: membro
+- **#matf2porcentagem** — Matemática: porcentagem — calcula a expressão correspondente · permissão: membro
+- **#matf2potencia** — Matemática: potencia — calcula a expressão correspondente · permissão: membro
+- **#matf2primo** — Matemática: primo — calcula a expressão correspondente · permissão: membro
+- **#matf2progressaoaritmetica** — Matemática: progressao aritmetica — calcula a expressão correspondente · permissão: membro
+- **#matf2progressaogeometrica** — Matemática: progressao geometrica — calcula a expressão correspondente · permissão: membro
+- **#matf2raizcubica** — Matemática: raizcubica — calcula a expressão correspondente · permissão: membro
+- **#matf2raizquadrada** — Matemática: raizquadrada — calcula a expressão correspondente · permissão: membro
+- **#matf2reducaopercentual** — Matemática: reducao percentual — calcula a expressão correspondente · permissão: membro
+- **#matf2regradetres** — Matemática: regra de tres — calcula a expressão correspondente · permissão: membro
+- **#matf2resto** — Matemática: resto — calcula a expressão correspondente · permissão: membro
+- **#matf2seno** — Matemática: seno — calcula a expressão correspondente · permissão: membro
+- **#matf2soma** — Matemática: soma — calcula a expressão correspondente · permissão: membro
+- **#matf2somapa** — Matemática: soma pa — calcula a expressão correspondente · permissão: membro
+- **#matf2somapg** — Matemática: soma pg — calcula a expressão correspondente · permissão: membro
+- **#matf2subtracao** — Matemática: subtracao — calcula a expressão correspondente · permissão: membro
+- **#matf2tangente** — Matemática: tangente — calcula a expressão correspondente · permissão: membro
+- **#matf2termopa** — Matemática: termo pa — calcula a expressão correspondente · permissão: membro
+- **#matf2termopg** — Matemática: termo pg — calcula a expressão correspondente · permissão: membro
+- **#matf2variancia** — Matemática: variancia — calcula a expressão correspondente · permissão: membro
+- **#matf2volumecilindro** — Matemática: volume cilindro — calcula a expressão correspondente · permissão: membro
+- **#matf2volumecubo** — Matemática: volumecubo — calcula a expressão correspondente · permissão: membro
+- **#matf2volumeesfera** — Matemática: volumeesfera — calcula a expressão correspondente · permissão: membro
+
+## minijogos (77)
+
+- **#21** — 21 / Blackjack contra a mesa · permissão: membro
+- **#adivinha** — Adivinha o número de 1 a 100 · permissão: membro
+- **#anagrama** — Desafio de palavras embaralhadas · permissão: membro
+- **#batalha** — Batalha naval (contra o bot ou 2 jogadores) · permissão: membro
+- **#corrida** — Corrida maluca: aposte no corredor (sem moedas) · permissão: membro
+- **#forca** — Forca (1 a 5 jogadores) · permissão: membro
+- **#impostor** — Jogo do impostor (3 a 10 jogadores) · permissão: membro
+- **#jgf2adivinhacao** — Jogo adivinhacao — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2anagrama** — Jogo anagrama — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2animalsecreto** — Jogo animal secreto — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2antonimo** — Jogo antonimo — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2bandeira** — Jogo bandeira — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2capital** — Jogo capital — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2caraoucoroa** — Jogo caraoucoroa — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2categoria** — Jogo categoria — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2charada** — Jogo charada — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2codigosecreto** — Jogo codigo secreto — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2completafrase** — Jogo completa frase — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2contagem** — Jogo contagem — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2contarelampago** — Jogo conta relampago — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2continuahistoria** — Jogo continua historia — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2corfavorita** — Jogo cor favorita — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2d20** — Jogo d20 — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2dado** — Jogo dado — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2decisao** — Jogo decisao — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2desafiodiario** — Jogo desafio diario — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2detetive** — Jogo detetive — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2ditado** — Jogo ditado — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2duasverdades** — Jogo duas verdades — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2enigma** — Jogo enigma — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2estimativa** — Jogo estimativa — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2filmeemoji** — Jogo filme emoji — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2forcacurta** — Jogo forca curta — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2intruso** — Jogo intruso — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2labirintotexto** — Jogo labirinto texto — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2logica** — Jogo logica — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2maiormenor** — Jogo maior menor — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2memoria** — Jogo memoria — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2memorianumeros** — Jogo memoria numeros — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2misterio** — Jogo misterio — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2moeda** — Jogo moeda — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2morsedesafio** — Jogo morse desafio — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2multiplicacao** — Jogo multiplicacao — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2musicaemoji** — Jogo musica emoji — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2natodesafio** — Jogo nato desafio — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2nomelugar** — Jogo nome lugar — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2numero** — Jogo numero — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2oposto** — Jogo oposto — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2ordemletras** — Jogo ordem letras — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2ordemnumeros** — Jogo ordem numeros — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2palavraproibida** — Jogo palavra proibida — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2palindromo** — Jogo palindromo — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2parouimpar** — Jogo parouimpar — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2pedrapapeltesoura** — Jogo pedra papel tesoura — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2quizciencia** — Jogo quiz ciencia — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2quizgeografia** — Jogo quiz geografia — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2quizhistoria** — Jogo quiz historia — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2quizrapido** — Jogo quizrapido — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2quiztecnologia** — Jogo quiz tecnologia — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2reflexo** — Jogo reflexo — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2rima** — Jogo rima — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2senha** — Jogo senha — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2sequencia** — Jogo sequencia — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2sequenciacores** — Jogo sequencia cores — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2sinonimo** — Jogo sinonimo — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2tabuada** — Jogo tabuada — gera uma rodada curta para o chat · permissão: membro
+- **#jgf2travalingua** — Jogo trava lingua — gera uma rodada curta para o chat · permissão: membro
+- **#jogos** — Menu de minijogos · permissão: membro
+- **#ligue4** — Ligue 4 (contra o bot ou 2 jogadores) · permissão: membro
+- **#maratona** — Maratona de quiz: 5 perguntas · permissão: membro
+- **#memoria** — Jogo da memória (1 a 4 jogadores) · permissão: membro
+- **#parar** — 21: para de pedir cartas · permissão: membro
+- **#pedir** — 21: pede mais uma carta · permissão: membro
+- **#ppt** — Pedra, papel e tesoura (contra o bot ou duelo com @alguém) · permissão: membro
+- **#pptls** — Pedra, papel, tesoura, lagarto, Spock · permissão: membro
+- **#rankjogos** — Ranking dos minijogos (opcional: #rankjogos forca) · permissão: membro
+- **#velha** — Jogo da velha (contra o bot ou 2 jogadores) · permissão: membro
+
+## perfil (10)
+
+- **#abraco** — Interação: abraçar alguém (marque com @) · permissão: membro
+- **#aplaudir** — Interação: aplaudir alguém (marque com @) · permissão: membro
+- **#cartao** — Seu cartão de jogador · permissão: membro
+- **#estatisticas** — Estatísticas detalhadas · permissão: membro
+- **#historico** — Últimas partidas de minijogos · permissão: membro
+- **#parabenizar** — Interação: parabenizar alguém (marque com @) · permissão: membro
+- **#rankgeral** — Ranking geral de jogadores (jogos + RPG) · permissão: membro
+- **#titulo** — Escolhe o título do seu cartão · permissão: membro
+- **#titulos** — Seus títulos (liberados jogando) · permissão: membro
+- **#tocaaqui** — Interação: toca aqui alguém (marque com @) · permissão: membro
+
+## rpg (119)
+
+- **#aceitar** — Aceita um desafio de duelo · permissão: membro
+- **#alimentar** — Evolui um pet com rações: #alimentar <pet> · permissão: membro
+- **#aprimorar** — Aprimora um equipamento: #aprimorar <item|slot> · permissão: membro
+- **#areas** — Áreas de exploração e seus chefes · permissão: membro
+- **#atacar** — Ataque básico no combate/duelo · permissão: membro
+- **#atributos** — Seus atributos e pontos livres (com botões para distribuir) · permissão: membro
+- **#cacar** — Caça um monstro: #cacar [área] · permissão: membro
+- **#chefe** — Enfrenta o chefe da área (1x por hora) · permissão: membro
+- **#classe** — Detalhes de uma classe: #classe <nome> · permissão: membro
+- **#classes** — Lista as classes e seus atributos iniciais · permissão: membro
+- **#combate** — Reabre o painel do combate atual (botões) · permissão: membro
+- **#comparar** — Compara um item com o que você veste: #comparar <item> · permissão: membro
+- **#comprar** — Compra um item: #comprar <item> [qtd] · permissão: membro
+- **#conquistas** — Suas conquistas · permissão: membro
+- **#criar** — Cria seu personagem: #criar <classe> [raça] [nome] · permissão: membro
+- **#descansar** — Recupera 100% de vida e mana (recarga de 10 min; não gasta se já estiver cheio) · permissão: membro
+- **#desequipar** — Remove um equipamento: #desequipar arma|armadura|capacete|luvas|botas|anel|amuleto|acessorio · permissão: membro
+- **#diario** — Recompensa diária (a cada 24 h, com sequência) · permissão: membro
+- **#distribuir** — Gasta pontos livres: #distribuir força 2 · permissão: membro
+- **#duelo** — Desafia alguém: #duelo @pessoa [aposta] · permissão: grupo
+- **#entregar** — Entrega o pedido de um NPC · permissão: membro
+- **#equipamentos** — Mostra o que você veste e os bônus totais · permissão: membro
+- **#equipar** — Equipa uma arma, armadura, capacete, luvas, botas, anel, amuleto ou relíquia · permissão: membro
+- **#evento** — Evento do dia (bônus de XP/moedas) · permissão: membro
+- **#explorar** — Explora uma área e encontra eventos (a cada 5 min) · permissão: membro
+- **#fabricar** — Fabrica um item: #fabricar <receita> [qtd] · permissão: membro
+- **#falar** — Conversa com um NPC: #falar ferreiro · permissão: membro
+- **#ficha** — Mostra a ficha do seu personagem (ou de quem você marcar) · permissão: membro
+- **#fugir** — Foge do combate (ou desiste do duelo) · permissão: membro
+- **#guardarpet** — Guarda o pet ativo · permissão: membro
+- **#guilda** — Guildas: criar <nome> · entrar <nome> · sair · info · membros · permissão: membro
+- **#habilidade** — Usa uma habilidade: #habilidade <número> (sem número abre a lista) · permissão: membro
+- **#habilidades** — Suas habilidades de classe · permissão: membro
+- **#inventario** — Mochila: #inventario [categoria] · permissão: membro
+- **#item** — Detalhes de um item: #item <nome> · permissão: membro
+- **#loja** — Loja: #loja [categoria] [classe] [raridade] [slot] [página]  (armas, armaduras, acessorios, pocoes, exclusivos, pergaminhos, materiais, especiais) · permissão: membro
+- **#masmorra** — Masmorras: #masmorra (lista) · #masmorra <nome> (entra) · permissão: membro
+- **#missoes** — Missões diárias (use #missoes coletar) · permissão: membro
+- **#npcs** — Personagens do mundo e seus pedidos · permissão: membro
+- **#perfil** — Seu perfil: RPG, minijogos e brincadeiras · permissão: membro
+- **#personagem** — Central do personagem: ficha, raça, classe, atributos, equipamentos, poções e descanso · permissão: membro
+- **#pet** — Ativa um pet: #pet <nome> · permissão: membro
+- **#pets** — Seus pets e o pet ativo · permissão: membro
+- **#pocoes** — Lista suas poções (em combate abre o seletor) · permissão: membro
+- **#profissoes** — Suas profissões (ferreiro e alquimista) e atalhos · permissão: membro
+- **#raca** — Escolhe/troca sua raça: #raca <nome> (1ª troca grátis para fichas sem escolha) · permissão: membro
+- **#racas** — Lista as 12 raças ou mostra uma: #racas [nome] · permissão: membro
+- **#rank** — Rankings: #rank [nivel|moedas|vitorias|monstros|conquistas|guildas|jogos] · permissão: membro
+- **#receitas** — Lista receitas: #receitas [ferreiro|alquimista] · permissão: membro
+- **#recusar** — Recusa/cancela um desafio de duelo pendente · permissão: membro
+- **#rpgf2adaga** — Equipamento adaga — uso, perfil e recomendação · permissão: membro
+- **#rpgf2alquimista** — Classe alquimista — papel, atributos e estilo de jogo · permissão: membro
+- **#rpgf2amuletofoco** — Equipamento amuletofoco — uso, perfil e recomendação · permissão: membro
+- **#rpgf2anelmana** — Equipamento anelmana — uso, perfil e recomendação · permissão: membro
+- **#rpgf2anelvigor** — Equipamento anelvigor — uso, perfil e recomendação · permissão: membro
+- **#rpgf2antidoto** — Consumível antidoto — efeito e momento recomendado · permissão: membro
+- **#rpgf2aranhagigante** — Monstro aranhagigante — ameaças, preparação e estratégia · permissão: membro
+- **#rpgf2arcolongo** — Equipamento arcolongo — uso, perfil e recomendação · permissão: membro
+- **#rpgf2armaduraleve** — Equipamento armaduraleve — uso, perfil e recomendação · permissão: membro
+- **#rpgf2armadurapesada** — Equipamento armadurapesada — uso, perfil e recomendação · permissão: membro
+- **#rpgf2bardo** — Classe bardo — papel, atributos e estilo de jogo · permissão: membro
+- **#rpgf2basilisco** — Monstro basilisco — ameaças, preparação e estratégia · permissão: membro
+- **#rpgf2berserker** — Classe berserker — papel, atributos e estilo de jogo · permissão: membro
+- **#rpgf2besta** — Equipamento besta — uso, perfil e recomendação · permissão: membro
+- **#rpgf2botasrapidas** — Equipamento botasrapidas — uso, perfil e recomendação · permissão: membro
+- **#rpgf2cajado** — Equipamento cajado — uso, perfil e recomendação · permissão: membro
+- **#rpgf2cavaleiro** — Classe cavaleiro — papel, atributos e estilo de jogo · permissão: membro
+- **#rpgf2cavernas** — Região cavernas — exploração, riscos e preparação · permissão: membro
+- **#rpgf2cidadeperdida** — Região cidadeperdida — exploração, riscos e preparação · permissão: membro
+- **#rpgf2deserto** — Região deserto — exploração, riscos e preparação · permissão: membro
+- **#rpgf2dragaoantigo** — Monstro dragaoantigo — ameaças, preparação e estratégia · permissão: membro
+- **#rpgf2druida** — Classe druida — papel, atributos e estilo de jogo · permissão: membro
+- **#rpgf2elementalfogo** — Monstro elementalfogo — ameaças, preparação e estratégia · permissão: membro
+- **#rpgf2elementalgelo** — Monstro elementalgelo — ameaças, preparação e estratégia · permissão: membro
+- **#rpgf2elixirstamina** — Consumível elixirstamina — efeito e momento recomendado · permissão: membro
+- **#rpgf2escudoleve** — Equipamento escudoleve — uso, perfil e recomendação · permissão: membro
+- **#rpgf2escudotorre** — Equipamento escudotorre — uso, perfil e recomendação · permissão: membro
+- **#rpgf2espadaferro** — Equipamento espadaferro — uso, perfil e recomendação · permissão: membro
+- **#rpgf2espadalonga** — Equipamento espadalonga — uso, perfil e recomendação · permissão: membro
+- **#rpgf2esqueletoarqueiro** — Monstro esqueletoarqueiro — ameaças, preparação e estratégia · permissão: membro
+- **#rpgf2florestaantiga** — Região florestaantiga — exploração, riscos e preparação · permissão: membro
+- **#rpgf2geleira** — Região geleira — exploração, riscos e preparação · permissão: membro
+- **#rpgf2goblinbatedor** — Monstro goblinbatedor — ameaças, preparação e estratégia · permissão: membro
+- **#rpgf2golemrocha** — Monstro golemrocha — ameaças, preparação e estratégia · permissão: membro
+- **#rpgf2grimorio** — Equipamento grimorio — uso, perfil e recomendação · permissão: membro
+- **#rpgf2guardiao** — Classe guardiao — papel, atributos e estilo de jogo · permissão: membro
+- **#rpgf2kitprimeirosocorros** — Consumível kitprimeirosocorros — efeito e momento recomendado · permissão: membro
+- **#rpgf2lancacaca** — Equipamento lancacaca — uso, perfil e recomendação · permissão: membro
+- **#rpgf2loboferoz** — Monstro loboferoz — ameaças, preparação e estratégia · permissão: membro
+- **#rpgf2luvasprecisao** — Equipamento luvasprecisao — uso, perfil e recomendação · permissão: membro
+- **#rpgf2machadobatalha** — Equipamento machadobatalha — uso, perfil e recomendação · permissão: membro
+- **#rpgf2magoerrante** — Monstro magoerrante — ameaças, preparação e estratégia · permissão: membro
+- **#rpgf2mantoarcano** — Equipamento mantoarcano — uso, perfil e recomendação · permissão: membro
+- **#rpgf2martelo** — Equipamento martelo — uso, perfil e recomendação · permissão: membro
+- **#rpgf2minotauro** — Monstro minotauro — ameaças, preparação e estratégia · permissão: membro
+- **#rpgf2monge** — Classe monge — papel, atributos e estilo de jogo · permissão: membro
+- **#rpgf2necromante** — Classe necromante — papel, atributos e estilo de jogo · permissão: membro
+- **#rpgf2oleoprotecao** — Consumível oleoprotecao — efeito e momento recomendado · permissão: membro
+- **#rpgf2orcbruto** — Monstro orcbruto — ameaças, preparação e estratégia · permissão: membro
+- **#rpgf2paladino** — Classe paladino — papel, atributos e estilo de jogo · permissão: membro
+- **#rpgf2pantano** — Região pantano — exploração, riscos e preparação · permissão: membro
+- **#rpgf2pedraafiar** — Consumível pedraafiar — efeito e momento recomendado · permissão: membro
+- **#rpgf2pergaminhoescudo** — Consumível pergaminhoescudo — efeito e momento recomendado · permissão: membro
+- **#rpgf2pergaminhoteleporte** — Consumível pergaminhoteleporte — efeito e momento recomendado · permissão: membro
+- **#rpgf2picos** — Região picos — exploração, riscos e preparação · permissão: membro
+- **#rpgf2planicie** — Região planicie — exploração, riscos e preparação · permissão: membro
+- **#rpgf2pocaogrande** — Consumível pocaogrande — efeito e momento recomendado · permissão: membro
+- **#rpgf2pocaomana** — Consumível pocaomana — efeito e momento recomendado · permissão: membro
+- **#rpgf2pocaopequena** — Consumível pocaopequena — efeito e momento recomendado · permissão: membro
+- **#rpgf2ruinas** — Região ruinas — exploração, riscos e preparação · permissão: membro
+- **#rpgf2samurai** — Classe samurai — papel, atributos e estilo de jogo · permissão: membro
+- **#rpgf2troll** — Monstro troll — ameaças, preparação e estratégia · permissão: membro
+- **#rpgf2vampiro** — Monstro vampiro — ameaças, preparação e estratégia · permissão: membro
+- **#rpgf2vulcao** — Região vulcao — exploração, riscos e preparação · permissão: membro
+- **#rpgf2wyvern** — Monstro wyvern — ameaças, preparação e estratégia · permissão: membro
+- **#trabalhar** — Ganha moedas e XP (a cada 1 hora) · permissão: membro
+- **#transferir** — Transfere moedas: #transferir @pessoa <valor> (taxa de 5%) · permissão: membro
+- **#usar** — Usa poção/pergaminho/item: #usar [item] (em combate gasta o turno) · permissão: membro
+- **#vender** — Vende itens: #vender <item> [qtd] ou #vender tudo (materiais) · permissão: membro
+
+## utilidades (285)
+
+- **#1** — Atalho do menu principal (brincadeiras) · permissão: membro
+- **#10** — Atalho do menu principal (ajuda) · permissão: membro
+- **#2** — Atalho do menu principal (minijogos) · permissão: membro
+- **#3** — Atalho do menu principal (rpg) · permissão: membro
+- **#4** — Atalho do menu principal (dados) · permissão: membro
+- **#5** — Atalho do menu principal (rankings) · permissão: membro
+- **#6** — Atalho do menu principal (perfil) · permissão: membro
+- **#7** — Atalho do menu principal (midia) · permissão: membro
+- **#8** — Atalho do menu principal (admin) · permissão: membro
+- **#9** — Atalho do menu principal (ferramentas) · permissão: membro
+- **#ajuda** — Ajuda · permissão: membro
+- **#ajudamidia** — Como usar música, figurinhas e vídeo · permissão: membro
+- **#atalhos** — Lista as abreviações dos comandos · permissão: membro
+- **#calc** — Calculadora: #calc 25% de 80 · #calc (10+5)*3 · permissão: membro
+- **#cep** — Consulta um CEP: #cep 87013-000 · permissão: membro
+- **#clima** — Previsão do tempo: #clima Maringá · permissão: membro
+- **#codigo** — Pesquisa repositórios de código: #codigo <termos> · permissão: membro
+- **#comandos** — Lista todos os comandos por categoria · permissão: membro
+- **#converter** — Converte unidades: #converter 10 km mi · permissão: membro
+- **#cotacao** — Dólar, euro, libra, peso e bitcoin agora · permissão: membro
+- **#cotf2agendasemanal** — Planejamento: agenda semanal — gera um roteiro prático e editável · permissão: membro
+- **#cotf2armazenaralimento** — Planejamento: armazenar alimento — gera um roteiro prático e editável · permissão: membro
+- **#cotf2calcularlampadas** — Planejamento: calcular lampadas — gera um roteiro prático e editável · permissão: membro
+- **#cotf2calcularpapelparede** — Planejamento: calcular papel parede — gera um roteiro prático e editável · permissão: membro
+- **#cotf2calcularpiso** — Planejamento: calcular piso — gera um roteiro prático e editável · permissão: membro
+- **#cotf2calculartinta** — Planejamento: calcular tinta — gera um roteiro prático e editável · permissão: membro
+- **#cotf2calendariomensal** — Planejamento: calendario mensal — gera um roteiro prático e editável · permissão: membro
+- **#cotf2checklistbicicleta** — Planejamento: checklist bicicleta — gera um roteiro prático e editável · permissão: membro
+- **#cotf2checklistcarro** — Planejamento: checklist carro — gera um roteiro prático e editável · permissão: membro
+- **#cotf2checklistcasa** — Planejamento: checklist casa — gera um roteiro prático e editável · permissão: membro
+- **#cotf2checklistestudo** — Planejamento: checklist estudo — gera um roteiro prático e editável · permissão: membro
+- **#cotf2checklistmala** — Planejamento: checklist mala — gera um roteiro prático e editável · permissão: membro
+- **#cotf2checklisttrabalho** — Planejamento: checklist trabalho — gera um roteiro prático e editável · permissão: membro
+- **#cotf2combustivelviagem** — Planejamento: combustivel viagem — gera um roteiro prático e editável · permissão: membro
+- **#cotf2compostagem** — Planejamento: compostagem — gera um roteiro prático e editável · permissão: membro
+- **#cotf2consumoenergia** — Planejamento: consumo energia — gera um roteiro prático e editável · permissão: membro
+- **#cotf2contagemregressiva** — Planejamento: contagem regressiva — gera um roteiro prático e editável · permissão: membro
+- **#cotf2contardiasevento** — Planejamento: contar dias evento — gera um roteiro prático e editável · permissão: membro
+- **#cotf2controlehabitos** — Planejamento: controle habitos — gera um roteiro prático e editável · permissão: membro
+- **#cotf2converterreceita** — Planejamento: converter receita — gera um roteiro prático e editável · permissão: membro
+- **#cotf2cronogramaprojeto** — Planejamento: cronograma projeto — gera um roteiro prático e editável · permissão: membro
+- **#cotf2descongelarseguro** — Planejamento: descongelar seguro — gera um roteiro prático e editável · permissão: membro
+- **#cotf2diariogratidao** — Planejamento: diario gratidao — gera um roteiro prático e editável · permissão: membro
+- **#cotf2diferencahorario** — Planejamento: diferenca horario — gera um roteiro prático e editável · permissão: membro
+- **#cotf2distanciaviagem** — Planejamento: distancia viagem — gera um roteiro prático e editável · permissão: membro
+- **#cotf2dividirtarefas** — Planejamento: dividir tarefas — gera um roteiro prático e editável · permissão: membro
+- **#cotf2doacaoitens** — Planejamento: doacao itens — gera um roteiro prático e editável · permissão: membro
+- **#cotf2documentosviagem** — Planejamento: documentos viagem — gera um roteiro prático e editável · permissão: membro
+- **#cotf2economiaagua** — Planejamento: economia agua — gera um roteiro prático e editável · permissão: membro
+- **#cotf2economiaenergia** — Planejamento: economia energia — gera um roteiro prático e editável · permissão: membro
+- **#cotf2estudopomodoro** — Planejamento: estudo pomodoro — gera um roteiro prático e editável · permissão: membro
+- **#cotf2flashcards** — Planejamento: flashcards — gera um roteiro prático e editável · permissão: membro
+- **#cotf2fusohorario** — Planejamento: fuso horario — gera um roteiro prático e editável · permissão: membro
+- **#cotf2hidratarlembrete** — Planejamento: hidratar lembrete — gera um roteiro prático e editável · permissão: membro
+- **#cotf2limparcaixaentrada** — Planejamento: limpar caixa entrada — gera um roteiro prático e editável · permissão: membro
+- **#cotf2listacompras** — Planejamento: lista compras — gera um roteiro prático e editável · permissão: membro
+- **#cotf2listaconvidados** — Planejamento: lista convidados — gera um roteiro prático e editável · permissão: membro
+- **#cotf2listaingredientes** — Planejamento: lista ingredientes — gera um roteiro prático e editável · permissão: membro
+- **#cotf2listaviagem** — Planejamento: lista viagem — gera um roteiro prático e editável · permissão: membro
+- **#cotf2manutencaocasa** — Planejamento: manutencao casa — gera um roteiro prático e editável · permissão: membro
+- **#cotf2matrizurgente** — Planejamento: matriz urgente — gera um roteiro prático e editável · permissão: membro
+- **#cotf2medircomodo** — Planejamento: medir comodo — gera um roteiro prático e editável · permissão: membro
+- **#cotf2metaestudo** — Planejamento: meta estudo — gera um roteiro prático e editável · permissão: membro
+- **#cotf2metaexercicio** — Planejamento: meta exercicio — gera um roteiro prático e editável · permissão: membro
+- **#cotf2metaleitura** — Planejamento: meta leitura — gera um roteiro prático e editável · permissão: membro
+- **#cotf2objetivosmart** — Planejamento: objetivo smart — gera um roteiro prático e editável · permissão: membro
+- **#cotf2organizararquivos** — Planejamento: organizar arquivos — gera um roteiro prático e editável · permissão: membro
+- **#cotf2organizarfotos** — Planejamento: organizar fotos — gera um roteiro prático e editável · permissão: membro
+- **#cotf2organizarmudanca** — Planejamento: organizar mudanca — gera um roteiro prático e editável · permissão: membro
+- **#cotf2pausaativa** — Planejamento: pausa ativa — gera um roteiro prático e editável · permissão: membro
+- **#cotf2pedagioestimativa** — Planejamento: pedagio estimativa — gera um roteiro prático e editável · permissão: membro
+- **#cotf2planejardia** — Planejamento: planejar dia — gera um roteiro prático e editável · permissão: membro
+- **#cotf2planejarferias** — Planejamento: planejar ferias — gera um roteiro prático e editável · permissão: membro
+- **#cotf2planejarfesta** — Planejamento: planejar festa — gera um roteiro prático e editável · permissão: membro
+- **#cotf2planejarmes** — Planejamento: planejar mes — gera um roteiro prático e editável · permissão: membro
+- **#cotf2planejarrefeicao** — Planejamento: planejar refeicao — gera um roteiro prático e editável · permissão: membro
+- **#cotf2planejarsemana** — Planejamento: planejar semana — gera um roteiro prático e editável · permissão: membro
+- **#cotf2planoleitura** — Planejamento: plano leitura — gera um roteiro prático e editável · permissão: membro
+- **#cotf2plantasluz** — Planejamento: plantas luz — gera um roteiro prático e editável · permissão: membro
+- **#cotf2plantasrega** — Planejamento: plantas rega — gera um roteiro prático e editável · permissão: membro
+- **#cotf2pomodoro** — Planejamento: pomodoro — gera um roteiro prático e editável · permissão: membro
+- **#cotf2porcoesreceita** — Planejamento: porcoes receita — gera um roteiro prático e editável · permissão: membro
+- **#cotf2prioridadetarefa** — Planejamento: prioridade tarefa — gera um roteiro prático e editável · permissão: membro
+- **#cotf2reciclagem** — Planejamento: reciclagem — gera um roteiro prático e editável · permissão: membro
+- **#cotf2registrohumor** — Planejamento: registro humor — gera um roteiro prático e editável · permissão: membro
+- **#cotf2revisaoespaada** — Planejamento: revisao espaçada — gera um roteiro prático e editável · permissão: membro
+- **#cotf2rotinamatinal** — Planejamento: rotina matinal — gera um roteiro prático e editável · permissão: membro
+- **#cotf2rotinanoturna** — Planejamento: rotina noturna — gera um roteiro prático e editável · permissão: membro
+- **#cotf2separarresiduos** — Planejamento: separar residuos — gera um roteiro prático e editável · permissão: membro
+- **#cotf2substituiringrediente** — Planejamento: substituir ingrediente — gera um roteiro prático e editável · permissão: membro
+- **#cotf2temperaturaforno** — Planejamento: temperatura forno — gera um roteiro prático e editável · permissão: membro
+- **#cotf2tempocozimento** — Planejamento: tempo cozimento — gera um roteiro prático e editável · permissão: membro
+- **#cotf2tempoviagem** — Planejamento: tempo viagem — gera um roteiro prático e editável · permissão: membro
+- **#cotf2validadealimento** — Planejamento: validade alimento — gera um roteiro prático e editável · permissão: membro
+- **#figsom** — Vídeo vira figurinha com som: responda um vídeo com #figsom · permissão: membro
+- **#imagens** — Pesquisa imagens: #imagens <termos> · permissão: membro
+- **#menu** — Menu principal (ou #menu rpg, #menu 3...) · permissão: membro
+- **#menuadm** — Menu de administração · permissão: membro
+- **#menudados** — Menu de dados · permissão: membro
+- **#menudiversao** — Menu de diversão · permissão: membro
+- **#menuperfil** — Menu de perfil · permissão: membro
+- **#menurank** — Menu de rankings · permissão: membro
+- **#midf2atribuircredito** — Ajuda de atribuir credito — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2backupmidia** — Ajuda de backup midia — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2bitrateaudio** — Ajuda de bitrate audio — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2bitratevideo** — Ajuda de bitrate video — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2codecaudio** — Ajuda de codec audio — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2codecvideo** — Ajuda de codec video — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2compressaoimagem** — Ajuda de compressao imagem — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2compressaovideo** — Ajuda de compressao video — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2converteraudio** — Ajuda de converter audio — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2convertervideo** — Ajuda de converter video — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2cortaraudio** — Ajuda de cortar audio — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2cortarvideo** — Ajuda de cortar video — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2creativecommons** — Ajuda de creative commons — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2direitosautorais** — Ajuda de direitos autorais — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2dominiopublico** — Ajuda de dominio publico — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2duracaomidia** — Ajuda de duracao midia — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2extrairaudio** — Ajuda de extrair audio — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2extrairquadro** — Ajuda de extrair quadro — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2formatosaudio** — Ajuda de formatos audio — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2formatosimagem** — Ajuda de formatos imagem — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2formatosvideo** — Ajuda de formatos video — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2fpsvideo** — Ajuda de fps video — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2legendasrt** — Ajuda de legenda srt — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2legendavtt** — Ajuda de legenda vtt — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2licencaimagem** — Ajuda de licenca imagem — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2licencamusica** — Ajuda de licenca musica — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2marcadagua** — Ajuda de marca dagua — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2metadadosarquivo** — Ajuda de metadados arquivo — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2miniaturavideo** — Ajuda de miniatura video — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2organizaralbuns** — Ajuda de organizar albuns — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2privacidademidia** — Ajuda de privacidade midia — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2proporcaoimagem** — Ajuda de proporcao imagem — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2renomeararquivo** — Ajuda de renomear arquivo — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2resolucaovideo** — Ajuda de resolucao video — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2sincronizarlegenda** — Ajuda de sincronizar legenda — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2stickeranimado** — Ajuda de sticker animado — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2stickerestatico** — Ajuda de sticker estatico — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2stickerlimite** — Ajuda de sticker limite — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2stickersom** — Ajuda de sticker som — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2stickervideo** — Ajuda de sticker video — orienta o fluxo seguro e compatível · permissão: membro
+- **#midf2tamanhoimagem** — Ajuda de tamanho imagem — orienta o fluxo seguro e compatível · permissão: membro
+- **#noticias** — Pesquisa notícias: #noticias <assunto> · permissão: membro
+- **#pesquisar** — Pesquisa na internet e escolhe o tipo sozinho: #pesquisar <o que você quer> · permissão: membro
+- **#ping** — Testa se o bot está online · permissão: membro
+- **#play** — Pesquisa uma música e baixa o áudio ou o vídeo: #play <nome> · permissão: membro
+- **#playaudio** — Baixa o áudio de uma música (usado pelo botão do #play) · permissão: membro
+- **#playvideo** — Baixa o vídeo de uma música (usado pelo botão do #play) · permissão: membro
+- **#resumo** — Resumo completo de um assunto: #resumo <assunto> · permissão: membro
+- **#rpg** — Menu do RPG · permissão: membro
+- **#sanimado** — Vídeo ou GIF vira figurinha animada · permissão: membro
+- **#senha** — Gera uma senha forte (só no privado): #senha 16 · permissão: membro
+- **#sites** — Pesquisa sites: #sites <termos> · permissão: membro
+- **#sticker** — Foto ou vídeo vira figurinha · permissão: membro
+- **#traduzir** — Traduz: #traduzir en bom dia (ou responda uma mensagem) · permissão: membro
+- **#txtf2abreviar** — Abrevia nomes — transforma o texto informado · permissão: membro
+- **#txtf2alternarcaixa** — Alterna caixa — transforma o texto informado · permissão: membro
+- **#txtf2anagrama** — Ordena para anagrama — transforma o texto informado · permissão: membro
+- **#txtf2aspas** — Coloca entre aspas — transforma o texto informado · permissão: membro
+- **#txtf2base64texto** — Codifica Base64 — transforma o texto informado · permissão: membro
+- **#txtf2cesar3** — Cifra de César +3 — transforma o texto informado · permissão: membro
+- **#txtf2checklist** — Cria checklist — transforma o texto informado · permissão: membro
+- **#txtf2citacao** — Formata citação — transforma o texto informado · permissão: membro
+- **#txtf2codigo** — Formata bloco de código — transforma o texto informado · permissão: membro
+- **#txtf2contarcaracteres** — Conta caracteres — transforma o texto informado · permissão: membro
+- **#txtf2contarlinhas** — Conta linhas — transforma o texto informado · permissão: membro
+- **#txtf2contarpalavras** — Conta palavras — transforma o texto informado · permissão: membro
+- **#txtf2duplicar** — Duplica texto — transforma o texto informado · permissão: membro
+- **#txtf2emojialvo** — Marca objetivo — transforma o texto informado · permissão: membro
+- **#txtf2emojiaviso** — Marca aviso — transforma o texto informado · permissão: membro
+- **#txtf2emojicoracao** — Envolve com coração — transforma o texto informado · permissão: membro
+- **#txtf2emojiestrela** — Envolve com estrelas — transforma o texto informado · permissão: membro
+- **#txtf2emojifesta** — Marca comemoração — transforma o texto informado · permissão: membro
+- **#txtf2emojifogo** — Marca destaque — transforma o texto informado · permissão: membro
+- **#txtf2emojifoguete** — Envolve com foguete — transforma o texto informado · permissão: membro
+- **#txtf2emojiideia** — Marca ideia — transforma o texto informado · permissão: membro
+- **#txtf2emojilivro** — Marca anotação — transforma o texto informado · permissão: membro
+- **#txtf2emojiok** — Marca confirmação — transforma o texto informado · permissão: membro
+- **#txtf2espelhartexto** — Espelha texto — transforma o texto informado · permissão: membro
+- **#txtf2exclamacao** — Transforma em exclamação — transforma o texto informado · permissão: membro
+- **#txtf2frequencialetras** — Frequência de letras — transforma o texto informado · permissão: membro
+- **#txtf2hashtag** — Cria hashtag — transforma o texto informado · permissão: membro
+- **#txtf2hextexto** — Codifica hexadecimal — transforma o texto informado · permissão: membro
+- **#txtf2iniciais** — Extrai iniciais — transforma o texto informado · permissão: membro
+- **#txtf2inverterfrase** — Inverte frase — transforma o texto informado · permissão: membro
+- **#txtf2inverterordem** — Inverte palavras — transforma o texto informado · permissão: membro
+- **#txtf2juntarfrases** — Junta frases — transforma o texto informado · permissão: membro
+- **#txtf2juntarlinhas** — Junta linhas — transforma o texto informado · permissão: membro
+- **#txtf2leitura** — Tempo de leitura — transforma o texto informado · permissão: membro
+- **#txtf2limite160** — Conta SMS — transforma o texto informado · permissão: membro
+- **#txtf2limite280** — Conta post curto — transforma o texto informado · permissão: membro
+- **#txtf2limpartexto** — Limpa espaços — transforma o texto informado · permissão: membro
+- **#txtf2limparurl** — Remove rastreadores comuns — transforma o texto informado · permissão: membro
+- **#txtf2maiorpalavra** — Maior palavra — transforma o texto informado · permissão: membro
+- **#txtf2marcadores** — Lista linhas — transforma o texto informado · permissão: membro
+- **#txtf2menorpalavra** — Menor palavra — transforma o texto informado · permissão: membro
+- **#txtf2morse** — Codifica Morse — transforma o texto informado · permissão: membro
+- **#txtf2nato** — Alfabeto fonético — transforma o texto informado · permissão: membro
+- **#txtf2normalizar** — Normaliza espaços e caixa — transforma o texto informado · permissão: membro
+- **#txtf2numerar** — Numera palavras — transforma o texto informado · permissão: membro
+- **#txtf2ordenarletras** — Ordena letras — transforma o texto informado · permissão: membro
+- **#txtf2ordenarpalavras** — Ordena palavras — transforma o texto informado · permissão: membro
+- **#txtf2palavrasunicas** — Conta palavras únicas — transforma o texto informado · permissão: membro
+- **#txtf2palindromo** — Verifica palíndromo — transforma o texto informado · permissão: membro
+- **#txtf2pergunta** — Transforma em pergunta — transforma o texto informado · permissão: membro
+- **#txtf2pontuar** — Adiciona ponto final — transforma o texto informado · permissão: membro
+- **#txtf2quebrarlinha** — Quebra em linhas — transforma o texto informado · permissão: membro
+- **#txtf2removerduplicadas** — Remove palavras duplicadas — transforma o texto informado · permissão: membro
+- **#txtf2removerpontuacao** — Remove pontuação — transforma o texto informado · permissão: membro
+- **#txtf2removervogais** — Remove vogais — transforma o texto informado · permissão: membro
+- **#txtf2resumirlinha** — Resume em uma linha — transforma o texto informado · permissão: membro
+- **#txtf2rot13** — Codifica ROT13 — transforma o texto informado · permissão: membro
+- **#txtf2rotacion** — Inverte caixa — transforma o texto informado · permissão: membro
+- **#txtf2semacentos** — Remove acentos — transforma o texto informado · permissão: membro
+- **#txtf2separarfrases** — Separa frases — transforma o texto informado · permissão: membro
+- **#txtf2slugtexto** — Cria slug — transforma o texto informado · permissão: membro
+- **#txtf2somenteletras** — Mantém letras — transforma o texto informado · permissão: membro
+- **#txtf2somentenumeros** — Mantém números — transforma o texto informado · permissão: membro
+- **#txtf2somentevogais** — Mantém vogais — transforma o texto informado · permissão: membro
+- **#txtf2titulo** — Formata título — transforma o texto informado · permissão: membro
+- **#utf2absoluto** — Utilidade absoluto — formata ou calcula um dado informado · permissão: membro
+- **#utf2anobissexto** — Utilidade ano bissexto — formata ou calcula um dado informado · permissão: membro
+- **#utf2arredondar** — Utilidade arredondar — formata ou calcula um dado informado · permissão: membro
+- **#utf2base64** — Utilidade base64 — formata ou calcula um dado informado · permissão: membro
+- **#utf2binario** — Utilidade binario — formata ou calcula um dado informado · permissão: membro
+- **#utf2celsiusfahrenheit** — Utilidade celsius fahrenheit — formata ou calcula um dado informado · permissão: membro
+- **#utf2cepmascara** — Utilidade cepmascara — formata ou calcula um dado informado · permissão: membro
+- **#utf2cnpjmascara** — Utilidade cnpjmascara — formata ou calcula um dado informado · permissão: membro
+- **#utf2contardiasuteis** — Utilidade contar dias uteis — formata ou calcula um dado informado · permissão: membro
+- **#utf2coordenada** — Utilidade coordenada — formata ou calcula um dado informado · permissão: membro
+- **#utf2cpfmascara** — Utilidade cpfmascara — formata ou calcula um dado informado · permissão: membro
+- **#utf2dataextenso** — Utilidade dataextenso — formata ou calcula um dado informado · permissão: membro
+- **#utf2dataiso** — Utilidade dataiso — formata ou calcula um dado informado · permissão: membro
+- **#utf2diasentre** — Utilidade diasentre — formata ou calcula um dado informado · permissão: membro
+- **#utf2fahrenheitcelsius** — Utilidade fahrenheit celsius — formata ou calcula um dado informado · permissão: membro
+- **#utf2fatorial** — Utilidade fatorial — formata ou calcula um dado informado · permissão: membro
+- **#utf2feriadofixo** — Utilidade feriado fixo — formata ou calcula um dado informado · permissão: membro
+- **#utf2fimmes** — Utilidade fim mes — formata ou calcula um dado informado · permissão: membro
+- **#utf2grausradianos** — Utilidade graus radianos — formata ou calcula um dado informado · permissão: membro
+- **#utf2hexadecimal** — Utilidade hexadecimal — formata ou calcula um dado informado · permissão: membro
+- **#utf2hora12** — Utilidade hora12 — formata ou calcula um dado informado · permissão: membro
+- **#utf2hora24** — Utilidade hora24 — formata ou calcula um dado informado · permissão: membro
+- **#utf2horasentre** — Utilidade horasentre — formata ou calcula um dado informado · permissão: membro
+- **#utf2idadeaproximada** — Utilidade idadeaproximada — formata ou calcula um dado informado · permissão: membro
+- **#utf2iniciais** — Utilidade iniciais — formata ou calcula um dado informado · permissão: membro
+- **#utf2iniciaisnome** — Utilidade iniciaisnome — formata ou calcula um dado informado · permissão: membro
+- **#utf2iniciomes** — Utilidade inicio mes — formata ou calcula um dado informado · permissão: membro
+- **#utf2jsonformatar** — Utilidade jsonformatar — formata ou calcula um dado informado · permissão: membro
+- **#utf2jsonvalidar** — Utilidade jsonvalidar — formata ou calcula um dado informado · permissão: membro
+- **#utf2kglibras** — Utilidade kg libras — formata ou calcula um dado informado · permissão: membro
+- **#utf2kmmilhas** — Utilidade km milhas — formata ou calcula um dado informado · permissão: membro
+- **#utf2libraskg** — Utilidade libras kg — formata ou calcula um dado informado · permissão: membro
+- **#utf2litrosml** — Utilidade litros ml — formata ou calcula um dado informado · permissão: membro
+- **#utf2media** — Utilidade media — formata ou calcula um dado informado · permissão: membro
+- **#utf2mediana** — Utilidade mediana — formata ou calcula um dado informado · permissão: membro
+- **#utf2milhaskm** — Utilidade milhas km — formata ou calcula um dado informado · permissão: membro
+- **#utf2minutosentre** — Utilidade minutosentre — formata ou calcula um dado informado · permissão: membro
+- **#utf2mllitros** — Utilidade ml litros — formata ou calcula um dado informado · permissão: membro
+- **#utf2moda** — Utilidade moda — formata ou calcula um dado informado · permissão: membro
+- **#utf2moedabr** — Utilidade moedabr — formata ou calcula um dado informado · permissão: membro
+- **#utf2octal** — Utilidade octal — formata ou calcula um dado informado · permissão: membro
+- **#utf2paridade** — Utilidade paridade — formata ou calcula um dado informado · permissão: membro
+- **#utf2porcentagem** — Utilidade porcentagem — formata ou calcula um dado informado · permissão: membro
+- **#utf2potencia** — Utilidade potencia — formata ou calcula um dado informado · permissão: membro
+- **#utf2primo** — Utilidade primo — formata ou calcula um dado informado · permissão: membro
+- **#utf2proximomes** — Utilidade proximo mes — formata ou calcula um dado informado · permissão: membro
+- **#utf2radianosgraus** — Utilidade radianos graus — formata ou calcula um dado informado · permissão: membro
+- **#utf2raiz** — Utilidade raiz — formata ou calcula um dado informado · permissão: membro
+- **#utf2regratres** — Utilidade regra tres — formata ou calcula um dado informado · permissão: membro
+- **#utf2romano** — Utilidade romano — formata ou calcula um dado informado · permissão: membro
+- **#utf2segundosentre** — Utilidade segundosentre — formata ou calcula um dado informado · permissão: membro
+- **#utf2semanasentre** — Utilidade semanasentre — formata ou calcula um dado informado · permissão: membro
+- **#utf2semestre** — Utilidade semestre — formata ou calcula um dado informado · permissão: membro
+- **#utf2slug** — Utilidade slug — formata ou calcula um dado informado · permissão: membro
+- **#utf2telefoneformatar** — Utilidade telefoneformatar — formata ou calcula um dado informado · permissão: membro
+- **#utf2timestamp** — Utilidade timestamp — formata ou calcula um dado informado · permissão: membro
+- **#utf2trimestre** — Utilidade trimestre — formata ou calcula um dado informado · permissão: membro
+- **#utf2truncar** — Utilidade truncar — formata ou calcula um dado informado · permissão: membro
+- **#utf2urldecode** — Utilidade urldecode — formata ou calcula um dado informado · permissão: membro
+- **#utf2urlencode** — Utilidade urlencode — formata ou calcula um dado informado · permissão: membro
+- **#verificar** — Confere se um link parece seguro (sem abrir): #verificar <link> · permissão: membro
+- **#video** — Baixa o vídeo ou a foto de um link: #link <link> (ou responda uma mensagem com o link) · permissão: membro
+- **#videos** — Pesquisa vídeos: #videos <termos> · permissão: membro
+- **#wiki** — Informações sobre um assunto: #wiki <assunto> · permissão: membro
