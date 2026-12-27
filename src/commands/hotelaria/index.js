@@ -14,7 +14,7 @@ c("reservaadd","Registra reserva de hospedagem e período.","create","reserva_ho
 c("reservas","Lista reservas por estado.","list","reserva_hotel"),
 c("reservaver","Consulta reserva e condições.","get","reserva_hotel"),
 c("reservaconfirmar","Confirma reserva de hospedagem.","approve","reserva_hotel"),
-c("reservacancelar","Cancela reserva conforme política.","cancel","reserva_hotel"),
+c("reservahotelcancelar","Cancela reserva conforme política.","cancel","reserva_hotel"),
 c("hospedeadd","Registra hóspede por nome e referência de contato.","create","hospede"),
 c("hospedes","Lista hóspedes cadastrados.","list","hospede"),
 c("hospedever","Consulta dados operacionais do hóspede.","get","hospede"),
