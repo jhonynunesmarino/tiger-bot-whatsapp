@@ -1,4 +1,4 @@
-// Fase 4: 600 contratos RPG persistentes e 34 comandos funcionais.
+// Fase 4: 600 contratos RPG persistentes e 42 comandos funcionais.
 const jogador = require('../lib/jogador')
 const economia = require('../lib/rpg/economia')
 const personagem = require('../lib/rpg/personagem')
