@@ -1160,31 +1160,31 @@ module.exports = {
     ],
     [
       "pedidoabrir",
-      "pedidoscomerciais_comerciais",
+      "pedidos_comerciais",
       "create",
       "Converte carrinho validado em pedido comercial pendente."
     ],
     [
       "pedidoscomerciais",
-      "pedidoscomerciais_comerciais",
+      "pedidos_comerciais",
       "list",
-      "Lista pedidoscomerciais comerciais por estado e data de criação."
+      "Lista pedidos comerciais por estado e data de criação."
     ],
     [
       "pedidocomercialver",
-      "pedidoscomerciais_comerciais",
+      "pedidos_comerciais",
       "view",
       "Consulta itens, total e estado de um pedido comercial."
     ],
     [
       "pedidoatualizar",
-      "pedidoscomerciais_comerciais",
+      "pedidos_comerciais",
       "edit",
       "Atualiza estado e observação de um pedido comercial."
     ],
     [
       "pedidoentregar",
-      "pedidoscomerciais_comerciais",
+      "pedidos_comerciais",
       "finish",
       "Marca pedido comercial como entregue e registra confirmação."
     ],
