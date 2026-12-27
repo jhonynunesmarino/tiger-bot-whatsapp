@@ -1,6 +1,6 @@
 # Comandos do bot
 
-Prefixo padrão `#`. Inventário resumido legado. Para a contagem atual e a lista completa por categoria, consulte `docs/INVENTARIO_COMANDOS_REGISTRADOS.md` (661 comandos registrados; aliases não contam). Os 500 comandos extras também estão em `EXTRAS.md`.
+Prefixo padrão `#`. Lista dinâmica: use #comandos ou #menu. O inventário em docs/INVENTARIO_COMANDOS_REGISTRADOS.md é gerado do carregador; aliases não contam.
 
 ## geral
 

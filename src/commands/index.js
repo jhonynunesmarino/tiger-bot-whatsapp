@@ -60,7 +60,7 @@ function registrar(cmd, origem, categoria) {
 
     for (const nome of nomes) {
         if (commands[nome] && commands[nome].name !== cmd.name) {
-            console.log(`⚠️ Conflito: "${nome}" (${origem}) já pertence a "${commands[nome].name}" e foi sobrescrito.`)
+            throw new Error(`Conflito de comando/alias "${nome}" em ${origem}: já pertence a "${commands[nome].name}".`)
         }
         commands[nome] = pronto
     }

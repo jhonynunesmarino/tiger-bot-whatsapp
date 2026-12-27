@@ -12,38 +12,7 @@ Bot de WhatsApp em Node.js (CommonJS, Baileys) com dois sistemas integrados:
 
 Os dois sistemas são independentes mas compartilham a identidade do jogador (`senderId`) e o perfil.
 
-> **Versão 5.0.0 — Fase 5 FINAL:** 3.003 comandos únicos registrados (aliases excluídos), com 567 novos comandos funcionais.
-> Inventário: 3.003/78 categorias · Sintaxe: 143 arquivos/0 erros · Testes: 2.328/0 falhas. [Relatório Fase 5](docs/RELATORIO_FASE5.md) · [CI aprovado](https://github.com/jhonynunesmarino/tiger-bot-whatsapp/actions/runs/52136956171).
-
-
-
-## Fase 5 FINAL — 3.003 comandos úteis
-
-- **3.003 comandos únicos** confirmados pelo carregador; aliases excluídos. `npm run inventory` falha com nomes duplicados ou abaixo de 3.000.
-- **300 ordens RPG persistentes** em caça, chefes, masmorras, ofícios, comércio e arena; objetivos baseados nas estatísticas reais da ficha e recompensas de resgate único.
-- **72 calculadoras comerciais** em oito setores, com markup, margem, desconto, comissão, imposto estimado, lucro, ponto de equilíbrio, parcelas e variação.
-- **60 comandos de grupo** com 12 perfis operacionais; aplicam regras, boas-vindas, pausas e enquetes, com controles administrativos.
-- **61 quizzes temáticos**, mais resposta e placar persistentes por chat.
-- **72 utilidades offline** para matemática, datas, tempo, armazenamento, texto, geometria, física, culinária, viagem, eletricidade, bases numéricas e notas.
-- Mídia: preservadas as funções existentes de áudio, vídeo e figurinhas; não são contados atalhos duplicados.
-- Consulte [inventário Fase 5](docs/INVENTARIO_COMANDOS_FASE5.md) e [relatório técnico](docs/RELATORIO_FASE5.md).
-
-## Fase 4 — RPG profundo e ferramentas funcionais
-
-- **2.436 comandos únicos registrados**; aliases não entram na contagem. O inventário automático falha em duplicatas ou abaixo de 2.400.
-- 600 contratos persistentes em seis trilhas: caça, chefes, masmorras, ofícios, comércio e jornada. Os objetivos usam estatísticas reais da ficha e as recompensas só podem ser resgatadas uma vez.
-- Oito comandos administrativos de grupo com travas de permissão e chamadas à API do WhatsApp; oito atalhos para salas multiplayer já implementadas.
-- Dezoito utilidades locais de porcentagem, regra de três, conversões de unidades e transformação/análise de texto.
-- Validação: `npm run inventory`, `npm run check` e `npm test`; consulte `docs/RELATORIO_FASE4.md`.
-
-## Fase 3 — campanha e expansão
-
-- **1.802 comandos únicos** registrados; aliases não entram na contagem. O inventário é conferido automaticamente por `npm run inventory` e falha em duplicatas ou abaixo de 1.800.
-- Campanha encadeada: `#campanha iniciar`, acompanhar com `#campanha` e resgatar com `#campanha resgatar`. As etapas pedem exploração, vitórias, chefe e masmorra; o progresso é salvo na ficha.
-- Eventos semanais: `#evento-semanal` exibe os multiplicadores de XP, moedas e exploração aplicados ao jogo.
-- Cinco masmorras têm chefe final real; a recompensa é paga ao concluir o último andar.
-
-## Instalação (Termux)
+> **Versão 6.0.0 — correção de qualidade:** removidas famílias de comandos em massa e etapas genéricas. Inventário sem meta mínima, calculado do carregador real.\n\n## Instalação (Termux)
 
 ```bash
 pkg update -y && pkg install nodejs git ffmpeg -y
