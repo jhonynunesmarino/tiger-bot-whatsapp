@@ -24,7 +24,7 @@ cmd('contatohistorico','Consulta trilha de alterações do contato.',async c=>li
 cmd('contatooptin','Registra consentimento explícito de marketing para o próprio contato ou admin.',async c=>resposta(c,C.consentimento(gid(c),uid(c),admin(c),args(c)[0],true),x=>'Consentimento registrado.'),false),
 cmd('contatooptout','Registra saída do marketing (opt-out) para o próprio contato ou admin.',async c=>resposta(c,C.consentimento(gid(c),uid(c),admin(c),args(c)[0],false),x=>'Opt-out registrado; contato não deve receber campanhas.'),false),
 cmd('contatoexportar','Exporta contatos em CSV (admin).',async c=>resposta(c,C.exportarCompleto(gid(c),admin(c)),x=>'CRM exportado: '+x.totalContatos+' contatos, '+x.totalTarefas+' tarefas, '+x.totalLembretes+' lembretes.\n'+x.csv.slice(0,3000))),
-cmd('contatoimportar','Importa até 100 linhas no formato telefone;nome;origem.',async c=>resposta(c,C.importar(gid(c),uid(c),admin(c),args(c).join(' ')),x=>'Importados: '+x.importados+' · falhas: '+x.falhas.length)),
+cmd('contatoimportar','Importa uma linha no formato telefone;nome;origem.',async c=>resposta(c,C.importar(gid(c),uid(c),admin(c),args(c).join(' ')),x=>'Importados: '+x.importados+' · falhas: '+x.falhas.length)),
 cmd('leadadd','Cadastra lead: #leadadd <nome> <telefone> [origem].',async c=>{const a=args(c);return resposta(c,C.leadAdicionar(gid(c),uid(c),admin(c),a[0],a[1],a[2]),x=>'Lead '+x.contato.id+' cadastrado.')}),
 cmd('leads','Lista leads ativos.',async c=>lista(c,C.listar(gid(c),admin(c),{tipo:'lead',etapa:args(c)[0]}),'🎯 *LEADS*',x=>x.id+' · '+x.nome+' · '+x.etapa+' · '+x.prioridade)),
 cmd('leadconverter','Converte lead em contato/cliente ganho.',async c=>resposta(c,C.converter(gid(c),uid(c),admin(c),args(c)[0]),x=>'Lead convertido: '+x.contato.id)),
