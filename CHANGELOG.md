@@ -117,3 +117,9 @@
 ## [5.0.0] — Fase 5 FINAL
 
 - Registro anterior e recursos implementados nas fases anteriores.
+
+
+### v7.0.0 — complemento de filas de atendimento
+- Adiciona três operações reais de filas: criação, consulta e atribuição de chamados.
+- Filas persistidas por grupo, com autorização administrativa para criação e autorização da equipe para mover chamados.
+- Inventário atualizado para 378 comandos únicos, sem contar aliases.
