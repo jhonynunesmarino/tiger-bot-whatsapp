@@ -177,4 +177,5 @@ async function executar(nome,sock,msg,ctx){
  }
  return responder(ctx,'Operação não disponível para este registro.')
 }
-const registrosFor=(scope,recurso)=>lista('',scope,recurso)\nfunction bloqueado(id){return lista('','global','bloqueios_bot').some(x=>x.status==='aberto'&&x.usuario===String(id))}\nmodule.exports={db,executar,metadados,escopo,lista,bloqueado}
+const registrosFor=(scope,recurso)=>lista('',scope,recurso)\nfunction bloqueado(id){return lista('','global','bloqueios_bot').some(x=>x.status==='aberto'&&x.usuario===String(id))}
+module.exports={db,executar,metadados,escopo,lista,bloqueado}
