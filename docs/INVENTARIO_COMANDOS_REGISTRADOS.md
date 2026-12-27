@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **378 comandos únicos registrados** em **13 categorias**.
+Total: **377 comandos únicos registrados** em **13 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -18,7 +18,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | projetos | 50 |
 | rpg | 56 |
 | trocas | 5 |
-| utilidades | 51 |
+| utilidades | 50 |
 
 ## atendimento
 - ticketabrir — Abre chamado: assunto | descrição opcional.
@@ -49,6 +49,9 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - ticketstats — Resumo de status e prioridades (equipe).
 - ticketconfig — Consulta configuração e equipe (equipe).
 - ticketconfigurar — Configura ativo, sla, limite, equipeadd ou equipedel.
+- ticketfilas — Lista as filas de atendimento do grupo.
+- ticketfilaadd — Cria uma fila de atendimento (admin): #ticketfilaadd <nome>.
+- ticketfila — Move um chamado para uma fila: #ticketfila <id> <fila>.
 - ticketcategorias — Lista categorias de atendimento.
 - ticketcategoriaadd — Cria uma categoria de atendimento.
 - ticketcategoriaremover — Remove categoria sem chamados ativos.
@@ -71,12 +74,6 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - ticketrelatorio — Relatório dos últimos dias (1 a 365).
 - ticketexportar — Exporta chamados visíveis em CSV textual.
 - ticketcancelar — Cancela seu chamado ainda aberto.
-- ticketfilas — Lista as filas de atendimento do grupo.
-- ticketfilaadd — Cria uma fila de atendimento (admin): #ticketfilaadd <nome>.
-- ticketfila — Move um chamado para uma fila: #ticketfila <id> <fila>.
-- ticketfilas — Lista as filas de atendimento do grupo.
-- ticketfilaadd — Cria uma fila de atendimento (admin).
-- ticketfila — Move um chamado para uma fila.
 
 ## brincadeiras
 - verdadeoudesafio — Verdade ou desafio (com botões)
@@ -110,61 +107,61 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - historia — História coletiva: cada um escreve um pedaço
 
 ## clans
-- guildabanco — Consulta o saldo e as cinco maiores contribuições do banco da guilda.
-- guildadoar — Deposita moedas pessoais no banco coletivo e registra a contribuição.
-- guildasacar — Líder saca moedas da tesouraria, com validação de saldo e limites.
-- guildaexpulsar — Líder remove membro sem alterar o saldo coletivo.
-- guildaliderar — Transfere a liderança para outro membro existente.
-- guildaconvidar — Convida jogador com personagem para a guilda.
-- guildaconvites — Lista convites recebidos e enviados pendentes.
-- guildaaceitarconvite — Aceita convite de guilda pelo ID.
-- guildarecusarconvite — Recusa convite de guilda recebido.
-- guildacancelarconvite — Cancela convite enviado pela própria guilda.
-- guildacandidatar — Envia candidatura para uma guilda aberta.
-- guildacandidaturas — Lista candidaturas pendentes para avaliação.
-- guildaaprovar — Aprova candidatura e adiciona o jogador à guilda.
-- guildareprovar — Reprova candidatura pendente.
-- guildasuspender — Suspende participação de membro sem expulsá-lo.
-- guildareativar — Reativa membro suspenso.
-- guildaexpulsos — Lista histórico recente de expulsões.
-- guildaregras — Consulta regras internas da guilda.
-- guildadefinirregras — Define regras internas da guilda (líder).
-- guildacargos — Lista cargos e cargos atuais dos membros.
-- guildaatribuircargo — Atribui cargo de oficial, recrutador, tesoureiro ou moderador.
-- guildarevogarcargo — Remove cargo especial de um membro.
-- guildapermissoes — Consulta permissões padrão e personalizadas por cargo.
-- guildadefinirpermissao — Altera permissão de um cargo (líder).
-- guildahistorico — Consulta trilha de auditoria das operações.
-- guildaextrato — Consulta entradas e saídas do banco da guilda.
-- guildacontribuicoes — Lista contribuições individuais por membro.
-- guildameta — Cria meta financeira com valor-alvo.
+- guildaconvidar — Convida um jogador com personagem para a guilda: #guildaconvidar @pessoa.
+- guildaconvites — Lista convites de guilda recebidos e enviados ainda pendentes.
+- guildaaceitarconvite — Aceita um convite recebido: #guildaaceitarconvite <id>.
+- guildarecusarconvite — Recusa um convite recebido: #guildarecusarconvite <id>.
+- guildacancelarconvite — Cancela um convite enviado pela sua guilda: #guildacancelarconvite <id>.
+- guildacandidatar — Envia candidatura: #guildacandidatar <guilda> | <mensagem opcional>.
+- guildacandidaturas — Lista candidaturas pendentes da sua guilda.
+- guildaaprovar — Aprova uma candidatura pendente: #guildaaprovar <id>.
+- guildareprovar — Reprova uma candidatura pendente: #guildareprovar <id>.
+- guildasuspender — Suspende membro da guilda: #guildasuspender @pessoa <motivo>.
+- guildareativar — Reativa membro suspenso: #guildareativar @pessoa.
+- guildaexpulsos — Lista os registros recentes de membros expulsos da guilda.
+- guildaregras — Mostra as regras internas da guilda.
+- guildadefinirregras — Define regras internas: #guildadefinirregras <texto>. Somente líder.
+- guildacargos — Lista cargos e mostra o cargo atual de cada membro.
+- guildaatribuircargo — Atribui cargo: #guildaatribuircargo @pessoa oficial|recrutador|tesoureiro|moderador|membro.
+- guildarevogarcargo — Remove cargo especial e retorna o membro ao cargo padrão.
+- guildapermissoes — Mostra permissões padrão e personalizadas dos cargos.
+- guildadefinirpermissao — Define permissão: #guildadefinirpermissao <cargo> <permissao> on|off.
+- guildahistorico — Consulta auditoria recente da guilda: #guildahistorico [limite].
+- guildaextrato — Consulta entradas e saídas do banco: #guildaextrato [limite].
+- guildacontribuicoes — Lista contribuições individuais de todos os membros.
+- guildameta — Cria meta financeira: #guildameta <valor> <nome da meta>.
 - guildametas — Lista metas financeiras abertas e encerradas.
-- guildadoarmeta — Contribui com moedas pessoais para uma meta.
-- guildaencerrarmeta — Encerra meta e registra seu estado final.
-- guildaarmazem — Consulta itens no armazém compartilhado.
-- guildadoaritem — Deposita item não equipado no armazém.
-- guildaretiraritem — Retira item do armazém com permissão adequada.
-- guildalogitens — Consulta histórico de depósitos e retiradas de itens.
-- guildaevento — Agenda evento para membros da guilda.
-- guildaeventos — Lista eventos abertos e presenças confirmadas.
-- guildaconfirmar — Confirma presença em evento da guilda.
-- guildaencerrar — Encerra evento e registra participantes.
-- guildatarefa — Cria tarefa cooperativa para a guilda.
+- guildadoarmeta — Contribui para uma meta: #guildadoarmeta <id> <valor>.
+- guildaencerrarmeta — Encerra uma meta: #guildaencerrarmeta <id>. Somente líder.
+- guildaarmazem — Consulta itens disponíveis no armazém compartilhado da guilda.
+- guildadoaritem — Deposita item não equipado: #guildadoaritem <id-do-item> [qtd].
+- guildaretiraritem — Retira item do armazém (cargo com permissão): #guildaretiraritem <id-do-item> [qtd].
+- guildalogitens — Consulta o histórico recente do armazém: #guildalogitens [limite].
+- guildaevento — Agenda evento: #guildaevento <tempo> <título> (até 30 dias).
+- guildaeventos — Lista eventos futuros abertos e participantes confirmados.
+- guildaconfirmar — Confirma presença em evento: #guildaconfirmar <id>.
+- guildaencerrar — Encerra evento da guilda: #guildaencerrar <id>.
+- guildatarefa — Cria tarefa cooperativa: #guildatarefa <descrição>.
 - guildatarefas — Lista tarefas abertas e aguardando aprovação.
-- guildaconcluir — Envia tarefa concluída para revisão.
-- guildaverificar — Aprova tarefa e concede ponto de atividade.
-- guildacancelartarefa — Cancela tarefa cooperativa em andamento.
-- guildaanunciar — Publica comunicado no mural da guilda.
+- guildaconcluir — Envia tarefa concluída para revisão: #guildaconcluir <id>.
+- guildaverificar — Aprova tarefa enviada por membro: #guildaverificar <id>.
+- guildacancelartarefa — Cancela tarefa em andamento: #guildacancelartarefa <id>.
+- guildaanunciar — Publica comunicado para a guilda: #guildaanunciar <texto>.
 - guildaavisos — Lista comunicados recentes da guilda.
-- guildaatividade — Consulta atividade registrada de um membro.
-- guildaranking — Ranking interno por pontos, contribuições e tarefas.
-- guildaperfil — Mostra perfil público e indicadores da guilda.
-- guildaeditar — Edita descrição pública da guilda (líder).
-- guildaalianca — Propõe aliança a outra guilda.
+- guildaatividade — Consulta atividade sua ou de um membro: #guildaatividade [@pessoa].
+- guildaranking — Ranking interno por pontos, contribuições e tarefas aprovadas.
+- guildaperfil — Mostra perfil, descrição, nível coletivo e alianças: #guildaperfil [nome].
+- guildaeditar — Edita descrição pública da guilda: #guildaeditar <texto>. Somente líder.
+- guildaalianca — Propõe aliança: #guildaalianca <nome da guilda>. Somente líder.
 - guildaaliancas — Lista alianças ativas e propostas recebidas.
-- guildaaceitaralianca — Aceita proposta de aliança (líder).
-- guildarecusaralianca — Recusa proposta de aliança (líder).
-- guildadesfazeralianca — Desfaz aliança ativa entre duas guildas (líder).
+- guildaaceitaralianca — Aceita proposta de aliança: #guildaaceitaralianca <id>.
+- guildarecusaralianca — Recusa proposta de aliança: #guildarecusaralianca <id>.
+- guildadesfazeralianca — Desfaz aliança ativa: #guildadesfazeralianca <nome da guilda>. Somente líder.
+- guildabanco — Consulta o saldo e as maiores contribuições do banco da guilda.
+- guildadoar — Deposita moedas pessoais no banco coletivo: #guildadoar <valor>.
+- guildasacar — Saca moedas do banco coletivo (somente líder): #guildasacar <valor>.
+- guildaexpulsar — Remove um membro da guilda (somente líder): #guildaexpulsar @pessoa.
+- guildaliderar — Transfere a liderança para um membro da guilda: #guildaliderar @pessoa.
 
 ## dados
 - dado — Lança um dado de 6 lados
@@ -409,7 +406,6 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - 9 — Atalho do menu principal (ferramentas)
 - 10 — Atalho do menu principal (ajuda)
 - 11 — Atalho do menu principal (projetos)
-- 12 — Atalho do menu principal (atendimento)
 - pesquisar — Pesquisa na internet e escolhe o tipo sozinho: #pesquisar <o que você quer>
 - videos — Pesquisa vídeos: #videos <termos>
 - imagens — Pesquisa imagens: #imagens <termos>
