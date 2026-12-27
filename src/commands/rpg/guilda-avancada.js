@@ -220,7 +220,7 @@ module.exports = [
     }),
     comando('guildaaliancas', 'Lista alianças ativas e propostas recebidas.', async (_s, _m, ctx) => {
         const r = A.listarAliancas(ctx.senderId)
-        return ctx.reply(sucesso(r, x => '🤝 *ALIANÇAS*\nAtivas: ' + (x.ativas.map(a => a.nome).join(', ') || 'nenhuma') + '\nRecebidas: ' + (x.recebidas.map(a => a.id + ' · ' + a.guilda).join(', ') || 'nenhuma')))
+        return ctx.reply(sucesso(r, x => '🤝 *ALIANÇAS*\nAtivas: ' + (x.ativas.map(a => a.nome).join(', ') || 'nenhuma') + '\nRecebidas: ' + (x.recebidas.map(a => a.id + ' · ' + a.guilda).join(', ') || 'nenhuma') + '\nEnviadas: ' + (x.enviadas.map(a => a.id + ' · ' + a.guilda).join(', ') || 'nenhuma')))
     }),
     comando('guildaaceitaralianca', 'Aceita proposta de aliança: #guildaaceitaralianca <id>.', async (_s, _m, ctx) => {
         const r = A.decidirAlianca(ctx.senderId, String(ctx.args[0] || '').toUpperCase(), true)
