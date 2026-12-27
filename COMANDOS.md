@@ -38,4 +38,4 @@ A reserva fica persistida junto aos dados do RPG; o envio só é concluído com 
 
 A lista é privada por usuário, persistente e limitada a 50 amizades por perfil; pedidos não criam amizade sem aceite.
 
-Recursos de IA generativa, boas-vindas com foto, conversão de figurinha para imagem e renomeação de pacote não são anunciados como implementados.
+A foto de boas-vindas é configurável por grupo via `#boasvindas foto <URL HTTPS pública|off>`; falhas de mídia usam fallback em texto. Recursos de IA generativa, conversão de figurinha para imagem e renomeação de pacote não são anunciados como implementados.
