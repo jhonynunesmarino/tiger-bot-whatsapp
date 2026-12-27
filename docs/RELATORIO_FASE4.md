@@ -2,10 +2,10 @@
 
 ## Escopo implementado
 
-- Registro real: **2.436 comandos únicos** (aliases excluídos), conferidos pelo carregador e pelo inventário automático.
+- Registro real: **2.444 comandos únicos** (aliases excluídos), conferidos pelo carregador e pelo inventário automático.
 - **600 contratos RPG persistentes** em seis trilhas: caça, chefes, masmorras, ofícios, comércio e jornada. O progresso deriva de estatísticas reais do personagem; cada contrato salva seu marco inicial e marca o resgate antes de conceder recompensa, evitando pagamento duplicado.
 - Oito comandos de grupo: remoção, promoção, rebaixamento, menção de membros/admins, consulta/revogação de convite e informações do grupo. As ações usam travas groupOnly, adminOnly e, quando necessário, botAdmin.
-- Oito atalhos para salas multiplayer de Forca, Adivinha, Ligue 4, 21, Batalha Naval, Jogo da Velha, Memória e Impostor; reaproveitam o motor existente, sem simular integração.
+- Oito atalhos de mídia que delegam às funções de figurinha, vídeo e música existentes. Oito atalhos para salas multiplayer de Forca, Adivinha, Ligue 4, 21, Batalha Naval, Jogo da Velha, Memória e Impostor; reaproveitam o motor existente, sem simular integração.
 - Dezoito utilidades locais: porcentagem, regra de três, conversões de temperatura/distância/massa/comprimento e operações/estatísticas de texto.
 
 ## Limites conhecidos
