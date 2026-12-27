@@ -1,26 +1,14 @@
-# Roadmap — meta de 3.000 comandos úteis
+# Roadmap — qualidade antes de quantidade
 
-A contagem considera nomes principais únicos carregados pelo registro; aliases não contam. A meta final da Fase 5 é validada por npm run inventory.
+## v6.0.0 — correção de qualidade
+- Remoção de famílias de comandos gerados em massa e etapas genéricas.
+- Inventário derivado do carregador real, sem meta mínima.
+- Validação rígida de nomes, aliases, colisões e comandos citados nos menus.
+- Administração de grupo com advertências, anti-flood, filtro configurável, gestão de participantes e despedida.
 
-| Etapa | Meta acumulada | Situação | Escopo |
-|---|---:|---|---|
-| Fase 2 | 1.219 | Publicada | Base modular, comandos e inventário. |
-| Fase 3 | 1.800+ | Publicada | 1.802 comandos, campanha encadeada, chefes e eventos semanais. |
-| Fase 4 | 2.436 | Publicada na main | 600 contratos RPG, moderação, salas multiplayer e utilidades locais. |
-| Fase 5 FINAL | 3.000+ | Implementada nesta branch | 3.003 comandos, ordens RPG, calculadoras comerciais, perfis de grupo, quizzes e utilidades offline. |
-| Fase 6 | 3.300+ | Planejada | Ledger econômico, raids com ramificações e torneios multiplayer. |
-
-## Critérios de aceite
-
-1. Inventário derivado do registro e contagem de nomes únicos; aliases excluídos.
-2. Cada comando novo tem descrição, categoria, implementação e teste de execução.
-3. Testes existentes preservados; sem enfraquecer assertions para obter aprovação.
-4. Persistência, recompensas idempotentes e cooldowns testados.
-5. Rate limit, deduplicação, minimização de logs e proteção de sessão preservados.
-6. Sem spam em massa, marcação indiscriminada ou coleta de contatos.
-
-## Próximas melhorias do RPG
-
-- Ledger de economia com histórico de transações e reconciliação de saldos.
-- Testes concorrentes de múltiplos processos e migrações de schema.
-- Mais cadeias narrativas, ramificações e chefes com mecânicas específicas.
+## Próximas melhorias (não anunciadas como implementadas)
+- IA conversacional com provedor opcional, fallback e limites por grupo.
+- Boas-vindas com foto, conversão de sticker para imagem e renomeação de pacote.
+- Painel do dono com métricas e logs exportáveis.
+- Confirmação confiável de pagamentos e renovação de aluguel.
+- Anti-spam com exceções por função, auditoria e limites configuráveis.
