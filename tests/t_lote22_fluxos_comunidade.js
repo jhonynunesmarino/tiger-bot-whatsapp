@@ -8,6 +8,7 @@ module.exports=async(_handler,R)=>{
  teste('200 descrições são específicas, citam o recurso e não se repetem',new Set(nomes.map(n=>c[n]?.description)).size===200&&nomes.every(n=>String(c[n]?.description||'').length>35&&catalogo[Object.keys(catalogo).find(k=>catalogo[k].some(x=>x[0]===n))].find(x=>x[0]===n)[3]===c[n].description))
  const permissoes={geral:'geral',grupo:'grupo',perfil:'perfil',rpg:'economia',trocas:'trocas',minijogos:'minijogos',brincadeiras:'brincadeiras',utilidades:'ferramentas',atendimento:'atendimento',comercio:'comercio'}
  teste('10 categorias existentes recebem 20 comandos cada nas permissões',specs.every(([area,defs])=>defs.length===20&&defs.every(x=>G.CATEGORIAS[permissoes[area]]?.[1].includes(x[0]))))
+ teste('todos os 200 comandos aparecem nos menus existentes',nomes.every(n=>M.comandosCitados().includes(n)))
  teste('nenhum menu ou categoria de navegação foi criado',M.CATEGORIAS.length===34&&!Object.keys(M.MENUS).some(k=>/lote22|comunidade22/i.test(k)))
  const pkg=require(path.join(R,'package.json')),lock=require(path.join(R,'package-lock.json')),inventario=require('fs').readFileSync(path.join(R,'docs/INVENTARIO_COMANDOS_REGISTRADOS.md'),'utf8')
  teste('versão 8.4.0 sincronizada em package.json e package-lock',pkg.version==='8.4.0'&&lock.version==='8.4.0'&&lock.packages[''].version==='8.4.0')
