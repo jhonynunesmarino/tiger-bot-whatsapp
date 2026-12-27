@@ -1,5 +1,12 @@
 # Roadmap — qualidade antes de quantidade
 
+## v6.9.0 — guildas avançadas
+- [x] 50 comandos de recrutamento, governança, finanças, armazém, eventos, tarefas, comunicados, atividade, perfil e alianças.
+- [x] Convites/candidaturas com consentimento, limites e histórico.
+- [x] Permissões por cargo, auditoria e persistência do tesouro.
+- [x] Testes offline de isolamento, autorização e transações.
+
+
 ## v6.0.0 — correção de qualidade
 - Remoção de famílias de comandos gerados em massa e etapas genéricas.
 - Inventário derivado do carregador real, sem meta mínima.
@@ -53,13 +60,13 @@
 - [x] Retirada pelo autor enquanto estiver aberta.
 - [x] Isolamento por grupo, limites e testes offline.
 
-## v6.8.0 — Lote 7: guildas avançadas
-- [x] Recrutamento com convites e candidaturas com expiração.
-- [x] Governança por cargos, permissões, regras e auditoria.
-- [x] Metas financeiras, extrato e armazém compartilhado.
-- [x] Eventos com presença, tarefas com aprovação e mural.
-- [x] Métricas de atividade, perfil público e alianças bilaterais.
-- [x] Testes offline de autorização, limites, propriedade e persistência.
+## v6.8.0 — Lote 5: projetos Kanban colaborativos
+- [x] 50 comandos canônicos de projetos, tarefas e sprints.
+- [x] Projetos isolados por grupo com gestão de membros.
+- [x] Quadro Kanban, atribuições, prazos, prioridade, estimativas e progresso.
+- [x] Dependências sem ciclos, bloqueios, comentários e histórico auditável.
+- [x] Sprints com controle de estado, composição e relatórios.
+- [x] Testes offline de integridade e autorização.
 
 ## Melhorias futuras
 - Confirmação confiável de pagamentos e renovação de aluguel.
