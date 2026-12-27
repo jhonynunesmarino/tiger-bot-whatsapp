@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **585 comandos únicos registrados** em **17 categorias**.
+Total: **637 comandos únicos registrados** em **18 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -14,6 +14,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | dados | 12 |
 | dono | 4 |
 | estoque | 50 |
+| financas | 51 |
 | geral | 2 |
 | grupo | 29 |
 | marketing | 51 |
@@ -22,7 +23,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | projetos | 50 |
 | rpg | 56 |
 | trocas | 5 |
-| utilidades | 55 |
+| utilidades | 56 |
 
 ## agendamentos
 - agendar — Cria reserva: #agendar AAAA-MM-DD HH:MM serviço [profissional].
@@ -345,6 +346,59 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - estoquebalanco — Calcula unidades, custo total e valor de venda do estoque.
 - estoquedashboard — Painel: produtos, ruptura, alertas e valores totais.
 
+## financas
+- finlancamentoadd — Lançamento pago: #finlancamentoadd <receita|despesa> <valor> <categoria> <conta> <descrição>.
+- finlancamentos — Lista lançamentos por tipo/status: #finlancamentos [receita|despesa] [pago|pendente].
+- finlancamentover — Consulta lançamento por ID.
+- finlancamentoeditar — Edita descrição ou vencimento de lançamento pendente.
+- finlancamentoremover — Remove somente lançamento pendente.
+- finreceitaadd — Registra receita paga: #finreceitaadd <valor> <categoria> <conta> <descrição>.
+- findespesaadd — Registra despesa paga: #findespesaadd <valor> <categoria> <conta> <descrição>.
+- fintransferenciaadd — Transfere saldo: #fintransferenciaadd <origem> <destino> <valor> [descrição].
+- fincategorias — Lista categorias financeiras.
+- fincategoriaadd — Cadastra categoria financeira.
+- fincategoriaremover — Remove categoria não utilizada.
+- fincontas — Lista contas e saldos.
+- fincontaadd — Cria conta: #fincontaadd <nome> [saldo inicial].
+- fincontaremover — Remove conta sem saldo ou lançamentos históricos.
+- fincontaprincipal — Define conta padrão para novos lançamentos.
+- finsaldo — Consulta saldo total ou por conta.
+- finextrato — Mostra extrato de conta: #finextrato [conta].
+- fincaixaabrir — Abre caixa com valor inicial contado.
+- fincaixafechar — Fecha caixa com valor contado: #fincaixafechar <valor>.
+- fincaixastatus — Consulta sessão atual ou última sessão de caixa.
+- fincaixasuprimento — Registra suprimento de caixa aberto.
+- fincaixaretirada — Registra retirada de caixa aberto.
+- finrecebimentos — Lista contas a receber pendentes.
+- finrecebimentoadd — Cria recebível: #finrecebimentoadd <valor> <categoria> <conta> <vencimento> <descrição>.
+- finrecebimentoconfirmar — Confirma recebimento e credita conta.
+- finrecebimentocancelar — Cancela recebível pendente.
+- finrecebimentover — Consulta recebível por ID.
+- finpagamentospendentes — Lista contas a pagar pendentes.
+- finpagamentoadd — Cria pagamento pendente: #finpagamentoadd <valor> <categoria> <conta> <vencimento> <descrição>.
+- finpagamentoconfirmar — Confirma pagamento e debita conta.
+- finpagamentocancelar — Cancela pagamento pendente.
+- finpagamentover — Consulta pagamento por ID.
+- finvencimentos — Lista recebimentos e pagamentos pendentes com vencimento.
+- finconciliar — Marca lançamento pago como conciliado.
+- finconciliacao — Lista lançamentos pagos ainda não conciliados.
+- finrecorrenteadd — Cria modelo recorrente: #finrecorrenteadd <tipo> <valor> <categoria> <conta> <semanal|mensal> <dia> <descrição>.
+- finrecorrentes — Lista modelos de lançamento recorrente.
+- finrecorrentever — Consulta modelo recorrente por ID.
+- finrecorrenteativar — Ativa modelo recorrente.
+- finrecorrentedesativar — Desativa modelo sem apagar histórico.
+- finorcamentoadd — Cria orçamento mensal: #finorcamentoadd <categoria> <AAAA-MM> <limite>.
+- finorcamentos — Lista orçamentos por categoria/mês.
+- finorcamentover — Consulta orçamento por ID categoria@AAAA-MM.
+- finorcamentolimite — Altera limite de orçamento.
+- finorcamentorelatorio — Compara despesas com limites: #finorcamentorelatorio [AAAA-MM].
+- finfluxo — Fluxo de caixa por período: #finfluxo [de] [até].
+- finrelatorio — Relatório financeiro consolidado.
+- finexportar — Exporta lançamentos em CSV.
+- finconfig — Consulta moeda, política de saldo negativo e conta principal.
+- finconfigurar — Configura moeda ou saldo negativo: #finconfigurar <moeda|negativo> <valor>.
+- findashboard — Painel de saldo, fluxo, pendências e contas.
+
 ## geral
 - antilink — Sem descrição
 - testebotao — Exemplo de mensagem com botões (máx. 3)
@@ -626,6 +680,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - 14 — Atalho do menu principal (estoque)
 - 15 — Atalho do menu principal (crm)
 - 16 — Atalho do menu principal (marketing)
+- 17 — Atalho do menu principal (financas)
 - pesquisar — Pesquisa na internet e escolhe o tipo sozinho: #pesquisar <o que você quer>
 - videos — Pesquisa vídeos: #videos <termos>
 - imagens — Pesquisa imagens: #imagens <termos>
