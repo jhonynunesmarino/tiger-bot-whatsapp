@@ -1,5 +1,14 @@
 # Changelog
 
+## [7.1.0] — Lote 9: agenda e reservas (51 comandos)
+
+- Reservas persistentes por grupo, com privacidade por solicitante e equipe.
+- Disponibilidade, conflito de horários, serviços, profissionais, expediente semanal e bloqueios.
+- Confirmação, reagendamento, cancelamento, presença, lista de espera, lembretes e histórico.
+- Relatórios, estatísticas, exportação CSV e configuração por grupo.
+- Atalho numérico `#13` para abrir a categoria Agendamentos.
+
+
 ## [7.0.0] — Lote 8: central de atendimento (53 comandos)
 
 - Chamados por grupo com privacidade por solicitante, equipe e seguidores; IDs, SLA e limites configuráveis.

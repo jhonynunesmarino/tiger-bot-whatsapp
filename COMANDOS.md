@@ -158,3 +158,20 @@ A central cria chamados privados por solicitante e equipe, com SLA e filas por g
 - ticketrelatorio — Relatório dos últimos dias (1 a 365).
 - ticketexportar — Exporta chamados visíveis em CSV textual.
 - ticketcancelar — Cancela seu chamado ainda aberto.
+
+
+## Agendamentos (v7.1.0)
+
+- `#agendar AAAA-MM-DD HH:MM serviço [profissional]` — cria reserva pendente.
+- `#agenda`, `#agendamentos`, `#agendamentomeus` — consulta agendas e reservas visíveis.
+- `#agendamentover <id>`, `#agendamentobuscar <texto>`, `#agendamentododia <data>`, `#agendamentosemana`, `#agendamentomes <AAAA-MM>` — consulta reservas por período.
+- `#agendamentoconfirmar`, `#agendamentorecusar`, `#agendamentocancelar`, `#agendamentoreagendar`, `#agendamentofinalizar`, `#agendamentofaltou`, `#agendamentopresenca` — ciclo de atendimento.
+- `#agendamentohistorico`, `#agendamentotags`, `#agendamentolocal`, `#agendamentoobservacao` — auditoria e dados da reserva.
+- `#agendamentoprofissionais`, `#agendamentoprofissionaladd`, `#agendamentoprofissionalremover` — equipe profissional.
+- `#agendamentoservicos`, `#agendamentoservicoadd`, `#agendamentoservicoremover` — catálogo de serviços.
+- `#agendamentodisponibilidade`, `#agendamentoslots`, `#agendamentobloquear`, `#agendamentodesbloquear` — disponibilidade e bloqueios.
+- `#agendamentorecursos`, `#agendamentorecursoadd`, `#agendamentorecursoremover`, `#agendamentorecursoatribuir` — recursos compartilhados e atribuição por reserva.
+- `#agendamentolistaespera`, `#agendamentoesperaadd`, `#agendamentoesperaremover` — lista de espera.
+- `#agendamentoconfiguracao`, `#agendamentoconfigurar`, `#agendamentohorarios`, `#agendamentohorarioadd`, `#agendamentohorarioremover` — regras e expediente.
+- `#agendamentolembretes`, `#agendamentolembrete`, `#agendamentostatisticas`, `#agendamentorelatorio`, `#agendamentoexportar` — lembretes e análise.
+- `#agendamentocategoria`, `#agendamentocategoriaadd`, `#agendamentocategoriaremover`, `#agendamentoliberar` — classificação e liberação.

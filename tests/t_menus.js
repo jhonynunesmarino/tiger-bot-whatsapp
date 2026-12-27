@@ -14,6 +14,7 @@ module.exports = async (handler, RAIZ) => {
  for(let n=1;n<=7;n++){const s=await cmd('#'+n);teste('#'+n+' abre submenu',txt(s).length>20)}
  const suporte=await cmd('#menu atendimento');teste('#menu atendimento abre Atendimento',/ATENDIMENTO/.test(txt(suporte)),txt(suporte).slice(0,120))
  const atalho12=await cmd('#12');teste('#12 abre Atendimento',/ATENDIMENTO/.test(txt(atalho12)),txt(atalho12).slice(0,120))
+ const atalho13=await cmd('#13');teste('#13 abre Agendamentos',/AGENDA|AGENDAMENTOS/.test(txt(atalho13)),txt(atalho13).slice(0,120))
  teste('#menu 99 orienta',txt(await cmd('#menu 99')).length>10);teste('#menu <script> não quebra',txt(await cmd('#menu <script>')).length>0)
  teste('#comandos lista categorias',/rpg/i.test(txt(await cmd('#comandos'))));teste('#comandos não lista comando oculto',!/#d4\b/.test(txt(await cmd('#comandos'))))
  secao('Menus — botões e fallback')
