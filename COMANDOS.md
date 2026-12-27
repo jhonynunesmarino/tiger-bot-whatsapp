@@ -85,8 +85,8 @@ Projetos são privados por grupo. O criador controla membros; tarefas guardam re
 
 **Tarefas:**
 - `#tarefacriar <projeto> <título>` · `#tarefas <projeto> [status]` · `#tarefaver <projeto> <tarefa>`.
-- `#tarefarenomear` · `#tarefadescricao` · `#crmtarefaatribuir` · `#tarefadesatribuir`.
-- `#tarefamover <projeto> <tarefa> <backlog|todo|doing|review|done|blocked>` · `#crmtarefaconcluir` · `#tarefareabrir` · `#tarefaremover`.
+- `#tarefarenomear` · `#tarefadescricao` · `#tarefaatribuir` · `#tarefadesatribuir`.
+- `#tarefamover <projeto> <tarefa> <backlog|todo|doing|review|done|blocked>` · `#tarefaconcluir` · `#tarefareabrir` · `#tarefaremover`.
 - `#tarefaprioridade` · `#tarefaprazo <projeto> <tarefa> <AAAA-MM-DD>` · `#tarefaestimativa` · `#tarefaprogresso`.
 - `#tarefadepender` · `#tarefadependencias` · `#tarefabloquear` · `#tarefadesbloquear`.
 - `#tarefamarcador` · `#tarefadesmarcador` · `#tarefacomentar` · `#tarefacomentarios` · `#tarefahistorico`.
