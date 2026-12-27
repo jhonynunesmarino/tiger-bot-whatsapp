@@ -371,7 +371,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 Aliases são atalhos e não aumentam o total.
 
 ## votacoes
-- votacao — Cria votação com pergunta e opções separadas por |.
+- votacaocriar — Cria votação com pergunta e opções separadas por |.
 - votacoes — Lista votações abertas, rascunhos e agendadas.
 - votacaover — Mostra regras, opções, estado, votos e prazo.
 - votacaoabrir — Abre rascunho ou agendamento vencido.
