@@ -155,11 +155,16 @@ const MENUS = {
         titulo: '🛠️ ADMINISTRAÇÃO', pai: 'principal',
         intro: '👑 só o dono · 🛡️ admin do grupo',
         grupos: [
-            ['Grupo', [['regras', 'regras do grupo', '📜'], ['boasvindas', 'saudação de entrada 🛡️', '👋'], ['despedida', 'mensagem de saída 🛡️', '👋'], ['enquete', 'cria uma votação', '📊'], ['aniversario', 'aniversários', '🎂'], ['nomegrupo', 'altera o nome do grupo 🛡️', '✏️'], ['descricaogrupo', 'consulta/altera descrição 🛡️', '📝'], ['linkgrupo', 'obtém link de convite 🛡️', '🔗'], ['revogarlink', 'revoga link antigo 🛡️', '🔒'], ['mensagenstemporarias', 'configura expiração 🛡️', '⏳']]],
-            ['Moderação', [['remover', 'remove participante 🛡️', '🚫'], ['promover', 'promove administrador 🛡️', '⬆️'], ['rebaixar', 'rebaixa administrador 🛡️', '⬇️'], ['advertir', 'advertência com limite 🛡️', '⚠️'], ['advertencias', 'consulta advertências 🛡️', '📋'], ['zeraradvertencias', 'zera advertências 🛡️', '♻️'], ['fechargrupo', 'somente admins enviam 🛡️', '🔒'], ['abrirgrupo', 'todos podem enviar 🛡️', '🔓'], ['marcar', 'menção limitada 🛡️', '📣'], ['antiflood', 'proteção contra flood 🛡️', '🌊'], ['antipalavrao', 'filtro configurável 🛡️', '🤬'], ['palavrao', 'gerencia palavras bloqueadas 🛡️', '📝'], ['antilink', 'bloqueio de links 🛡️', '🔗']]],
+            ['Grupo', [['regras', 'ver/definir', '📜'], ['boasvindas', 'entrada com foto 🛡️', '👋'], ['despedida', 'texto de saída 🛡️', '👋'], ['enquete', 'votação', '📊'], ['aniversario', 'aniversários', '🎂'], ['nomegrupo', 'altera nome 🛡️', '✏️'], ['descricaogrupo', 'altera descrição 🛡️', '📝'], ['linkgrupo', 'link convite 🛡️', '🔗'], ['revogarlink', 'gera novo link 🛡️', '🔒'], ['mensagenstemporarias', 'expiração 🛡️', '⏳'], ['menu denuncias', 'triagem privada 🛡️', '📩']]],
+            ['Moderação', [['remover', 'remove 🛡️', '🚫'], ['promover', 'promove 🛡️', '⬆️'], ['rebaixar', 'rebaixa 🛡️', '⬇️'], ['advertir', 'advertência 🛡️', '⚠️'], ['advertencias', 'consulta 🛡️', '📋'], ['zeraradvertencias', 'zera avisos 🛡️', '♻️'], ['fechargrupo', 'fecha grupo 🛡️', '🔒'], ['abrirgrupo', 'abre grupo 🛡️', '🔓'], ['marcar', 'menções 🛡️', '📣'], ['antiflood', 'anti-flood 🛡️', '🌊'], ['antipalavrao', 'filtro 🛡️', '🤬'], ['palavrao', 'palavras 🛡️', '📝'], ['antilink', 'anti-link 🛡️', '🔗']]],
             ['Acesso do bot', [['grupo', 'restrições por grupo 👑', '👥'], ['aluguel', 'aluguel do bot', '💳']]],
             ['Dono', [['menu dono', 'ferramentas do dono', '👑']]]
         ]
+    },
+    denuncias: {
+        titulo: '🛡️ DENÚNCIAS DO GRUPO', pai: 'admin',
+        intro: '📩 triagem privada · 🛡️ somente administradores',
+        grupos: [['Triagem', [['denuncias', 'fila aberta no privado', '📩'], ['resolverdenuncia', 'resolve por ID e nota', '✅']]]]
     },
     pesquisa: {
         titulo: '🔎 PESQUISA NA INTERNET', pai: 'ferramentas',
@@ -176,7 +181,7 @@ const MENUS = {
     ferramentas: {
         titulo: '🧰 UTILIDADES E PESQUISA', pai: 'principal',
         grupos: [
-            ['Úteis', [['calc', 'calculadora', '🧮'], ['converter', 'unidades', '📏'], ['clima', 'previsão do tempo', '🌦️'], ['cotacao', 'dólar, euro, bitcoin', '💱'], ['cep', 'endereço pelo CEP', '📮'], ['traduzir', 'tradutor', '🌍'], ['senha', 'senha forte', '🔐'], ['lembrete', 'aviso depois', '⏰'], ['meuslembretes', 'lista seus lembretes', '📋'], ['cancelarlembrete', 'cancela um aviso pendente', '🗑️'], ['adiarlembrete', 'reagenda um aviso', '🕒']]],
+            ['Úteis', [['calc', 'calculadora', '🧮'], ['converter', 'unidades', '📏'], ['clima', 'previsão do tempo', '🌦️'], ['cotacao', 'dólar, euro, bitcoin', '💱'], ['cep', 'endereço pelo CEP', '📮'], ['traduzir', 'tradutor', '🌍'], ['senha', 'senha forte', '🔐'], ['lembrete', 'aviso depois', '⏰'], ['meuslembretes', 'lista seus lembretes', '📋'], ['cancelarlembrete', 'cancela um aviso pendente', '🗑️'], ['adiarlembrete', 'reagenda um aviso', '🕒'], ['denunciar', 'reporta participante aos admins', '🛡️'], ['retirardenuncia', 'retira sua denúncia', '↩️']]],
             ['Internet e assistente', [['ia', 'conversa com assistente opcional', '🤖'], ['menu pesquisa', 'menu de pesquisa', '🔎']]]
         ]
     },

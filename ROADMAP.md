@@ -46,6 +46,13 @@
 - [x] Reagendamento entre 1 minuto e 7 dias.
 - [x] Testes offline para migração, propriedade, limites e ciclo de vida.
 
+## v6.7.0 — Lote 6: denúncias privadas de grupo
+- [x] Registro de denúncia sem publicar motivo no grupo.
+- [x] Consulta privada da fila por administradores.
+- [x] Resolução com responsável e nota interna.
+- [x] Retirada pelo autor enquanto estiver aberta.
+- [x] Isolamento por grupo, limites e testes offline.
+
 ## Melhorias futuras
 - Confirmação confiável de pagamentos e renovação de aluguel.
 - Anti-spam com exceções por função, auditoria e limites configuráveis.

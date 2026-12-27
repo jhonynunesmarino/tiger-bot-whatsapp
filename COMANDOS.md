@@ -29,6 +29,14 @@ Os cinco comandos de administração exigem grupo e administrador; usam as opera
 
 A reserva fica persistida junto aos dados do RPG; o envio só é concluído com aceite, e recusa/cancelamento devolvem o item sem duplicação.
 
+## Denúncias privadas de grupo
+- `#denunciar @pessoa <motivo>` — registra ocorrência sem publicar o motivo no grupo.
+- `#denuncias` — admin recebe a fila aberta por mensagem privada.
+- `#resolverdenuncia <id> [nota]` — registra responsável, resolução e nota interna.
+- `#retirardenuncia <id>` — autor retira a própria denúncia ainda aberta.
+
+Registros são isolados por grupo, com limite de cinco denúncias abertas por autor e 100 por grupo; duplicatas abertas para o mesmo alvo são bloqueadas.
+
 ## Gestão de lembretes
 - `#meuslembretes` — lista lembretes pendentes próprios com ID, destino e prazo restante.
 - `#cancelarlembrete <id>` — cancela somente um lembrete pertencente ao autor.
