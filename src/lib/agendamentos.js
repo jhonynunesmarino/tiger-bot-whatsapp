@@ -191,7 +191,7 @@ function esperaAdicionar(gid, uid, data, servico, observacao = '') {
     if (g.listaEspera.some(x => x.cliente === item.cliente && x.data === data && x.servico === item.servico)) return erro('Você já está na lista de espera para esse serviço/data.')
     g.listaEspera.push(item); evento(g, 'lista_espera_adicionada', uid, null, item.id); salvar(g); return ok({ item: { ...item } })
 }
-function listaEspera(gid) { const g = grupo(gid); return g ? ok({ itens: g.listaEspera.map(x => ({ ...x })) }) : erro('Use em um grupo.') }
+function listaEspera(gid, uid, admin) { const g = grupo(gid); return g ? ok({ itens: g.listaEspera.filter(x => staff(g, uid, admin) || x.cliente === String(uid)).map(x => ({ ...x })) }) : erro('Use em um grupo.') }
 function esperaRemover(gid, uid, admin, id) {
     const g = grupo(gid); if (!g) return erro('Use em um grupo.')
     const item = g.listaEspera.find(x => x.id === id)
