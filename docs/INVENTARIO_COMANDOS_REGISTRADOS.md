@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **689 comandos únicos registrados** em **19 categorias**.
+Total: **889 comandos únicos registrados** em **23 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -13,6 +13,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | crm | 51 |
 | dados | 12 |
 | dono | 4 |
+| educacao | 50 |
 | estoque | 50 |
 | financas | 51 |
 | geral | 2 |
@@ -22,9 +23,12 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | minijogos | 17 |
 | perfil | 15 |
 | projetos | 50 |
+| rh | 50 |
 | rpg | 56 |
+| suporteti | 50 |
 | trocas | 5 |
 | utilidades | 57 |
+| votacoes | 50 |
 
 ## agendamentos
 - agendar — Cria reserva: #agendar AAAA-MM-DD HH:MM serviço [profissional].
@@ -294,6 +298,58 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - daritem — Dá um item: #daritem @pessoa <item> [qtd]
 - resetarrpg — Apaga o personagem de alguém: #resetarrpg @pessoa
 - backup — Copia os dados (dados/*.json) para dados/backups/<data>
+
+## educacao
+- cursoadd — Cadastra curso, ementa e objetivos.
+- cursos — Lista cursos publicados e rascunhos.
+- cursover — Consulta ementa, objetivos e estado do curso.
+- cursoeditar — Edita campo de curso.
+- cursoarquivar — Arquiva curso encerrado.
+- turmaadd — Cria turma vinculada a um curso.
+- turmas — Lista turmas por estado.
+- turmaver — Consulta turma, instrutor e agenda.
+- turmaabrir — Abre turma para matrículas.
+- turmaencerrar — Encerra turma e congela frequência.
+- matricular — Registra matrícula de estudante.
+- matriculas — Lista matrículas de uma turma.
+- desmatricular — Cancela matrícula de estudante.
+- alunover — Consulta cadastro acadêmico do aluno.
+- aulaadd — Agenda aula com data e conteúdo.
+- aulas — Lista aulas de uma turma.
+- aulapublicar — Publica aula e libera material.
+- aulaconcluir — Marca aula como ministrada.
+- materialadd — Registra material didático e referência.
+- materiais — Lista materiais didáticos.
+- materialver — Consulta material e referência.
+- materialvincular — Vincula material a outro registro acadêmico.
+- educacaotarefaadd — Cria atividade com instruções e prazo.
+- educacaotarefas — Lista atividades da turma.
+- educacaotarefaver — Consulta instruções e prazo da atividade.
+- educacaotarefapublicar — Publica atividade para estudantes.
+- educacaotarefaentregar — Registra entrega de atividade pelo aluno.
+- entregas — Lista entregas recebidas.
+- entregaavaliar — Avalia entrega com nota de 0 a 100.
+- entregaeditarprazo — Define novo prazo de entrega.
+- provaadd — Cadastra prova com regras e duração.
+- provas — Lista provas cadastradas.
+- provaver — Consulta detalhes e regras da prova.
+- provaabrir — Abre janela de realização da prova.
+- provaencerrar — Encerra prova e impede novas entregas.
+- questaoadd — Adiciona questão ao banco da avaliação.
+- questoes — Lista questões cadastradas.
+- notaadd — Registra nota acadêmica de 0 a 100.
+- notas — Lista notas por turma/avaliação.
+- frequencia — Consulta registros de frequência.
+- frequenciaregistrar — Registra presença/falta com justificativa.
+- frequenciarelatorio — Gera resumo de frequência.
+- certificadoemitir — Registra emissão de certificado após conclusão.
+- certificados — Lista certificados emitidos.
+- certificadovalidar — Valida registro de certificado.
+- bibliotecaadd — Registra item no acervo didático.
+- biblioteca — Lista itens do acervo didático.
+- reserva — Reserva material do acervo.
+- reservacancelar — Cancela reserva de material.
+- educacaorelatorio — Resume cursos, matrículas, atividades e frequência.
 
 ## estoque
 - produtoadd — Cadastra produto: #produtoadd SKU nome categoria preço custo saldo [mínimo] [local] [validade].
@@ -629,6 +685,58 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - sprintrelatorio — Relatório de execução da sprint: #sprintrelatorio <projeto> <sprint>.
 - sprintcancelar — Cancela sprint planejada ou ativa sem apagar tarefas: #sprintcancelar <projeto> <sprint>.
 
+## rh
+- colaboradoradd — Cadastra colaborador por nome e função.
+- colaboradores — Lista colaboradores ativos ou filtrados.
+- colaboradorver — Consulta ficha operacional de colaborador.
+- colaboradoreditar — Atualiza campo operacional do colaborador.
+- colaboradorinativar — Inativa cadastro de colaborador.
+- colaboradorreativar — Reativa cadastro de colaborador.
+- colaboradorpromover — Registra mudança de cargo/função.
+- colaboradortransferir — Atribui novo responsável/gestor.
+- colaboradorhistorico — Consulta histórico de alterações do colaborador.
+- vagaadd — Abre vaga com requisitos e descrição.
+- vagas — Lista vagas abertas e pausadas.
+- vagaver — Consulta detalhes e requisitos de vaga.
+- vagapausar — Pausa processo seletivo da vaga.
+- vagaencerrar — Encerra publicação da vaga.
+- candidaturaregistrar — Registra candidatura vinculada a vaga.
+- candidaturas — Lista candidaturas recebidas.
+- candidataver — Consulta candidatura e etapa atual.
+- candidaturamover — Move candidatura para outra etapa/status.
+- candidaturareprovar — Registra reprovação de candidatura.
+- candidatoaprovar — Aprova candidatura para próxima etapa.
+- entrevistaagendar — Registra entrevista com data no texto.
+- entrevistas — Lista entrevistas agendadas.
+- entrevistaavaliar — Registra avaliação de entrevista de 0 a 100.
+- propostaemitir — Registra proposta profissional emitida.
+- propostaaceitar — Registra aceite de proposta.
+- propostarecusar — Registra recusa de proposta.
+- onboardingcriar — Cria plano de integração de novo colaborador.
+- onboardings — Lista integrações em andamento.
+- onboardingetapa — Registra etapa concluída do onboarding.
+- onboardingconcluir — Conclui processo de integração.
+- feriasolicitar — Registra solicitação de férias com período.
+- ferias — Lista solicitações de férias.
+- feriasaprovar — Aprova solicitação de férias.
+- feriasrecusar — Recusa solicitação de férias.
+- ausencias — Lista ausências registradas.
+- treinamentoadd — Cadastra treinamento e seus objetivos.
+- treinamentos — Lista treinamentos disponíveis.
+- treinamentoinscrever — Registra inscrição em treinamento.
+- treinamentoconcluir — Registra conclusão de treinamento.
+- avaliacaoabrir — Abre ciclo de avaliação de desempenho.
+- avaliacoes — Lista ciclos de avaliação.
+- avaliacaonota — Registra nota de avaliação de 0 a 100.
+- avaliacaofechar — Fecha ciclo de avaliação.
+- metaadd — Registra meta de equipe ou colaborador.
+- metas — Lista metas acompanhadas.
+- metaatualizar — Atualiza progresso/descrição da meta.
+- metaconcluir — Marca meta como concluída.
+- holeriteprotocolo — Registra protocolo de entrega de documento salarial sem armazenar valores.
+- rhrelatorio — Resume quadro, vagas, férias e treinamentos.
+- rhexportar — Exporta cadastro operacional de colaboradores em CSV.
+
 ## rpg
 - campanha — Campanha encadeada persistente com quatro etapas e recompensas únicas
 - evento-semanal — Evento semanal determinístico com bônus de exploração e combate
@@ -686,6 +794,58 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - conquistas — Suas conquistas
 - guilda — Guildas: criar <nome> · entrar <nome> · sair · info · membros
 - perfil — Seu perfil: RPG, minijogos e brincadeiras
+
+## suporteti
+- itativoadd — Cadastra ativo de TI: patrimônio e descrição.
+- itativos — Lista ativos de TI por estado opcional.
+- itativover — Consulta ativo pelo patrimônio/ID.
+- itativoeditar — Edita campo permitido de ativo: ID campo valor.
+- itativoatribuir — Atribui ativo a colaborador: ID telefone.
+- itativodesatribuir — Remove responsável atual do ativo.
+- itativobaixar — Registra baixa definitiva de ativo.
+- itativomanutencao — Abre ordem de manutenção para ativo.
+- itmanutencoes — Lista ordens de manutenção.
+- itmanutencaofechar — Conclui ordem de manutenção.
+- itativoemprestar — Registra empréstimo de ativo.
+- itivodevolver — Registra devolução de empréstimo.
+- incidenteadd — Abre incidente técnico com resumo e detalhes.
+- incidentes — Lista incidentes por estado.
+- incidentever — Consulta incidente e seu estado.
+- incidenteprioridade — Define prioridade low/normal/high/urgent.
+- incidenteatribuir — Atribui incidente a técnico por telefone.
+- incidentecomentar — Adiciona atualização ao incidente.
+- incidentecomentarios — Mostra trilha de atualizações do incidente.
+- incidenteresolver — Marca incidente como resolvido.
+- incidenteencerrar — Encerra incidente após validação.
+- incidentereabrir — Reabre incidente encerrado.
+- incidenteescalar — Atribui incidente ao responsável do próximo nível.
+- incidentesla — Relatório de SLA e incidentes atrasados.
+- mudancaadd — Registra solicitação de mudança técnica.
+- mudancas — Lista mudanças técnicas.
+- mudancaver — Consulta plano e risco da mudança.
+- mudancaaprovar — Aprova mudança após revisão.
+- mudancarecusar — Rejeita mudança com justificativa em comentário.
+- mudancaexecutar — Marca mudança aprovada em execução.
+- mudancareverter — Registra reversão/rollback da mudança.
+- acessoadd — Abre solicitação de acesso a sistema.
+- acessos — Lista solicitações de acesso.
+- acessover — Consulta solicitação de acesso.
+- acessoaprovar — Aprova solicitação de acesso.
+- acessoconceder — Registra concessão do acesso aprovado.
+- acessorevogar — Revoga acesso concedido.
+- acessovencer — Marca acesso como expirado/inativo.
+- backupadd — Registra execução de backup com escopo e destino.
+- backups — Lista backups registrados.
+- backupver — Consulta metadados do backup.
+- backupvalidar — Marca backup como validado após teste.
+- backuprestaurar — Registra restauração concluída a partir do backup.
+- vulnerabilidadeadd — Registra vulnerabilidade com evidência e risco.
+- vulnerabilidades — Lista vulnerabilidades por estado.
+- vulnerabilidadever — Consulta vulnerabilidade e plano de correção.
+- vulnerabilidadetratar — Atribui responsável e inicia tratamento.
+- vulnerabilidadefechar — Fecha vulnerabilidade após correção verificada.
+- itrelatorio — Resume ativos, incidentes, mudanças e acessos.
+- itexportar — Exporta registros de ativos em CSV.
 
 ## trocas
 - enviaritem — Reserva e oferece itens do inventário a outro personagem: #enviaritem @pessoa <item> [quantidade].
@@ -752,5 +912,57 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - sticker — Foto ou vídeo vira figurinha
 - sanimado — Vídeo ou GIF vira figurinha animada
 - video — Baixa o vídeo ou a foto de um link: #link <link> (ou responda uma mensagem com o link)
+
+## votacoes
+- votacaocriar — Cria votação: #votacaocriar pergunta | opção 1 | opção 2.
+- votacoes — Lista votações abertas, rascunhos e agendadas.
+- votacaover — Mostra detalhes, opções, regras e prazo de uma votação.
+- votacaoabrir — Abre rascunho ou inicia agendamento que já venceu.
+- votacaoencerrar — Encerra votação aberta e congela a contagem.
+- votacaocancelar — Cancela votação criada por você ou administrada.
+- votacaoreabrir — Reabre votação encerrada para nova rodada.
+- votacaoeditar — Edita pergunta e descrição: #votacaoeditar ID | pergunta | descrição.
+- votacaoopcao — Adiciona opção a um rascunho ou votação aberta.
+- votacaoexcluir — Remove opção pelo ID, limpando escolhas relacionadas.
+- votacaoreordenar — Reordena opções: #votacaoreordenar ID O02,O01,O03.
+- votacaomodo — Define modo unica, multipla, aprovacao, preferencial, pontuacao ou orcamento.
+- votacaoanonima — Ativa ou desativa sigilo dos votos antes da primeira cédula.
+- votacaoprazo — Define prazo: #votacaoprazo ID 2h (1 minuto a 30 dias).
+- votacaoprorrogar — Prorroga prazo de votação aberta: #votacaoprorrogar ID 30m.
+- votacaoquorum — Define número mínimo de cédulas para atingir quórum.
+- votacaolimite — Define mínimo e máximo de escolhas por eleitor.
+- votacaovotar — Registra voto: #votacaovotar ID O01,O02; no modo nota/orçamento use O01:5,O02:3.
+- votacaoalterar — Altera seu voto enquanto a votação estiver aberta.
+- votacaoretirar — Retira seu voto antes do encerramento.
+- votacaomeuvoto — Consulta o estado do seu próprio voto sem expor o voto alheio.
+- votacaocontagem — Mostra contagem parcial enquanto a votação está aberta.
+- votacaoresultado — Mostra resultado e situação do quórum.
+- votacaoapuracao — Fecha e apura a votação em uma operação.
+- votacaoexportar — Exporta resultado agregado em CSV, sem revelar cédulas individuais.
+- votacaoparticipacao — Mostra participação, eleitores elegíveis e percentual conhecido.
+- votacaoelegiveis — Lista eleitores habilitados e bloqueados.
+- votacaoaddmembro — Restringe votação a eleitor adicional: #votacaoaddmembro ID número.
+- votacaoremovermembro — Remove eleitor habilitado e invalida sua cédula.
+- votacaobloquear — Bloqueia eleitor e invalida cédula existente.
+- votacaodesbloquear — Remove bloqueio de eleitor.
+- votacaocandidato — Registra candidato e cria opção correspondente.
+- votacaocandidatos — Lista candidaturas registradas.
+- votacaoretirarcandidato — Retira candidatura pelo ID.
+- votacaodebate — Ativa ou desativa comentários da assembleia: on|off.
+- votacaocomentar — Adiciona comentário à discussão da votação.
+- votacaocomentarios — Lista comentários da discussão.
+- votacaocontestar — Contesta resultado encerrado com justificativa.
+- votacaoresolver — Resolve contestação: #votacaoresolver ID R0001 procedente|improcedente [nota].
+- votacaoauditoria — Consulta trilha de auditoria de alterações e operações.
+- votacaohistorico — Mostra histórico de eventos da votação.
+- votacaoagendar — Agenda abertura: #votacaoagendar ID AAAA-MM-DDTHH:mm.
+- votacaoagenda — Lista votações com abertura agendada.
+- votacaocancelaragendamento — Cancela agendamento e devolve votação ao rascunho.
+- votacaoduplicar — Duplica pergunta e opções de uma votação para nova rodada.
+- votacaoarquivar — Arquiva votação encerrada ou cancelada sem apagar auditoria.
+- votacaoarquivadas — Lista votações arquivadas.
+- votacaomodelo — Salva configuração como modelo reutilizável.
+- votacaomodelos — Lista modelos de votação deste grupo.
+- votacaousarmodelo — Cria votação a partir de modelo: #votacaousarmodelo nome.
 
 Aliases são atalhos e não aumentam o total.
