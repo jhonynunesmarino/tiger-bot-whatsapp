@@ -123,6 +123,7 @@ async function executar(nome,sock,msg,ctx){
  }
  if(!item)return responder(ctx,'Registro não encontrado. Informe o identificador exibido na listagem.')
  if(acao==='view'){
+  if(recurso==='amizades'&&item.autor!==autor&&item.destinatario!==autor)return responder(ctx,'Solicitação de amizade não pertence a este usuário.')
   const linhas=['📄 '+formatar(item),'Detalhe: '+(item.detalhe||'—'),'Autor: '+item.autor,'Criado: '+new Date(item.criado).toLocaleString('pt-BR')]
   if(item.preco!==undefined)linhas.push('Preço: '+item.preco+' · estoque: '+item.estoque)
   if(item.percentual!==undefined)linhas.push('Desconto: '+item.percentual+'% · validade: '+new Date(item.ate).toLocaleDateString('pt-BR')+' · usos: '+item.usos)
@@ -150,9 +151,9 @@ async function executar(nome,sock,msg,ctx){
   item.status='arquivado';atualizar(item,'arquivado',autor,args.slice(1).join(' '));return responder(ctx,'Registro '+item.id+' arquivado; histórico preservado.')
  }
  if(acao==='approve'||acao==='reject'){
+  if(acao==='approve'&&recurso==='amizades'&&item.destinatario!==autor)return responder(ctx,'Somente o destinatário da solicitação pode aceitar a amizade.')
+  if(acao==='reject'&&recurso==='amizades'&&item.destinatario!==autor&&item.autor!==autor)return responder(ctx,'Somente remetente ou destinatário pode recusar a amizade.')
  if(recurso==='amizades'&&!/^\d{5,20}$/.test(titulo))return {erro:'Informe o número de WhatsApp do usuário para solicitar amizade.'}
- if(recurso==='amizades'&&!/^\d{5,20}$/.test(titulo))return {erro:'Informe o número de WhatsApp do usuário para solicitar amizade.'}
-  if(item.status!=='pendente'&&item.status!=='aberto')return responder(ctx,'Este registro não está pendente.')
   item.status=acao==='approve'?'aprovado':'reprovado';atualizar(item,item.status,autor,args.slice(1).join(' '));return responder(ctx,acao==='approve'?'✅ Registro aprovado.':'Registro reprovado com histórico.')
  }
  if(acao==='join'){
