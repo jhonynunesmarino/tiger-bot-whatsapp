@@ -288,7 +288,7 @@ function montarTexto(chave, prefix = '#', pode) {
 
 // Todos os "primeiros termos" de comando citados nos menus (para o teste de consistência)
 function comandosCitados() {
-    const out = new Set()
+    const out = new Set(Object.keys(NUMEROS).map(String))
     for (const m of Object.values(MENUS)) {
         for (const [c] of itensDe(m)) out.add(c.split(' ')[0])
         for (const b of m.botoes || []) out.add(b.id.split(' ')[0])
