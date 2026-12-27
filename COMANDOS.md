@@ -29,6 +29,18 @@ Os cinco comandos de administração exigem grupo e administrador; usam as opera
 
 A reserva fica persistida junto aos dados do RPG; o envio só é concluído com aceite, e recusa/cancelamento devolvem o item sem duplicação.
 
+## Guildas avançadas (v6.8.0)
+
+**Recrutamento:** `#guildaconvidar`, `#guildaconvites`, `#guildaaceitarconvite`, `#guildarecusarconvite`, `#guildacancelarconvite`, `#guildacandidatar`, `#guildacandidaturas`, `#guildaaprovar` e `#guildareprovar`.
+
+**Governança:** `#guildasuspender`, `#guildareativar`, `#guildaexpulsos`, `#guildaregras`, `#guildadefinirregras`, `#guildacargos`, `#guildaatribuircargo`, `#guildarevogarcargo`, `#guildapermissoes` e `#guildadefinirpermissao`.
+
+**Finanças e armazém:** `#guildahistorico`, `#guildaextrato`, `#guildacontribuicoes`, `#guildameta`, `#guildametas`, `#guildadoarmeta`, `#guildaencerrarmeta`, `#guildaarmazem`, `#guildadoaritem`, `#guildaretiraritem` e `#guildalogitens`.
+
+**Coordenação:** `#guildaevento`, `#guildaeventos`, `#guildaconfirmar`, `#guildaencerrar`, `#guildatarefa`, `#guildatarefas`, `#guildaconcluir`, `#guildaverificar`, `#guildacancelartarefa`, `#guildaanunciar`, `#guildaavisos`, `#guildaatividade` e `#guildaranking`.
+
+**Perfil e diplomacia:** `#guildaperfil`, `#guildaeditar`, `#guildaalianca`, `#guildaaliancas`, `#guildaaceitaralianca`, `#guildarecusaralianca` e `#guildadesfazeralianca`. Ações de gestão exigem cargo/permissão; alianças precisam do aceite dos dois líderes.
+
 ## Denúncias privadas de grupo
 - `#denunciar @pessoa <motivo>` — registra ocorrência sem publicar o motivo no grupo.
 - `#denuncias` — admin recebe a fila aberta por mensagem privada.
