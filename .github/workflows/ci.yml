@@ -1,26 +1,17 @@
 name: CI
-
 on:
   push:
-    branches:
-      - main
-      - fase4-expansao-profunda
-      - fase5-final-3000
-      - correcao-qualidade-profissional
+    branches: [main, fase4-expansao-profunda, fase5-final-3000, correcao-qualidade-profissional]
   pull_request:
-    branches:
-      - main
-
+    branches: [main]
 jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
