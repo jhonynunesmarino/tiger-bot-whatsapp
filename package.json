@@ -1,6 +1,6 @@
 {
   "name": "bot-rpg-diversao",
-  "version": "7.0.0",
+  "version": "7.1.0",
   "description": "Bot de WhatsApp (Termux): RPG completo + dados, brincadeiras e minijogos",
   "main": "index.js",
   "scripts": {
