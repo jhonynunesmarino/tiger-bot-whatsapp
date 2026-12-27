@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **374 comandos únicos registrados** em **13 categorias**.
+Total: **375 comandos únicos registrados** em **13 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -17,7 +17,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | projetos | 50 |
 | rpg | 56 |
 | trocas | 5 |
-| utilidades | 50 |
+| utilidades | 51 |
 | votacoes | 50 |
 
 ## brincadeiras
@@ -370,6 +370,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 
 Aliases são atalhos e não aumentam o total.
 
+- 12 — Atalho numérico que abre diretamente o menu de votações do grupo.
 ## votacoes
 - votacaocriar — Cria votação com pergunta e opções separadas por |.
 - votacoes — Lista votações abertas, rascunhos e agendadas.
