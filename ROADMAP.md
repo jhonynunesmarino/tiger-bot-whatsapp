@@ -13,6 +13,12 @@
 - [ ] Renomeação de pacote de figurinhas.
 - [ ] Painel do dono com métricas e logs exportáveis.
 
+## v6.2.0 — Lote 1: ferramentas administrativas de grupo
+- [x] Alterar nome e descrição do grupo.
+- [x] Consultar e revogar link de convite.
+- [x] Configurar mensagens temporárias com durações válidas.
+- [x] Testes automatizados e inclusão nos menus.
+
 ## Melhorias futuras
 - Confirmação confiável de pagamentos e renovação de aluguel.
 - Anti-spam com exceções por função, auditoria e limites configuráveis.
