@@ -105,6 +105,7 @@ function convidar(id, alvoId) {
     if (String(id) === String(alvoId)) return { ok: false, erro: 'Você já faz parte da guilda.' }
     if (jogador.pegar(alvoId).guilda) return { ok: false, erro: 'O alvo já está em uma guilda.' }
     limparPendentes(g.convites)
+    if (g.convites.filter(x => x.estado === 'pendente').length >= 50) return { ok: false, erro: 'A guilda atingiu o limite de 50 convites pendentes.' }
     if (g.convites.some(x => x.alvo === String(alvoId) && x.estado === 'pendente')) return { ok: false, erro: 'Já existe convite pendente para esse jogador.' }
     const convite = { id: novoId(g, 'convite', 'CV'), de: String(id), alvo: String(alvoId), estado: 'pendente', criadoEm: Date.now(), expiraEm: Date.now() + 7 * 86400000 }
     g.convites.push(convite); log(g, 'convite_enviado', id, { alvo: String(alvoId), convite: convite.id })
@@ -479,7 +480,7 @@ function proporAlianca(id, nomeAlvo) {
     if (alvo.chave === c.guilda.chave) return { ok: false, erro: 'Não é possível fazer aliança consigo mesma.' }
     if (c.guilda.aliancas.includes(alvo.chave)) return { ok: false, erro: 'As guildas já são aliadas.' }
     if (c.guilda.aliancas.length >= 5 || alvo.aliancas.length >= 5) return { ok: false, erro: 'Uma das guildas já atingiu cinco alianças.' }
-    if (alvo.pedidosAlianca.some(x => x.de === c.guilda.chave && x.estado === 'pendente')) return { ok: false, erro: 'Já existe proposta pendente.' }
+    if (alvo.pedidosAlianca.some(x => x.de === c.guilda.chave && x.estado === 'pendente') || c.guilda.pedidosAlianca.some(x => x.de === alvo.chave && x.estado === 'pendente')) return { ok: false, erro: 'Já existe proposta pendente entre essas guildas.' }
     const n = Number(jogador.db.data.sequenciaAlianca || 0) + 1
     jogador.db.data.sequenciaAlianca = n
     const pedido = { id: 'AL' + String(n).padStart(5, '0'), de: c.guilda.chave, para: alvo.chave, criadoEm: Date.now(), estado: 'pendente' }
@@ -490,7 +491,11 @@ function listarAliancas(id) {
     const c = contexto(id); if (!c.ok) return c
     const recebidas = c.guilda.pedidosAlianca.filter(x => x.estado === 'pendente').map(x => ({ ...x, guilda: guildas()[x.de]?.nome || x.de }))
     const ativas = c.guilda.aliancas.map(k => ({ chave: k, nome: guildas()[k]?.nome || k }))
-    return { ok: true, ativas, recebidas }
+    const enviadas = Object.values(guildas()).flatMap(g => {
+        garantir(g)
+        return g.pedidosAlianca.filter(x => x.de === c.guilda.chave && x.estado === 'pendente').map(x => ({ ...x, guilda: g.nome }))
+    })
+    return { ok: true, ativas, recebidas, enviadas }
 }
 function decidirAlianca(id, pedidoId, aceitar) {
     const c = contexto(id); if (!c.ok) return c
