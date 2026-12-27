@@ -1,12 +1,12 @@
 # Inventário real de comandos
 
-Total: **374 comandos únicos registrados** em **13 categorias**.
+Total: **378 comandos únicos registrados** em **13 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
 | Categoria | Comandos |
 |---|---:|
-| atendimento | 50 |
+| atendimento | 53 |
 | brincadeiras | 29 |
 | clans | 55 |
 | dados | 12 |
@@ -71,6 +71,9 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - ticketrelatorio — Relatório dos últimos dias (1 a 365).
 - ticketexportar — Exporta chamados visíveis em CSV textual.
 - ticketcancelar — Cancela seu chamado ainda aberto.
+- ticketfilas — Lista as filas de atendimento do grupo.
+- ticketfilaadd — Cria uma fila de atendimento (admin).
+- ticketfila — Move um chamado para uma fila.
 
 ## brincadeiras
 - verdadeoudesafio — Verdade ou desafio (com botões)
