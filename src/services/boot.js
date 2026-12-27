@@ -18,6 +18,7 @@ const duelo = require('../lib/minijogos/duelo-ppt')
 const social = require('../lib/rpg/social')
 const aluguel = require('../lib/aluguel')
 const socialGrupo = require('../lib/social-grupo')
+const moderacaoGrupo = require('../lib/moderacao-grupo')
 const { limparTemporarios } = require('../lib/midia')
 
 const INTERVALO_MS = 60 * 1000
@@ -51,7 +52,8 @@ function aoConectar(sock) {
     if (!jaRegistrados.has(sock)) {
         jaRegistrados.add(sock)
         sock.ev?.on('group-participants.update', (ev) => {
-            socialGrupo.aoEntrar(sock, ev).catch((e) => console.log(`⚠️ Boas-vindas falhou: ${e.message}`))
+            if (ev?.action === 'add') socialGrupo.aoEntrar(sock, ev).catch((e) => console.log(`⚠️ Boas-vindas falhou: ${e.message}`))
+            if (ev?.action === 'remove') moderacaoGrupo.aoSair(sock, ev).catch((e) => console.log(`⚠️ Despedida falhou: ${e.message}`))
         })
     }
     try { limparTemporarios() } catch { /* sem permissão na pasta temporária */ }

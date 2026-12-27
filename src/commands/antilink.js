@@ -29,7 +29,9 @@ function salvar(dados) {
 module.exports = {
     name: 'antilink',
     aliases: ['anti-link'],
-    ownerOnly: true,
+    groupOnly: true,
+    adminOnly: true,
+    botAdmin: true,
 
     run: async (sock, msg, {
         from,

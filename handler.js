@@ -19,6 +19,7 @@ const interceptadores = require('./src/lib/interceptadores')
 const grupos = require('./src/lib/grupos')
 const motor = require('./src/lib/minijogos/motor')
 const aluguel = require('./src/lib/aluguel')
+const moderacaoGrupo = require('./src/lib/moderacao-grupo')
 const { canonico, aprender } = require('./src/lib/identidade')
 const { limitar } = require('./src/lib/limite')
 const opcoes = require('./src/lib/opcoes')
@@ -176,7 +177,7 @@ module.exports = async function handler(sock, msg) {
     }
 
     // Só pergunta os dados do grupo quando realmente precisa
-    const precisaGrupo = isGroup && (comando || antiLinkLigado(from))
+    const precisaGrupo = isGroup && (comando || antiLinkLigado(from) || moderacaoGrupo.temProtecao(from))
     let groupMetadata = null
     let participants = []
     if (precisaGrupo) {
@@ -211,6 +212,12 @@ module.exports = async function handler(sock, msg) {
             return typeof v === 'function' ? v.bind(alvo) : v
         }
     })
+
+    // Proteções de flood e palavras configuradas por grupo.
+    if (isGroup && moderacaoGrupo.temProtecao(from)) {
+        const bloqueada = await moderacaoGrupo.aoMensagem(sock, msg, { from, sender, senderId, body, isAdmin, isDono })
+        if (bloqueada) return
+    }
 
     // 🔗 AntiLink (donos e admins podem mandar link)
     // Prefixo "#" não libera link: só os comandos que precisam de um link, e nunca para convite de grupo

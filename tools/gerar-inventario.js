@@ -18,7 +18,8 @@ for (const c of lista) {
 }
 const linhas = ['# Inventário real de comandos', '', `Total: **${lista.length} comandos únicos registrados** em **${grupos.size} categorias**.`, '', 'Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.', '', '| Categoria | Comandos |', '|---|---:|']
 for (const [categoria, itens] of [...grupos].sort((a, b) => a[0].localeCompare(b[0]))) linhas.push(`| ${categoria} | ${itens.length} |`)
-linhas.push('', '## Lista nominal\n\n${NOMES_REAIS}\nAliases são atalhos e não aumentam o total.', '')
+for (const [categoria, itens] of [...grupos].sort((a,b)=>a[0].localeCompare(b[0]))) { linhas.push('', '## ' + categoria); for (const item of itens) linhas.push('- ' + item.name + ' — ' + (item.description || 'Sem descrição')) }
+linhas.push('', 'Aliases são atalhos e não aumentam o total.', '')
 const texto = linhas.join('\n')
 fs.writeFileSync(path.join(raiz, 'docs', 'INVENTARIO_COMANDOS_FASE5.md'), texto)
 fs.writeFileSync(path.join(raiz, 'docs', 'INVENTARIO_COMANDOS_REGISTRADOS.md'), texto)

@@ -89,7 +89,7 @@ function carregarComandos(pasta, categoria = 'geral', raiz = true) {
             const itens = Array.isArray(modulo) ? modulo : [modulo]
             for (const cmd of itens) registrar(cmd, entrada.name, categoria)
         } catch (erro) {
-            console.error(`❌ Erro carregando ${entrada.name}:`, erro.message)
+            throw new Error(`Falha carregando ${entrada.name}: ${erro.message}`)
         }
     }
 }
