@@ -1,6 +1,6 @@
 # Changelog
 
-## [7.0.0] — Lote 8: central de atendimento (50 comandos)
+## [7.0.0] — Lote 8: central de atendimento (53 comandos)
 
 - Chamados por grupo com privacidade por solicitante, equipe e seguidores; IDs, SLA e limites configuráveis.
 - Ciclo completo: atribuição, status, prioridade, categorias, tags, comentários, histórico, resolução, reabertura, arquivamento e vínculos.
