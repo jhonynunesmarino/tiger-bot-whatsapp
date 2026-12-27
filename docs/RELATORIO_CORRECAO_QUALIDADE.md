@@ -42,7 +42,7 @@ Os comandos de administração que já existiam em `main` foram preservados e n�
 - Comparação de inventário: concluída.
 - `npm run inventory`: 195 comandos únicos em 9 categorias.
 - `npm run check`: 132 arquivos verificados, zero erros de sintaxe.
-- `npm test`: **1.022 aprovados, zero falhas**.
+- `npm test`: **1.021 aprovados, zero falhas**.
 - PR #3: CI de `pull_request` concluída com sucesso.
 
 IA generativa, boas-vindas com foto, sticker para imagem e renomeação de pacote não são declarados como implementados nesta correção.
