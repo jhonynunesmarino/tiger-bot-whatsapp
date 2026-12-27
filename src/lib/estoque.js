@@ -57,9 +57,13 @@ function produtoBuscar(gid, q) {
 function produtoEditar(gid,uid,admin,ref,campos={}) {
     const g=grupo(gid);if(!g)return erro('Use em um grupo.');if(!adminOk(admin))return erro('Somente administrador pode editar produtos.')
     const p=produto(g,ref);if(!p)return erro('Produto não encontrado.')
+    const permitidos=['nome','unidade','fornecedor','validade','categoria','local'];if(Object.keys(campos).some(k=>!permitidos.includes(k)))return erro('Campo de edição não permitido.')
+    if(campos.nome!==undefined&&!txt(campos.nome))return erro('Nome não pode ficar vazio.')
+    if(campos.categoria!==undefined&&!g.categorias.includes(txt(campos.categoria).toLowerCase()))return erro('Categoria inexistente.')
+    if(campos.local!==undefined&&!g.locais.includes(txt(campos.local).toLowerCase()))return erro('Local inexistente.')
     for(const k of ['nome','unidade','fornecedor','validade'])if(campos[k]!==undefined)p[k]=txt(campos[k]).slice(0,120)
-    if(campos.categoria!==undefined){const c=txt(campos.categoria).toLowerCase();if(!g.categorias.includes(c))return erro('Categoria inexistente.');p.categoria=c}
-    if(campos.local!==undefined){const l=txt(campos.local).toLowerCase();if(!g.locais.includes(l))return erro('Local inexistente.');p.local=l}
+    if(campos.categoria!==undefined)p.categoria=txt(campos.categoria).toLowerCase()
+    if(campos.local!==undefined)p.local=txt(campos.local).toLowerCase()
     p.atualizadoEm=Date.now();salvar(g);return ok({produto:{...p}})
 }
 function produtoRemover(gid,uid,admin,ref) {
@@ -111,7 +115,7 @@ function compraAbrir(gid,uid,admin,fornecedor,ref,q) { const g=grupo(gid);if(!g)
 function compras(gid) { const g=grupo(gid);return g?ok({itens:Object.values(g.compras).map(x=>({...x}))}):erro('Use em um grupo.') }
 function compraReceber(gid,uid,admin,id) { const g=grupo(gid);if(!g)return erro('Use em um grupo.');if(!adminOk(admin))return erro('Somente administrador recebe compras.');const o=g.compras[txt(id).toUpperCase()];if(!o||o.estado!=='aberta')return erro('Compra aberta não encontrada.');const p=g.produtos[o.produto];p.estoque+=o.quantidade;o.estado='recebida';o.recebidaEm=Date.now();movimento(g,p,'compra',o.quantidade,uid,o.id);salvar(g);return ok({compra:{...o},produto:{...p}}) }
 function compraCancelar(gid,uid,admin,id) { const g=grupo(gid);if(!g)return erro('Use em um grupo.');if(!adminOk(admin))return erro('Somente administrador cancela compras.');const o=g.compras[txt(id).toUpperCase()];if(!o||o.estado!=='aberta')return erro('Compra aberta não encontrada.');o.estado='cancelada';o.canceladaEm=Date.now();salvar(g);return ok({compra:{...o}}) }
-function validade(gid,dias=30) { const g=grupo(gid);if(!g)return erro('Use em um grupo.');const limite=Date.now()+Number(dias)*86400000;return ok({itens:Object.values(g.produtos).filter(p=>p.ativo&&p.validade&&new Date(p.validade+'T23:59:59').getTime()<=limite).map(p=>({...p}))}) }
+function validade(gid,dias=30) { const g=grupo(gid);if(!g)return erro('Use em um grupo.');const n=Number(dias);if(!Number.isInteger(n)||n<0||n>3650)return erro('Janela de validade deve ser de 0 a 3650 dias.');const limite=Date.now()+n*86400000;return ok({itens:Object.values(g.produtos).filter(p=>p.ativo&&p.validade&&new Date(p.validade+'T23:59:59').getTime()<=limite).map(p=>({...p}))}) }
 function pereciveis(gid) { const r=produtos(gid);return r.ok?ok({itens:r.itens.filter(p=>Boolean(p.validade))}):r }
 function perda(gid,uid,admin,ref,q,motivo='') { const g=grupo(gid);if(!g)return erro('Use em um grupo.');if(!adminOk(admin))return erro('Somente administrador registra perdas.');const p=produto(g,ref),n=Number(q);if(!p)return erro('Produto não encontrado.');if(!Number.isInteger(n)||n<=0||p.estoque-p.reservado<n)return erro('Quantidade disponível insuficiente.');p.estoque-=n;movimento(g,p,'perda',n,uid,motivo);salvar(g);return ok({produto:{...p}}) }
 function alertaAdicionar(gid,uid,admin,ref,n) { const g=grupo(gid);if(!g)return erro('Use em um grupo.');if(!adminOk(admin))return erro('Somente administrador altera alertas.');const p=produto(g,ref),v=Number(n);if(!p)return erro('Produto não encontrado.');if(!Number.isInteger(v)||v<0||v>1000000)return erro('Limite de alerta inválido.');p.alerta=v;salvar(g);return ok({produto:{...p}}) }
