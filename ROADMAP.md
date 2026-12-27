@@ -43,6 +43,12 @@
 - [x] Cancelar e reagendar com validação de propriedade e prazo.
 - [x] Preservar limites existentes e cobrir os fluxos com testes.
 
+## v6.7.0 — Lote 6: denúncias privadas de grupo
+- [x] Registrar denúncia com motivo privado e ID rastreável.
+- [x] Consultar fila aberta por mensagem privada ao administrador.
+- [x] Resolver com responsável/nota ou permitir retirada pelo autor.
+- [x] Prevenir duplicatas e limitar volume por grupo/autor.
+
 ## Melhorias futuras
 - Confirmação confiável de pagamentos e renovação de aluguel.
 - Anti-spam com exceções por função, auditoria e limites configuráveis.
