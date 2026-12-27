@@ -85,8 +85,8 @@ Projetos são privados por grupo. O criador controla membros; tarefas guardam re
 
 **Tarefas:**
 - `#tarefacriar <projeto> <título>` · `#tarefas <projeto> [status]` · `#tarefaver <projeto> <tarefa>`.
-- `#tarefarenomear` · `#tarefadescricao` · `#tarefaatribuir` · `#tarefadesatribuir`.
-- `#tarefamover <projeto> <tarefa> <backlog|todo|doing|review|done|blocked>` · `#tarefaconcluir` · `#tarefareabrir` · `#tarefaremover`.
+- `#tarefarenomear` · `#tarefadescricao` · `#crmtarefaatribuir` · `#tarefadesatribuir`.
+- `#tarefamover <projeto> <tarefa> <backlog|todo|doing|review|done|blocked>` · `#crmtarefaconcluir` · `#tarefareabrir` · `#tarefaremover`.
 - `#tarefaprioridade` · `#tarefaprazo <projeto> <tarefa> <AAAA-MM-DD>` · `#tarefaestimativa` · `#tarefaprogresso`.
 - `#tarefadepender` · `#tarefadependencias` · `#tarefabloquear` · `#tarefadesbloquear`.
 - `#tarefamarcador` · `#tarefadesmarcador` · `#tarefacomentar` · `#tarefacomentarios` · `#tarefahistorico`.
@@ -200,7 +200,7 @@ A central cria chamados privados por solicitante e equipe, com SLA e filas por g
 - `#contatotag`, `#contatotags`, `#contatonota`, `#contatonotas`, `#contatohistorico` — organização e histórico.
 - `#contatooptin`, `#contatooptout`, `#contatoexportar`, `#contatoimportar` — consentimento e portabilidade.
 - `#leadadd`, `#leads`, `#leadconverter`, `#leadperdido`, `#leadprioridade`, `#leadorigem`, `#leadorigens`, `#leadorigemadd`, `#leadorigemremover` — aquisição e qualificação.
-- `#tarefacriar`, `#tarefas`, `#tarefaver`, `#tarefaconcluir`, `#tarefacancelar`, `#tarefareagendar`, `#tarefaatribuir` — tarefas comerciais.
+- `#crmtarefacriar`, `#crmtarefas`, `#crmtarefaver`, `#crmtarefaconcluir`, `#crmtarefacancelar`, `#crmtarefareagendar`, `#crmtarefaatribuir` — tarefas comerciais.
 - `#lembreteadd`, `#lembretes`, `#lembreteremover` — lembretes.
 - `#segmentoadd`, `#segmentos`, `#segmentover`, `#segmentoremo`, `#segmentotag` — segmentação dinâmica.
 - `#crmrelatorio`, `#crmfunil`, `#crmatividade`, `#crmconfig`, `#crmconfigurar`, `#crmexportar`, `#crmconsentimentos` — análise e governança.
