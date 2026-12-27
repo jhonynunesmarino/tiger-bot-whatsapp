@@ -31,7 +31,7 @@ Module._load = function(request, parent, isMain) {
 const H = require('./_helpers')
 const { teste, secao, placar } = H
 
-const SUITES = (process.argv[2] ? process.argv.slice(2) : ['t_base', 't_dados', 't_brincadeiras', 't_minijogos', 't_rpg', 't_menus', 't_robustez', 't_global', 't_expansao', 't_video', 't_pesquisa', 't_play', 't_parte1', 't_grupos', 't_aluguel', 't_atalhos', 't_midia', 't_novidades', 't_v3', 't_extras', 't_security_v1', 't_fase2', 't_fase3', 't_fase4'])
+const SUITES = (process.argv[2] ? process.argv.slice(2) : ['t_base', 't_dados', 't_brincadeiras', 't_minijogos', 't_rpg', 't_menus', 't_robustez', 't_global', 't_expansao', 't_video', 't_pesquisa', 't_play', 't_parte1', 't_grupos', 't_aluguel', 't_atalhos', 't_midia', 't_novidades', 't_v3', 't_extras', 't_security_v1', 't_fase2', 't_fase3', 't_fase4', 't_fase5'])
 ;(async () => {
     const logOriginal = console.log
     const quieto = (f) => { console.log = () => {}; try { return f() } finally { console.log = logOriginal } }
