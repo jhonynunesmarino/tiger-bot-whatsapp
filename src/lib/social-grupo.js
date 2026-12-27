@@ -70,6 +70,55 @@ function adiarLembrete(dono, id, ms, agora = Date.now()) {
     return { ok: true, lembrete }
 }
 
+// Denúncias privadas para triagem dos administradores do grupo.
+function dadosDenuncias() {
+    db.data.denuncias ||= []
+    db.data.sequenciaDenuncia ||= 0
+    return db.data.denuncias
+}
+
+function criarDenuncia(chat, reportador, alvo, motivo, agora = Date.now()) {
+    const lista = dadosDenuncias()
+    const texto = String(motivo || '').trim().slice(0, 500)
+    if (!chat || !/^\d{5,20}$/.test(String(reportador)) || !/^\d{5,20}$/.test(String(alvo))) return { ok: false, erro: 'Identidade inválida.' }
+    if (reportador === alvo) return { ok: false, erro: 'Você não pode denunciar a si mesmo.' }
+    if (texto.length < 8) return { ok: false, erro: 'Explique o motivo com pelo menos 8 caracteres.' }
+    const abertas = lista.filter(d => d.chat === chat && d.estado === 'aberta')
+    if (abertas.filter(d => d.reportador === reportador).length >= 5) return { ok: false, erro: 'Você já tem cinco denúncias aguardando análise neste grupo.' }
+    if (abertas.some(d => d.reportador === reportador && d.alvo === alvo)) return { ok: false, erro: 'Você já denunciou essa pessoa e o caso ainda está aberto.' }
+    if (abertas.length >= 100) return { ok: false, erro: 'O grupo atingiu o limite de 100 denúncias abertas.' }
+    const id = 'D' + String(++db.data.sequenciaDenuncia).padStart(5, '0')
+    const denuncia = { id, chat, reportador, alvo, motivo: texto, estado: 'aberta', criadaEm: agora }
+    lista.push(denuncia)
+    db.salvar()
+    return { ok: true, denuncia }
+}
+
+function listarDenuncias(chat) {
+    return dadosDenuncias().filter(d => d.chat === chat && d.estado === 'aberta').sort((a, b) => a.criadaEm - b.criadaEm)
+}
+
+function resolverDenuncia(chat, id, adminId, nota = '') {
+    const denuncia = dadosDenuncias().find(d => d.chat === chat && d.id === String(id) && d.estado === 'aberta')
+    if (!denuncia) return { ok: false, erro: 'Denúncia não encontrada ou já resolvida.' }
+    denuncia.estado = 'resolvida'
+    denuncia.resolvidaPor = adminId
+    denuncia.nota = String(nota || '').trim().slice(0, 300)
+    denuncia.resolvidaEm = Date.now()
+    db.salvar()
+    return { ok: true, denuncia }
+}
+
+function retirarDenuncia(chat, id, reportador) {
+    const denuncia = dadosDenuncias().find(d => d.chat === chat && d.id === String(id) && d.estado === 'aberta')
+    if (!denuncia) return { ok: false, erro: 'Denúncia não encontrada ou já encerrada.' }
+    if (denuncia.reportador !== reportador) return { ok: false, erro: 'Somente quem denunciou pode retirar este registro.' }
+    denuncia.estado = 'retirada'
+    denuncia.retiradaEm = Date.now()
+    db.salvar()
+    return { ok: true, denuncia }
+}
+
 // "25/12" → { d: 25, m: 12 } (29/02 vale)
 function lerDia(texto) {
     const m = /^(\d{1,2})\/(\d{1,2})$/.exec(String(texto || '').trim())
@@ -152,4 +201,4 @@ async function aoEntrar(sock, ev) {
     await sock.sendMessage(ev.id, { text: texto, mentions })
 }
 
-module.exports = { db, grupo, lembrar, criarLembrete, listarLembretes, cancelarLembrete, adiarLembrete, lerDia, varrer, aoEntrar, urlImagemValida, MAX_POR_PESSOA }
+module.exports = { db, grupo, lembrar, criarLembrete, listarLembretes, cancelarLembrete, adiarLembrete, criarDenuncia, listarDenuncias, resolverDenuncia, retirarDenuncia, lerDia, varrer, aoEntrar, urlImagemValida, MAX_POR_PESSOA }
