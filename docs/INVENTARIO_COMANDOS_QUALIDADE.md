@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **211 comandos únicos registrados** em **9 categorias**.
+Total: **211 comandos únicos registrados** em **10 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -13,7 +13,8 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | grupo | 25 |
 | minijogos | 17 |
 | perfil | 15 |
-| rpg | 61 |
+| rpg | 56 |
+| trocas | 5 |
 | utilidades | 46 |
 
 ## brincadeiras
@@ -73,6 +74,11 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 
 ## grupo
 - aluguel — Aluguel do bot no grupo
+- nomegrupo — Altera o nome/assunto do grupo: #nomegrupo <novo nome>.
+- descricaogrupo — Consulta ou altera a descrição do grupo: #descricaogrupo <texto>.
+- linkgrupo — Gera e mostra o link de convite atual do grupo.
+- revogarlink — Revoga o link de convite atual e gera um novo código.
+- mensagenstemporarias — Configura mensagens temporárias: off, 24h, 7d ou 90d.
 - grupo — Restrições por grupo (só o dono)
 - remover — Remove participante mencionado/respondido.
 - promover — Promove participante a administrador.
@@ -88,14 +94,9 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - palavrao — Adiciona, remove ou lista palavras bloqueadas.
 - despedida — Ativa mensagem de saída personalizada.
 - regras — Mostra as regras do grupo (admin: #regras definir <texto>)
-- boasvindas — Liga/desliga, personaliza texto e configura foto HTTPS por grupo: #boasvindas on|off | texto <msg> | foto <URL|off>
+- boasvindas — Boas-vindas por grupo: liga/desliga, texto personalizado e foto HTTPS opcional
 - enquete — Cria enquete: #enquete Pizza ou lanche? | Pizza | Lanche
 - aniversario — Aniversários do grupo: #aniversario 25/12
-- nomegrupo — Altera o nome/assunto do grupo: #nomegrupo <novo nome>.
-- descricaogrupo — Consulta ou altera a descrição do grupo.
-- linkgrupo — Gera e mostra o link de convite atual do grupo.
-- revogarlink — Revoga o link de convite atual e gera um novo código.
-- mensagenstemporarias — Configura mensagens temporárias: off, 24h, 7d ou 90d.
 - lembrete — Lembrete: #lembrete 30m tirar o bolo
 
 ## minijogos
@@ -118,6 +119,11 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - rankjogos — Ranking dos minijogos (opcional: #rankjogos forca)
 
 ## perfil
+- solicitaramizade — Envia pedido de amizade a um jogador marcado: #solicitaramizade @pessoa.
+- amizades — Mostra sua lista de amigos e pedidos recebidos/enviados.
+- aceitaramizade — Aceita um pedido de amizade recebido: #aceitaramizade <id>.
+- recusaramizade — Recusa um pedido de amizade recebido: #recusaramizade <id>.
+- removeramigo — Remove uma amizade dos dois perfis: #removeramigo @pessoa.
 - cartao — Seu cartão de jogador
 - estatisticas — Estatísticas detalhadas
 - historico — Últimas partidas de minijogos
@@ -128,11 +134,6 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - tocaaqui — Interação: toca aqui alguém (marque com @)
 - aplaudir — Interação: aplaudir alguém (marque com @)
 - parabenizar — Interação: parabenizar alguém (marque com @)
-- amizades — Lista amigos e pedidos recebidos/enviados.
-- solicitaramizade — Envia pedido de amizade a outro jogador.
-- aceitaramizade — Aceita pedido recebido e cria relação nos dois perfis.
-- recusaramizade — Recusa pedido sem criar amizade.
-- removeramigo — Remove a amizade dos dois perfis.
 
 ## rpg
 - campanha — Campanha encadeada persistente com quatro etapas e recompensas únicas
@@ -150,11 +151,6 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - comprar — Compra um item: #comprar <item> [qtd]
 - vender — Vende itens: #vender <item> [qtd] ou #vender tudo (materiais)
 - transferir — Transfere moedas: #transferir @pessoa <valor> (taxa de 5%)
-- enviaritem — Reserva e oferece itens do inventário a outro personagem.
-- itenspendentes — Lista envios de itens aguardando decisão ou resposta.
-- aceitaritem — Aceita envio pendente e recebe itens reservados.
-- recusaritem — Recusa envio e devolve os itens ao remetente.
-- cancelaritem — Cancela envio pendente e recupera os itens reservados.
 - racas — Lista as 12 raças ou mostra uma: #racas [nome]
 - raca — Escolhe/troca sua raça: #raca <nome> (1ª troca grátis para fichas sem escolha)
 - classe — Detalhes de uma classe: #classe <nome>
@@ -197,8 +193,15 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - guilda — Guildas: criar <nome> · entrar <nome> · sair · info · membros
 - perfil — Seu perfil: RPG, minijogos e brincadeiras
 
+## trocas
+- enviaritem — Reserva e oferece itens do inventário a outro personagem: #enviaritem @pessoa <item> [quantidade].
+- itenspendentes — Lista envios de itens aguardando sua decisão ou resposta.
+- aceitaritem — Aceita um envio pendente e recebe os itens reservados: #aceitaritem <id>.
+- recusaritem — Recusa um envio pendente e devolve os itens reservados ao remetente: #recusaritem <id>.
+- cancelaritem — Cancela um envio ainda pendente e recupera os itens reservados: #cancelaritem <id>.
+
 ## utilidades
-- ia — Conversa com IA opcional: #ia <pergunta> · #ia limpar · #ia status\n- atalhos — Lista as abreviações dos comandos
+- atalhos — Lista as abreviações dos comandos
 - comandos — Lista todos os comandos por categoria
 - calc — Calculadora: #calc 25% de 80 · #calc (10+5)*3
 - converter — Converte unidades: #converter 10 km mi
@@ -208,6 +211,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - cep — Consulta um CEP: #cep 87013-000
 - traduzir — Traduz: #traduzir en bom dia (ou responda uma mensagem)
 - figsom — Vídeo vira figurinha com som: responda um vídeo com #figsom
+- ia — Conversa com IA opcional: #ia <pergunta> · #ia limpar · #ia status
 - ajudamidia — Como usar música, figurinhas e vídeo
 - menu — Menu principal (ou #menu rpg, #menu 3...)
 - rpg — Menu do RPG
