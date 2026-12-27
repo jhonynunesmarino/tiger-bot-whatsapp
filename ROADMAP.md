@@ -1,5 +1,13 @@
 # Roadmap — qualidade antes de quantidade
 
+## v8.1.0 — lote 19
+- [x] 50 comandos de hotelaria e hospedagem.
+- [x] 50 comandos de transporte de passageiros e cargas.
+- [x] 50 comandos de operação energética.
+- [x] 50 comandos de comunidades e voluntariado.
+- [x] Atalhos #36–#39 e testes de fluxo/isolamento.
+
+
 ## v8.0.0 — lote 18
 - [x] 50 comandos de restaurantes e operação de salão/delivery.
 - [x] 50 comandos de turismo e gestão de viagens.
