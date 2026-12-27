@@ -29,4 +29,4 @@ Os cinco comandos de administração exigem grupo e administrador; usam as opera
 
 A reserva fica persistida junto aos dados do RPG; o envio só é concluído com aceite, e recusa/cancelamento devolvem o item sem duplicação.
 
-Recursos de IA generativa, boas-vindas com foto, conversão de figurinha para imagem e renomeação de pacote não são anunciados como implementados.
+A foto de boas-vindas é configurável por grupo via `#boasvindas foto <URL HTTPS pública|off>`; falhas de mídia usam fallback em texto. Recursos de IA generativa, conversão de figurinha para imagem e renomeação de pacote não são anunciados como implementados.
