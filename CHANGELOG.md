@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.3.0] — Lote 2: transferência de itens entre jogadores
+
+- `#enviaritem`: reserva itens do inventário e cria uma oferta ao destinatário.
+- `#itenspendentes`: lista ofertas recebidas e enviadas ainda abertas.
+- `#aceitaritem`: entrega a reserva ao destinatário, respeitando o limite de pilha.
+- `#recusaritem` e `#cancelaritem`: devolvem a reserva sem perda de itens.
+- As ofertas ficam no mesmo armazenamento persistente do RPG, com estado de escrow; testes cobrem autorização, limites, aceitação, recusa e cancelamento.
+
 ## [6.2.0] — Lote 1: ferramentas administrativas de grupo
 
 - `#nomegrupo`: altera o assunto do grupo pela API do WhatsApp.
