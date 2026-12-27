@@ -62,6 +62,18 @@ Tesouraria e contribuições persistem junto aos dados do RPG; saques e ações 
 
 A lista é privada por usuário, persistente e limitada a 50 amizades por perfil; pedidos não criam amizade sem aceite.
 
+## Central de atendimento por grupo (v6.9.0)
+
+**Configuração e equipe:** `#atendimentoligar`, `#atendimentodesligar`, `#atendimentostatus`, `#atendimentoagenteadd @pessoa`, `#atendimentoagenteremover @pessoa`, `#atendimentoequipe`.
+
+**Tickets:** `#ticketabrir assunto | descrição`, `#tickets [estado]`, `#ticketver <id>`, `#ticketassumir <id>`, `#ticketatribuir <id> @agente`, `#tickettransferir <id> @agente`, `#ticketresponder <id> <texto>`, `#ticketfechar <id>`, `#ticketreabrir <id>`, `#ticketresolver <id>`, `#ticketcancelar <id>`, `#ticketpausar <id>`, `#ticketretomar <id>`.
+
+**Classificação e filas:** `#ticketprioridade <id> baixa|normal|alta|urgente`, `#ticketcategoria <id> <categoria>`, `#ticketcategorias`, `#ticketcategoriaadd <nome>`, `#ticketcategoriaremover <nome>`, `#ticketfila <id> <fila>`, `#ticketfilas`, `#ticketfilaadd <nome>`, `#ticketfilaremover <id>`, `#ticketmarcar <id> <tag>`, `#ticketdesmarcar <id> <tag>`, `#tickettags <id>`, `#ticketobservar <id> @pessoa`, `#ticketdesobservar <id> @pessoa`.
+
+**Operação e qualidade:** `#ticketnota <id> <texto>` (interna), `#ticketbuscar <termo>`, `#ticketmeus`, `#ticketpendentes`, `#ticketatrasados`, `#tickethistorico <id>`, `#ticketsla`, `#ticketslaeditar <minutos>`, `#respostacriar <atalho> | <texto>`, `#respostasprontas`, `#respostaeditar <atalho> | <texto>`, `#respostaremover <atalho>`, `#respostausar <id> <atalho>`, `#ticketavaliar <id> 1-5`, `#ticketavaliacoes`, `#ticketcsat`, `#ticketrelatorio`, `#ticketexportar`, `#ticketlimpar [dias]` e `#ticketestatisticas`.
+
+O atendimento é configurado por grupo. Clientes consultam seus próprios tickets; agentes e administradores gerenciam filas e respostas; notas internas não aparecem ao cliente. SLA mede o prazo da primeira resposta.
+
 ## Projetos colaborativos e Kanban
 
 Projetos são privados por grupo. O criador controla membros; tarefas guardam responsável, prioridade, prazo, estimativa, progresso, dependências, comentários e histórico.
