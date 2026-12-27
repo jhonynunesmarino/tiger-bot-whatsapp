@@ -890,3 +890,219 @@ A central cria chamados privados por solicitante e equipe, com SLA e filas por g
 - `#licencaambientalrenovar` — Registra renovação documental da licença.
 - `#sustentabilidadeindicadores` — Painel de água, energia, resíduos e emissões.
 - `#sustentabilidadeexportar` — Exporta registros ambientais em CSV.
+
+
+## Restaurantes (v8.0.0)
+
+- `#restaurantecardapioadd` — Cria cardápio com vigência e seção.
+- `#restaurantecardapios` — Lista cardápios cadastrados.
+- `#pratoadd` — Cadastra prato com ingredientes e descrição.
+- `#pratos` — Lista pratos disponíveis.
+- `#pratover` — Consulta composição e estado do prato.
+- `#pratoeditar` — Edita dados permitidos do prato.
+- `#pratopublicar` — Publica prato no cardápio.
+- `#pratodesativar` — Desativa prato indisponível.
+- `#mesaadd` — Cadastra mesa e capacidade.
+- `#mesas` — Lista mesas e ocupação registrada.
+- `#mesaver` — Consulta mesa e capacidade.
+- `#mesapausar` — Bloqueia mesa temporariamente.
+- `#reservamesaadd` — Registra reserva com data, horário e pessoas.
+- `#reservasmesa` — Lista reservas por estado.
+- `#reservamesaver` — Consulta reserva e observações.
+- `#reservamesaconfirmar` — Confirma reserva de mesa.
+- `#reservamesacancelar` — Cancela reserva de mesa.
+- `#checkinmesa` — Registra chegada e ocupação da mesa.
+- `#checkoutmesa` — Registra liberação da mesa.
+- `#pedidoadd` — Abre pedido de salão com itens e mesa.
+- `#pedidos` — Lista pedidos do restaurante.
+- `#pedidover` — Consulta itens e estado do pedido.
+- `#pedidoprioridade` — Define prioridade de preparo.
+- `#pedidoaceitar` — Aceita pedido para produção.
+- `#pedidoempreparo` — Inicia preparo do pedido.
+- `#pedidopronto` — Marca pedido pronto para servir.
+- `#pedidoretirar` — Fecha pedido após retirada pelo cliente.
+- `#pedidocancelar` — Cancela pedido não concluído.
+- `#entregarestauranteadd` — Registra pedido de delivery do restaurante.
+- `#entregasrestaurante` — Lista entregas de delivery.
+- `#entregarestauranteatribuir` — Atribui entregador ao pedido.
+- `#entregarestauranteconcluir` — Marca delivery como concluído.
+- `#cozinhaestacaoadd` — Cadastra estação de cozinha e especialidade.
+- `#cozinhaestacoes` — Lista estações de cozinha.
+- `#cozinhaestacaover` — Consulta estação e capacidade.
+- `#cozinhaestacaoatribuir` — Atribui responsável à estação.
+- `#ingredienteadd` — Registra ingrediente e unidade de medida.
+- `#ingredientes` — Lista ingredientes cadastrados.
+- `#ingredientever` — Consulta ingrediente e referência de estoque.
+- `#receitaadd` — Registra receita, rendimento e modo de preparo.
+- `#receitasrestaurante` — Lista receitas operacionais.
+- `#receitaver` — Consulta receita e ingredientes.
+- `#avaliacaorestauranteadd` — Registra avaliação de atendimento ou refeição.
+- `#avaliacoesrestaurante` — Lista avaliações recebidas.
+- `#avaliacaoresponder` — Registra resposta à avaliação.
+- `#turnoadd` — Registra turno de equipe e horário.
+- `#turnos` — Lista turnos de operação.
+- `#turnover` — Consulta escala e responsáveis do turno.
+- `#restauranteindicadores` — Resume pedidos, reservas, entregas e avaliações.
+- `#restauranteexportar` — Exporta pedidos do restaurante em CSV.
+
+
+## Turismo (v8.0.0)
+
+- `#turismopacoteadd` — Cadastra pacote turístico com duração e inclusões.
+- `#turismopacotes` — Lista pacotes turísticos.
+- `#turismopacotever` — Consulta roteiro, inclusões e condições.
+- `#turismopacoteeditar` — Edita dados permitidos do pacote.
+- `#turismopacotepublicar` — Publica pacote para comercialização.
+- `#turismopacotepausar` — Pausa pacote indisponível.
+- `#roteiroturismoadd` — Cria roteiro com etapas e pontos de visita.
+- `#roteirosturismo` — Lista roteiros turísticos.
+- `#roteiroturismover` — Consulta etapas e duração do roteiro.
+- `#roteiroturismoeditar` — Edita dados do roteiro.
+- `#roteiroturismovincular` — Vincula roteiro a pacote turístico.
+- `#viagemadd` — Cria operação de viagem com destino e período.
+- `#viagens` — Lista viagens por estado.
+- `#viagemver` — Consulta dados da viagem e passageiros.
+- `#viagematribuir` — Atribui coordenador da viagem.
+- `#viagemprioridade` — Define prioridade operacional da viagem.
+- `#viageminiciar` — Inicia operação de viagem.
+- `#viagemconcluir` — Conclui operação de viagem.
+- `#viagemcancelar` — Cancela operação de viagem.
+- `#viagemhistorico` — Consulta histórico da viagem.
+- `#viagemagenda` — Lista viagens programadas.
+- `#hospedagemadd` — Registra reserva de hospedagem e período.
+- `#hospedagens` — Lista reservas de hospedagem.
+- `#hospedagemver` — Consulta hospedagem e condições.
+- `#hospedagemconfirmar` — Confirma hospedagem registrada.
+- `#hospedagemcancelar` — Cancela hospedagem conforme política.
+- `#guiaadd` — Cadastra guia turístico e idiomas.
+- `#guias` — Lista guias cadastrados.
+- `#guiaver` — Consulta perfil operacional do guia.
+- `#guiaatribuir` — Atribui guia a viagem ou excursão.
+- `#transferadd` — Registra transfer com origem e destino.
+- `#transfers` — Lista transfers programados.
+- `#transferver` — Consulta transfer e passageiros.
+- `#transferagendar` — Define data do transfer: ID AAAA-MM-DD.
+- `#transferatribuir` — Atribui motorista/operador do transfer.
+- `#transferconcluir` — Conclui transfer realizado.
+- `#excursaoadd` — Cria excursão com capacidade e percurso.
+- `#excursoes` — Lista excursões disponíveis.
+- `#excursaover` — Consulta detalhes da excursão.
+- `#excursaopublicar` — Publica excursão para reservas.
+- `#excursaocancelar` — Cancela excursão não realizada.
+- `#viajanteadd` — Registra viajante por nome e referência de contato.
+- `#viajantes` — Lista viajantes cadastrados.
+- `#viajantever` — Consulta ficha operacional do viajante.
+- `#voucheradd` — Emite registro de voucher e referência de reserva.
+- `#vouchers` — Lista vouchers emitidos.
+- `#voucherver` — Consulta voucher e validade.
+- `#vouchervalidacao` — Valida voucher por ID.
+- `#turismorelatorio` — Resume viagens, hospedagens, transfers e excursões.
+- `#turismoexportar` — Exporta reservas de turismo em CSV.
+
+
+## Oficina (v8.0.0)
+
+- `#veiculooficinaadd` — Cadastra veículo atendido pela oficina.
+- `#veiculosoficina` — Lista veículos atendidos.
+- `#veiculooficinaver` — Consulta veículo e histórico de serviço.
+- `#veiculooficinaeditar` — Edita dados operacionais do veículo.
+- `#clienteoficinaadd` — Registra cliente da oficina por referência.
+- `#clientesoficina` — Lista clientes da oficina.
+- `#ordemservicoadd` — Abre ordem de serviço com queixa e veículo.
+- `#ordensservico` — Lista ordens de serviço.
+- `#ordemservicover` — Consulta ordem, diagnóstico e etapas.
+- `#ordemservicoatribuir` — Atribui mecânico responsável.
+- `#ordemservicoprioridade` — Define prioridade da ordem de serviço.
+- `#ordemservicoiniciar` — Inicia execução do serviço.
+- `#ordemservicopausar` — Pausa serviço por dependência de peça.
+- `#ordemservicoretomar` — Retoma ordem de serviço.
+- `#ordemservicofechar` — Conclui ordem após conferência.
+- `#ordemservicocancelar` — Cancela ordem não executada.
+- `#diagnosticoadd` — Registra diagnóstico técnico do veículo.
+- `#diagnosticos` — Lista diagnósticos registrados.
+- `#diagnosticover` — Consulta diagnóstico e evidências.
+- `#orcamentooficinaadd` — Cria orçamento de peças e mão de obra.
+- `#orcamentosoficina` — Lista orçamentos emitidos.
+- `#orcamentooficinaver` — Consulta orçamento e validade.
+- `#orcamentooficinaaprovar` — Registra aprovação do orçamento.
+- `#orcamentooficinarecusar` — Registra recusa do orçamento.
+- `#pecaoficinaadd` — Cadastra peça utilizada pela oficina.
+- `#pecasoficina` — Lista peças cadastradas.
+- `#pecaoficinaver` — Consulta peça e referência de estoque.
+- `#pecaoficinavincular` — Vincula peça à ordem de serviço.
+- `#servicooficinaadd` — Cadastra serviço e tempo padrão.
+- `#servicosoficina` — Lista serviços disponíveis.
+- `#servicooficinaver` — Consulta serviço e descrição.
+- `#servicooficinapublicar` — Publica serviço no catálogo da oficina.
+- `#revisaooficinaadd` — Agenda revisão periódica de veículo.
+- `#revisoesoficina` — Lista revisões agendadas.
+- `#revisaooficinaver` — Consulta revisão e itens previstos.
+- `#revisaooficinaagendar` — Define data da revisão: ID AAAA-MM-DD.
+- `#revisaooficinaconcluir` — Conclui revisão executada.
+- `#inspecaooficinaadd` — Registra inspeção de entrega do veículo.
+- `#inspecoesoficina` — Lista inspeções de oficina.
+- `#inspecaooficinaver` — Consulta checklist de inspeção.
+- `#inspecaooficinaaprovar` — Aprova inspeção final.
+- `#garantiaoficinaadd` — Registra garantia de serviço ou peça.
+- `#garantiasoficina` — Lista garantias registradas.
+- `#garantiaoficinaver` — Consulta cobertura e validade da garantia.
+- `#garantiaoficinaencerrar` — Encerra garantia vencida ou concluída.
+- `#entregaveiculo` — Registra entrega do veículo ao cliente.
+- `#oficinaindicadores` — Resume ordens, diagnósticos, orçamentos e revisões.
+- `#oficinaexportar` — Exporta ordens de serviço em CSV.
+- `#garantiaoficinaaprovar` — Aprova cobertura de garantia após análise.
+- `#garantiaoficinaexpirar` — Marca garantia expirada.
+
+
+## Construção (v8.0.0)
+
+- `#obraadd` — Cadastra obra com endereço, escopo e prazo.
+- `#obras` — Lista obras e estado de execução.
+- `#obraver` — Consulta escopo, prazo e responsáveis da obra.
+- `#obraeditar` — Edita dados permitidos da obra.
+- `#obraatribuir` — Atribui gerente responsável pela obra.
+- `#obrainiciar` — Inicia execução da obra.
+- `#obrapausar` — Pausa obra por bloqueio ou clima.
+- `#obraretomar` — Retoma obra pausada.
+- `#obraencerrar` — Conclui obra após entrega formal.
+- `#obraprioridade` — Define prioridade operacional da obra.
+- `#etapaobraadd` — Cria etapa do cronograma da obra.
+- `#etapasobra` — Lista etapas do cronograma.
+- `#etapaobraver` — Consulta etapa e critérios de conclusão.
+- `#etapaobraatribuir` — Atribui responsável por etapa.
+- `#etapaobraconcluir` — Conclui etapa do cronograma.
+- `#frenteobraadd` — Registra frente de trabalho e localização.
+- `#frentesobra` — Lista frentes de trabalho.
+- `#frenteobraver` — Consulta equipe e escopo da frente.
+- `#equipeobraadd` — Registra equipe de execução da obra.
+- `#equipesobra` — Lista equipes alocadas.
+- `#equipeobraatribuir` — Atribui responsável à equipe.
+- `#materialobraadd` — Registra material necessário à obra.
+- `#materiaisobra` — Lista materiais planejados.
+- `#materialobraver` — Consulta material e quantidade prevista.
+- `#materialobrareceber` — Registra recebimento de material.
+- `#equipamentoobraadd` — Registra equipamento alocado à obra.
+- `#equipamentosobra` — Lista equipamentos da obra.
+- `#equipamentoobraver` — Consulta equipamento e disponibilidade.
+- `#inspecaoobraadd` — Abre inspeção técnica da obra.
+- `#inspecoesobra` — Lista inspeções da obra.
+- `#inspecaoobraver` — Consulta critérios e evidências da inspeção.
+- `#inspecaoobraaprovar` — Aprova inspeção após conferência.
+- `#inspecaoobrareprovar` — Reprova inspeção e exige correção.
+- `#segurancaobraadd` — Registra ocorrência de segurança no canteiro.
+- `#segurancaobras` — Lista ocorrências de segurança.
+- `#segurancaobraver` — Consulta ocorrência e medidas preventivas.
+- `#segurancaobraresolver` — Marca ocorrência de segurança tratada.
+- `#medicaoobraadd` — Registra medição de avanço físico da obra.
+- `#medicoesobra` — Lista medições de avanço.
+- `#medicaoobraver` — Consulta medição e evidência.
+- `#medicaoobraaprovar` — Aprova medição registrada.
+- `#custobraadd` — Registra custo ou despesa da obra.
+- `#custosobra` — Lista custos registrados.
+- `#custosobrarelatorio` — Resume custo planejado e registrado.
+- `#naoconformidadeobraadd` — Registra não conformidade de execução.
+- `#naoconformidadesobra` — Lista não conformidades da obra.
+- `#naoconformidadeobraver` — Consulta ocorrência e plano de correção.
+- `#naoconformidadeobrafechar` — Encerra não conformidade após validação.
+- `#obrarelatorio` — Gera relatório de cronograma, custo e inspeções.
+- `#obraexportar` — Exporta obras e etapas em CSV.
