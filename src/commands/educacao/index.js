@@ -49,6 +49,6 @@ c("certificadovalidar","Valida registro de certificado.","validate","certificado
 c("bibliotecaadd","Registra item no acervo didático.","create","biblioteca"),
 c("biblioteca","Lista itens do acervo didático.","list","biblioteca"),
 c("reserva","Reserva material do acervo.","reserve","biblioteca"),
-c("reservacancelar","Cancela reserva de material.","state","biblioteca"),
+c("reservacancelar","Cancela reserva de material.","cancel","biblioteca"),
 c("educacaorelatorio","Resume cursos, matrículas, atividades e frequência.","report","")
 ]
