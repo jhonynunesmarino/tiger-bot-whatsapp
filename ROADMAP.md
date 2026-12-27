@@ -1,6 +1,6 @@
 # Roadmap — meta de 3.000 comandos úteis
 
-A contagem considera nomes principais únicos carregados pelo registro; aliases não contam. A meta atual da Fase 3 é validada por npm run inventory.
+A contagem considera nomes principais únicos carregados pelo registro; aliases não contam. A meta final da Fase 5 é validada por npm run inventory.
 
 | Etapa | Meta acumulada | Situação | Escopo |
 |---|---:|---|---|
