@@ -1,4 +1,4 @@
-# Tiger Bot WhatsApp — v7.2.0
+# Tiger Bot WhatsApp — v7.3.0
 
 Bot de WhatsApp em Node.js com Baileys. Esta versão prioriza comandos distintos, implementações verificáveis e controles de qualidade; não há meta artificial de quantidade.
 
@@ -13,6 +13,7 @@ Bot de WhatsApp em Node.js com Baileys. Esta versão prioriza comandos distintos
 - Central de atendimento por grupo: chamados privados, equipe, SLA, atribuição, prioridades, histórico, respostas padronizadas, macros, base de conhecimento, avaliações e relatórios.
 - Agenda por grupo: reservas, serviços, profissionais, horários, disponibilidade, bloqueios, lista de espera, lembretes, presença e relatórios.
 - Estoque por grupo: catálogo SKU, entradas/saídas, reservas, transferências, compras, fornecedores, contagem física, validade, perdas e alertas.
+- CRM por grupo: contatos, leads, pipeline, tarefas, lembretes, segmentação e consentimento de marketing.
 - Assistente conversacional opcional: `#ia <pergunta>`, `#ia status` e `#ia limpar`; sem chave usa fallback local, com histórico temporário isolado por usuário/conversa.
 - Mídia e utilidades existentes: figurinhas, música/vídeo, pesquisa, notícias, clima, CEP, cotação, tradução, calculadora e lembretes. Lembretes podem ser listados, cancelados e reagendados pelo próprio criador.
 - Aluguel por grupo e comandos de administração do bot existentes.
