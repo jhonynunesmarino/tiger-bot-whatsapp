@@ -113,7 +113,7 @@ const lista = [
     }
 ]
 
-// #1 .. #7 → atalhos do menu principal
+// #1 .. #12 → atalhos do menu principal
 for (const [n, chave] of Object.entries(menus.NUMEROS)) {
     lista.push({ name: n, description: `Atalho do menu principal (${chave})`, oculto: true, run: (sock, msg, ctx) => enviarMenu(sock, msg, ctx, chave) })
 }

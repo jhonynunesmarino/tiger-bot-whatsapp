@@ -20,13 +20,14 @@ const CATEGORIAS = [
     [8, 'admin', '🛠️', 'Administração', 'grupo e moderação'],
     [9, 'ferramentas', '🧰', 'Utilidades e pesquisa', 'clima, cotação, busca...'],
     [10, 'ajuda', '📚', 'Ajuda', 'como usar o bot'],
-    [11, 'projetos', '🗂️', 'Projetos', 'quadros Kanban, tarefas e sprints']
+    [11, 'projetos', '🗂️', 'Projetos', 'quadros Kanban, tarefas e sprints'],
+    [12, 'atendimento', '🎫', 'Atendimento', 'central de suporte e chamados']
 ]
 
 const MENUS = {
     principal: {
         titulo: 'MENU PRINCIPAL',
-        itens: CATEGORIAS.map(([n, chave, emoji, nome, resumo]) => [`menu ${chave}`, `*${n}* ${emoji} ${nome}\n      _${resumo}_`]),
+        itens: CATEGORIAS.map(([n, chave, emoji, nome, resumo]) => [`menu ${chave}`, `*${n}* ${emoji} ${nome}\\n      _${resumo}_`]),
         rapidos: CATEGORIAS.map(([n, chave, emoji, nome]) => [`${emoji} ${nome}`, `menu ${chave}`])
     },
     brincadeiras: {
@@ -201,6 +202,11 @@ const MENUS = {
     projetosequipe: { titulo: '👥 EQUIPE E COLABORAÇÃO', pai: 'projetos', grupos: [['Equipe', [['tarefaatribuir', 'define responsável'], ['tarefadesatribuir', 'libera responsável'], ['tarefacomentar', 'comenta'], ['tarefacomentarios', 'lê comentários'], ['tarefahistorico', 'histórico'], ['tarefaobservador', 'alterna observador'], ['tarefaobservadores', 'lista observadores']]] ] },
     projetosplanejamento: { titulo: '🧭 PLANEJAMENTO E QUALIDADE', pai: 'projetos', grupos: [['Planejamento', [['tarefadepender', 'cria dependência'], ['tarefadependencias', 'lista dependências'], ['tarefabloquear', 'registra bloqueio'], ['tarefadesbloquear', 'remove bloqueio'], ['tarefamarcador', 'adiciona etiqueta'], ['tarefadesmarcador', 'remove etiqueta'], ['tarefaestimativa', 'estima esforço'], ['tarefaprogresso', 'progresso'], ['tarefasatrasadas', 'vencidas'], ['tarefasminhas', 'minhas tarefas'], ['tarefasconcluidas', 'concluídas'], ['tarefaspendentes', 'pendentes']]] ] },
     projetossprints: { titulo: '🏃 SPRINTS', pai: 'projetos', grupos: [['Ciclos', [['sprintcriar', 'cria sprint'], ['sprints', 'lista sprints'], ['sprintiniciar', 'inicia'], ['sprintencerrar', 'encerra'], ['sprintadicionar', 'inclui tarefa'], ['sprintremover', 'retira tarefa'], ['sprintrelatorio', 'relatório'], ['sprintcancelar', 'cancela']]] ] },
+    atendimento: { titulo: '🎫 CENTRAL DE ATENDIMENTO', pai: 'principal', intro: 'Chamados privados por solicitante, equipe e grupo. Abra um chamado e acompanhe o ID.', grupos: [['Áreas', [['menu atendimentogeral', 'abrir e acompanhar chamados'], ['menu atendimentogestao', 'fila e operações da equipe'], ['menu atendimentoadmin', 'configuração e respostas'], ['menu atendimentobase', 'conhecimento e relatórios']]]] },
+    atendimentogeral: { titulo: '🎫 CHAMADOS', pai: 'atendimento', grupos: [['Solicitante', [['ticketabrir', 'abre chamado', '🎫'], ['tickets', 'lista chamados acessíveis', '📋'], ['ticketver', 'detalhes do chamado', '🔎'], ['ticketmeus', 'seus chamados', '👤'], ['ticketbuscar', 'busca por texto', '🔍'], ['ticketcomentar', 'adiciona comentário', '💬'], ['ticketcomentarios', 'lista comentários', '🗨️'], ['tickethistorico', 'trilha de auditoria', '📚'], ['ticketfechar', 'fecha chamado', '🔒'], ['ticketreabrir', 'reabre chamado', '🔓'], ['ticketfeedback', 'avalia atendimento', '⭐'], ['ticketcancelar', 'cancela chamado aberto', '✖️']]]] },
+    atendimentogestao: { titulo: '🛠️ OPERAÇÃO DA EQUIPE', pai: 'atendimento', grupos: [['Fila e execução', [['ticketatribuir', 'atribui atendente', '👥'], ['ticketassumir', 'assume chamado', '🙋'], ['ticketliberar', 'devolve à fila', '↩️'], ['ticketstatus', 'altera status', '🔄'], ['ticketprioridade', 'define prioridade', '🚦'], ['ticketcategoria', 'classifica chamado', '🏷️'], ['tickettags', 'define tags', '🔖'], ['ticketmarcar', 'segue chamado', '👁️'], ['ticketdesmarcar', 'deixa de seguir', '🙈'], ['ticketresolver', 'registra resolução', '✅'], ['ticketescalar', 'eleva prioridade', '⬆️'], ['tickettransferir', 'transfere atendente', '🔁'], ['ticketarquivar', 'arquiva encerrado', '🗄️'], ['ticketpendentes', 'sem responsável', '📥'], ['ticketatrasados', 'fora do SLA', '⏰'], ['ticketfilas', 'lista filas', '📥'], ['ticketfilaadd', 'cria fila', '➕'], ['ticketfila', 'move chamado de fila', '↔️']]]] },
+    atendimentoadmin: { titulo: '⚙️ CONFIGURAÇÃO E RESPOSTAS', pai: 'atendimento', grupos: [['Central', [['ticketstats', 'estatísticas', '📊'], ['ticketconfig', 'consulta configuração', '⚙️'], ['ticketconfigurar', 'altera configuração', '🛠️'], ['ticketcategorias', 'lista categorias', '🏷️'], ['ticketcategoriaadd', 'cria categoria', '➕'], ['ticketcategoriaremover', 'remove categoria', '➖'], ['ticketmacros', 'lista macros', '⚡'], ['ticketmacroadd', 'cria macro', '➕'], ['ticketmacroremover', 'remove macro', '➖'], ['ticketmacroaplicar', 'aplica macro', '🧩'], ['ticketrespostas', 'respostas padrão', '💬'], ['ticketrespostaadd', 'cadastra resposta', '➕'], ['ticketrespostaremover', 'remove resposta', '➖']]]] },
+    atendimentobase: { titulo: '📚 CONHECIMENTO E RELATÓRIOS', pai: 'atendimento', grupos: [['Base e análise', [['ticketkb', 'lista artigos', '📚'], ['ticketkbadd', 'publica artigo', '➕'], ['ticketkbeditar', 'edita artigo', '✏️'], ['ticketkbremover', 'remove artigo', '➖'], ['ticketkbbuscar', 'busca artigo', '🔎'], ['ticketvincular', 'vincula chamados', '🔗'], ['ticketdesvincular', 'remove vínculo', '✂️'], ['ticketavaliacoes', 'avaliações recebidas', '⭐'], ['ticketrelatorio', 'relatório de atendimento', '📈'], ['ticketexportar', 'exporta CSV textual', '📄']]]] },
     ajuda: {
         titulo: '📚 AJUDA', pai: 'principal',
         intro: '• Comandos começam com *{p}*.\n• Cada categoria tem seu menu.\n• Botões não apareceram? Digite o comando.',
@@ -229,7 +235,8 @@ const APELIDOS = {
     loja: 'loja', mercado: 'loja', combate: 'combate', luta: 'combate', dungeons: 'dungeons', dungeon: 'dungeons', masmorras: 'dungeons', masmorra: 'dungeons',
     exploracao: 'exploracao', explorar: 'exploracao', economia: 'economia', profissoes: 'profissoes', profissao: 'profissoes', fabricacao: 'profissoes',
     pets: 'pets', pet: 'pets', social: 'social', dono: 'dono', midia: 'midia', musica: 'midia', figurinhas: 'midia',
-    ferramentas: 'ferramentas', utilidades: 'ferramentas', galera: 'ferramentas'
+    ferramentas: 'ferramentas', utilidades: 'ferramentas', galera: 'ferramentas',
+    atendimento: 'atendimento', suporte: 'atendimento', atendimentogeral: 'atendimentogeral', atendimentogestao: 'atendimentogestao', atendimentoadmin: 'atendimentoadmin', atendimentobase: 'atendimentobase'
 }
 
 function resolverMenu(texto) {
@@ -281,7 +288,7 @@ function montarTexto(chave, prefix = '#', pode) {
 
 // Todos os "primeiros termos" de comando citados nos menus (para o teste de consistência)
 function comandosCitados() {
-    const out = new Set()
+    const out = new Set(Object.keys(NUMEROS).map(String))
     for (const m of Object.values(MENUS)) {
         for (const [c] of itensDe(m)) out.add(c.split(' ')[0])
         for (const b of m.botoes || []) out.add(b.id.split(' ')[0])
