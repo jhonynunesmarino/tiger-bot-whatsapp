@@ -1,5 +1,14 @@
 # Changelog
 
+## [7.4.0] — Lote 12: marketing consentido (51 comandos)
+
+- Campanhas com rascunho, segmento, prévia de público com opt-in, orçamento, canal e planejamento sem envio automático.
+- Cupons com limites, validade, uso único por contato e histórico; promoções com vigência e cálculo de desconto.
+- Programa de pontos, resgates e auditoria; pesquisas com voto único por contato; indicações integradas ao CRM.
+- Limite diário de audiência, governança de consentimento e relatórios.
+- Atalho numérico `#16` para Marketing.
+
+
 ## [7.3.0] — Lote 11: CRM e pipeline (51 comandos)
 
 - Cadastro e busca de contatos/leads com etapas, responsáveis, prioridades, origens, tags e notas.
