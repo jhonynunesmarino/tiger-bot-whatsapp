@@ -1,19 +1,19 @@
 // 51 comandos de CRM: contatos, leads, pipeline, tarefas e consentimento.
 const C=require('../../lib/crm')
-const cmd=(name,description,run)=>({name,categoria:'crm',description,groupOnly:true,run:async(_sock,_msg,ctx)=>{if(!ctx.isGroup)return ctx.reply('Use o CRM dentro de um grupo.');if(!ctx.isAdmin&&!ctx.isDono)return ctx.reply('❌ Somente administrador pode acessar o CRM.');return run(ctx)}})
+const cmd=(name,description,run,adminOnly=true)=>({name,categoria:'crm',description,groupOnly:true,run:async(_sock,_msg,ctx)=>{if(!ctx.isGroup)return ctx.reply('Use o CRM dentro de um grupo.');if(adminOnly&&!ctx.isAdmin&&!ctx.isDono)return ctx.reply('❌ Somente administrador pode acessar o CRM.');return run(ctx)}})
 const gid=c=>c.from,uid=c=>String(c.senderId||''),admin=c=>Boolean(c.isAdmin||c.isDono),args=c=>(c.args||[]).map(x=>String(x))
 const resposta=(c,r,fn)=>c.reply(r.ok?fn(r):'❌ '+r.erro)
 const lista=(c,r,t,fn=x=>JSON.stringify(x))=>c.reply(r.ok?t+'\n'+(r.itens.length?r.itens.map(fn).join('\n'):'Nenhum registro.'):'❌ '+r.erro)
 module.exports=[
 cmd('contatoadd','Cadastra contato: #contatoadd <nome> <telefone> [origem].',async c=>{const a=args(c);return resposta(c,C.adicionar(gid(c),uid(c),admin(c),a[0],a[1],a[2]),x=>'Contato '+x.contato.id+' cadastrado.')}),
-cmd('contatos','Lista contatos e filtra por etapa: #contatos [etapa].',async c=>lista(c,C.listar(gid(c),admin(c),{etapa:args(c)[0]}),'👥 *CONTATOS*',x=>x.id+' · '+x.nome+' · '+x.telefone+' · '+x.etapa)),
+cmd('contatos','Lista contatos e filtra por etapa: #contatos [etapa].',async c=>lista(c,C.listar(gid(c),admin(c),{tipo:'contato',etapa:args(c)[0]}),'👥 *CONTATOS*',x=>x.id+' · '+x.nome+' · '+x.telefone+' · '+x.etapa)),
 cmd('contatover','Mostra cadastro completo por ID ou telefone.',async c=>resposta(c,C.ver(gid(c),admin(c),args(c)[0]),x=>{const a=x.contato;return a.id+' · '+a.nome+'\n'+a.telefone+' · '+a.email+'\nEtapa: '+a.etapa+' · origem: '+a.origem+' · tipo: '+a.tipo+'\nConsentimento marketing: '+a.consentimentoMarketing})),
 cmd('contatobuscar','Busca por nome, telefone, e-mail ou ID.',async c=>lista(c,C.listar(gid(c),admin(c),{texto:args(c).join(' ')}),'🔎 *BUSCA CRM*',x=>x.id+' · '+x.nome+' · '+x.telefone)),
 cmd('contatoeditar','Edita nome, email ou telefone: #contatoeditar <id> <campo> <valor>.',async c=>{const a=args(c);return resposta(c,C.editar(gid(c),uid(c),admin(c),a[0],a[1],a.slice(2).join(' ')),x=>'Contato atualizado: '+x.contato.id)}),
 cmd('contatoremover','Remove contato sem tarefas abertas.',async c=>resposta(c,C.remover(gid(c),uid(c),admin(c),args(c)[0]),x=>'Contato '+x.id+' removido.')),
 cmd('contatoatribuir','Atribui responsável: #contatoatribuir <id> <responsável>.',async c=>resposta(c,C.atribuir(gid(c),uid(c),admin(c),args(c)[0],args(c).slice(1).join(' ')),x=>'Responsável atualizado.')),
 cmd('contatoetapa','Move contato no funil: #contatoetapa <id> <etapa>.',async c=>resposta(c,C.etapa(gid(c),uid(c),admin(c),args(c)[0],args(c)[1]),x=>'Etapa atualizada: '+x.contato.etapa)),
-cmd('contatoetapas','Lista etapas do pipeline.',async c=>lista(c,C.etapas?C.etapas(gid(c)):C.configuracao(gid(c)).config.etapas||{ok:true,itens:['novo','qualificado','proposta','negociacao','ganho','perdido']},'🧭 *ETAPAS*',x=>x)),
+cmd('contatoetapas','Lista etapas do pipeline.',async c=>lista(c,C.etapas(gid(c)),'🧭 *ETAPAS*',x=>x)),
 cmd('contatoetapaadd','Cria etapa personalizada.',async c=>resposta(c,C.etapaAdicionar(gid(c),uid(c),admin(c),args(c).join(' ')),x=>'Etapas: '+x.itens.join(', '))),
 cmd('contatoetaparemover','Remove etapa vazia que não seja padrão.',async c=>resposta(c,C.etapaRemover(gid(c),uid(c),admin(c),args(c).join(' ')),x=>'Etapa removida.')),
 cmd('contatotag','Define tags: #contatotag <id> tag1,tag2.',async c=>resposta(c,C.tag(gid(c),uid(c),admin(c),args(c)[0],args(c).slice(1).join(' ')),x=>'Tags: '+x.contato.tags.join(', '))),
@@ -21,12 +21,12 @@ cmd('contatotags','Lista tags em uso.',async c=>lista(c,C.tags(gid(c),admin(c)),
 cmd('contatonota','Adiciona nota privada: #contatonota <id> <texto>.',async c=>resposta(c,C.nota(gid(c),uid(c),admin(c),args(c)[0],args(c).slice(1).join(' ')),x=>'Nota registrada. Total: '+x.notas.length)),
 cmd('contatonotas','Lista notas de um contato.',async c=>lista(c,C.notas(gid(c),admin(c),args(c)[0]),'📝 *NOTAS*',x=>new Date(x.em).toLocaleString('pt-BR')+' · '+x.autor+' · '+x.texto)),
 cmd('contatohistorico','Consulta trilha de alterações do contato.',async c=>lista(c,C.historico(gid(c),admin(c),args(c)[0]),'📚 *HISTÓRICO*',x=>x.tipo+' · '+x.autor+' · '+new Date(x.em).toLocaleString('pt-BR'))),
-cmd('contatooptin','Registra consentimento explícito de marketing para o próprio contato ou admin.',async c=>resposta(c,C.consentimento(gid(c),uid(c),admin(c),args(c)[0],true),x=>'Consentimento registrado.')),
-cmd('contatooptout','Registra saída do marketing (opt-out) para o próprio contato ou admin.',async c=>resposta(c,C.consentimento(gid(c),uid(c),admin(c),args(c)[0],false),x=>'Opt-out registrado; contato não deve receber campanhas.')),
-cmd('contatoexportar','Exporta contatos em CSV (admin).',async c=>resposta(c,C.exportar(gid(c),admin(c)),x=>'CSV ('+x.total+' contatos)\n'+x.csv.slice(0,3000))),
+cmd('contatooptin','Registra consentimento explícito de marketing para o próprio contato ou admin.',async c=>resposta(c,C.consentimento(gid(c),uid(c),admin(c),args(c)[0],true),x=>'Consentimento registrado.'),false),
+cmd('contatooptout','Registra saída do marketing (opt-out) para o próprio contato ou admin.',async c=>resposta(c,C.consentimento(gid(c),uid(c),admin(c),args(c)[0],false),x=>'Opt-out registrado; contato não deve receber campanhas.'),false),
+cmd('contatoexportar','Exporta contatos em CSV (admin).',async c=>resposta(c,C.exportarCompleto(gid(c),admin(c)),x=>'CRM exportado: '+x.totalContatos+' contatos, '+x.totalTarefas+' tarefas, '+x.totalLembretes+' lembretes.\n'+x.csv.slice(0,3000))),
 cmd('contatoimportar','Importa até 100 linhas no formato telefone;nome;origem.',async c=>resposta(c,C.importar(gid(c),uid(c),admin(c),args(c).join(' ')),x=>'Importados: '+x.importados+' · falhas: '+x.falhas.length)),
 cmd('leadadd','Cadastra lead: #leadadd <nome> <telefone> [origem].',async c=>{const a=args(c);return resposta(c,C.leadAdicionar(gid(c),uid(c),admin(c),a[0],a[1],a[2]),x=>'Lead '+x.contato.id+' cadastrado.')}),
-cmd('leads','Lista leads ativos.',async c=>lista(c,C.listar(gid(c),admin(c),{texto:'',etapa:args(c)[0]}),'🎯 *LEADS*',x=>x.id+' · '+x.nome+' · '+x.etapa+' · '+x.prioridade)),
+cmd('leads','Lista leads ativos.',async c=>lista(c,C.listar(gid(c),admin(c),{tipo:'lead',etapa:args(c)[0]}),'🎯 *LEADS*',x=>x.id+' · '+x.nome+' · '+x.etapa+' · '+x.prioridade)),
 cmd('leadconverter','Converte lead em contato/cliente ganho.',async c=>resposta(c,C.converter(gid(c),uid(c),admin(c),args(c)[0]),x=>'Lead convertido: '+x.contato.id)),
 cmd('leadperdido','Marca lead como perdido e registra motivo.',async c=>resposta(c,C.perdido(gid(c),uid(c),admin(c),args(c)[0],args(c).slice(1).join(' ')),x=>'Lead marcado como perdido.')),
 cmd('leadprioridade','Define prioridade baixa, normal, alta ou urgente.',async c=>resposta(c,C.prioridade(gid(c),uid(c),admin(c),args(c)[0],args(c)[1]),x=>'Prioridade: '+x.contato.prioridade)),
@@ -34,7 +34,7 @@ cmd('leadorigem','Altera origem do lead/contato.',async c=>resposta(c,C.origem(g
 cmd('leadorigens','Lista origens cadastradas.',async c=>lista(c,C.origens(gid(c)),'🌐 *ORIGENS*',x=>x)),
 cmd('leadorigemadd','Cadastra origem de aquisição.',async c=>resposta(c,C.origemAdicionar(gid(c),uid(c),admin(c),args(c).join(' ')),x=>'Origens: '+x.itens.join(', '))),
 cmd('leadorigemremover','Remove origem não utilizada.',async c=>resposta(c,C.origemRemover(gid(c),uid(c),admin(c),args(c).join(' ')),x=>'Origem removida.')),
-cmd('tarefacriar','Cria tarefa: #tarefacriar <contato> <AAAA-MM-DD> <título>.',async c=>{const a=args(c);return resposta(c,C.tarefaCriar(gid(c),uid(c),admin(c),a[0],a[2]||'Tarefa',a[1]),x=>'Tarefa '+x.tarefa.id+' criada.')}),
+cmd('tarefacriar','Cria tarefa: #tarefacriar <contato> <AAAA-MM-DD> <título>.',async c=>{const a=args(c);return resposta(c,C.tarefaCriar(gid(c),uid(c),admin(c),a[0],a.slice(2).join(' ')||'Tarefa',a[1]),x=>'Tarefa '+x.tarefa.id+' criada.')}),
 cmd('tarefas','Lista tarefas abertas ou por estado.',async c=>lista(c,C.tarefas(gid(c),admin(c),args(c)[0]||'aberta'),'📌 *TAREFAS*',x=>x.id+' · '+x.titulo+' · '+x.estado+' · '+new Date(x.vencimento).toLocaleDateString('pt-BR'))),
 cmd('tarefaver','Consulta tarefa por ID.',async c=>resposta(c,C.tarefaVer(gid(c),admin(c),args(c)[0]),x=>JSON.stringify(x.tarefa))),
 cmd('tarefaconcluir','Conclui tarefa aberta.',async c=>resposta(c,C.tarefaEstado(gid(c),uid(c),admin(c),args(c)[0],'concluida'),x=>'Tarefa concluída.')),
