@@ -1,6 +1,7 @@
 # Changelog
 
-## [Não lançado] — assistente IA opcional
+## [6.1.0] — assistente IA opcional
+
 - Adicionado comando `#ia` com provedor compatível com OpenAI configurável por ambiente.
 - Chave opcional: sem `OPENAI_API_KEY`, o bot mantém fallback local e os demais comandos continuam disponíveis.
 - Histórico temporário isolado por conversa/usuário, limitado e apagável com `#ia limpar`.
