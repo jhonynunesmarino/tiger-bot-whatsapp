@@ -23,6 +23,7 @@ module.exports=async(_handler,R)=>{
  let executados=0
  for(const [cat,prefix,tipos] of specs) for(const [tipo] of tipos){
   const base=prefix+tipo.replace(/_/g,'')
-  const rotulo=tipos.find(x=>x[0]===tipo)?.[1]||tipo
-  const descricoesEspecificas=c[base+'ver'].description.toLowerCase().includes(rotulo.toLowerCase())&&c[base+'editar'].description.toLowerCase().includes(rotulo.toLowerCase())
-  teste(cat+' '+tipo+': descrições citam o tipo de registro',descricoesEspecificas,c[base+'ver'].description+' | '+c[base+'editar'].description)
+  const descricaoVer=c[base+'ver'].description.toLowerCase()
+  const descricaoEditar=c[base+'editar'].description.toLowerCase()
+  const descricoesEspecificas=!descricaoVer.includes('consulta detalhes e histórico básico')&&!descricaoEditar.includes('edita título, detalhes, prioridade')&&descricaoVer.includes('#'+(base+'ver'))&&descricaoEditar.includes('#'+(base+'editar'))
+  teste(cat+' '+tipo+': descrições específicas para o registro',descricoesEspecificas,descricaoVer+' | '+descricaoEditar)
