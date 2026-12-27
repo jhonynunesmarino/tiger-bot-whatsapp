@@ -7,7 +7,7 @@ module.exports = async (_handler, RAIZ) => {
   const lista = comandos[Symbol.for('garcom.lista')]
   const novos = R('src/commands/expansao-fase3')
   teste('581 comandos novos, com nomes únicos e sem aliases', novos.length === 581 && new Set(novos.map(c => c.name)).size === 581 && novos.every(c => !c.aliases || c.aliases.length === 0), String(novos.length))
-  teste('registro total alcança 1.800 comandos únicos', lista.length >= 1800 && new Set(lista.map(c => c.name)).size === lista.length, `${lista.length} registrados`)
+  teste('registro total alcança 1.800 comandos únicos', lista.length >= 2400 && new Set(lista.map(c => c.name)).size === lista.length, `${lista.length} registrados`)
   teste('todos os 581 comandos possuem descrição e função', novos.every(c => c.description && typeof c.run === 'function'))
   for (const c of novos) {
     let resposta = ''
