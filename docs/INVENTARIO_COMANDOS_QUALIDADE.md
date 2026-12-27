@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **481 comandos únicos registrados** em **15 categorias**.
+Total: **533 comandos únicos registrados** em **16 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -10,6 +10,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | atendimento | 53 |
 | brincadeiras | 29 |
 | clans | 55 |
+| crm | 51 |
 | dados | 12 |
 | dono | 4 |
 | estoque | 50 |
@@ -20,7 +21,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | projetos | 50 |
 | rpg | 56 |
 | trocas | 5 |
-| utilidades | 53 |
+| utilidades | 54 |
 
 ## agendamentos
 - agendar — Cria reserva: #agendar AAAA-MM-DD HH:MM serviço [profissional].
@@ -217,6 +218,59 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - guildasacar — Saca moedas do banco coletivo (somente líder): #guildasacar <valor>.
 - guildaexpulsar — Remove um membro da guilda (somente líder): #guildaexpulsar @pessoa.
 - guildaliderar — Transfere a liderança para um membro da guilda: #guildaliderar @pessoa.
+
+## crm
+- contatoadd — Cadastra contato: #contatoadd <nome> <telefone> [origem].
+- contatos — Lista contatos e filtra por etapa: #contatos [etapa].
+- contatover — Mostra cadastro completo por ID ou telefone.
+- contatobuscar — Busca por nome, telefone, e-mail ou ID.
+- contatoeditar — Edita nome, email ou telefone: #contatoeditar <id> <campo> <valor>.
+- contatoremover — Remove contato sem tarefas abertas.
+- contatoatribuir — Atribui responsável: #contatoatribuir <id> <responsável>.
+- contatoetapa — Move contato no funil: #contatoetapa <id> <etapa>.
+- contatoetapas — Lista etapas do pipeline.
+- contatoetapaadd — Cria etapa personalizada.
+- contatoetaparemover — Remove etapa vazia que não seja padrão.
+- contatotag — Define tags: #contatotag <id> tag1,tag2.
+- contatotags — Lista tags em uso.
+- contatonota — Adiciona nota privada: #contatonota <id> <texto>.
+- contatonotas — Lista notas de um contato.
+- contatohistorico — Consulta trilha de alterações do contato.
+- contatooptin — Registra consentimento explícito de marketing para o próprio contato ou admin.
+- contatooptout — Registra saída do marketing (opt-out) para o próprio contato ou admin.
+- contatoexportar — Exporta contatos em CSV (admin).
+- contatoimportar — Importa uma linha no formato telefone;nome;origem.
+- leadadd — Cadastra lead: #leadadd <nome> <telefone> [origem].
+- leads — Lista leads ativos.
+- leadconverter — Converte lead em contato/cliente ganho.
+- leadperdido — Marca lead como perdido e registra motivo.
+- leadprioridade — Define prioridade baixa, normal, alta ou urgente.
+- leadorigem — Altera origem do lead/contato.
+- leadorigens — Lista origens cadastradas.
+- leadorigemadd — Cadastra origem de aquisição.
+- leadorigemremover — Remove origem não utilizada.
+- crmtarefacriar — Cria tarefa: #crmtarefacriar <contato> <AAAA-MM-DD> <título>.
+- crmtarefas — Lista tarefas abertas ou por estado.
+- crmtarefaver — Consulta tarefa por ID.
+- crmtarefaconcluir — Conclui tarefa aberta.
+- crmtarefacancelar — Cancela tarefa aberta.
+- crmtarefareagendar — Altera vencimento: #crmtarefareagendar <id> <AAAA-MM-DD>.
+- crmtarefaatribuir — Atribui tarefa a um responsável.
+- lembreteadd — Cria lembrete CRM: #lembreteadd <contato> <AAAA-MM-DD> <mensagem>.
+- lembretes — Lista lembretes ativos.
+- lembreteremover — Remove lembrete ativo.
+- segmentoadd — Cria segmento: #segmentoadd <nome> [etapa:x|tag:y|origem:z].
+- segmentos — Lista segmentos salvos.
+- segmentover — Mostra contatos de um segmento: #segmentover <id>.
+- segmentoremo — Remove segmento salvo.
+- segmentotag — Aplica tag a todos os contatos do segmento.
+- crmrelatorio — Resumo de contatos por etapa, origem e tipo.
+- crmfunil — Mostra contagem por etapa do pipeline.
+- crmatividade — Lista atividade recente do CRM.
+- crmconfig — Consulta configuração e política de marketing.
+- crmconfigurar — Configura marketing on/off, etapa ou retenção em dias.
+- crmexportar — Exporta cadastro de contatos em CSV.
+- crmconsentimentos — Lista somente contatos com opt-in de marketing.
 
 ## dados
 - dado — Lança um dado de 6 lados
@@ -516,6 +570,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - 12 — Atalho do menu principal (atendimento)
 - 13 — Atalho do menu principal (agendamentos)
 - 14 — Atalho do menu principal (estoque)
+- 15 — Atalho do menu principal (crm)
 - pesquisar — Pesquisa na internet e escolhe o tipo sozinho: #pesquisar <o que você quer>
 - videos — Pesquisa vídeos: #videos <termos>
 - imagens — Pesquisa imagens: #imagens <termos>
