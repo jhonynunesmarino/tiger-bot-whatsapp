@@ -8,7 +8,7 @@
 
 ## v6.1.0 — recursos profissionais (em desenvolvimento)
 - [x] Assistente IA opcional com fallback local, histórico temporário isolado e chave por ambiente.
-- [ ] Boas-vindas com foto.
+- [x] Boas-vindas com foto HTTPS opcional por grupo e fallback em texto.
 - [ ] Conversão de sticker para imagem.
 - [ ] Renomeação de pacote de figurinhas.
 - [ ] Painel do dono com métricas e logs exportáveis.
@@ -31,6 +31,14 @@
 - [x] Listagem de amigos, pedidos recebidos e enviados.
 - [x] Aceitar, recusar e remover relações nos dois perfis.
 - [x] Persistência, limite por perfil e testes automatizados.
+
+## v6.5.0 — Lote 5: projetos Kanban colaborativos
+- [x] 50 comandos canônicos de projetos, tarefas e sprints.
+- [x] Projetos isolados por grupo com gestão de membros.
+- [x] Quadro Kanban, atribuições, prazos, prioridade, estimativas e progresso.
+- [x] Dependências sem ciclos, bloqueios, comentários e histórico auditável.
+- [x] Sprints com controle de estado, composição e relatórios.
+- [x] Testes offline de integridade e autorização.
 
 ## Melhorias futuras
 - Confirmação confiável de pagamentos e renovação de aluguel.
