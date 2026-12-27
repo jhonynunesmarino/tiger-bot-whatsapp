@@ -572,7 +572,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - bibliotecaadd — Registra item no acervo didático.
 - biblioteca — Lista itens do acervo didático.
 - reserva — Reserva material do acervo.
-- reservacancelar — Cancela reserva de material.
+- reservahotelcancelar — Cancela reserva de material.
 - educacaorelatorio — Resume cursos, matrículas, atividades e frequência.
 
 ## energia
@@ -833,7 +833,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - reservas — Lista reservas por estado.
 - reservaver — Consulta reserva e condições.
 - reservaconfirmar — Confirma reserva de hospedagem.
-- reservacancelar — Cancela reserva conforme política.
+- reservahotelcancelar — Cancela reserva conforme política.
 - hospedeadd — Registra hóspede por nome e referência de contato.
 - hospedes — Lista hóspedes cadastrados.
 - hospedever — Consulta dados operacionais do hóspede.
