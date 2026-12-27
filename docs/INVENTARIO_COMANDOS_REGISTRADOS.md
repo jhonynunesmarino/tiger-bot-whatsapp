@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **324 comandos únicos registrados** em **12 categorias**.
+Total: **374 comandos únicos registrados** em **13 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -18,6 +18,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | rpg | 56 |
 | trocas | 5 |
 | utilidades | 50 |
+| votacoes | 50 |
 
 ## brincadeiras
 - verdadeoudesafio — Verdade ou desafio (com botões)
@@ -368,3 +369,55 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - video — Baixa o vídeo ou a foto de um link: #link <link> (ou responda uma mensagem com o link)
 
 Aliases são atalhos e não aumentam o total.
+
+## votacoes
+- votacao — Cria votação com pergunta e opções separadas por |.
+- votacoes — Lista votações abertas, rascunhos e agendadas.
+- votacaover — Mostra regras, opções, estado, votos e prazo.
+- votacaoabrir — Abre rascunho ou agendamento vencido.
+- votacaoencerrar — Encerra votação e congela a contagem.
+- votacaocancelar — Cancela votação sem apagar auditoria.
+- votacaoreabrir — Reabre votação encerrada.
+- votacaoeditar — Edita pergunta e descrição.
+- votacaoopcao — Adiciona opção antes do encerramento.
+- votacaoexcluir — Remove opção e limpa escolhas associadas.
+- votacaoreordenar — Reordena opções por ID.
+- votacaomodo — Escolhe método de votação.
+- votacaoanonima — Ativa sigilo antes do primeiro voto.
+- votacaoprazo — Define prazo entre um minuto e 30 dias.
+- votacaoprorrogar — Prorroga prazo de votação aberta.
+- votacaoquorum — Define quórum mínimo.
+- votacaolimite — Define mínimo e máximo de escolhas.
+- votacaovotar — Registra cédula do eleitor.
+- votacaoalterar — Altera cédula própria enquanto aberta.
+- votacaoretirar — Retira cédula própria.
+- votacaomeuvoto — Consulta apenas a própria cédula.
+- votacaocontagem — Mostra contagem parcial.
+- votacaoresultado — Mostra resultado e quórum.
+- votacaoapuracao — Encerra e apura em uma operação.
+- votacaoexportar — Exporta resultados agregados em CSV.
+- votacaoparticipacao — Mostra participação e percentual conhecido.
+- votacaoelegiveis — Lista eleitores habilitados e bloqueados.
+- votacaoaddmembro — Inclui eleitor na lista restrita.
+- votacaoremovermembro — Remove eleitor e invalida sua cédula.
+- votacaobloquear — Bloqueia eleitor e invalida cédula.
+- votacaodesbloquear — Retira bloqueio de eleitor.
+- votacaocandidato — Registra candidato e opção correspondente.
+- votacaocandidatos — Lista candidatos.
+- votacaoretirarcandidato — Retira candidatura pelo ID.
+- votacaodebate — Ativa ou desativa debate.
+- votacaocomentar — Publica comentário na discussão.
+- votacaocomentarios — Lista comentários.
+- votacaocontestar — Abre contestação de resultado encerrado.
+- votacaoresolver — Resolve contestação com decisão e nota.
+- votacaoauditoria — Consulta trilha de auditoria.
+- votacaohistorico — Mostra histórico de eventos.
+- votacaoagendar — Agenda abertura futura.
+- votacaoagenda — Lista aberturas agendadas.
+- votacaocancelaragendamento — Cancela agendamento e devolve a rascunho.
+- votacaoduplicar — Duplica pergunta e opções para nova rodada.
+- votacaoarquivar — Arquiva votação encerrada ou cancelada.
+- votacaoarquivadas — Lista votações arquivadas.
+- votacaomodelo — Salva configuração como modelo.
+- votacaomodelos — Lista modelos do grupo.
+- votacaousarmodelo — Cria votação a partir de modelo.
