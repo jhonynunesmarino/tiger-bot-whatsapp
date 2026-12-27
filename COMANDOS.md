@@ -104,7 +104,7 @@ A foto de boas-vindas é configurável por grupo via `#boasvindas foto <URL HTTP
 
 A central cria chamados privados por solicitante e equipe, com SLA por grupo. O administrador configura a equipe usando ticketconfigurar equipeadd/equipedel e define SLA, limite e ativação. O solicitante abre com ticketabrir assunto | descrição; acompanha com tickets, ticketver, ticketcomentar e ticketfeedback. A equipe usa ticketassumir, ticketatribuir, ticketstatus, ticketprioridade, ticketresolver, ticketpendentes e ticketatrasados. Conteúdo de suporte: macros, respostas padrão e base de conhecimento. Gestão: ticketconfig, ticketcategorias, ticketstats, ticketrelatorio e ticketexportar.
 
-**50 comandos:**
+**53 comandos:**
 - #ticketabrir — Abre chamado: assunto | descrição opcional.
 - #tickets — Lista seus chamados acessíveis por status.
 - #ticketver — Mostra detalhes de um chamado pelo ID.
