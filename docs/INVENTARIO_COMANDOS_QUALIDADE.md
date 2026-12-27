@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **2305 comandos únicos registrados** em **35 categorias**.
+Total: **2505 comandos únicos registrados** em **35 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -13,34 +13,34 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | clans | 75 |
 | comercio | 110 |
 | construcao | 50 |
-| crm | 91 |
+| crm | 111 |
 | dados | 12 |
 | dono | 4 |
 | educacao | 90 |
-| estoque | 90 |
-| eventos | 90 |
+| estoque | 110 |
+| eventos | 110 |
 | financas | 91 |
 | geral | 42 |
 | grupo | 69 |
 | imobiliario | 50 |
-| juridico | 50 |
+| juridico | 70 |
 | logistica | 91 |
-| marketing | 91 |
+| marketing | 111 |
 | minijogos | 57 |
 | oficina | 50 |
 | perfil | 55 |
 | producao | 90 |
-| projetos | 50 |
-| qualidade | 50 |
+| projetos | 70 |
+| qualidade | 70 |
 | restaurantes | 50 |
-| rh | 90 |
+| rh | 110 |
 | rpg | 96 |
-| suporteti | 50 |
+| suporteti | 70 |
 | sustentabilidade | 50 |
 | trocas | 45 |
 | turismo | 50 |
 | utilidades | 133 |
-| votacoes | 50 |
+| votacoes | 70 |
 
 ## agendamentos
 - agendar — Cria reserva: #agendar AAAA-MM-DD HH:MM serviço [profissional].
@@ -627,6 +627,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - extcrmposvendaeditar — Edita campos permitidos do registro de acompanhamentos de pós-venda: #extcrmposvendaeditar <id> <campo> <valor>.
 - extcrmrenovacaover — Consulta renovações de relacionamento pelo ID: #extcrmrenovacaover <id>.
 - extcrmrenovacaoeditar — Edita campos permitidos do registro de renovações de relacionamento: #extcrmrenovacaoeditar <id> <campo> <valor>.
+- l23crmcarteira_contascriar — Cria registro de carteiras de contas empresariais com validação e histórico próprios.
+- l23crmcarteira_contaslistar — Lista carteiras de contas empresariais com validação e histórico próprios.
+- l23crmcarteira_contasver — Consulta detalhes e histórico de carteiras de contas empresariais com validação e histórico próprios.
+- l23crmcarteira_contaseditar — Edita campo permitido de carteiras de contas empresariais com validação e histórico próprios.
+- l23crmoportunidade_parceriacriar — Cria registro de oportunidades de parceria comercial com validação e histórico próprios.
+- l23crmoportunidade_parcerialistar — Lista oportunidades de parceria comercial com validação e histórico próprios.
+- l23crmoportunidade_parceriaver — Consulta detalhes e histórico de oportunidades de parceria comercial com validação e histórico próprios.
+- l23crmoportunidade_parceriaeditar — Edita campo permitido de oportunidades de parceria comercial com validação e histórico próprios.
+- l23crmprospeccao_canalcriar — Cria registro de canais de prospecção com validação e histórico próprios.
+- l23crmprospeccao_canallistar — Lista canais de prospecção com validação e histórico próprios.
+- l23crmprospeccao_canalver — Consulta detalhes e histórico de canais de prospecção com validação e histórico próprios.
+- l23crmprospeccao_canaleditar — Edita campo permitido de canais de prospecção com validação e histórico próprios.
+- l23crmplano_contacriar — Cria registro de planos de relacionamento por conta com validação e histórico próprios.
+- l23crmplano_contalistar — Lista planos de relacionamento por conta com validação e histórico próprios.
+- l23crmplano_contaver — Consulta detalhes e histórico de planos de relacionamento por conta com validação e histórico próprios.
+- l23crmplano_contaeditar — Edita campo permitido de planos de relacionamento por conta com validação e histórico próprios.
+- l23crmrisco_clientecriar — Cria registro de riscos de retenção de clientes com validação e histórico próprios.
+- l23crmrisco_clientelistar — Lista riscos de retenção de clientes com validação e histórico próprios.
+- l23crmrisco_clientever — Consulta detalhes e histórico de riscos de retenção de clientes com validação e histórico próprios.
+- l23crmrisco_clienteeditar — Edita campo permitido de riscos de retenção de clientes com validação e histórico próprios.
 
 ## dados
 - dado — Lança um dado de 6 lados
@@ -831,6 +851,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - extestoquetransferenciaeditar — Edita campos permitidos do registro de transferências entre locais: #extestoquetransferenciaeditar <id> <campo> <valor>.
 - extestoquereabastecimentover — Consulta ordens de reposição pelo ID: #extestoquereabastecimentover <id>.
 - extestoquereabastecimentoeditar — Edita campos permitidos do registro de ordens de reposição: #extestoquereabastecimentoeditar <id> <campo> <valor>.
+- l23estoquecurva_abccriar — Cria registro de análises de curva ABC de materiais com validação e histórico próprios.
+- l23estoquecurva_abclistar — Lista análises de curva ABC de materiais com validação e histórico próprios.
+- l23estoquecurva_abcver — Consulta detalhes e histórico de análises de curva ABC de materiais com validação e histórico próprios.
+- l23estoquecurva_abceditar — Edita campo permitido de análises de curva ABC de materiais com validação e histórico próprios.
+- l23estoqueponto_reposicaocriar — Cria registro de pontos de reposição por SKU com validação e histórico próprios.
+- l23estoqueponto_reposicaolistar — Lista pontos de reposição por SKU com validação e histórico próprios.
+- l23estoqueponto_reposicaover — Consulta detalhes e histórico de pontos de reposição por SKU com validação e histórico próprios.
+- l23estoqueponto_reposicaoeditar — Edita campo permitido de pontos de reposição por SKU com validação e histórico próprios.
+- l23estoquelote_rastreiocriar — Cria registro de rastreios de lote por fornecedor com validação e histórico próprios.
+- l23estoquelote_rastreiolistar — Lista rastreios de lote por fornecedor com validação e histórico próprios.
+- l23estoquelote_rastreiover — Consulta detalhes e histórico de rastreios de lote por fornecedor com validação e histórico próprios.
+- l23estoquelote_rastreioeditar — Edita campo permitido de rastreios de lote por fornecedor com validação e histórico próprios.
+- l23estoquedivergencia_contagemcriar — Cria registro de divergências de contagem física com validação e histórico próprios.
+- l23estoquedivergencia_contagemlistar — Lista divergências de contagem física com validação e histórico próprios.
+- l23estoquedivergencia_contagemver — Consulta detalhes e histórico de divergências de contagem física com validação e histórico próprios.
+- l23estoquedivergencia_contagemeditar — Edita campo permitido de divergências de contagem física com validação e histórico próprios.
+- l23estoqueplano_enderecamentocriar — Cria registro de planos de endereçamento de armazenagem com validação e histórico próprios.
+- l23estoqueplano_enderecamentolistar — Lista planos de endereçamento de armazenagem com validação e histórico próprios.
+- l23estoqueplano_enderecamentover — Consulta detalhes e histórico de planos de endereçamento de armazenagem com validação e histórico próprios.
+- l23estoqueplano_enderecamentoeditar — Edita campo permitido de planos de endereçamento de armazenagem com validação e histórico próprios.
 
 ## eventos
 - exteventospatrocinioadd — Registra cotas de patrocínio.
@@ -923,6 +963,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - exteventospesquisaeditar — Edita campos permitidos do registro de pesquisas pós-evento: #exteventospesquisaeditar <id> <campo> <valor>.
 - exteventosprestacaover — Consulta prestações de contas do evento pelo ID: #exteventosprestacaover <id>.
 - exteventosprestacaoeditar — Edita campos permitidos do registro de prestações de contas do evento: #exteventosprestacaoeditar <id> <campo> <valor>.
+- l23eventosproducao_palcocriar — Cria registro de planos de produção de palco com validação e histórico próprios.
+- l23eventosproducao_palcolistar — Lista planos de produção de palco com validação e histórico próprios.
+- l23eventosproducao_palcover — Consulta detalhes e histórico de planos de produção de palco com validação e histórico próprios.
+- l23eventosproducao_palcoeditar — Edita campo permitido de planos de produção de palco com validação e histórico próprios.
+- l23eventosmapa_montagemcriar — Cria registro de mapas de montagem e desmontagem com validação e histórico próprios.
+- l23eventosmapa_montagemlistar — Lista mapas de montagem e desmontagem com validação e histórico próprios.
+- l23eventosmapa_montagemver — Consulta detalhes e histórico de mapas de montagem e desmontagem com validação e histórico próprios.
+- l23eventosmapa_montagemeditar — Edita campo permitido de mapas de montagem e desmontagem com validação e histórico próprios.
+- l23eventosplano_contingenciacriar — Cria registro de planos de contingência de evento com validação e histórico próprios.
+- l23eventosplano_contingencialistar — Lista planos de contingência de evento com validação e histórico próprios.
+- l23eventosplano_contingenciaver — Consulta detalhes e histórico de planos de contingência de evento com validação e histórico próprios.
+- l23eventosplano_contingenciaeditar — Edita campo permitido de planos de contingência de evento com validação e histórico próprios.
+- l23eventoschecklist_acessibilidadecriar — Cria registro de checklists de acessibilidade com validação e histórico próprios.
+- l23eventoschecklist_acessibilidadelistar — Lista checklists de acessibilidade com validação e histórico próprios.
+- l23eventoschecklist_acessibilidadever — Consulta detalhes e histórico de checklists de acessibilidade com validação e histórico próprios.
+- l23eventoschecklist_acessibilidadeeditar — Edita campo permitido de checklists de acessibilidade com validação e histórico próprios.
+- l23eventosrelatorio_publicocriar — Cria registro de relatórios de público e participação com validação e histórico próprios.
+- l23eventosrelatorio_publicolistar — Lista relatórios de público e participação com validação e histórico próprios.
+- l23eventosrelatorio_publicover — Consulta detalhes e histórico de relatórios de público e participação com validação e histórico próprios.
+- l23eventosrelatorio_publicoeditar — Edita campo permitido de relatórios de público e participação com validação e histórico próprios.
 
 ## financas
 - extfinancascentrocustoadd — Registra centros de custo.
@@ -1237,6 +1297,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - documentojuridicoarquivar — Arquiva documento substituído.
 - juridicorelatorio — Resume casos, contratos, prazos e obrigações.
 - juridicoexportar — Exporta metadados de casos em CSV.
+- l23juridicoobrigacao_contratualcriar — Cria registro de obrigações e marcos contratuais com validação e histórico próprios.
+- l23juridicoobrigacao_contratuallistar — Lista obrigações e marcos contratuais com validação e histórico próprios.
+- l23juridicoobrigacao_contratualver — Consulta detalhes e histórico de obrigações e marcos contratuais com validação e histórico próprios.
+- l23juridicoobrigacao_contratualeditar — Edita campo permitido de obrigações e marcos contratuais com validação e histórico próprios.
+- l23juridicomatriz_clausulacriar — Cria registro de matrizes de cláusulas de contrato com validação e histórico próprios.
+- l23juridicomatriz_clausulalistar — Lista matrizes de cláusulas de contrato com validação e histórico próprios.
+- l23juridicomatriz_clausulaver — Consulta detalhes e histórico de matrizes de cláusulas de contrato com validação e histórico próprios.
+- l23juridicomatriz_clausulaeditar — Edita campo permitido de matrizes de cláusulas de contrato com validação e histórico próprios.
+- l23juridicodiligencia_documentalcriar — Cria registro de diligências documentais de processos com validação e histórico próprios.
+- l23juridicodiligencia_documentallistar — Lista diligências documentais de processos com validação e histórico próprios.
+- l23juridicodiligencia_documentalver — Consulta detalhes e histórico de diligências documentais de processos com validação e histórico próprios.
+- l23juridicodiligencia_documentaleditar — Edita campo permitido de diligências documentais de processos com validação e histórico próprios.
+- l23juridicoparecer_internocriar — Cria registro de pareceres jurídicos internos com validação e histórico próprios.
+- l23juridicoparecer_internolistar — Lista pareceres jurídicos internos com validação e histórico próprios.
+- l23juridicoparecer_internover — Consulta detalhes e histórico de pareceres jurídicos internos com validação e histórico próprios.
+- l23juridicoparecer_internoeditar — Edita campo permitido de pareceres jurídicos internos com validação e histórico próprios.
+- l23juridicocontrole_procuracaocriar — Cria registro de controles de procurações e poderes com validação e histórico próprios.
+- l23juridicocontrole_procuracaolistar — Lista controles de procurações e poderes com validação e histórico próprios.
+- l23juridicocontrole_procuracaover — Consulta detalhes e histórico de controles de procurações e poderes com validação e histórico próprios.
+- l23juridicocontrole_procuracaoeditar — Edita campo permitido de controles de procurações e poderes com validação e histórico próprios.
 
 ## logistica
 - extlogisticacoletaadd — Registra coletas programadas.
@@ -1423,6 +1503,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - extmarketingreclamacaoeditar — Edita campos permitidos do registro de feedback e reclamações recebidas: #extmarketingreclamacaoeditar <id> <campo> <valor>.
 - extmarketingrecompensaver — Consulta resgates de fidelidade pelo ID: #extmarketingrecompensaver <id>.
 - extmarketingrecompensaeditar — Edita campos permitidos do registro de resgates de fidelidade: #extmarketingrecompensaeditar <id> <campo> <valor>.
+- l23marketingcalendario_editorialcriar — Cria registro de calendários editoriais por canal com validação e histórico próprios.
+- l23marketingcalendario_editoriallistar — Lista calendários editoriais por canal com validação e histórico próprios.
+- l23marketingcalendario_editorialver — Consulta detalhes e histórico de calendários editoriais por canal com validação e histórico próprios.
+- l23marketingcalendario_editorialeditar — Edita campo permitido de calendários editoriais por canal com validação e histórico próprios.
+- l23marketingbriefing_criativocriar — Cria registro de briefings de peças criativas com validação e histórico próprios.
+- l23marketingbriefing_criativolistar — Lista briefings de peças criativas com validação e histórico próprios.
+- l23marketingbriefing_criativover — Consulta detalhes e histórico de briefings de peças criativas com validação e histórico próprios.
+- l23marketingbriefing_criativoeditar — Edita campo permitido de briefings de peças criativas com validação e histórico próprios.
+- l23marketingteste_abcriar — Cria registro de experimentos de teste A/B de campanha com validação e histórico próprios.
+- l23marketingteste_ablistar — Lista experimentos de teste A/B de campanha com validação e histórico próprios.
+- l23marketingteste_abver — Consulta detalhes e histórico de experimentos de teste A/B de campanha com validação e histórico próprios.
+- l23marketingteste_abeditar — Edita campo permitido de experimentos de teste A/B de campanha com validação e histórico próprios.
+- l23marketingparceria_influenciadorcriar — Cria registro de parcerias com criadores de conteúdo com validação e histórico próprios.
+- l23marketingparceria_influenciadorlistar — Lista parcerias com criadores de conteúdo com validação e histórico próprios.
+- l23marketingparceria_influenciadorver — Consulta detalhes e histórico de parcerias com criadores de conteúdo com validação e histórico próprios.
+- l23marketingparceria_influenciadoreditar — Edita campo permitido de parcerias com criadores de conteúdo com validação e histórico próprios.
+- l23marketingmonitoramento_marcacriar — Cria registro de registros de monitoramento de marca com validação e histórico próprios.
+- l23marketingmonitoramento_marcalistar — Lista registros de monitoramento de marca com validação e histórico próprios.
+- l23marketingmonitoramento_marcaver — Consulta detalhes e histórico de registros de monitoramento de marca com validação e histórico próprios.
+- l23marketingmonitoramento_marcaeditar — Edita campo permitido de registros de monitoramento de marca com validação e histórico próprios.
 
 ## minijogos
 - ppt — Pedra, papel e tesoura (contra o bot ou duelo com @alguém)
@@ -1737,6 +1837,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - sprintremover — Retira tarefa de sprint: #sprintremover <projeto> <sprint> <tarefa>.
 - sprintrelatorio — Relatório de execução da sprint: #sprintrelatorio <projeto> <sprint>.
 - sprintcancelar — Cancela sprint planejada ou ativa sem apagar tarefas: #sprintcancelar <projeto> <sprint>.
+- l23projetosmapa_stakeholdercriar — Cria registro de mapas de partes interessadas com validação e histórico próprios.
+- l23projetosmapa_stakeholderlistar — Lista mapas de partes interessadas com validação e histórico próprios.
+- l23projetosmapa_stakeholderver — Consulta detalhes e histórico de mapas de partes interessadas com validação e histórico próprios.
+- l23projetosmapa_stakeholdereditar — Edita campo permitido de mapas de partes interessadas com validação e histórico próprios.
+- l23projetosregistro_decisaocriar — Cria registro de registros de decisões de projeto com validação e histórico próprios.
+- l23projetosregistro_decisaolistar — Lista registros de decisões de projeto com validação e histórico próprios.
+- l23projetosregistro_decisaover — Consulta detalhes e histórico de registros de decisões de projeto com validação e histórico próprios.
+- l23projetosregistro_decisaoeditar — Edita campo permitido de registros de decisões de projeto com validação e histórico próprios.
+- l23projetosplano_comunicacaocriar — Cria registro de planos de comunicação de projeto com validação e histórico próprios.
+- l23projetosplano_comunicacaolistar — Lista planos de comunicação de projeto com validação e histórico próprios.
+- l23projetosplano_comunicacaover — Consulta detalhes e histórico de planos de comunicação de projeto com validação e histórico próprios.
+- l23projetosplano_comunicacaoeditar — Edita campo permitido de planos de comunicação de projeto com validação e histórico próprios.
+- l23projetosmatriz_riscocriar — Cria registro de matrizes de riscos e respostas com validação e histórico próprios.
+- l23projetosmatriz_riscolistar — Lista matrizes de riscos e respostas com validação e histórico próprios.
+- l23projetosmatriz_riscover — Consulta detalhes e histórico de matrizes de riscos e respostas com validação e histórico próprios.
+- l23projetosmatriz_riscoeditar — Edita campo permitido de matrizes de riscos e respostas com validação e histórico próprios.
+- l23projetosliacao_aprendidacriar — Cria registro de lições aprendidas de entregas com validação e histórico próprios.
+- l23projetosliacao_aprendidalistar — Lista lições aprendidas de entregas com validação e histórico próprios.
+- l23projetosliacao_aprendidaver — Consulta detalhes e histórico de lições aprendidas de entregas com validação e histórico próprios.
+- l23projetosliacao_aprendidaeditar — Edita campo permitido de lições aprendidas de entregas com validação e histórico próprios.
 
 ## qualidade
 - naoconformidadeadd — Registra não conformidade com evidência e impacto.
@@ -1789,6 +1909,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - calibracaoadd — Registra calibração de instrumento de medição.
 - calibracoes — Lista calibrações e validade.
 - calibracaover — Consulta certificado, data e validade da calibração.
+- l23qualidadeplano_amostragemcriar — Cria registro de planos de amostragem de inspeção com validação e histórico próprios.
+- l23qualidadeplano_amostragemlistar — Lista planos de amostragem de inspeção com validação e histórico próprios.
+- l23qualidadeplano_amostragemver — Consulta detalhes e histórico de planos de amostragem de inspeção com validação e histórico próprios.
+- l23qualidadeplano_amostragemeditar — Edita campo permitido de planos de amostragem de inspeção com validação e histórico próprios.
+- l23qualidadecalibracao_instrumentocriar — Cria registro de registros de calibração de instrumentos com validação e histórico próprios.
+- l23qualidadecalibracao_instrumentolistar — Lista registros de calibração de instrumentos com validação e histórico próprios.
+- l23qualidadecalibracao_instrumentover — Consulta detalhes e histórico de registros de calibração de instrumentos com validação e histórico próprios.
+- l23qualidadecalibracao_instrumentoeditar — Edita campo permitido de registros de calibração de instrumentos com validação e histórico próprios.
+- l23qualidadeacao_corretivacriar — Cria registro de ações corretivas e preventivas com validação e histórico próprios.
+- l23qualidadeacao_corretivalistar — Lista ações corretivas e preventivas com validação e histórico próprios.
+- l23qualidadeacao_corretivaver — Consulta detalhes e histórico de ações corretivas e preventivas com validação e histórico próprios.
+- l23qualidadeacao_corretivaeditar — Edita campo permitido de ações corretivas e preventivas com validação e histórico próprios.
+- l23qualidadecriterio_aceitecriar — Cria registro de critérios de aceite de produto com validação e histórico próprios.
+- l23qualidadecriterio_aceitelistar — Lista critérios de aceite de produto com validação e histórico próprios.
+- l23qualidadecriterio_aceitever — Consulta detalhes e histórico de critérios de aceite de produto com validação e histórico próprios.
+- l23qualidadecriterio_aceiteeditar — Edita campo permitido de critérios de aceite de produto com validação e histórico próprios.
+- l23qualidadeanalise_causacriar — Cria registro de análises de causa raiz de desvios com validação e histórico próprios.
+- l23qualidadeanalise_causalistar — Lista análises de causa raiz de desvios com validação e histórico próprios.
+- l23qualidadeanalise_causaver — Consulta detalhes e histórico de análises de causa raiz de desvios com validação e histórico próprios.
+- l23qualidadeanalise_causaeditar — Edita campo permitido de análises de causa raiz de desvios com validação e histórico próprios.
 
 ## restaurantes
 - restaurantecardapioadd — Cria cardápio com vigência e seção.
@@ -1933,6 +2073,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - extrhdesligamentoeditar — Edita campos permitidos do registro de checklists de desligamento: #extrhdesligamentoeditar <id> <campo> <valor>.
 - extrhbeneficiover — Consulta solicitações de benefícios pelo ID: #extrhbeneficiover <id>.
 - extrhbeneficioeditar — Edita campos permitidos do registro de solicitações de benefícios: #extrhbeneficioeditar <id> <campo> <valor>.
+- l23rhmatriz_competenciacriar — Cria registro de matrizes de competência por função com validação e histórico próprios.
+- l23rhmatriz_competencialistar — Lista matrizes de competência por função com validação e histórico próprios.
+- l23rhmatriz_competenciaver — Consulta detalhes e histórico de matrizes de competência por função com validação e histórico próprios.
+- l23rhmatriz_competenciaeditar — Edita campo permitido de matrizes de competência por função com validação e histórico próprios.
+- l23rhplano_sucessaocriar — Cria registro de planos de sucessão de posições com validação e histórico próprios.
+- l23rhplano_sucessaolistar — Lista planos de sucessão de posições com validação e histórico próprios.
+- l23rhplano_sucessaover — Consulta detalhes e histórico de planos de sucessão de posições com validação e histórico próprios.
+- l23rhplano_sucessaoeditar — Edita campo permitido de planos de sucessão de posições com validação e histórico próprios.
+- l23rhpesquisa_climacriar — Cria registro de pesquisas de clima organizacional com validação e histórico próprios.
+- l23rhpesquisa_climalistar — Lista pesquisas de clima organizacional com validação e histórico próprios.
+- l23rhpesquisa_climaver — Consulta detalhes e histórico de pesquisas de clima organizacional com validação e histórico próprios.
+- l23rhpesquisa_climaeditar — Edita campo permitido de pesquisas de clima organizacional com validação e histórico próprios.
+- l23rhplano_pdicriar — Cria registro de planos individuais de desenvolvimento com validação e histórico próprios.
+- l23rhplano_pdilistar — Lista planos individuais de desenvolvimento com validação e histórico próprios.
+- l23rhplano_pdiver — Consulta detalhes e histórico de planos individuais de desenvolvimento com validação e histórico próprios.
+- l23rhplano_pdieditar — Edita campo permitido de planos individuais de desenvolvimento com validação e histórico próprios.
+- l23rhindicador_absenteismocriar — Cria registro de indicadores de absenteísmo por equipe com validação e histórico próprios.
+- l23rhindicador_absenteismolistar — Lista indicadores de absenteísmo por equipe com validação e histórico próprios.
+- l23rhindicador_absenteismover — Consulta detalhes e histórico de indicadores de absenteísmo por equipe com validação e histórico próprios.
+- l23rhindicador_absenteismoeditar — Edita campo permitido de indicadores de absenteísmo por equipe com validação e histórico próprios.
 
 ## rpg
 - campanha — Campanha encadeada persistente com quatro etapas e recompensas únicas
@@ -2084,6 +2244,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - vulnerabilidadefechar — Fecha vulnerabilidade após correção verificada.
 - itrelatorio — Resume ativos, incidentes, mudanças e acessos.
 - itexportar — Exporta registros de ativos em CSV.
+- l23suportetiinventario_licencacriar — Cria registro de inventários de licenças de software com validação e histórico próprios.
+- l23suportetiinventario_licencalistar — Lista inventários de licenças de software com validação e histórico próprios.
+- l23suportetiinventario_licencaver — Consulta detalhes e histórico de inventários de licenças de software com validação e histórico próprios.
+- l23suportetiinventario_licencaeditar — Edita campo permitido de inventários de licenças de software com validação e histórico próprios.
+- l23suportetiplano_recuperacaocriar — Cria registro de planos de recuperação de serviço com validação e histórico próprios.
+- l23suportetiplano_recuperacaolistar — Lista planos de recuperação de serviço com validação e histórico próprios.
+- l23suportetiplano_recuperacaover — Consulta detalhes e histórico de planos de recuperação de serviço com validação e histórico próprios.
+- l23suportetiplano_recuperacaoeditar — Edita campo permitido de planos de recuperação de serviço com validação e histórico próprios.
+- l23suportetirevisao_acessocriar — Cria registro de revisões periódicas de acesso com validação e histórico próprios.
+- l23suportetirevisao_acessolistar — Lista revisões periódicas de acesso com validação e histórico próprios.
+- l23suportetirevisao_acessover — Consulta detalhes e histórico de revisões periódicas de acesso com validação e histórico próprios.
+- l23suportetirevisao_acessoeditar — Edita campo permitido de revisões periódicas de acesso com validação e histórico próprios.
+- l23suportetijanela_mudancacriar — Cria registro de janelas de mudança de infraestrutura com validação e histórico próprios.
+- l23suportetijanela_mudancalistar — Lista janelas de mudança de infraestrutura com validação e histórico próprios.
+- l23suportetijanela_mudancaver — Consulta detalhes e histórico de janelas de mudança de infraestrutura com validação e histórico próprios.
+- l23suportetijanela_mudancaeditar — Edita campo permitido de janelas de mudança de infraestrutura com validação e histórico próprios.
+- l23suportetimapa_dependenciacriar — Cria registro de mapas de dependência entre serviços com validação e histórico próprios.
+- l23suportetimapa_dependencialistar — Lista mapas de dependência entre serviços com validação e histórico próprios.
+- l23suportetimapa_dependenciaver — Consulta detalhes e histórico de mapas de dependência entre serviços com validação e histórico próprios.
+- l23suportetimapa_dependenciaeditar — Edita campo permitido de mapas de dependência entre serviços com validação e histórico próprios.
 
 ## sustentabilidade
 - energiaregistro — Registra consumo de energia por unidade e período.
@@ -2424,5 +2604,25 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - votacaomodelo — Salva configuração como modelo reutilizável.
 - votacaomodelos — Lista modelos de votação deste grupo.
 - votacaousarmodelo — Cria votação a partir de modelo: #votacaousarmodelo nome.
+- l23votacoescredenciamento_eleitorcriar — Cria registro de credenciamentos de eleitores com validação e histórico próprios.
+- l23votacoescredenciamento_eleitorlistar — Lista credenciamentos de eleitores com validação e histórico próprios.
+- l23votacoescredenciamento_eleitorver — Consulta detalhes e histórico de credenciamentos de eleitores com validação e histórico próprios.
+- l23votacoescredenciamento_eleitoreditar — Edita campo permitido de credenciamentos de eleitores com validação e histórico próprios.
+- l23votacoesregra_elegibilidadecriar — Cria registro de regras de elegibilidade de votação com validação e histórico próprios.
+- l23votacoesregra_elegibilidadelistar — Lista regras de elegibilidade de votação com validação e histórico próprios.
+- l23votacoesregra_elegibilidadever — Consulta detalhes e histórico de regras de elegibilidade de votação com validação e histórico próprios.
+- l23votacoesregra_elegibilidadeeditar — Edita campo permitido de regras de elegibilidade de votação com validação e histórico próprios.
+- l23votacoesapontamento_fiscalcriar — Cria registro de apontamentos de fiscais de votação com validação e histórico próprios.
+- l23votacoesapontamento_fiscallistar — Lista apontamentos de fiscais de votação com validação e histórico próprios.
+- l23votacoesapontamento_fiscalver — Consulta detalhes e histórico de apontamentos de fiscais de votação com validação e histórico próprios.
+- l23votacoesapontamento_fiscaleditar — Edita campo permitido de apontamentos de fiscais de votação com validação e histórico próprios.
+- l23votacoesata_apuracaocriar — Cria registro de atas de apuração e conferência com validação e histórico próprios.
+- l23votacoesata_apuracaolistar — Lista atas de apuração e conferência com validação e histórico próprios.
+- l23votacoesata_apuracaover — Consulta detalhes e histórico de atas de apuração e conferência com validação e histórico próprios.
+- l23votacoesata_apuracaoeditar — Edita campo permitido de atas de apuração e conferência com validação e histórico próprios.
+- l23votacoespedido_recontagemcriar — Cria registro de pedidos de recontagem de votos com validação e histórico próprios.
+- l23votacoespedido_recontagemlistar — Lista pedidos de recontagem de votos com validação e histórico próprios.
+- l23votacoespedido_recontagemver — Consulta detalhes e histórico de pedidos de recontagem de votos com validação e histórico próprios.
+- l23votacoespedido_recontagemeditar — Edita campo permitido de pedidos de recontagem de votos com validação e histórico próprios.
 
 Aliases são atalhos e não aumentam o total.
