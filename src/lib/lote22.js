@@ -28,13 +28,13 @@ const metadados=(nome)=>{for(const [area,defs] of Object.entries(catalogo)){cons
 function validarCriacao(nome,recurso,partes){
  const titulo=String(partes[0]||'').trim(),detalhe=String(partes.slice(1).join(' | ')||'').trim()
  if(!titulo||titulo.length>120||detalhe.length>1200)return {erro:'Informe título (1-120 caracteres) e detalhe opcional (até 1.200).'}
- if(recurso==='bloqueios_bot'&&!/^\\d{5,20}$/.test(titulo))return {erro:'Para bloqueio do bot, informe somente o número do usuário.'}
- if(recurso==='amizades'&&!/^\\d{5,20}$/.test(titulo))return {erro:'Informe o número de WhatsApp do usuário para solicitar amizade.'}
+ if(recurso==='bloqueios_bot'&&!/^\d{5,20}$/.test(titulo))return {erro:'Para bloqueio do bot, informe somente o número do usuário.'}
+ if(recurso==='amizades'&&!/^\d{5,20}$/.test(titulo))return {erro:'Informe o número de WhatsApp do usuário para solicitar amizade.'}
  if(recurso==='cotas_uso'){const n=Number(partes[1]);if(!Number.isInteger(n)||n<1||n>1000000)return {erro:'Cota exige formato recurso | limite inteiro entre 1 e 1.000.000.'}}
  if(recurso==='catalogo_produtos'){const preco=Number(partes[1]),estoque=Number(partes[2]);if(!Number.isFinite(preco)||preco<0||preco>100000000||!Number.isInteger(estoque)||estoque<0||estoque>100000)return {erro:'Produto: nome | preço não negativo | estoque inteiro | descrição opcional.'}}
  if(recurso==='cupons_comerciais'){const pct=Number(partes[1]),dias=Number(partes[2]);if(!/^[A-Z0-9_-]{4,20}$/i.test(titulo)||!Number.isInteger(pct)||pct<1||pct>70||!Number.isInteger(dias)||dias<1||dias>365)return {erro:'Cupom: CODIGO | desconto 1-70 | validade em dias 1-365.'}}
  if(recurso==='politicas_sla'){const n=Number(partes[1]);if(!Number.isInteger(n)||n<1||n>720)return {erro:'Política SLA: nome | prazo em horas (1-720) | prioridade opcional.'}}
- if(recurso==='metadados_arquivos'&&!/https:\\/\\//i.test(detalhe)&&!/^arquivo:/i.test(detalhe))return {erro:'Informe referência HTTPS autorizada ou identificador local arquivo:...; não baixa conteúdo.'}
+ if(recurso==='metadados_arquivos'&&!/https:\/\/\//i.test(detalhe)&&!/^arquivo:/i.test(detalhe))return {erro:'Informe referência HTTPS autorizada ou identificador local arquivo:...; não baixa conteúdo.'}
  return {titulo,detalhe}
 }
 async function executar(nome,sock,msg,ctx){
@@ -148,8 +148,8 @@ async function executar(nome,sock,msg,ctx){
   item.status='arquivado';atualizar(item,'arquivado',autor,args.slice(1).join(' '));return responder(ctx,'Registro '+item.id+' arquivado; histórico preservado.')
  }
  if(acao==='approve'||acao==='reject'){
-  if(acao==='approve'&&recurso==='amizades'&&item.destinatario!==autor)return responder(ctx,'Somente o destinatário da solicitação pode aceitar a amizade.')
-  if(acao==='reject'&&recurso==='amizades'&&item.destinatario!==autor&&item.autor!==autor)return responder(ctx,'Somente remetente ou destinatário pode recusar a amizade.')
+ if(recurso==='amizades'&&!/^\d{5,20}$/.test(titulo))return {erro:'Informe o número de WhatsApp do usuário para solicitar amizade.'}
+ if(recurso==='amizades'&&!/^\d{5,20}$/.test(titulo))return {erro:'Informe o número de WhatsApp do usuário para solicitar amizade.'}
   if(item.status!=='pendente'&&item.status!=='aberto')return responder(ctx,'Este registro não está pendente.')
   item.status=acao==='approve'?'aprovado':'reprovado';atualizar(item,item.status,autor,args.slice(1).join(' '));return responder(ctx,acao==='approve'?'✅ Registro aprovado.':'Registro reprovado com histórico.')
  }
@@ -164,7 +164,7 @@ async function executar(nome,sock,msg,ctx){
   item.etapa=(item.etapa||0)+1;atualizar(item,'etapa '+item.etapa,autor,args.slice(1).join(' '));return responder(ctx,'Etapa '+item.etapa+' registrada em '+item.id+'.')
  }
  if(acao==='assign'){
-  const alvo=args[1];if(!/^\\d{5,20}$/.test(alvo||''))return responder(ctx,'Informe ID do registro e número do atendente.')
+  const alvo=args[1];if(!/^\d{5,20}$/.test(alvo||''))return responder(ctx,'Informe ID do registro e número do atendente.')
   item.responsavel=alvo;item.status='em_atendimento';atualizar(item,'atribuído',autor,alvo);return responder(ctx,'Registro atribuído ao atendente '+alvo+'.')
  }
  if(acao==='finish'){
