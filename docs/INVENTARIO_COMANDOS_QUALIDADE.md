@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **637 comandos únicos registrados** em **18 categorias**.
+Total: **689 comandos únicos registrados** em **19 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -17,13 +17,14 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | financas | 51 |
 | geral | 2 |
 | grupo | 29 |
+| logistica | 51 |
 | marketing | 51 |
 | minijogos | 17 |
 | perfil | 15 |
 | projetos | 50 |
 | rpg | 56 |
 | trocas | 5 |
-| utilidades | 56 |
+| utilidades | 57 |
 
 ## agendamentos
 - agendar — Cria reserva: #agendar AAAA-MM-DD HH:MM serviço [profissional].
@@ -434,6 +435,59 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - aniversario — Aniversários do grupo: #aniversario 25/12
 - lembrete — Lembrete: #lembrete 30m tirar o bolo
 
+## logistica
+- logentregaadd — Cria entrega: #logentregaadd <contatoCRM> <endereço> <descrição> [data] [áreaID].
+- logentregas — Lista entregas por estado: #logentregas [status].
+- logentregaver — Consulta entrega por ID.
+- logentregaeditar — Edita endereço, descrição ou taxa de entrega pendente.
+- logentregaatribuir — Atribui entrega: #logentregaatribuir <entrega> <motorista> <veículo>.
+- logentregastatus — Altera status para em_transito ou problema.
+- logentregaagendar — Agenda ou reagenda entrega: #logentregaagendar <id> <AAAA-MM-DD>.
+- logentregaatrasadas — Lista entregas vencidas não concluídas.
+- logentregaconcluir — Conclui entrega após comprovante de recebimento.
+- logentregacancelar — Cancela entrega pendente/agendada com motivo.
+- logentregaspendentes — Lista entregas ainda sem rota/início.
+- logmotoristaadd — Cadastra motorista: #logmotoristaadd <nome> <telefone>.
+- logmotoristas — Lista motoristas ativos e inativos.
+- logmotoristaver — Consulta motorista por ID.
+- logmotoristaeditar — Edita nome ou telefone do motorista.
+- logmotoristaativar — Ativa motorista.
+- logmotoristainativar — Inativa motorista sem entregas ativas.
+- logveiculoadd — Cadastra veículo: #logveiculoadd <placa> <modelo>.
+- logveiculos — Lista veículos da frota.
+- logveiculover — Consulta veículo por ID.
+- logveiculoeditar — Edita placa ou modelo do veículo.
+- logveiculoatribuir — Atribui motorista padrão ao veículo.
+- logveiculomanutencaoadd — Agenda manutenção: #logveiculomanutencaoadd <veículo> <data> <descrição>.
+- logveiculomanutencoes — Lista manutenções abertas e concluídas.
+- logveiculomanutencaofechar — Conclui manutenção aberta.
+- logveiculomanutencaocancelar — Cancela manutenção aberta.
+- logrotaadd — Cria rota: #logrotaadd <nome> <entrega1> <entrega2> ...
+- logrotas — Lista rotas e estados.
+- logrotaver — Consulta rota por ID.
+- logrotapontos — Lista sequência de entregas da rota.
+- logrotaatribuir — Atribui rota: #logrotaatribuir <rota> <motorista> <veículo>.
+- logrotainiciar — Inicia rota com motorista e veículo atribuídos.
+- logrotafinalizar — Finaliza rota quando todas as paradas foram resolvidas.
+- logareaadd — Cadastra área por prefixo postal: #logareaadd <nome> <prefixoCEP>.
+- logareas — Lista áreas de entrega.
+- logareaver — Consulta área por ID.
+- logarearemover — Remove área cadastrada.
+- logtaxaadd — Define taxa por área: #logtaxaadd <áreaID> <valor>.
+- logtaxas — Lista taxas de entrega por área.
+- logtaxaver — Consulta taxa por ID.
+- logtaxaremover — Remove taxa de entrega.
+- logcomprovanteadd — Registra comprovante: #logcomprovanteadd <entrega> <recebedor> <referência>.
+- logcomprovantes — Lista comprovantes de entrega.
+- logcomprovantever — Consulta comprovante por ID CP+entrega.
+- logentregaproblema — Registra ocorrência em entrega ativa.
+- logentregasporcliente — Lista entregas de um contato CRM.
+- logrelatorio — Relatório de entregas, frota e manutenção.
+- logexportar — Exporta entregas em CSV.
+- logconfig — Consulta configuração logística.
+- logconfigurar — Configura ativo ou taxa padrão: #logconfigurar <ativo|taxa> <valor>.
+- logdashboard — Painel de entregas atrasadas, em trânsito, rotas e frota.
+
 ## marketing
 - campanhaadd — Cria rascunho: #campanhaadd <segmento> <título> <mensagem>.
 - campanhas — Lista campanhas e estados.
@@ -681,6 +735,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - 15 — Atalho do menu principal (crm)
 - 16 — Atalho do menu principal (marketing)
 - 17 — Atalho do menu principal (financas)
+- 18 — Atalho do menu principal (logistica)
 - pesquisar — Pesquisa na internet e escolhe o tipo sozinho: #pesquisar <o que você quer>
 - videos — Pesquisa vídeos: #videos <termos>
 - imagens — Pesquisa imagens: #imagens <termos>
