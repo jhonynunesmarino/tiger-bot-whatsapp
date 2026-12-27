@@ -1,5 +1,15 @@
 # Changelog
 
+## [7.2.0] — Lote 10: estoque e inventário (50 comandos)
+
+- Catálogo por SKU com preço, custo, categoria, validade, fornecedor e local.
+- Entradas, saídas, ajustes, reservas, transferências de saldo, perdas e trilha de movimentos.
+- Compras por fornecedor, recebimento/cancelamento e alertas de reposição/validade.
+- Contagem física com conferência de todos os produtos e aplicação auditada das diferenças.
+- Balanço, custos, preços, dashboard e exportação CSV.
+- Atalho numérico `#14` para a categoria Estoque.
+
+
 ## [7.1.0] — Lote 9: agenda e reservas (51 comandos)
 
 - Reservas persistentes por grupo, com privacidade por solicitante e equipe.
