@@ -215,3 +215,18 @@ A central cria chamados privados por solicitante e equipe, com SLA e filas por g
 - `#pesquisaadd`, `#pesquisas`, `#pesquisaver`, `#pesquisavotar`, `#pesquisaresultados`, `#pesquisafechar` — pesquisas com um voto por contato.
 - `#indicacaoadd`, `#indicacoes`, `#indicacaover`, `#indicacaoconverter`, `#indicacaocancelar` — programa de indicações integrado ao CRM.
 - `#marketingoptins`, `#marketingrelatorio`, `#marketingconfigurar`, `#marketingaudiencia` — governança, limites e público consentido.
+
+
+## Finanças (v7.5.0)
+
+- `#finlancamentoadd`, `#finlancamentos`, `#finlancamentover`, `#finlancamentoeditar`, `#finlancamentoremover` — lançamentos e histórico.
+- `#finreceitaadd`, `#findespesaadd`, `#fintransferenciaadd` — receitas, despesas e transferências.
+- `#fincategorias`, `#fincategoriaadd`, `#fincategoriaremover` — categorias financeiras.
+- `#fincontas`, `#fincontaadd`, `#fincontaremover`, `#fincontaprincipal`, `#finsaldo`, `#finextrato` — contas e saldos.
+- `#fincaixaabrir`, `#fincaixafechar`, `#fincaixastatus`, `#fincaixasuprimento`, `#fincaixaretirada` — controle de caixa.
+- `#finrecebimentos`, `#finrecebimentoadd`, `#finrecebimentoconfirmar`, `#finrecebimentocancelar`, `#finrecebimentover` — contas a receber.
+- `#finpagamentospendentes`, `#finpagamentoadd`, `#finpagamentoconfirmar`, `#finpagamentocancelar`, `#finpagamentover` — contas a pagar.
+- `#finvencimentos`, `#finconciliar`, `#finconciliacao` — vencimentos e conciliação.
+- `#finrecorrenteadd`, `#finrecorrentes`, `#finrecorrentever`, `#finrecorrenteativar`, `#finrecorrentedesativar` — modelos recorrentes (não geram lançamentos automaticamente).
+- `#finorcamentoadd`, `#finorcamentos`, `#finorcamentover`, `#finorcamentolimite`, `#finorcamentorelatorio` — orçamento mensal.
+- `#finfluxo`, `#finrelatorio`, `#finexportar`, `#finconfig`, `#finconfigurar`, `#findashboard` — análise e governança.
