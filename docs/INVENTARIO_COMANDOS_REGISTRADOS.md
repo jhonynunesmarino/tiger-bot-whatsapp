@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **893 comandos únicos registrados** em **23 categorias**.
+Total: **1097 comandos únicos registrados** em **27 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -15,19 +15,23 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | dono | 4 |
 | educacao | 50 |
 | estoque | 50 |
+| eventos | 50 |
 | financas | 51 |
 | geral | 2 |
 | grupo | 29 |
+| juridico | 50 |
 | logistica | 51 |
 | marketing | 51 |
 | minijogos | 17 |
 | perfil | 15 |
+| producao | 50 |
 | projetos | 50 |
+| qualidade | 50 |
 | rh | 50 |
 | rpg | 56 |
 | suporteti | 50 |
 | trocas | 5 |
-| utilidades | 61 |
+| utilidades | 65 |
 | votacoes | 50 |
 
 ## agendamentos
@@ -403,6 +407,58 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - estoquebalanco — Calcula unidades, custo total e valor de venda do estoque.
 - estoquedashboard — Painel: produtos, ruptura, alertas e valores totais.
 
+## eventos
+- eventoadd — Cria evento com nome, local e objetivo.
+- eventos — Lista eventos e seus estados.
+- eventover — Consulta detalhes e agenda do evento.
+- eventoeditar — Edita campo permitido do evento.
+- eventopublicar — Publica evento e abre inscrições.
+- eventopausar — Pausa inscrições e divulgação.
+- eventoretomar — Retoma evento pausado.
+- eventocancelar — Cancela evento e registra motivo.
+- eventoagenda — Consulta programação e sessões do evento.
+- palestranteadd — Registra palestrante e tema.
+- palestrantes — Lista palestrantes cadastrados.
+- palestrantever — Consulta perfil operacional do palestrante.
+- palestranteatribuir — Vincula palestrante a uma sessão.
+- inscricaoadd — Registra inscrição de participante.
+- inscricoes — Lista inscrições por estado.
+- inscricaover — Consulta inscrição e dados de participação.
+- inscricaoconfirmar — Confirma inscrição pendente.
+- inscricaocancelar — Cancela inscrição de participante.
+- checkinevento — Registra entrada de participante no evento.
+- checkoutevento — Registra saída do participante.
+- credencialadd — Registra emissão de credencial de participante.
+- credenciais — Lista credenciais emitidas.
+- credencialvalidar — Valida credencial por ID.
+- credencialrevogar — Revoga credencial inválida.
+- sessaoadd — Cria sessão/atividade na programação.
+- sessoes — Lista sessões da programação.
+- sessaover — Consulta sessão, sala e horário.
+- sessaoprogramar — Define data da sessão: ID AAAA-MM-DD.
+- sessaoconcluir — Marca sessão como realizada.
+- fornecedoradd — Registra fornecedor e serviço contratado.
+- fornecedores — Lista fornecedores do evento.
+- fornecedorver — Consulta fornecedor e escopo.
+- fornecedoratribuir — Vincula fornecedor ao evento/sessão.
+- orcamentoeventoadd — Registra item de orçamento do evento.
+- orcamentoeventos — Lista itens de orçamento.
+- orcamentoeventover — Consulta item de orçamento.
+- orcamentoeventoaprovar — Aprova item de orçamento.
+- tarefaeventoadd — Registra tarefa de produção do evento.
+- tarefasevento — Lista tarefas de produção.
+- tarefaeventover — Consulta tarefa de evento.
+- tarefaeventoatribuir — Atribui responsável por tarefa.
+- tarefaeventoconcluir — Conclui tarefa de produção.
+- feedbackeventoadd — Registra feedback de participante.
+- feedbackeventos — Lista feedbacks recebidos.
+- feedbackeventover — Consulta feedback individual.
+- eventoticketadd — Cria ticket/credencial de entrada para participante.
+- eventotickets — Lista tickets emitidos.
+- eventoticketvalidar — Valida ticket de entrada.
+- eventorelatorio — Resume inscrições, presença, sessões e orçamento.
+- eventoexportar — Exporta inscrições do evento em CSV.
+
 ## financas
 - finlancamentoadd — Lançamento pago: #finlancamentoadd <receita|despesa> <valor> <categoria> <conta> <descrição>.
 - finlancamentos — Lista lançamentos por tipo/status: #finlancamentos [receita|despesa] [pago|pendente].
@@ -490,6 +546,58 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - enquete — Cria enquete: #enquete Pizza ou lanche? | Pizza | Lanche
 - aniversario — Aniversários do grupo: #aniversario 25/12
 - lembrete — Lembrete: #lembrete 30m tirar o bolo
+
+## juridico
+- casojuridicoadd — Abre processo/caso com assunto e referência interna.
+- casosjuridicos — Lista casos por estado.
+- casojuridicover — Consulta dados operacionais do caso.
+- casojuridicoeditar — Edita campo permitido do caso.
+- casojuridicoatribuir — Atribui responsável pelo acompanhamento.
+- casojuridicoprioridade — Define prioridade de acompanhamento.
+- casojuridicoprazo — Define prazo processual interno: ID AAAA-MM-DD.
+- casojuridicohistorico — Consulta histórico do caso.
+- casojuridicocomentar — Registra atualização no caso.
+- casojuridicoencerrar — Encerra caso após conclusão registrada.
+- casojuridicoreabrir — Reabre caso para acompanhamento adicional.
+- contratoadd — Registra contrato com partes e referência documental.
+- contratos — Lista contratos por estado.
+- contratover — Consulta metadados e vigência do contrato.
+- contratoeditar — Edita metadados permitidos do contrato.
+- contratoaprovar — Registra aprovação interna do contrato.
+- contratorecusar — Registra recusa para revisão.
+- contratoarquivar — Arquiva contrato encerrado.
+- contratorenovar — Registra nova versão/renovação contratual.
+- contratovincular — Vincula contrato a caso relacionado.
+- prazojuridicoadd — Registra prazo ou compromisso jurídico interno.
+- prazosjuridicos — Lista prazos e compromissos.
+- prazojuridicover — Consulta prazo e responsável.
+- prazojuridicoalterar — Altera data de prazo: ID AAAA-MM-DD.
+- prazojuridicoconcluir — Marca prazo como cumprido.
+- audienciaadd — Registra audiência/reunião formal com referência.
+- audiencias — Lista audiências agendadas.
+- audienciaver — Consulta detalhes de audiência.
+- audienciaagendar — Define data de audiência: ID AAAA-MM-DD.
+- audienciarealizar — Registra realização e resultado da audiência.
+- evidenciaadd — Registra evidência com referência segura ao documento.
+- evidencias — Lista evidências registradas.
+- evidenciaver — Consulta metadados da evidência.
+- evidenciavincular — Vincula evidência a caso jurídico.
+- pareceradd — Registra parecer ou análise interna.
+- pareceres — Lista pareceres internos.
+- parecerver — Consulta parecer e revisão.
+- pareceraprovar — Aprova parecer após revisão interna.
+- obrigacaoadd — Registra obrigação contratual ou regulatória.
+- obrigacoes — Lista obrigações e seus estados.
+- obrigacaover — Consulta obrigação e prazo.
+- obrigacaoatribuir — Atribui responsável pela obrigação.
+- obrigacaoconcluir — Marca obrigação como cumprida.
+- documentojuridicoadd — Registra documento jurídico por referência interna.
+- documentosjuridicos — Lista documentos jurídicos.
+- documentojuridicover — Consulta metadados do documento.
+- documentojuridicoaprovar — Aprova documento para uso interno.
+- documentojuridicoarquivar — Arquiva documento substituído.
+- juridicorelatorio — Resume casos, contratos, prazos e obrigações.
+- juridicoexportar — Exporta metadados de casos em CSV.
 
 ## logistica
 - logentregaadd — Cria entrega: #logentregaadd <contatoCRM> <endereço> <descrição> [data] [áreaID].
@@ -633,6 +741,58 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - aplaudir — Interação: aplaudir alguém (marque com @)
 - parabenizar — Interação: parabenizar alguém (marque com @)
 
+## producao
+- ordemproducaoadd — Abre ordem de produção com produto, lote e quantidade.
+- ordensproducao — Lista ordens de produção por estado.
+- ordemproducaover — Consulta ordem, lote, quantidade e responsáveis.
+- ordemproducaoeditar — Edita campo permitido da ordem de produção.
+- ordemproducaoatribuir — Atribui responsável à ordem de produção.
+- ordemproducaoiniciar — Inicia execução da ordem aprovada.
+- ordemproducaoencerrar — Conclui ordem após apontamento final.
+- ordemproducaopausar — Pausa ordem por falta de recurso ou bloqueio.
+- ordemproducaoreabrir — Reabre ordem suspensa ou encerrada para correção.
+- ordemproducaoprioridade — Define prioridade da ordem.
+- ordemproducaoprazo — Define prazo da ordem: ID AAAA-MM-DD.
+- ordemproducaohistorico — Consulta histórico de alterações da ordem.
+- ordemproducaoetapa — Registra etapa executada e observações.
+- ordensproducaoatrasadas — Relatório de ordens fora do prazo.
+- produtoacabadoadd — Registra lote de produto acabado.
+- produtosacabados — Lista lotes de produto acabado.
+- produtoacabadover — Consulta lote de produto acabado.
+- produtoacabadoaprovar — Libera lote após inspeção.
+- produtoacabadoquarentena — Coloca lote em quarentena.
+- fichatecnicaadd — Cria ficha técnica e composição do produto.
+- fichastecnicas — Lista fichas técnicas.
+- fichatecnicaver — Consulta composição e revisão da ficha.
+- fichatecnicaeditar — Atualiza campo da ficha técnica.
+- fichatecnicavincular — Vincula ficha técnica a uma ordem ou produto.
+- centrotrabalhoadd — Cadastra centro de trabalho e capacidade.
+- centrostrabalho — Lista centros de trabalho.
+- centrotrabalhover — Consulta capacidade e estado do centro.
+- centrotrabalhoativar — Ativa centro de trabalho disponível.
+- centrotrabalhopausar — Pausa centro de trabalho por indisponibilidade.
+- maquinaadd — Registra máquina/equipamento industrial.
+- maquinas — Lista máquinas e estado operacional.
+- maquinaver — Consulta máquina, local e responsável.
+- maquinamanutencao — Abre ordem de manutenção preventiva/corretiva.
+- maquinamanutencoes — Lista manutenções de máquinas.
+- maquinamanutencaofechar — Conclui manutenção e libera equipamento.
+- inspecaoadd — Abre inspeção de produto ou processo.
+- inspecoes — Lista inspeções por estado.
+- inspecaover — Consulta critérios, amostra e evidências.
+- inspecaoaprovar — Aprova inspeção conforme critérios registrados.
+- inspecaoreprovar — Reprova inspeção e registra não conformidade.
+- refugoadd — Registra refugo com quantidade e motivo.
+- refugos — Lista registros de refugo.
+- refugover — Consulta ocorrência de refugo.
+- refugojustificar — Adiciona análise de causa do refugo.
+- refugoencerrar — Encerra ocorrência após destinação definida.
+- apontamentoadd — Registra produção realizada, operador e quantidade.
+- apontamentos — Lista apontamentos de produção.
+- apontamentover — Consulta apontamento e histórico.
+- producaoindicadores — Resume ordens, lotes, atrasos e refugos.
+- producaoexportar — Exporta ordens de produção em CSV.
+
 ## projetos
 - projetocriar — Cria um quadro Kanban privado ao grupo: #projetocriar <nome>.
 - projetos — Lista projetos ativos dos quais você participa neste grupo.
@@ -684,6 +844,58 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - sprintremover — Retira tarefa de sprint: #sprintremover <projeto> <sprint> <tarefa>.
 - sprintrelatorio — Relatório de execução da sprint: #sprintrelatorio <projeto> <sprint>.
 - sprintcancelar — Cancela sprint planejada ou ativa sem apagar tarefas: #sprintcancelar <projeto> <sprint>.
+
+## qualidade
+- naoconformidadeadd — Registra não conformidade com evidência e impacto.
+- naoconformidades — Lista não conformidades por estado.
+- naoconformidadever — Consulta ocorrência e plano de contenção.
+- naoconformidadeatribuir — Atribui responsável pela tratativa.
+- naoconformidadeprioridade — Define criticidade da ocorrência.
+- naoconformidadeconter — Registra contenção imediata.
+- naoconformidadecausa — Registra análise de causa raiz.
+- naoconformidadecorrecao — Registra ação corretiva.
+- naoconformidadeprevencao — Registra ação preventiva.
+- naoconformidadeverificar — Marca eficácia verificada.
+- naoconformidadeencerrar — Encerra não conformidade tratada.
+- naoconformidadereabrir — Reabre ocorrência após recorrência.
+- auditoriaqualidadeadd — Planeja auditoria interna ou de fornecedor.
+- auditoriasqualidade — Lista auditorias por estado.
+- auditoriaqualidadever — Consulta escopo e evidências da auditoria.
+- auditoriaqualidadeagendar — Define data de auditoria: ID AAAA-MM-DD.
+- auditoriaqualidadeatribuir — Atribui auditor responsável.
+- auditoriaqualidadeaprovar — Aprova relatório de auditoria.
+- auditoriaqualidadereprovar — Reprova relatório para revisão.
+- auditoriaqualidadeencerrar — Encerra auditoria concluída.
+- checklistqualidadeadd — Cria checklist de inspeção ou processo.
+- checklistsqualidade — Lista checklists disponíveis.
+- checklistqualidadever — Consulta itens e execução do checklist.
+- checklistitemadd — Adiciona item ao checklist como registro vinculado.
+- checklistitemmarcar — Registra execução/resultado de item.
+- checklistconcluir — Conclui checklist executado.
+- inspecaoqualidadeadd — Registra inspeção de recebimento/processo/final.
+- inspecoesqualidade — Lista inspeções de qualidade.
+- inspecaoqualidadever — Consulta amostragem e critérios da inspeção.
+- inspecaoqualidadeaprovar — Aprova lote ou processo inspecionado.
+- inspecaoqualidadereprovar — Reprova lote ou processo inspecionado.
+- fornecedorqualificar — Registra avaliação de fornecedor.
+- fornecedoresqualidade — Lista avaliações de fornecedores.
+- fornecedorqualidadever — Consulta avaliação e evidências.
+- documentoqualidadeadd — Registra procedimento ou documento controlado.
+- documentosqualidade — Lista documentos controlados.
+- documentoqualidaderevisar — Registra revisão documental.
+- documentoqualidadeaprovar — Aprova revisão documental.
+- documentoqualidadearquivar — Arquiva versão substituída.
+- reclamacaoqualidadeadd — Registra reclamação de cliente/usuário.
+- reclamacoesqualidade — Lista reclamações recebidas.
+- reclamacaoqualidadever — Consulta reclamação e tratativa.
+- reclamacaoqualidaderesponder — Registra resposta e plano de ação.
+- reclamacaoqualidadeencerrar — Encerra reclamação após validação.
+- indicadoresqualidade — Resume ocorrências, auditorias e inspeções.
+- qualidaderelatorio — Gera relatório consolidado de qualidade.
+- qualidadeexportar — Exporta não conformidades em CSV.
+- calibracaoadd — Registra calibração de instrumento de medição.
+- calibracoes — Lista calibrações e validade.
+- calibracaover — Consulta certificado, data e validade da calibração.
 
 ## rh
 - colaboradoradd — Cadastra colaborador por nome e função.
@@ -916,6 +1128,10 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - sticker — Foto ou vídeo vira figurinha
 - sanimado — Vídeo ou GIF vira figurinha animada
 - video — Baixa o vídeo ou a foto de um link: #link <link> (ou responda uma mensagem com o link)
+- 24 — Atalho do menu principal (producao)
+- 25 — Atalho do menu principal (juridico)
+- 26 — Atalho do menu principal (eventos)
+- 27 — Atalho do menu principal (qualidade)
 
 ## votacoes
 - votacaocriar — Cria votação: #votacaocriar pergunta | opção 1 | opção 2.
