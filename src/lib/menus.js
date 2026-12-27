@@ -19,7 +19,8 @@ const CATEGORIAS = [
     [7, 'midia', '🎵', 'Música e mídia', 'play, figurinhas, vídeo'],
     [8, 'admin', '🛠️', 'Administração', 'grupo e moderação'],
     [9, 'ferramentas', '🧰', 'Utilidades e pesquisa', 'clima, cotação, busca...'],
-    [10, 'ajuda', '📚', 'Ajuda', 'como usar o bot']
+    [10, 'ajuda', '📚', 'Ajuda', 'como usar o bot'],
+    [11, 'projetos', '🗂️', 'Projetos', 'quadros Kanban, tarefas e sprints']
 ]
 
 const MENUS = {
@@ -180,6 +181,18 @@ const MENUS = {
             ['Internet e assistente', [['ia', 'conversa com assistente opcional', '🤖'], ['menu pesquisa', 'menu de pesquisa', '🔎']]]
         ]
     },
+    projetos: {
+        titulo: '🗂️ PROJETOS E TAREFAS', pai: 'principal',
+        intro: 'Quadros colaborativos por grupo. Crie um projeto, convide membros e acompanhe o fluxo Kanban.',
+        grupos: [
+            ['Projetos', [['projetocriar', 'cria um quadro'], ['projetos', 'seus projetos ativos'], ['projetoinfo', 'detalhes e progresso'], ['projetorenomear', 'renomeia projeto'], ['projetoarquivar', 'arquiva sem perder histórico'], ['projetoreabrir', 'reabre projeto'], ['projetodeletar', 'exclui projeto arquivado'], ['projetomembros', 'participantes'], ['projetoconvidar', 'convida participante'], ['projetoremovermembro', 'remove participante'], ['projetoexportar', 'exporta CSV'], ['projetobuscar', 'busca projetos']]],
+            ['Quadro Kanban', [['tarefacriar', 'cria tarefa'], ['tarefas', 'lista por coluna'], ['tarefaver', 'detalhes'], ['tarefarenomear', 'altera título'], ['tarefadescricao', 'descrição'], ['tarefamover', 'move entre colunas'], ['tarefaconcluir', 'conclui tarefa'], ['tarefareabrir', 'reabre tarefa'], ['tarefaremover', 'remove tarefa'], ['tarefaprioridade', 'define prioridade'], ['tarefaprazo', 'define prazo']]],
+            ['Equipe', [['tarefaatribuir', 'define responsável'], ['tarefadesatribuir', 'libera responsável'], ['tarefacomentar', 'comenta tarefa'], ['tarefacomentarios', 'lê comentários'], ['tarefahistorico', 'trilha de auditoria'], ['tarefaobservador', 'alterna observador'], ['tarefaobservadores', 'lista observadores']]],
+            ['Planejamento', [['tarefadepender', 'adiciona dependência'], ['tarefadependencias', 'consulta dependências'], ['tarefabloquear', 'registra impedimento'], ['tarefadesbloquear', 'remove impedimento'], ['tarefamarcador', 'adiciona etiqueta'], ['tarefadesmarcador', 'remove etiqueta'], ['tarefaestimativa', 'estima esforço'], ['tarefaprogresso', 'progresso percentual'], ['tarefasatrasadas', 'tarefas vencidas'], ['tarefasminhas', 'suas tarefas'], ['tarefasconcluidas', 'concluídas'], ['tarefaspendentes', 'não concluídas']]],
+            ['Sprints', [['sprintcriar', 'cria ciclo'], ['sprints', 'lista ciclos'], ['sprintiniciar', 'inicia sprint'], ['sprintencerrar', 'encerra sprint'], ['sprintadicionar', 'inclui tarefa'], ['sprintremover', 'retira tarefa'], ['sprintrelatorio', 'relatório de entrega'], ['sprintcancelar', 'cancela sprint']]]
+        ],
+        botoes: [{ text: '🗂️ Projetos', id: 'projetos' }, { text: '📝 Criar tarefa', id: 'tarefacriar' }]
+    },
     ajuda: {
         titulo: '📚 AJUDA', pai: 'principal',
         intro: '• Comandos começam com *{p}*.\n• Cada categoria tem seu menu.\n• Botões não apareceram? Digite o comando.',
@@ -208,7 +221,7 @@ const APELIDOS = {
     loja: 'loja', mercado: 'loja', combate: 'combate', luta: 'combate', dungeons: 'dungeons', dungeon: 'dungeons', masmorras: 'dungeons', masmorra: 'dungeons',
     exploracao: 'exploracao', explorar: 'exploracao', economia: 'economia', profissoes: 'profissoes', profissao: 'profissoes', fabricacao: 'profissoes',
     pets: 'pets', pet: 'pets', social: 'social', dono: 'dono', midia: 'midia', musica: 'midia', figurinhas: 'midia',
-    ferramentas: 'ferramentas', utilidades: 'ferramentas', galera: 'ferramentas'
+    ferramentas: 'ferramentas', utilidades: 'ferramentas', galera: 'ferramentas', projetos: 'projetos', projeto: 'projetos', kanban: 'projetos', tarefas: 'projetos'
 }
 
 function resolverMenu(texto) {
