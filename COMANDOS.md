@@ -204,3 +204,14 @@ A central cria chamados privados por solicitante e equipe, com SLA e filas por g
 - `#lembreteadd`, `#lembretes`, `#lembreteremover` — lembretes.
 - `#segmentoadd`, `#segmentos`, `#segmentover`, `#segmentoremo`, `#segmentotag` — segmentação dinâmica.
 - `#crmrelatorio`, `#crmfunil`, `#crmatividade`, `#crmconfig`, `#crmconfigurar`, `#crmexportar`, `#crmconsentimentos` — análise e governança.
+
+
+## Marketing (v7.4.0)
+
+- `#campanhaadd <segmento> <título> <mensagem>`, `#campanhas`, `#campanhaver`, `#campanhaeditar`, `#campanhasegmento`, `#campanhacanal`, `#campanhaorcamento`, `#campanhapreview`, `#campanhaplanejar`, `#campanhapausar`, `#campanharetomar`, `#campanhacancelar`, `#campanharesultados`, `#campanhaexportar` — planejamento consentido, sem disparo automático.
+- `#cupomadd`, `#cupons`, `#cupomver`, `#cupomeditar`, `#cupomativar`, `#cupomdesativar`, `#cupomremover`, `#cupomvalidar`, `#cupomusar`, `#cupomhistorico` — gestão de cupons.
+- `#promocaoadd`, `#promocoes`, `#promocaover`, `#promocaoativar`, `#promocaoencerrar`, `#promocaoaplicar` — promoções e cálculo de descontos.
+- `#fidelidadeconfig`, `#fidelidadepontos`, `#fidelidadeadicionar`, `#fidelidaderemover`, `#fidelidaderesgatar`, `#fidelidadehistorico` — pontos e recompensas.
+- `#pesquisaadd`, `#pesquisas`, `#pesquisaver`, `#pesquisavotar`, `#pesquisaresultados`, `#pesquisafechar` — pesquisas com um voto por contato.
+- `#indicacaoadd`, `#indicacoes`, `#indicacaover`, `#indicacaoconverter`, `#indicacaocancelar` — programa de indicações integrado ao CRM.
+- `#marketingoptins`, `#marketingrelatorio`, `#marketingconfigurar`, `#marketingaudiencia` — governança, limites e público consentido.

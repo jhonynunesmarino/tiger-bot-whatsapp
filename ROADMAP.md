@@ -1,5 +1,12 @@
 # Roadmap — qualidade antes de quantidade
 
+## v7.4.0 — marketing consentido
+- [x] 51 comandos canônicos de marketing, sem aliases duplicados.
+- [x] Campanhas planejadas com audiência opt-in, sem disparo automático.
+- [x] Cupons, promoções, fidelidade, pesquisas e indicações integrados ao CRM.
+- [x] Limite diário, uso único de cupom e votos vinculados ao contato.
+
+
 ## v7.3.0 — CRM e pipeline
 - [x] 51 comandos canônicos de CRM, sem aliases duplicados.
 - [x] Contatos, leads, etapas, origens, tarefas, lembretes e segmentação.

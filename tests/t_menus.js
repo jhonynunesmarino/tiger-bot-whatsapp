@@ -17,6 +17,7 @@ module.exports = async (handler, RAIZ) => {
  const atalho13=await cmd('#13');teste('#13 abre Agendamentos',/AGENDA|AGENDAMENTOS/.test(txt(atalho13)),txt(atalho13).slice(0,120))
  const atalho14=await cmd('#14');teste('#14 abre Estoque',/ESTOQUE/.test(txt(atalho14)),txt(atalho14).slice(0,120))
  const atalho15=await cmd('#15');teste('#15 abre CRM',/CRM/.test(txt(atalho15)),txt(atalho15).slice(0,120))
+ const atalho16=await cmd('#16');teste('#16 abre Marketing',/MARKETING/.test(txt(atalho16)),txt(atalho16).slice(0,120))
  teste('#menu 99 orienta',txt(await cmd('#menu 99')).length>10);teste('#menu <script> não quebra',txt(await cmd('#menu <script>')).length>0)
  teste('#comandos lista categorias',/rpg/i.test(txt(await cmd('#comandos'))));teste('#comandos não lista comando oculto',!/#d4\b/.test(txt(await cmd('#comandos'))))
  secao('Menus — botões e fallback')

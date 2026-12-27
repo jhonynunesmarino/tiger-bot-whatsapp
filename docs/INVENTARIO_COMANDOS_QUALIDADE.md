@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **533 comandos únicos registrados** em **16 categorias**.
+Total: **585 comandos únicos registrados** em **17 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -16,12 +16,13 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | estoque | 50 |
 | geral | 2 |
 | grupo | 29 |
+| marketing | 51 |
 | minijogos | 17 |
 | perfil | 15 |
 | projetos | 50 |
 | rpg | 56 |
 | trocas | 5 |
-| utilidades | 54 |
+| utilidades | 55 |
 
 ## agendamentos
 - agendar — Cria reserva: #agendar AAAA-MM-DD HH:MM serviço [profissional].
@@ -379,6 +380,59 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - aniversario — Aniversários do grupo: #aniversario 25/12
 - lembrete — Lembrete: #lembrete 30m tirar o bolo
 
+## marketing
+- campanhaadd — Cria rascunho: #campanhaadd <segmento> <título> <mensagem>.
+- campanhas — Lista campanhas e estados.
+- campanhaver — Consulta campanha por ID.
+- campanhaeditar — Edita rascunho: #campanhaeditar <id> <titulo|mensagem> <valor>.
+- campanhasegmento — Altera segmento de campanha em rascunho.
+- campanhacanal — Define canal whatsapp ou email em rascunho.
+- campanhaorcamento — Define orçamento numérico de campanha.
+- campanhapreview — Prévia de público elegível com opt-in explícito.
+- campanhaplanejar — Planeja campanha sem disparar mensagens: #campanhaplanejar <id> [AAAA-MM-DD].
+- campanhapausar — Pausa campanha planejada.
+- campanharetomar — Retoma campanha pausada para estado planejado.
+- campanhacancelar — Cancela rascunho ou campanha planejada.
+- campanharesultados — Mostra estado e métricas registradas (sem simular envios).
+- campanhaexportar — Exporta metadados da campanha em CSV.
+- cupomadd — Cria cupom: #cupomadd <código> <percentual|fixo> <valor> <usos> <AAAA-MM-DD|-> <descrição>.
+- cupons — Lista cupons, validade, usos e estado.
+- cupomver — Consulta cupom e histórico.
+- cupomeditar — Edita descrição ou limite: #cupomeditar <código> <descricao|maxusos> <valor>.
+- cupomativar — Ativa cupom existente.
+- cupomdesativar — Desativa cupom sem apagar o histórico.
+- cupomremover — Remove cupom nunca utilizado.
+- cupomvalidar — Valida código e calcula desconto: #cupomvalidar <código> <valor>.
+- cupomusar — Registra uso: #cupomusar <código> <contatoCRM> <pedido> <valor>.
+- cupomhistorico — Lista utilizações registradas de um cupom.
+- promocaoadd — Cria promoção: #promocaoadd <nome> <percentual|fixo> <valor> <início> <fim>.
+- promocoes — Lista promoções e períodos.
+- promocaover — Consulta promoção por ID.
+- promocaoativar — Ativa promoção cadastrada.
+- promocaoencerrar — Encerra promoção imediatamente.
+- promocaoaplicar — Calcula preço promocional vigente: #promocaoaplicar <id> <valor>.
+- fidelidadeconfig — Consulta taxa de pontos por real.
+- fidelidadepontos — Consulta saldo: #fidelidadepontos <contatoCRM>.
+- fidelidadeadicionar — Credita pontos: #fidelidadeadicionar <contato> <pontos> [motivo].
+- fidelidaderemover — Debita pontos: #fidelidaderemover <contato> <pontos> [motivo].
+- fidelidaderesgatar — Resgata pontos: #fidelidaderesgatar <contato> <pontos> <recompensa>.
+- fidelidadehistorico — Consulta histórico de pontos de um contato.
+- pesquisaadd — Cria pesquisa: #pesquisaadd <título> <pergunta> opção1|opção2|...
+- pesquisas — Lista pesquisas abertas e encerradas.
+- pesquisaver — Consulta pergunta e opções.
+- pesquisavotar — Vota como contato CRM: #pesquisavotar <pesquisa> <contatoCRM> <opção>.
+- pesquisaresultados — Apura votos por opção.
+- pesquisafechar — Encerra pesquisa e bloqueia novos votos.
+- indicacaoadd — Registra indicação: #indicacaoadd <contatoIndicador> <nomeLead> <telefone>.
+- indicacoes — Lista indicações e estados.
+- indicacaover — Consulta indicação por ID.
+- indicacaoconverter — Converte lead indicado em cliente.
+- indicacaocancelar — Cancela indicação ainda pendente.
+- marketingoptins — Lista contatos CRM com opt-in explícito.
+- marketingrelatorio — Resumo de campanhas, cupons, pesquisas, indicações e pontos.
+- marketingconfigurar — Configura ativo, limite, canal ou pontos: #marketingconfigurar <chave> <valor>.
+- marketingaudiencia — Lista somente contatos com opt-in de um segmento CRM.
+
 ## minijogos
 - ppt — Pedra, papel e tesoura (contra o bot ou duelo com @alguém)
 - forca — Forca (1 a 5 jogadores)
@@ -571,6 +625,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - 13 — Atalho do menu principal (agendamentos)
 - 14 — Atalho do menu principal (estoque)
 - 15 — Atalho do menu principal (crm)
+- 16 — Atalho do menu principal (marketing)
 - pesquisar — Pesquisa na internet e escolhe o tipo sozinho: #pesquisar <o que você quer>
 - videos — Pesquisa vídeos: #videos <termos>
 - imagens — Pesquisa imagens: #imagens <termos>
