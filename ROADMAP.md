@@ -1,5 +1,14 @@
 # Roadmap — qualidade antes de quantidade
 
+## v7.8.0 — lote 16
+- [x] 50 comandos de produção e rastreabilidade.
+- [x] 50 comandos de gestão jurídica interna e prazos.
+- [x] 50 comandos de produção e operação de eventos.
+- [x] 50 comandos de qualidade, auditorias e calibração.
+- [x] Atalhos #24–#27, preservando #21 (Blackjack).
+- [x] Testes de fluxos, isolamento por grupo e autorização.
+
+
 ## v7.7.0 — lote de 200 comandos
 - [x] Resgate dos 50 comandos de votações da PR #16 sobre a main atual.
 - [x] 50 comandos de suporte de TI e gestão de ativos/incidentes.
