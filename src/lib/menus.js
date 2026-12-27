@@ -1487,17 +1487,17 @@ function montarTexto(chave, prefix = '#', pode) {
 
     // Último fallback: mantém grupos e comandos inteiros até o limite, com
     // orientação de busca; nenhum comando é removido do registro ou da permissão.
-    const cabecalho = topo(m.titulo) + '\\n' + linha()
-    const rodape = '\\n' + linha('Lista resumida. Use *' + prefix + 'comandos* para localizar outros comandos.') + '\\n' + base()
+    const cabecalho = topo(m.titulo) + '\n' + linha()
+    const rodape = '\n' + linha('Lista resumida. Use *' + prefix + 'comandos* para localizar outros comandos.') + '\n' + base()
     let corpo = ''
     for (const secao of compactas) {
-        const tituloSecao = secao.titulo ? linha(`◆ *${secao.titulo}*`) + '\\n' : ''
+        const tituloSecao = secao.titulo ? linha(`◆ *${secao.titulo}*`) + '\n' : ''
         const linhas = secao.linhas.join(' ')
-        const bloco = (corpo ? separador() + '\\n' : '') + tituloSecao + linha(linhas)
-        if ((cabecalho + '\\n' + corpo + bloco + rodape).length > 1500) break
-        corpo += (corpo ? separador() + '\\n' : '') + tituloSecao + linha(linhas)
+        const bloco = (corpo ? separador() + '\n' : '') + tituloSecao + linha(linhas)
+        if ((cabecalho + '\n' + corpo + bloco + rodape).length > 1500) break
+        corpo += (corpo ? separador() + '\n' : '') + tituloSecao + linha(linhas)
     }
-    return cabecalho + '\\n' + corpo + rodape
+    return cabecalho + '\n' + corpo + rodape
 }
 
 // Todos os "primeiros termos" de comando citados nos menus (para o teste de consistência)
