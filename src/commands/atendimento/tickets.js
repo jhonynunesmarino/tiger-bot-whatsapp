@@ -1,4 +1,4 @@
-// 50 comandos de atendimento: cada operação tem uma ação própria no motor persistente.
+// 53 comandos de atendimento: cada operação tem uma ação própria no motor persistente.
 const A = require('../../lib/atendimento')
 const cmd = (name, description, run) => ({ name, categoria: 'atendimento', description, run: async (_sock, _msg, ctx) => {
     if (!ctx.isGroup) return ctx.reply('Use a central de atendimento dentro de um grupo.')
