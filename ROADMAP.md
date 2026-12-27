@@ -1,5 +1,12 @@
 # Roadmap — qualidade antes de quantidade
 
+## v7.0.0 — central de atendimento
+- [x] 50 comandos de suporte com registro persistente por grupo.
+- [x] Privacidade de chamados, equipe, SLA, fila, histórico e avaliação.
+- [x] Categorias, macros, respostas padronizadas e base de conhecimento.
+- [x] Testes offline de isolamento, permissões, fluxo e relatórios.
+
+
 ## v6.9.0 — guildas avançadas
 - [x] 50 comandos de recrutamento, governança, finanças, armazém, eventos, tarefas, comunicados, atividade, perfil e alianças.
 - [x] Convites/candidaturas com consentimento, limites e histórico.
