@@ -1,5 +1,15 @@
 # Changelog
 
+## [6.5.0] — Lote 5: projetos Kanban colaborativos
+
+- 50 comandos novos para projetos por grupo, tarefas e sprints, sem aliases contabilizados.
+- Quadros com membros, tarefas atribuídas, estados Kanban, prioridade, prazo, estimativa, progresso e etiquetas.
+- Dependências sem ciclos e bloqueio de conclusão enquanto tarefas prévias estiverem abertas.
+- Comentários, observadores e trilha de auditoria por tarefa.
+- Sprints planejadas/ativas/concluídas/canceladas com relatório de entregas.
+- Persistência JSON independente por grupo, limites de volume e testes offline de integridade.
+
+
 ## [6.4.0] — Lote 3: rede de amizades do perfil
 
 - `#solicitaramizade`: envia pedido de amizade a outro jogador.
