@@ -37,6 +37,12 @@
 - [x] Expulsão de membros e transferência de liderança.
 - [x] Testes de integridade de saldo e autorização.
 
+## v6.6.0 — Lote 5: gestão de lembretes
+- [x] IDs persistentes e migração transparente dos lembretes antigos.
+- [x] Listar lembretes próprios com destino e prazo restante.
+- [x] Cancelar e reagendar com validação de propriedade e prazo.
+- [x] Preservar limites existentes e cobrir os fluxos com testes.
+
 ## Melhorias futuras
 - Confirmação confiável de pagamentos e renovação de aluguel.
 - Anti-spam com exceções por função, auditoria e limites configuráveis.
