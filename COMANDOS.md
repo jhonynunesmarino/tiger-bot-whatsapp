@@ -155,3 +155,9 @@ A central cria chamados privados por solicitante e equipe, com SLA por grupo. O 
 - #ticketrelatorio — Relatório dos últimos dias (1 a 365).
 - #ticketexportar — Exporta chamados visíveis em CSV textual.
 - #ticketcancelar — Cancela seu chamado ainda aberto.
+
+
+## Atendimento e filas
+- `#ticketfilas` — lista as filas do grupo.
+- `#ticketfilaadd <nome>` — cria uma fila (admin).
+- `#ticketfila <id> <fila>` — move um chamado para a fila (equipe).
