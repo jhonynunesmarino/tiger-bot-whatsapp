@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.10.0] — Lote 8: votações e assembleias (50 comandos)
+
+- Sistema de votação persistente e isolado por grupo, com rascunhos, abertura, encerramento, reabertura e arquivo.
+- Cédulas únicas, múltiplas, aprovação, preferencial, pontuação de 0–5 e alocação de orçamento de 100 pontos.
+- Elegibilidade e bloqueio de eleitores, sigilo da cédula, quórum, prazos e agendamento automático.
+- Candidaturas, debate, comentários, contestações, auditoria, exportação CSV e modelos reutilizáveis.
+- Testes offline para isolamento, autorização, integridade das cédulas, limites e ciclos de vida.
+
 ## [6.9.0] — Lote 7: guildas avançadas (50 comandos)
 
 - Recrutamento: convites e candidaturas com aceite, recusa e cancelamento.
