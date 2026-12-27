@@ -2,10 +2,109 @@
 
 ## [6.9.0] — Lote 7: guildas avançadas (50 comandos)
 
-- Recrutamento: convites e candidaturas com aceite/recusa/cancelamento.
+- Recrutamento: convites e candidaturas com aceite, recusa e cancelamento.
 - Governança: regras, cargos, permissões, suspensão, reativação e auditoria.
 - Economia: extrato, contribuições, metas financeiras e armazém compartilhado.
 - Coordenação: eventos, presença, tarefas revisadas, mural e métricas.
 - Diplomacia: perfis públicos e alianças bilaterais com aceite dos dois líderes.
 - Testes offline para permissões, propriedade, limites, persistência e isolamento entre guildas.
 
+## [6.8.0] — Lote 5: projetos Kanban colaborativos
+
+- 50 comandos canônicos para projetos por grupo, tarefas e sprints, sem aliases contabilizados.
+- Quadros com membros, atribuições, estados Kanban, prioridade, prazo, estimativa, progresso e etiquetas.
+- Dependências sem ciclos e bloqueio de conclusão enquanto tarefas prévias estiverem abertas.
+- Comentários, observadores e trilha de auditoria por tarefa.
+- Sprints planejadas/ativas/concluídas/canceladas com relatório de entregas.
+- Persistência JSON independente por grupo, limites de volume e testes offline de integridade.
+
+
+## [6.7.0] — Lote 6: denúncias privadas de grupo
+
+- `#denunciar`: registra ocorrência contra participante sem publicar o motivo no grupo.
+- `#denuncias`: envia a fila aberta ao administrador por mensagem privada.
+- `#resolverdenuncia`: registra resolução, responsável e nota interna.
+- `#retirardenuncia`: autor retira denúncia ainda aberta.
+- Limites por grupo e autor, prevenção de duplicatas e testes de isolamento entre grupos.
+
+## [6.6.0] — Lote 5: gestão de lembretes
+
+- `#meuslembretes`: lista lembretes próprios com ID, destino e tempo restante.
+- `#cancelarlembrete`: cancela lembrete pendente do próprio usuário.
+- `#adiarlembrete`: reagenda lembrete entre 1 minuto e 7 dias.
+- `#lembrete` passa a retornar ID; lembretes antigos recebem IDs automaticamente sem perder dados.
+- Mantidos limites de cinco lembretes por usuário e 500 no total.
+
+## [6.5.0] — Lote 4: guildas cooperativas
+
+- `#guildabanco`: consulta saldo e maiores contribuições.
+- `#guildadoar`: deposita moedas pessoais na tesouraria persistente.
+- `#guildasacar`: saque restrito ao líder, com validação de saldo e teto.
+- `#guildaexpulsar`: líder remove membro sem alterar o banco coletivo.
+- `#guildaliderar`: líder transfere o cargo para um membro existente.
+- Testes cobrem depósitos, saques, autorização, remoção e sucessão.
+
+## [6.4.0] — Lote 3: rede de amizades do perfil
+
+- `#solicitaramizade`: envia pedido de amizade a outro jogador.
+- `#amizades`: lista amigos e pedidos recebidos/enviados.
+- `#aceitaramizade`: confirma amizade nos dois perfis.
+- `#recusaramizade`: recusa pedido sem criar relação.
+- `#removeramigo`: desfaz a relação nos dois perfis.
+- Pedidos exigem consentimento, persistem no banco de personagens e respeitam limite de 50 amigos por perfil.
+
+
+## [6.3.0] — Lote 2: transferência de itens entre jogadores
+
+- `#enviaritem`: reserva itens do inventário e cria uma oferta ao destinatário.
+- `#itenspendentes`: lista ofertas recebidas e enviadas ainda abertas.
+- `#aceitaritem`: entrega a reserva ao destinatário, respeitando o limite de pilha.
+- `#recusaritem` e `#cancelaritem`: devolvem a reserva sem perda de itens.
+- As ofertas ficam no mesmo armazenamento persistente do RPG, com estado de escrow; testes cobrem autorização, limites, aceitação, recusa e cancelamento.
+
+
+## [Não lançado] — boas-vindas com foto por grupo
+
+- Adicionada configuração de imagem HTTPS independente por grupo ao comando existente `#boasvindas foto <URL|off>`.
+- O evento de entrada envia a imagem com legenda e menções; URL ausente/inválida ou falha no envio usa fallback em texto.
+- Testes offline cobrem validação de URL, isolamento por grupo, configuração e fallback sem WhatsApp/internet.
+- Inventário mantém a contagem de comandos: recurso integrado ao comando `boasvindas`, sem novo comando canônico.
+
+
+## [6.2.0] — Lote 1: ferramentas administrativas de grupo
+
+- `#nomegrupo`: altera o assunto do grupo pela API do WhatsApp.
+- `#descricaogrupo`: consulta ou atualiza a descrição.
+- `#linkgrupo`: obtém o convite atual; `#revogarlink` invalida o anterior.
+- `#mensagenstemporarias`: configura expiração em off, 24h, 7d ou 90d.
+- Todos exigem grupo e administrador; testes automatizados offline cobrem operações, validação e autorização.
+
+
+## [6.2.0] — Lote 1: ferramentas administrativas de grupo
+
+- `#nomegrupo`: altera o assunto do grupo pela API do WhatsApp.
+- `#descricaogrupo`: consulta ou atualiza a descrição.
+- `#linkgrupo`: obtém o convite atual; `#revogarlink` invalida o anterior.
+- `#mensagenstemporarias`: configura expiração em off, 24h, 7d ou 90d.
+- Todos exigem grupo e administrador; testes automatizados offline cobrem operações, validação e autorização.
+
+## [6.1.0] — assistente IA opcional
+
+- Adicionado comando `#ia` com provedor compatível com OpenAI configurável por ambiente.
+- Chave opcional: sem `OPENAI_API_KEY`, o bot mantém fallback local e os demais comandos continuam disponíveis.
+- Histórico temporário isolado por conversa/usuário, limitado e apagável com `#ia limpar`.
+- Requisições com timeout, limite de entrada/saída e endpoint externo restrito a HTTPS.
+- Testes offline para fallback, autenticação, contexto, isolamento e falhas do provedor.
+
+## [6.0.0] — correção de qualidade
+
+- Removidos módulos de comandos gerados em massa e etapas genéricas.
+- Inventário sem meta mínima, derivado do registro carregado e comparado com main na CI.
+- Carregador falha em nomes/aliases duplicados e colisões de atalhos.
+- Menu de administração sem entrada repetida do AntiLink.
+- Testes de qualidade para menus, aliases, advertências, anti-flood e filtro de palavras.
+- Comandos de moderação conectados ao processamento de mensagens e eventos de saída.
+
+## [5.0.0] — Fase 5 FINAL
+
+- Registro anterior e recursos implementados nas fases anteriores.
