@@ -17,6 +17,7 @@ const numerodono = process.env.BOT_OWNERS ? process.env.BOT_OWNERS.split(',') : 
 const auditoria = require('./src/lib/auditoria')
 const interceptadores = require('./src/lib/interceptadores')
 const grupos = require('./src/lib/grupos')
+const lote22 = require('./src/lib/lote22')
 const motor = require('./src/lib/minijogos/motor')
 const aluguel = require('./src/lib/aluguel')
 const moderacaoGrupo = require('./src/lib/moderacao-grupo')
@@ -165,6 +166,7 @@ module.exports = async function handler(sock, msg) {
     const rawId = normalizarId(sender)
     // no privado o WhatsApp novo pode entregar o remetente como @lid; o número vem em remoteJidAlt
     const isDono = [rawId, normalizarId(msg.key.participantAlt), isGroup ? '' : normalizarId(msg.key.remoteJidAlt)].some((id) => DONOS.has(id))
+    if (isCmd && !isDono && lote22.bloqueado(senderId)) { if (limitar(`${senderId}:bloqueio-lote22`, 60000)) await sock.sendMessage(from, { text: '⛔ Seu acesso ao bot foi bloqueado pelo administrador.' }); return }
     // hasOwn: "#constructor" ou "#__proto__" não são comandos
     const comando = isCmd && Object.hasOwn(commands, command) ? commands[command] : null
 
