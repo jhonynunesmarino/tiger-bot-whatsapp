@@ -1,5 +1,13 @@
 # Roadmap — qualidade antes de quantidade
 
+## v8.0.0 — lote 18
+- [x] 50 comandos de restaurantes e operação de salão/delivery.
+- [x] 50 comandos de turismo e gestão de viagens.
+- [x] 50 comandos de oficina e ordens de serviço.
+- [x] 50 comandos de construção e acompanhamento de obras.
+- [x] Atalhos #32–#35 e testes de fluxo/isolamento.
+
+
 ## v7.9.0 — lote 17
 - [x] 50 comandos de comércio digital e pedidos.
 - [x] 50 comandos agrícolas e safras.
