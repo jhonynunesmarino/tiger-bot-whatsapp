@@ -1,5 +1,14 @@
 # Changelog
 
+## [7.0.0] — Lote 8: central de atendimento (50 comandos)
+
+- Chamados por grupo com privacidade por solicitante, equipe e seguidores; IDs, SLA e limites configuráveis.
+- Ciclo completo: atribuição, status, prioridade, categorias, tags, comentários, histórico, resolução, reabertura, arquivamento e vínculos.
+- Equipe configurável, fila sem responsável, chamados atrasados, métricas, relatórios e exportação CSV.
+- Macros, respostas padronizadas e base de conhecimento editável por equipe.
+- Avaliação do atendimento, isolamento entre grupos e testes offline de autorização e persistência.
+
+
 ## [6.9.0] — Lote 7: guildas avançadas (50 comandos)
 
 - Recrutamento: convites e candidaturas com aceite, recusa e cancelamento.
