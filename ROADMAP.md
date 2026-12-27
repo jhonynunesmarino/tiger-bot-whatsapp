@@ -61,6 +61,13 @@
 - [x] Sprints com controle de estado, composição e relatórios.
 - [x] Testes offline de integridade e autorização.
 
+## v6.9.0 — Lote 8: central de atendimento
+- [x] 53 comandos distintos para tickets, agentes, filas, categorias e respostas prontas.
+- [x] Tickets isolados por grupo com acesso por autor, agente e observador.
+- [x] SLA de primeira resposta, histórico, notas internas e transições de estado validadas.
+- [x] CSAT, relatórios, estatísticas, exportação e retenção configurável.
+- [x] Testes offline de privacidade, autorização, limites e ciclo de vida.
+
 ## Melhorias futuras
 - Confirmação confiável de pagamentos e renovação de aluguel.
 - Anti-spam com exceções por função, auditoria e limites configuráveis.
