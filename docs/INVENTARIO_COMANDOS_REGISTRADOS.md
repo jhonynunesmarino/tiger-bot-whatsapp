@@ -18,7 +18,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | projetos | 50 |
 | rpg | 56 |
 | trocas | 5 |
-| utilidades | 50 |
+| utilidades | 51 |
 
 ## atendimento
 - ticketabrir — Abre chamado: assunto | descrição opcional.
@@ -406,6 +406,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - 9 — Atalho do menu principal (ferramentas)
 - 10 — Atalho do menu principal (ajuda)
 - 11 — Atalho do menu principal (projetos)
+- 12 — Atalho do menu principal (atendimento)
 - pesquisar — Pesquisa na internet e escolhe o tipo sozinho: #pesquisar <o que você quer>
 - videos — Pesquisa vídeos: #videos <termos>
 - imagens — Pesquisa imagens: #imagens <termos>
