@@ -138,7 +138,7 @@ const MENUS = {
             ['Você', [['perfil', 'perfil completo', '👤'], ['cartao', 'cartão de jogador', '🪪'], ['estatisticas', 'estatísticas', '📊'], ['historico', 'últimas partidas', '🕘']]],
             ['Títulos e conquistas', [['titulos', 'lista de títulos', '🎖️'], ['titulo', 'escolhe um título', '✏️'], ['conquistas', 'conquistas do RPG', '🏅']]],
             ['RPG', [['ficha', 'sua ficha', '🧙'], ['inventario', 'sua mochila', '🎒'], ['guilda', 'sua guilda', '🏰']]],
-            ['Interações (marque com @)', [['abraco', 'abraçar', '🤗'], ['tocaaqui', 'toca aqui', '🙏'], ['aplaudir', 'aplaudir', '👏'], ['parabenizar', 'parabenizar', '🎉']]]
+            ['Interações (marque com @)', [['abraco', 'abraçar', '🤗'], ['tocaaqui', 'toca aqui', '🙏'], ['aplaudir', 'aplaudir', '👏'], ['parabenizar', 'parabenizar', '🎉'], ['amizades', 'sua lista de amigos e pedidos', '👥'], ['solicitaramizade', 'envia pedido de amizade', '🤝'], ['aceitaramizade', 'aceita pedido recebido', '✅'], ['recusaramizade', 'recusa pedido recebido', '↩️'], ['removeramigo', 'remove amizade dos dois perfis', '👋']]]
         ],
         botoes: [{ text: '🪪 Cartão', id: 'cartao' }, { text: '📊 Estatísticas', id: 'estatisticas' }]
     },
