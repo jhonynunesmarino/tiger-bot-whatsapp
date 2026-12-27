@@ -1,6 +1,6 @@
 # Changelog
 
-## [6.6.0] — Lote 5: projetos Kanban colaborativos
+## [6.8.0] — Lote 5: projetos Kanban colaborativos
 
 - 50 comandos canônicos para projetos por grupo, tarefas e sprints, sem aliases contabilizados.
 - Quadros com membros, atribuições, estados Kanban, prioridade, prazo, estimativa, progresso e etiquetas.
@@ -9,6 +9,22 @@
 - Sprints planejadas/ativas/concluídas/canceladas com relatório de entregas.
 - Persistência JSON independente por grupo, limites de volume e testes offline de integridade.
 
+
+## [6.7.0] — Lote 6: denúncias privadas de grupo
+
+- `#denunciar`: registra ocorrência contra participante sem publicar o motivo no grupo.
+- `#denuncias`: envia a fila aberta ao administrador por mensagem privada.
+- `#resolverdenuncia`: registra resolução, responsável e nota interna.
+- `#retirardenuncia`: autor retira denúncia ainda aberta.
+- Limites por grupo e autor, prevenção de duplicatas e testes de isolamento entre grupos.
+
+## [6.6.0] — Lote 5: gestão de lembretes
+
+- `#meuslembretes`: lista lembretes próprios com ID, destino e tempo restante.
+- `#cancelarlembrete`: cancela lembrete pendente do próprio usuário.
+- `#adiarlembrete`: reagenda lembrete entre 1 minuto e 7 dias.
+- `#lembrete` passa a retornar ID; lembretes antigos recebem IDs automaticamente sem perder dados.
+- Mantidos limites de cinco lembretes por usuário e 500 no total.
 
 ## [6.5.0] — Lote 4: guildas cooperativas
 
