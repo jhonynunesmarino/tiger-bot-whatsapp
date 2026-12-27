@@ -40,7 +40,7 @@ module.exports=async(_handler,R)=>{
  q=mk(buyer,[leilao?.id,'150']);await c.leilaolance.run(null,null,q.ctx)
  q=mk(uid,[leilao?.id],{isAdmin:true});await c.leilaofinalizar.run(null,null,q.ctx)
  teste('leilão reserva lance e entrega item ao maior licitante',leilao?.status==='concluido'&&E.qtdDe(J.pegar(buyer),of)>0)
- q=mk(uid,['Produto de teste | 25 | 5 | item demonstrativo'],{isAdmin:true});await c.produtoadd.run(null,null,q.ctx)
+ q=mk(uid,['Produto de teste | 25 | 5 | item demonstrativo'],{isAdmin:true});await c.produtoestoquecriar.run(null,null,q.ctx)
  const produto=L.lista('','120363000000022@g.us','catalogo_produtos')[0]
  q=mk(buyer,[produto?.id+' | 2']);await c.carrinhoadd.run(null,null,q.ctx)
  const cart=L.lista('','120363000000022@g.us','carrinhos_compra').find(x=>x.autor===buyer&&x.status==='aberto')
