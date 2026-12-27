@@ -47,4 +47,12 @@ A lista é privada por usuário, persistente e limitada a 50 amizades por perfil
 
 A tesouraria é persistente; depósitos registram contribuições e os comandos de gestão validam o cargo do líder.
 
+## Gestão de lembretes
+- `#lembrete 30m texto` — cria lembrete e retorna um ID rastreável.
+- `#meuslembretes` — lista seus lembretes pendentes, destino e prazo restante.
+- `#cancelarlembrete L00001` — cancela apenas um lembrete seu.
+- `#adiarlembrete L00001 2h` — reagenda o aviso a partir de agora.
+
+IDs persistentes também são atribuídos automaticamente a lembretes antigos; cada usuário mantém no máximo cinco lembretes e o prazo permitido é de 1 minuto a 7 dias.
+
 Recursos de IA generativa, boas-vindas com foto, conversão de figurinha para imagem e renomeação de pacote não são anunciados como implementados.
