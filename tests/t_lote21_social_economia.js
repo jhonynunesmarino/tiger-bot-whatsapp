@@ -23,7 +23,7 @@ module.exports=async(_handler,R)=>{
  const uid='5511999000210',buyer='5511999000211',third='5511999000212',gid='120363000000021@g.us'
  J.criar(uid,'Teste21','guerreiro');J.criar(buyer,'Comprador21','mago');J.criar(third,'Terceiro21','arqueiro')
  const mk=(user,args=[],extra={})=>{const replies=[];return {replies,ctx:{senderId:user,sender:user+'@s.whatsapp.net',from:gid,isGroup:true,isDono:false,isAdmin:false,isDonoOuAdmin:false,isBotAdmin:true,prefix:'#',args,body:'#'+(args[0]||''),text:args.join(' '),participants:[],groupMetadata:{subject:'Grupo teste L21'},msg:{message:{}},reply:async t=>{replies.push(String(t));return true},...extra}}}
- let q=mk(uid);await c.xpdiario.run(null,null,q.ctx);teste('XP diário credita recompensa uma única vez',J.pegar(uid).xp>=100&&q.replies[0].includes('XP'))
+ let q=mk(uid);await c.xpdiario.run(null,null,q.ctx);teste('XP diário credita recompensa uma única vez',J.pegar(uid).nivel>=2&&q.replies[0].includes('XP'))
  q=mk(uid);await c.xpdiario.run(null,null,q.ctx);teste('XP diário impede resgate duplicado',q.replies[0].includes('já recebeu'))
  q=mk(uid,['TESTE21','7'],{isDono:true});await c.premiumcupomcriar.run(null,null,q.ctx);q=mk(uid,['TESTE21']);await c.vipresgatar.run(null,null,q.ctx);teste('cupom VIP criado pelo dono pode ser resgatado',L.premiumAtivo(uid))
  const item='pocao-vida-p';E.addItem(J.pegar(uid),item,1);J.salvar()
