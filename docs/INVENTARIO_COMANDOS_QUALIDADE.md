@@ -1,4 +1,4 @@
-# Inventário real de comandos
+# Inventário real de comandos| estoque | NaN || crm | NaN || marketing | NaN || financas | NaN || logistica | NaN || comercio | NaN || rh | NaN || educacao | NaN || producao | NaN || eventos | NaN |
 
 Total: **1905 comandos únicos registrados** em **35 categorias**.
 
