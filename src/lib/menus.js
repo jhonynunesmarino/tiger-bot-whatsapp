@@ -1464,7 +1464,40 @@ function montarTexto(chave, prefix = '#', pode) {
         const volta = m.pai && m.pai !== 'principal' ? `menu ${m.pai}` : 'menu'
         secoes.push({ linhas: [`↩️ *${prefix}${volta}*`] })
     }
-    return painel(m.titulo, secoes)
+    const texto = painel(m.titulo, secoes)
+    if (texto.length <= 1500) return texto
+
+    // Menus extensos usam uma visão compacta: preserva os comandos no menu
+    // estrutural e no registro, mas troca descrições por nomes para caber no WhatsApp.
+    const compactas = []
+    if (m.intro) compactas.push({ linhas: [p(m.intro)] })
+    if (chave === 'principal') {
+        compactas.push({ linhas: m.itens.map(([, d]) => d) })
+    } else {
+        for (const [titulo, itens] of m.grupos || []) {
+            const nomes = itens.map(([c]) => `${prefix}${c}`)
+            compactas.push({ titulo, linhas: nomes.length ? [nomes.join(' · ')] : [] })
+        }
+        if (m.itens) compactas.push({ titulo: 'Comandos', linhas: [m.itens.map(([c]) => `${prefix}${c}`).join(' · ')] })
+        const volta = m.pai && m.pai !== 'principal' ? `menu ${m.pai}` : 'menu'
+        compactas.push({ linhas: [`↩️ *${prefix}${volta}*`] })
+    }
+    const compacto = painel(m.titulo, compactas)
+    if (compacto.length <= 1500) return compacto
+
+    // Último fallback: mantém grupos e comandos inteiros até o limite, com
+    // orientação de busca; nenhum comando é removido do registro ou da permissão.
+    const cabecalho = topo(m.titulo) + '\\n' + linha()
+    const rodape = '\\n' + linha('Lista resumida. Use *' + prefix + 'comandos* para localizar outros comandos.') + '\\n' + base()
+    let corpo = ''
+    for (const secao of compactas) {
+        const tituloSecao = secao.titulo ? linha(`◆ *${secao.titulo}*`) + '\\n' : ''
+        const linhas = secao.linhas.join(' ')
+        const bloco = (corpo ? separador() + '\\n' : '') + tituloSecao + linha(linhas)
+        if ((cabecalho + '\\n' + corpo + bloco + rodape).length > 1500) break
+        corpo += (corpo ? separador() + '\\n' : '') + tituloSecao + linha(linhas)
+    }
+    return cabecalho + '\\n' + corpo + rodape
 }
 
 // Todos os "primeiros termos" de comando citados nos menus (para o teste de consistência)
