@@ -1,4 +1,4 @@
-# Inventário real de comandos| estoque | NaN || crm | NaN || marketing | NaN || financas | NaN || logistica | NaN || comercio | NaN || rh | NaN || educacao | NaN || producao | NaN || eventos | NaN |
+# Inventário real de comandos
 
 Total: **1905 comandos únicos registrados** em **35 categorias**.
 
@@ -361,26 +361,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - lojaindicadores — Resume pedidos, vendas, devoluções e reembolsos.
 - lojarelatorio — Gera relatório comercial do canal online.
 - lojaexportar — Exporta pedidos online em CSV.
-- extcomerciofornecedorver — Consulta detalhes e histórico básico: #extcomerciofornecedorver <id>.
-- extcomerciofornecedoreditar — Edita título, detalhes, prioridade, prazo ou referência: #extcomerciofornecedoreditar <id> <campo> <valor>.
-- extcomerciogarantiaver — Consulta detalhes e histórico básico: #extcomerciogarantiaver <id>.
-- extcomerciogarantiaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extcomerciogarantiaeditar <id> <campo> <valor>.
-- extcomerciotrocaver — Consulta detalhes e histórico básico: #extcomerciotrocaver <id>.
-- extcomerciotrocaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extcomerciotrocaeditar <id> <campo> <valor>.
-- extcomercioreservaver — Consulta detalhes e histórico básico: #extcomercioreservaver <id>.
-- extcomercioreservaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extcomercioreservaeditar <id> <campo> <valor>.
-- extcomercioorcamentover — Consulta detalhes e histórico básico: #extcomercioorcamentover <id>.
-- extcomercioorcamentoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extcomercioorcamentoeditar <id> <campo> <valor>.
-- extcomerciocomissaover — Consulta detalhes e histórico básico: #extcomerciocomissaover <id>.
-- extcomerciocomissaoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extcomerciocomissaoeditar <id> <campo> <valor>.
-- extcomerciocondicaover — Consulta detalhes e histórico básico: #extcomerciocondicaover <id>.
-- extcomerciocondicaoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extcomerciocondicaoeditar <id> <campo> <valor>.
-- extcomercioposvendaver — Consulta detalhes e histórico básico: #extcomercioposvendaver <id>.
-- extcomercioposvendaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extcomercioposvendaeditar <id> <campo> <valor>.
-- extcomercioavaliacaover — Consulta detalhes e histórico básico: #extcomercioavaliacaover <id>.
-- extcomercioavaliacaoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extcomercioavaliacaoeditar <id> <campo> <valor>.
-- extcomercioretiradaver — Consulta detalhes e histórico básico: #extcomercioretiradaver <id>.
-- extcomercioretiradaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extcomercioretiradaeditar <id> <campo> <valor>.
+- extcomerciofornecedorver — Consulta fornecedores comerciais pelo ID: #extcomerciofornecedorver <id>.
+- extcomerciofornecedoreditar — Edita campos permitidos do registro de fornecedores comerciais: #extcomerciofornecedoreditar <id> <campo> <valor>.
+- extcomerciogarantiaver — Consulta garantias de vendas pelo ID: #extcomerciogarantiaver <id>.
+- extcomerciogarantiaeditar — Edita campos permitidos do registro de garantias de vendas: #extcomerciogarantiaeditar <id> <campo> <valor>.
+- extcomerciotrocaver — Consulta trocas de produtos pelo ID: #extcomerciotrocaver <id>.
+- extcomerciotrocaeditar — Edita campos permitidos do registro de trocas de produtos: #extcomerciotrocaeditar <id> <campo> <valor>.
+- extcomercioreservaver — Consulta reservas de mercadoria pelo ID: #extcomercioreservaver <id>.
+- extcomercioreservaeditar — Edita campos permitidos do registro de reservas de mercadoria: #extcomercioreservaeditar <id> <campo> <valor>.
+- extcomercioorcamentover — Consulta orçamentos de clientes pelo ID: #extcomercioorcamentover <id>.
+- extcomercioorcamentoeditar — Edita campos permitidos do registro de orçamentos de clientes: #extcomercioorcamentoeditar <id> <campo> <valor>.
+- extcomerciocomissaover — Consulta comissões de vendas pelo ID: #extcomerciocomissaover <id>.
+- extcomerciocomissaoeditar — Edita campos permitidos do registro de comissões de vendas: #extcomerciocomissaoeditar <id> <campo> <valor>.
+- extcomerciocondicaover — Consulta condições comerciais pelo ID: #extcomerciocondicaover <id>.
+- extcomerciocondicaoeditar — Edita campos permitidos do registro de condições comerciais: #extcomerciocondicaoeditar <id> <campo> <valor>.
+- extcomercioposvendaver — Consulta atendimentos de pós-venda pelo ID: #extcomercioposvendaver <id>.
+- extcomercioposvendaeditar — Edita campos permitidos do registro de atendimentos de pós-venda: #extcomercioposvendaeditar <id> <campo> <valor>.
+- extcomercioavaliacaover — Consulta avaliações de pedidos pelo ID: #extcomercioavaliacaover <id>.
+- extcomercioavaliacaoeditar — Edita campos permitidos do registro de avaliações de pedidos: #extcomercioavaliacaoeditar <id> <campo> <valor>.
+- extcomercioretiradaver — Consulta retiradas em loja pelo ID: #extcomercioretiradaver <id>.
+- extcomercioretiradaeditar — Edita campos permitidos do registro de retiradas em loja: #extcomercioretiradaeditar <id> <campo> <valor>.
 
 ## construcao
 - obraadd — Cadastra obra com endereço, escopo e prazo.
@@ -506,26 +506,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - crmconfigurar — Configura marketing on/off, etapa ou retenção em dias.
 - crmexportar — Exporta cadastro de contatos em CSV.
 - crmconsentimentos — Lista somente contatos com opt-in de marketing.
-- extcrminteracaover — Consulta detalhes e histórico básico: #extcrminteracaover <id>.
-- extcrminteracaoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extcrminteracaoeditar <id> <campo> <valor>.
-- extcrmpropostaver — Consulta detalhes e histórico básico: #extcrmpropostaver <id>.
-- extcrmpropostaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extcrmpropostaeditar <id> <campo> <valor>.
-- extcrmvisitaver — Consulta detalhes e histórico básico: #extcrmvisitaver <id>.
-- extcrmvisitaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extcrmvisitaeditar <id> <campo> <valor>.
-- extcrmindicacaover — Consulta detalhes e histórico básico: #extcrmindicacaover <id>.
-- extcrmindicacaoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extcrmindicacaoeditar <id> <campo> <valor>.
-- extcrmconsentimentover — Consulta detalhes e histórico básico: #extcrmconsentimentover <id>.
-- extcrmconsentimentoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extcrmconsentimentoeditar <id> <campo> <valor>.
-- extcrmpreferenciaver — Consulta detalhes e histórico básico: #extcrmpreferenciaver <id>.
-- extcrmpreferenciaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extcrmpreferenciaeditar <id> <campo> <valor>.
-- extcrmconcorrentever — Consulta detalhes e histórico básico: #extcrmconcorrentever <id>.
-- extcrmconcorrenteeditar — Edita título, detalhes, prioridade, prazo ou referência: #extcrmconcorrenteeditar <id> <campo> <valor>.
-- extcrmmotivoperdaver — Consulta detalhes e histórico básico: #extcrmmotivoperdaver <id>.
-- extcrmmotivoperdaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extcrmmotivoperdaeditar <id> <campo> <valor>.
-- extcrmposvendaver — Consulta detalhes e histórico básico: #extcrmposvendaver <id>.
-- extcrmposvendaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extcrmposvendaeditar <id> <campo> <valor>.
-- extcrmrenovacaover — Consulta detalhes e histórico básico: #extcrmrenovacaover <id>.
-- extcrmrenovacaoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extcrmrenovacaoeditar <id> <campo> <valor>.
+- extcrminteracaover — Consulta interações e contatos realizados pelo ID: #extcrminteracaover <id>.
+- extcrminteracaoeditar — Edita campos permitidos do registro de interações e contatos realizados: #extcrminteracaoeditar <id> <campo> <valor>.
+- extcrmpropostaver — Consulta propostas comerciais pelo ID: #extcrmpropostaver <id>.
+- extcrmpropostaeditar — Edita campos permitidos do registro de propostas comerciais: #extcrmpropostaeditar <id> <campo> <valor>.
+- extcrmvisitaver — Consulta visitas comerciais pelo ID: #extcrmvisitaver <id>.
+- extcrmvisitaeditar — Edita campos permitidos do registro de visitas comerciais: #extcrmvisitaeditar <id> <campo> <valor>.
+- extcrmindicacaover — Consulta indicações recebidas pelo ID: #extcrmindicacaover <id>.
+- extcrmindicacaoeditar — Edita campos permitidos do registro de indicações recebidas: #extcrmindicacaoeditar <id> <campo> <valor>.
+- extcrmconsentimentover — Consulta comprovantes de consentimento pelo ID: #extcrmconsentimentover <id>.
+- extcrmconsentimentoeditar — Edita campos permitidos do registro de comprovantes de consentimento: #extcrmconsentimentoeditar <id> <campo> <valor>.
+- extcrmpreferenciaver — Consulta preferências de contato pelo ID: #extcrmpreferenciaver <id>.
+- extcrmpreferenciaeditar — Edita campos permitidos do registro de preferências de contato: #extcrmpreferenciaeditar <id> <campo> <valor>.
+- extcrmconcorrentever — Consulta informações de concorrentes pelo ID: #extcrmconcorrentever <id>.
+- extcrmconcorrenteeditar — Edita campos permitidos do registro de informações de concorrentes: #extcrmconcorrenteeditar <id> <campo> <valor>.
+- extcrmmotivoperdaver — Consulta motivos de perda de oportunidades pelo ID: #extcrmmotivoperdaver <id>.
+- extcrmmotivoperdaeditar — Edita campos permitidos do registro de motivos de perda de oportunidades: #extcrmmotivoperdaeditar <id> <campo> <valor>.
+- extcrmposvendaver — Consulta acompanhamentos de pós-venda pelo ID: #extcrmposvendaver <id>.
+- extcrmposvendaeditar — Edita campos permitidos do registro de acompanhamentos de pós-venda: #extcrmposvendaeditar <id> <campo> <valor>.
+- extcrmrenovacaover — Consulta renovações de relacionamento pelo ID: #extcrmrenovacaover <id>.
+- extcrmrenovacaoeditar — Edita campos permitidos do registro de renovações de relacionamento: #extcrmrenovacaoeditar <id> <campo> <valor>.
 
 ## dados
 - dado — Lança um dado de 6 lados
@@ -618,26 +618,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - reserva — Reserva material do acervo.
 - reservacancelar — Cancela reserva de material.
 - educacaorelatorio — Resume cursos, matrículas, atividades e frequência.
-- exteducacaomatriculaver — Consulta detalhes e histórico básico: #exteducacaomatriculaver <id>.
-- exteducacaomatriculaeditar — Edita título, detalhes, prioridade, prazo ou referência: #exteducacaomatriculaeditar <id> <campo> <valor>.
-- exteducacaofrequenciaver — Consulta detalhes e histórico básico: #exteducacaofrequenciaver <id>.
-- exteducacaofrequenciaeditar — Edita título, detalhes, prioridade, prazo ou referência: #exteducacaofrequenciaeditar <id> <campo> <valor>.
-- exteducacaomaterialver — Consulta detalhes e histórico básico: #exteducacaomaterialver <id>.
-- exteducacaomaterialeditar — Edita título, detalhes, prioridade, prazo ou referência: #exteducacaomaterialeditar <id> <campo> <valor>.
-- exteducacaoatividadever — Consulta detalhes e histórico básico: #exteducacaoatividadever <id>.
-- exteducacaoatividadeeditar — Edita título, detalhes, prioridade, prazo ou referência: #exteducacaoatividadeeditar <id> <campo> <valor>.
-- exteducacaorecuperacaover — Consulta detalhes e histórico básico: #exteducacaorecuperacaover <id>.
-- exteducacaorecuperacaoeditar — Edita título, detalhes, prioridade, prazo ou referência: #exteducacaorecuperacaoeditar <id> <campo> <valor>.
-- exteducacaocertificadover — Consulta detalhes e histórico básico: #exteducacaocertificadover <id>.
-- exteducacaocertificadoeditar — Edita título, detalhes, prioridade, prazo ou referência: #exteducacaocertificadoeditar <id> <campo> <valor>.
-- exteducacaotutoriaver — Consulta detalhes e histórico básico: #exteducacaotutoriaver <id>.
-- exteducacaotutoriaeditar — Edita título, detalhes, prioridade, prazo ou referência: #exteducacaotutoriaeditar <id> <campo> <valor>.
-- exteducacaoequipamentover — Consulta detalhes e histórico básico: #exteducacaoequipamentover <id>.
-- exteducacaoequipamentoeditar — Edita título, detalhes, prioridade, prazo ou referência: #exteducacaoequipamentoeditar <id> <campo> <valor>.
-- exteducacaoocorrenciaver — Consulta detalhes e histórico básico: #exteducacaoocorrenciaver <id>.
-- exteducacaoocorrenciaeditar — Edita título, detalhes, prioridade, prazo ou referência: #exteducacaoocorrenciaeditar <id> <campo> <valor>.
-- exteducacaoestagiover — Consulta detalhes e histórico básico: #exteducacaoestagiover <id>.
-- exteducacaoestagioeditar — Edita título, detalhes, prioridade, prazo ou referência: #exteducacaoestagioeditar <id> <campo> <valor>.
+- exteducacaomatriculaver — Consulta matrículas e inscrições pelo ID: #exteducacaomatriculaver <id>.
+- exteducacaomatriculaeditar — Edita campos permitidos do registro de matrículas e inscrições: #exteducacaomatriculaeditar <id> <campo> <valor>.
+- exteducacaofrequenciaver — Consulta registros de frequência pelo ID: #exteducacaofrequenciaver <id>.
+- exteducacaofrequenciaeditar — Edita campos permitidos do registro de registros de frequência: #exteducacaofrequenciaeditar <id> <campo> <valor>.
+- exteducacaomaterialver — Consulta materiais didáticos pelo ID: #exteducacaomaterialver <id>.
+- exteducacaomaterialeditar — Edita campos permitidos do registro de materiais didáticos: #exteducacaomaterialeditar <id> <campo> <valor>.
+- exteducacaoatividadever — Consulta atividades complementares pelo ID: #exteducacaoatividadever <id>.
+- exteducacaoatividadeeditar — Edita campos permitidos do registro de atividades complementares: #exteducacaoatividadeeditar <id> <campo> <valor>.
+- exteducacaorecuperacaover — Consulta planos de recuperação pelo ID: #exteducacaorecuperacaover <id>.
+- exteducacaorecuperacaoeditar — Edita campos permitidos do registro de planos de recuperação: #exteducacaorecuperacaoeditar <id> <campo> <valor>.
+- exteducacaocertificadover — Consulta certificados emitidos pelo ID: #exteducacaocertificadover <id>.
+- exteducacaocertificadoeditar — Edita campos permitidos do registro de certificados emitidos: #exteducacaocertificadoeditar <id> <campo> <valor>.
+- exteducacaotutoriaver — Consulta sessões de tutoria pelo ID: #exteducacaotutoriaver <id>.
+- exteducacaotutoriaeditar — Edita campos permitidos do registro de sessões de tutoria: #exteducacaotutoriaeditar <id> <campo> <valor>.
+- exteducacaoequipamentover — Consulta empréstimos de equipamentos pelo ID: #exteducacaoequipamentover <id>.
+- exteducacaoequipamentoeditar — Edita campos permitidos do registro de empréstimos de equipamentos: #exteducacaoequipamentoeditar <id> <campo> <valor>.
+- exteducacaoocorrenciaver — Consulta ocorrências acadêmicas pelo ID: #exteducacaoocorrenciaver <id>.
+- exteducacaoocorrenciaeditar — Edita campos permitidos do registro de ocorrências acadêmicas: #exteducacaoocorrenciaeditar <id> <campo> <valor>.
+- exteducacaoestagiover — Consulta acompanhamentos de estágio pelo ID: #exteducacaoestagiover <id>.
+- exteducacaoestagioeditar — Edita campos permitidos do registro de acompanhamentos de estágio: #exteducacaoestagioeditar <id> <campo> <valor>.
 
 ## estoque
 - extestoqueloteadd — Registra lotes e rastreabilidade.
@@ -710,26 +710,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - estoquecategorias — Lista categorias de produtos.
 - estoquebalanco — Calcula unidades, custo total e valor de venda do estoque.
 - estoquedashboard — Painel: produtos, ruptura, alertas e valores totais.
-- extestoquelotever — Consulta detalhes e histórico básico: #extestoquelotever <id>.
-- extestoqueloteeditar — Edita título, detalhes, prioridade, prazo ou referência: #extestoqueloteeditar <id> <campo> <valor>.
-- extestoquevalidadever — Consulta detalhes e histórico básico: #extestoquevalidadever <id>.
-- extestoquevalidadeeditar — Edita título, detalhes, prioridade, prazo ou referência: #extestoquevalidadeeditar <id> <campo> <valor>.
-- extestoquegarantiaver — Consulta detalhes e histórico básico: #extestoquegarantiaver <id>.
-- extestoquegarantiaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extestoquegarantiaeditar <id> <campo> <valor>.
-- extestoquedevolucaover — Consulta detalhes e histórico básico: #extestoquedevolucaover <id>.
-- extestoquedevolucaoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extestoquedevolucaoeditar <id> <campo> <valor>.
-- extestoqueinventariociclicover — Consulta detalhes e histórico básico: #extestoqueinventariociclicover <id>.
-- extestoqueinventariociclicoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extestoqueinventariociclicoeditar <id> <campo> <valor>.
-- extestoquelocalizacaover — Consulta detalhes e histórico básico: #extestoquelocalizacaover <id>.
-- extestoquelocalizacaoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extestoquelocalizacaoeditar <id> <campo> <valor>.
-- extestoquekitsver — Consulta detalhes e histórico básico: #extestoquekitsver <id>.
-- extestoquekitseditar — Edita título, detalhes, prioridade, prazo ou referência: #extestoquekitseditar <id> <campo> <valor>.
-- extestoqueavariaver — Consulta detalhes e histórico básico: #extestoqueavariaver <id>.
-- extestoqueavariaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extestoqueavariaeditar <id> <campo> <valor>.
-- extestoquetransferenciaver — Consulta detalhes e histórico básico: #extestoquetransferenciaver <id>.
-- extestoquetransferenciaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extestoquetransferenciaeditar <id> <campo> <valor>.
-- extestoquereabastecimentover — Consulta detalhes e histórico básico: #extestoquereabastecimentover <id>.
-- extestoquereabastecimentoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extestoquereabastecimentoeditar <id> <campo> <valor>.
+- extestoquelotever — Consulta lotes e rastreabilidade pelo ID: #extestoquelotever <id>.
+- extestoqueloteeditar — Edita campos permitidos do registro de lotes e rastreabilidade: #extestoqueloteeditar <id> <campo> <valor>.
+- extestoquevalidadever — Consulta validade e vencimento pelo ID: #extestoquevalidadever <id>.
+- extestoquevalidadeeditar — Edita campos permitidos do registro de validade e vencimento: #extestoquevalidadeeditar <id> <campo> <valor>.
+- extestoquegarantiaver — Consulta garantias de produtos pelo ID: #extestoquegarantiaver <id>.
+- extestoquegarantiaeditar — Edita campos permitidos do registro de garantias de produtos: #extestoquegarantiaeditar <id> <campo> <valor>.
+- extestoquedevolucaover — Consulta devoluções ao fornecedor pelo ID: #extestoquedevolucaover <id>.
+- extestoquedevolucaoeditar — Edita campos permitidos do registro de devoluções ao fornecedor: #extestoquedevolucaoeditar <id> <campo> <valor>.
+- extestoqueinventariociclicover — Consulta contagens cíclicas pelo ID: #extestoqueinventariociclicover <id>.
+- extestoqueinventariociclicoeditar — Edita campos permitidos do registro de contagens cíclicas: #extestoqueinventariociclicoeditar <id> <campo> <valor>.
+- extestoquelocalizacaover — Consulta endereços de armazenagem pelo ID: #extestoquelocalizacaover <id>.
+- extestoquelocalizacaoeditar — Edita campos permitidos do registro de endereços de armazenagem: #extestoquelocalizacaoeditar <id> <campo> <valor>.
+- extestoquekitsver — Consulta kits e composição pelo ID: #extestoquekitsver <id>.
+- extestoquekitseditar — Edita campos permitidos do registro de kits e composição: #extestoquekitseditar <id> <campo> <valor>.
+- extestoqueavariaver — Consulta avarias e perdas pelo ID: #extestoqueavariaver <id>.
+- extestoqueavariaeditar — Edita campos permitidos do registro de avarias e perdas: #extestoqueavariaeditar <id> <campo> <valor>.
+- extestoquetransferenciaver — Consulta transferências entre locais pelo ID: #extestoquetransferenciaver <id>.
+- extestoquetransferenciaeditar — Edita campos permitidos do registro de transferências entre locais: #extestoquetransferenciaeditar <id> <campo> <valor>.
+- extestoquereabastecimentover — Consulta ordens de reposição pelo ID: #extestoquereabastecimentover <id>.
+- extestoquereabastecimentoeditar — Edita campos permitidos do registro de ordens de reposição: #extestoquereabastecimentoeditar <id> <campo> <valor>.
 
 ## eventos
 - exteventospatrocinioadd — Registra cotas de patrocínio.
@@ -802,26 +802,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - eventoticketvalidar — Valida ticket de entrada.
 - eventorelatorio — Resume inscrições, presença, sessões e orçamento.
 - eventoexportar — Exporta inscrições do evento em CSV.
-- exteventospatrociniover — Consulta detalhes e histórico básico: #exteventospatrociniover <id>.
-- exteventospatrocinioeditar — Edita título, detalhes, prioridade, prazo ou referência: #exteventospatrocinioeditar <id> <campo> <valor>.
-- exteventosfornecedorver — Consulta detalhes e histórico básico: #exteventosfornecedorver <id>.
-- exteventosfornecedoreditar — Edita título, detalhes, prioridade, prazo ou referência: #exteventosfornecedoreditar <id> <campo> <valor>.
-- exteventospalestrantever — Consulta detalhes e histórico básico: #exteventospalestrantever <id>.
-- exteventospalestranteeditar — Edita título, detalhes, prioridade, prazo ou referência: #exteventospalestranteeditar <id> <campo> <valor>.
-- exteventossalaver — Consulta detalhes e histórico básico: #exteventossalaver <id>.
-- exteventossalaeditar — Edita título, detalhes, prioridade, prazo ou referência: #exteventossalaeditar <id> <campo> <valor>.
-- exteventosequipamentover — Consulta detalhes e histórico básico: #exteventosequipamentover <id>.
-- exteventosequipamentoeditar — Edita título, detalhes, prioridade, prazo ou referência: #exteventosequipamentoeditar <id> <campo> <valor>.
-- exteventoscredencialver — Consulta detalhes e histórico básico: #exteventoscredencialver <id>.
-- exteventoscredencialeditar — Edita título, detalhes, prioridade, prazo ou referência: #exteventoscredencialeditar <id> <campo> <valor>.
-- exteventosvoluntariover — Consulta detalhes e histórico básico: #exteventosvoluntariover <id>.
-- exteventosvoluntarioeditar — Edita título, detalhes, prioridade, prazo ou referência: #exteventosvoluntarioeditar <id> <campo> <valor>.
-- exteventosincidentever — Consulta detalhes e histórico básico: #exteventosincidentever <id>.
-- exteventosincidenteeditar — Edita título, detalhes, prioridade, prazo ou referência: #exteventosincidenteeditar <id> <campo> <valor>.
-- exteventospesquisaver — Consulta detalhes e histórico básico: #exteventospesquisaver <id>.
-- exteventospesquisaeditar — Edita título, detalhes, prioridade, prazo ou referência: #exteventospesquisaeditar <id> <campo> <valor>.
-- exteventosprestacaover — Consulta detalhes e histórico básico: #exteventosprestacaover <id>.
-- exteventosprestacaoeditar — Edita título, detalhes, prioridade, prazo ou referência: #exteventosprestacaoeditar <id> <campo> <valor>.
+- exteventospatrociniover — Consulta cotas de patrocínio pelo ID: #exteventospatrociniover <id>.
+- exteventospatrocinioeditar — Edita campos permitidos do registro de cotas de patrocínio: #exteventospatrocinioeditar <id> <campo> <valor>.
+- exteventosfornecedorver — Consulta fornecedores do evento pelo ID: #exteventosfornecedorver <id>.
+- exteventosfornecedoreditar — Edita campos permitidos do registro de fornecedores do evento: #exteventosfornecedoreditar <id> <campo> <valor>.
+- exteventospalestrantever — Consulta palestrantes e convidados pelo ID: #exteventospalestrantever <id>.
+- exteventospalestranteeditar — Edita campos permitidos do registro de palestrantes e convidados: #exteventospalestranteeditar <id> <campo> <valor>.
+- exteventossalaver — Consulta salas e espaços reservados pelo ID: #exteventossalaver <id>.
+- exteventossalaeditar — Edita campos permitidos do registro de salas e espaços reservados: #exteventossalaeditar <id> <campo> <valor>.
+- exteventosequipamentover — Consulta equipamentos de evento pelo ID: #exteventosequipamentover <id>.
+- exteventosequipamentoeditar — Edita campos permitidos do registro de equipamentos de evento: #exteventosequipamentoeditar <id> <campo> <valor>.
+- exteventoscredencialver — Consulta credenciais emitidas pelo ID: #exteventoscredencialver <id>.
+- exteventoscredencialeditar — Edita campos permitidos do registro de credenciais emitidas: #exteventoscredencialeditar <id> <campo> <valor>.
+- exteventosvoluntariover — Consulta escalas de voluntários pelo ID: #exteventosvoluntariover <id>.
+- exteventosvoluntarioeditar — Edita campos permitidos do registro de escalas de voluntários: #exteventosvoluntarioeditar <id> <campo> <valor>.
+- exteventosincidentever — Consulta incidentes operacionais pelo ID: #exteventosincidentever <id>.
+- exteventosincidenteeditar — Edita campos permitidos do registro de incidentes operacionais: #exteventosincidenteeditar <id> <campo> <valor>.
+- exteventospesquisaver — Consulta pesquisas pós-evento pelo ID: #exteventospesquisaver <id>.
+- exteventospesquisaeditar — Edita campos permitidos do registro de pesquisas pós-evento: #exteventospesquisaeditar <id> <campo> <valor>.
+- exteventosprestacaover — Consulta prestações de contas do evento pelo ID: #exteventosprestacaover <id>.
+- exteventosprestacaoeditar — Edita campos permitidos do registro de prestações de contas do evento: #exteventosprestacaoeditar <id> <campo> <valor>.
 
 ## financas
 - extfinancascentrocustoadd — Registra centros de custo.
@@ -895,26 +895,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - finconfig — Consulta moeda, política de saldo negativo e conta principal.
 - finconfigurar — Configura moeda ou saldo negativo: #finconfigurar <moeda|negativo> <valor>.
 - findashboard — Painel de saldo, fluxo, pendências e contas.
-- extfinancascentrocustover — Consulta detalhes e histórico básico: #extfinancascentrocustover <id>.
-- extfinancascentrocustoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extfinancascentrocustoeditar <id> <campo> <valor>.
-- extfinancasadiantamentover — Consulta detalhes e histórico básico: #extfinancasadiantamentover <id>.
-- extfinancasadiantamentoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extfinancasadiantamentoeditar <id> <campo> <valor>.
-- extfinancasreembolsover — Consulta detalhes e histórico básico: #extfinancasreembolsover <id>.
-- extfinancasreembolsoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extfinancasreembolsoeditar <id> <campo> <valor>.
-- extfinancasnotafiscalver — Consulta detalhes e histórico básico: #extfinancasnotafiscalver <id>.
-- extfinancasnotafiscaleditar — Edita título, detalhes, prioridade, prazo ou referência: #extfinancasnotafiscaleditar <id> <campo> <valor>.
-- extfinancascomprovantever — Consulta detalhes e histórico básico: #extfinancascomprovantever <id>.
-- extfinancascomprovanteeditar — Edita título, detalhes, prioridade, prazo ou referência: #extfinancascomprovanteeditar <id> <campo> <valor>.
-- extfinancasauditoriaver — Consulta detalhes e histórico básico: #extfinancasauditoriaver <id>.
-- extfinancasauditoriaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extfinancasauditoriaeditar <id> <campo> <valor>.
-- extfinancasdividaver — Consulta detalhes e histórico básico: #extfinancasdividaver <id>.
-- extfinancasdividaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extfinancasdividaeditar <id> <campo> <valor>.
-- extfinancasativover — Consulta detalhes e histórico básico: #extfinancasativover <id>.
-- extfinancasativoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extfinancasativoeditar <id> <campo> <valor>.
-- extfinancasprevisaover — Consulta detalhes e histórico básico: #extfinancasprevisaover <id>.
-- extfinancasprevisaoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extfinancasprevisaoeditar <id> <campo> <valor>.
-- extfinancasfechamentover — Consulta detalhes e histórico básico: #extfinancasfechamentover <id>.
-- extfinancasfechamentoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extfinancasfechamentoeditar <id> <campo> <valor>.
+- extfinancascentrocustover — Consulta centros de custo pelo ID: #extfinancascentrocustover <id>.
+- extfinancascentrocustoeditar — Edita campos permitidos do registro de centros de custo: #extfinancascentrocustoeditar <id> <campo> <valor>.
+- extfinancasadiantamentover — Consulta adiantamentos a colaboradores pelo ID: #extfinancasadiantamentover <id>.
+- extfinancasadiantamentoeditar — Edita campos permitidos do registro de adiantamentos a colaboradores: #extfinancasadiantamentoeditar <id> <campo> <valor>.
+- extfinancasreembolsover — Consulta solicitações de reembolso pelo ID: #extfinancasreembolsover <id>.
+- extfinancasreembolsoeditar — Edita campos permitidos do registro de solicitações de reembolso: #extfinancasreembolsoeditar <id> <campo> <valor>.
+- extfinancasnotafiscalver — Consulta referências de notas fiscais pelo ID: #extfinancasnotafiscalver <id>.
+- extfinancasnotafiscaleditar — Edita campos permitidos do registro de referências de notas fiscais: #extfinancasnotafiscaleditar <id> <campo> <valor>.
+- extfinancascomprovantever — Consulta comprovantes financeiros pelo ID: #extfinancascomprovantever <id>.
+- extfinancascomprovanteeditar — Edita campos permitidos do registro de comprovantes financeiros: #extfinancascomprovanteeditar <id> <campo> <valor>.
+- extfinancasauditoriaver — Consulta registros de auditoria financeira pelo ID: #extfinancasauditoriaver <id>.
+- extfinancasauditoriaeditar — Edita campos permitidos do registro de registros de auditoria financeira: #extfinancasauditoriaeditar <id> <campo> <valor>.
+- extfinancasdividaver — Consulta obrigações e parcelamentos pelo ID: #extfinancasdividaver <id>.
+- extfinancasdividaeditar — Edita campos permitidos do registro de obrigações e parcelamentos: #extfinancasdividaeditar <id> <campo> <valor>.
+- extfinancasativover — Consulta ativos e bens patrimoniais pelo ID: #extfinancasativover <id>.
+- extfinancasativoeditar — Edita campos permitidos do registro de ativos e bens patrimoniais: #extfinancasativoeditar <id> <campo> <valor>.
+- extfinancasprevisaover — Consulta previsões de fluxo de caixa pelo ID: #extfinancasprevisaover <id>.
+- extfinancasprevisaoeditar — Edita campos permitidos do registro de previsões de fluxo de caixa: #extfinancasprevisaoeditar <id> <campo> <valor>.
+- extfinancasfechamentover — Consulta fechamentos mensais pelo ID: #extfinancasfechamentover <id>.
+- extfinancasfechamentoeditar — Edita campos permitidos do registro de fechamentos mensais: #extfinancasfechamentoeditar <id> <campo> <valor>.
 
 ## geral
 - antilink — Sem descrição
@@ -1127,26 +1127,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - logconfig — Consulta configuração logística.
 - logconfigurar — Configura ativo ou taxa padrão: #logconfigurar <ativo|taxa> <valor>.
 - logdashboard — Painel de entregas atrasadas, em trânsito, rotas e frota.
-- extlogisticacoletaver — Consulta detalhes e histórico básico: #extlogisticacoletaver <id>.
-- extlogisticacoletaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extlogisticacoletaeditar <id> <campo> <valor>.
-- extlogisticaocorrenciaver — Consulta detalhes e histórico básico: #extlogisticaocorrenciaver <id>.
-- extlogisticaocorrenciaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extlogisticaocorrenciaeditar <id> <campo> <valor>.
-- extlogisticadevolucaover — Consulta detalhes e histórico básico: #extlogisticadevolucaover <id>.
-- extlogisticadevolucaoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extlogisticadevolucaoeditar <id> <campo> <valor>.
-- extlogisticajanelaver — Consulta detalhes e histórico básico: #extlogisticajanelaver <id>.
-- extlogisticajanelaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extlogisticajanelaeditar <id> <campo> <valor>.
-- extlogisticadocumentover — Consulta detalhes e histórico básico: #extlogisticadocumentover <id>.
-- extlogisticadocumentoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extlogisticadocumentoeditar <id> <campo> <valor>.
-- extlogisticacombustivelver — Consulta detalhes e histórico básico: #extlogisticacombustivelver <id>.
-- extlogisticacombustiveleditar — Edita título, detalhes, prioridade, prazo ou referência: #extlogisticacombustiveleditar <id> <campo> <valor>.
-- extlogisticapedagiover — Consulta detalhes e histórico básico: #extlogisticapedagiover <id>.
-- extlogisticapedagioeditar — Edita título, detalhes, prioridade, prazo ou referência: #extlogisticapedagioeditar <id> <campo> <valor>.
-- extlogisticatemperaturaver — Consulta detalhes e histórico básico: #extlogisticatemperaturaver <id>.
-- extlogisticatemperaturaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extlogisticatemperaturaeditar <id> <campo> <valor>.
-- extlogisticaembalagemver — Consulta detalhes e histórico básico: #extlogisticaembalagemver <id>.
-- extlogisticaembalagemeditar — Edita título, detalhes, prioridade, prazo ou referência: #extlogisticaembalagemeditar <id> <campo> <valor>.
-- extlogisticaavariaver — Consulta detalhes e histórico básico: #extlogisticaavariaver <id>.
-- extlogisticaavariaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extlogisticaavariaeditar <id> <campo> <valor>.
+- extlogisticacoletaver — Consulta coletas programadas pelo ID: #extlogisticacoletaver <id>.
+- extlogisticacoletaeditar — Edita campos permitidos do registro de coletas programadas: #extlogisticacoletaeditar <id> <campo> <valor>.
+- extlogisticaocorrenciaver — Consulta ocorrências de transporte pelo ID: #extlogisticaocorrenciaver <id>.
+- extlogisticaocorrenciaeditar — Edita campos permitidos do registro de ocorrências de transporte: #extlogisticaocorrenciaeditar <id> <campo> <valor>.
+- extlogisticadevolucaover — Consulta logística reversa pelo ID: #extlogisticadevolucaover <id>.
+- extlogisticadevolucaoeditar — Edita campos permitidos do registro de logística reversa: #extlogisticadevolucaoeditar <id> <campo> <valor>.
+- extlogisticajanelaver — Consulta janelas de recebimento pelo ID: #extlogisticajanelaver <id>.
+- extlogisticajanelaeditar — Edita campos permitidos do registro de janelas de recebimento: #extlogisticajanelaeditar <id> <campo> <valor>.
+- extlogisticadocumentover — Consulta documentos de transporte pelo ID: #extlogisticadocumentover <id>.
+- extlogisticadocumentoeditar — Edita campos permitidos do registro de documentos de transporte: #extlogisticadocumentoeditar <id> <campo> <valor>.
+- extlogisticacombustivelver — Consulta abastecimentos da frota pelo ID: #extlogisticacombustivelver <id>.
+- extlogisticacombustiveleditar — Edita campos permitidos do registro de abastecimentos da frota: #extlogisticacombustiveleditar <id> <campo> <valor>.
+- extlogisticapedagiover — Consulta despesas de pedágio pelo ID: #extlogisticapedagiover <id>.
+- extlogisticapedagioeditar — Edita campos permitidos do registro de despesas de pedágio: #extlogisticapedagioeditar <id> <campo> <valor>.
+- extlogisticatemperaturaver — Consulta registros de temperatura da carga pelo ID: #extlogisticatemperaturaver <id>.
+- extlogisticatemperaturaeditar — Edita campos permitidos do registro de registros de temperatura da carga: #extlogisticatemperaturaeditar <id> <campo> <valor>.
+- extlogisticaembalagemver — Consulta embalagens retornáveis pelo ID: #extlogisticaembalagemver <id>.
+- extlogisticaembalagemeditar — Edita campos permitidos do registro de embalagens retornáveis: #extlogisticaembalagemeditar <id> <campo> <valor>.
+- extlogisticaavariaver — Consulta avarias em trânsito pelo ID: #extlogisticaavariaver <id>.
+- extlogisticaavariaeditar — Edita campos permitidos do registro de avarias em trânsito: #extlogisticaavariaeditar <id> <campo> <valor>.
 
 ## marketing
 - extmarketingcalendarioadd — Registra publicações do calendário editorial.
@@ -1220,26 +1220,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - marketingrelatorio — Resumo de campanhas, cupons, pesquisas, indicações e pontos.
 - marketingconfigurar — Configura ativo, limite, canal ou pontos: #marketingconfigurar <chave> <valor>.
 - marketingaudiencia — Lista somente contatos com opt-in de um segmento CRM.
-- extmarketingcalendariover — Consulta detalhes e histórico básico: #extmarketingcalendariover <id>.
-- extmarketingcalendarioeditar — Edita título, detalhes, prioridade, prazo ou referência: #extmarketingcalendarioeditar <id> <campo> <valor>.
-- extmarketingcriativover — Consulta detalhes e histórico básico: #extmarketingcriativover <id>.
-- extmarketingcriativoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extmarketingcriativoeditar <id> <campo> <valor>.
-- extmarketingbriefingver — Consulta detalhes e histórico básico: #extmarketingbriefingver <id>.
-- extmarketingbriefingeditar — Edita título, detalhes, prioridade, prazo ou referência: #extmarketingbriefingeditar <id> <campo> <valor>.
-- extmarketingparceriaver — Consulta detalhes e histórico básico: #extmarketingparceriaver <id>.
-- extmarketingparceriaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extmarketingparceriaeditar <id> <campo> <valor>.
-- extmarketinginfluenciadorver — Consulta detalhes e histórico básico: #extmarketinginfluenciadorver <id>.
-- extmarketinginfluenciadoreditar — Edita título, detalhes, prioridade, prazo ou referência: #extmarketinginfluenciadoreditar <id> <campo> <valor>.
-- extmarketingeventover — Consulta detalhes e histórico básico: #extmarketingeventover <id>.
-- extmarketingeventoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extmarketingeventoeditar <id> <campo> <valor>.
-- extmarketingexperimentover — Consulta detalhes e histórico básico: #extmarketingexperimentover <id>.
-- extmarketingexperimentoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extmarketingexperimentoeditar <id> <campo> <valor>.
-- extmarketingmetricasver — Consulta detalhes e histórico básico: #extmarketingmetricasver <id>.
-- extmarketingmetricaseditar — Edita título, detalhes, prioridade, prazo ou referência: #extmarketingmetricaseditar <id> <campo> <valor>.
-- extmarketingreclamacaover — Consulta detalhes e histórico básico: #extmarketingreclamacaover <id>.
-- extmarketingreclamacaoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extmarketingreclamacaoeditar <id> <campo> <valor>.
-- extmarketingrecompensaver — Consulta detalhes e histórico básico: #extmarketingrecompensaver <id>.
-- extmarketingrecompensaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extmarketingrecompensaeditar <id> <campo> <valor>.
+- extmarketingcalendariover — Consulta publicações do calendário editorial pelo ID: #extmarketingcalendariover <id>.
+- extmarketingcalendarioeditar — Edita campos permitidos do registro de publicações do calendário editorial: #extmarketingcalendarioeditar <id> <campo> <valor>.
+- extmarketingcriativover — Consulta peças criativas e versões pelo ID: #extmarketingcriativover <id>.
+- extmarketingcriativoeditar — Edita campos permitidos do registro de peças criativas e versões: #extmarketingcriativoeditar <id> <campo> <valor>.
+- extmarketingbriefingver — Consulta briefings de campanha pelo ID: #extmarketingbriefingver <id>.
+- extmarketingbriefingeditar — Edita campos permitidos do registro de briefings de campanha: #extmarketingbriefingeditar <id> <campo> <valor>.
+- extmarketingparceriaver — Consulta parcerias e permutas pelo ID: #extmarketingparceriaver <id>.
+- extmarketingparceriaeditar — Edita campos permitidos do registro de parcerias e permutas: #extmarketingparceriaeditar <id> <campo> <valor>.
+- extmarketinginfluenciadorver — Consulta criadores parceiros pelo ID: #extmarketinginfluenciadorver <id>.
+- extmarketinginfluenciadoreditar — Edita campos permitidos do registro de criadores parceiros: #extmarketinginfluenciadoreditar <id> <campo> <valor>.
+- extmarketingeventover — Consulta ações promocionais presenciais pelo ID: #extmarketingeventover <id>.
+- extmarketingeventoeditar — Edita campos permitidos do registro de ações promocionais presenciais: #extmarketingeventoeditar <id> <campo> <valor>.
+- extmarketingexperimentover — Consulta experimentos a/b planejados pelo ID: #extmarketingexperimentover <id>.
+- extmarketingexperimentoeditar — Edita campos permitidos do registro de experimentos a/b planejados: #extmarketingexperimentoeditar <id> <campo> <valor>.
+- extmarketingmetricasver — Consulta medições de campanha pelo ID: #extmarketingmetricasver <id>.
+- extmarketingmetricaseditar — Edita campos permitidos do registro de medições de campanha: #extmarketingmetricaseditar <id> <campo> <valor>.
+- extmarketingreclamacaover — Consulta feedback e reclamações recebidas pelo ID: #extmarketingreclamacaover <id>.
+- extmarketingreclamacaoeditar — Edita campos permitidos do registro de feedback e reclamações recebidas: #extmarketingreclamacaoeditar <id> <campo> <valor>.
+- extmarketingrecompensaver — Consulta resgates de fidelidade pelo ID: #extmarketingrecompensaver <id>.
+- extmarketingrecompensaeditar — Edita campos permitidos do registro de resgates de fidelidade: #extmarketingrecompensaeditar <id> <campo> <valor>.
 
 ## minijogos
 - ppt — Pedra, papel e tesoura (contra o bot ou duelo com @alguém)
@@ -1400,26 +1400,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - apontamentover — Consulta apontamento e histórico.
 - producaoindicadores — Resume ordens, lotes, atrasos e refugos.
 - producaoexportar — Exporta ordens de produção em CSV.
-- extproducaoordemmanutencaover — Consulta detalhes e histórico básico: #extproducaoordemmanutencaover <id>.
-- extproducaoordemmanutencaoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extproducaoordemmanutencaoeditar <id> <campo> <valor>.
-- extproducaosetupver — Consulta detalhes e histórico básico: #extproducaosetupver <id>.
-- extproducaosetupeditar — Edita título, detalhes, prioridade, prazo ou referência: #extproducaosetupeditar <id> <campo> <valor>.
-- extproducaoparadaver — Consulta detalhes e histórico básico: #extproducaoparadaver <id>.
-- extproducaoparadaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extproducaoparadaeditar <id> <campo> <valor>.
-- extproducaoamostraver — Consulta detalhes e histórico básico: #extproducaoamostraver <id>.
-- extproducaoamostraeditar — Edita título, detalhes, prioridade, prazo ou referência: #extproducaoamostraeditar <id> <campo> <valor>.
-- extproducaolotever — Consulta detalhes e histórico básico: #extproducaolotever <id>.
-- extproducaoloteeditar — Edita título, detalhes, prioridade, prazo ou referência: #extproducaoloteeditar <id> <campo> <valor>.
-- extproducaoconsumover — Consulta detalhes e histórico básico: #extproducaoconsumover <id>.
-- extproducaoconsumoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extproducaoconsumoeditar <id> <campo> <valor>.
-- extproducaorefugover — Consulta detalhes e histórico básico: #extproducaorefugover <id>.
-- extproducaorefugoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extproducaorefugoeditar <id> <campo> <valor>.
-- extproducaocalibracaover — Consulta detalhes e histórico básico: #extproducaocalibracaover <id>.
-- extproducaocalibracaoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extproducaocalibracaoeditar <id> <campo> <valor>.
-- extproducaoturnover — Consulta detalhes e histórico básico: #extproducaoturnover <id>.
-- extproducaoturnoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extproducaoturnoeditar <id> <campo> <valor>.
-- extproducaoexpedicaover — Consulta detalhes e histórico básico: #extproducaoexpedicaover <id>.
-- extproducaoexpedicaoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extproducaoexpedicaoeditar <id> <campo> <valor>.
+- extproducaoordemmanutencaover — Consulta ordens de manutenção pelo ID: #extproducaoordemmanutencaover <id>.
+- extproducaoordemmanutencaoeditar — Edita campos permitidos do registro de ordens de manutenção: #extproducaoordemmanutencaoeditar <id> <campo> <valor>.
+- extproducaosetupver — Consulta preparações de máquina pelo ID: #extproducaosetupver <id>.
+- extproducaosetupeditar — Edita campos permitidos do registro de preparações de máquina: #extproducaosetupeditar <id> <campo> <valor>.
+- extproducaoparadaver — Consulta paradas de linha pelo ID: #extproducaoparadaver <id>.
+- extproducaoparadaeditar — Edita campos permitidos do registro de paradas de linha: #extproducaoparadaeditar <id> <campo> <valor>.
+- extproducaoamostraver — Consulta amostras de produção pelo ID: #extproducaoamostraver <id>.
+- extproducaoamostraeditar — Edita campos permitidos do registro de amostras de produção: #extproducaoamostraeditar <id> <campo> <valor>.
+- extproducaolotever — Consulta lotes produzidos pelo ID: #extproducaolotever <id>.
+- extproducaoloteeditar — Edita campos permitidos do registro de lotes produzidos: #extproducaoloteeditar <id> <campo> <valor>.
+- extproducaoconsumover — Consulta consumo de insumos pelo ID: #extproducaoconsumover <id>.
+- extproducaoconsumoeditar — Edita campos permitidos do registro de consumo de insumos: #extproducaoconsumoeditar <id> <campo> <valor>.
+- extproducaorefugover — Consulta registros de refugo pelo ID: #extproducaorefugover <id>.
+- extproducaorefugoeditar — Edita campos permitidos do registro de registros de refugo: #extproducaorefugoeditar <id> <campo> <valor>.
+- extproducaocalibracaover — Consulta calibrações de instrumentos pelo ID: #extproducaocalibracaover <id>.
+- extproducaocalibracaoeditar — Edita campos permitidos do registro de calibrações de instrumentos: #extproducaocalibracaoeditar <id> <campo> <valor>.
+- extproducaoturnover — Consulta passagem de turno pelo ID: #extproducaoturnover <id>.
+- extproducaoturnoeditar — Edita campos permitidos do registro de passagem de turno: #extproducaoturnoeditar <id> <campo> <valor>.
+- extproducaoexpedicaover — Consulta liberações para expedição pelo ID: #extproducaoexpedicaover <id>.
+- extproducaoexpedicaoeditar — Edita campos permitidos do registro de liberações para expedição: #extproducaoexpedicaoeditar <id> <campo> <valor>.
 
 ## projetos
 - projetocriar — Cria um quadro Kanban privado ao grupo: #projetocriar <nome>.
@@ -1648,26 +1648,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - ausenciaregistrar — Registra ausência com período e justificativa operacional.
 - rhrelatorio — Resume quadro, vagas, férias e treinamentos.
 - rhexportar — Exporta cadastro operacional de colaboradores em CSV.
-- extrhcandidatover — Consulta detalhes e histórico básico: #extrhcandidatover <id>.
-- extrhcandidatoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extrhcandidatoeditar <id> <campo> <valor>.
-- extrhentrevistaver — Consulta detalhes e histórico básico: #extrhentrevistaver <id>.
-- extrhentrevistaeditar — Edita título, detalhes, prioridade, prazo ou referência: #extrhentrevistaeditar <id> <campo> <valor>.
-- extrhadmissaover — Consulta detalhes e histórico básico: #extrhadmissaover <id>.
-- extrhadmissaoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extrhadmissaoeditar <id> <campo> <valor>.
-- extrhintegracaover — Consulta detalhes e histórico básico: #extrhintegracaover <id>.
-- extrhintegracaoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extrhintegracaoeditar <id> <campo> <valor>.
-- extrhferiasver — Consulta detalhes e histórico básico: #extrhferiasver <id>.
-- extrhferiaseditar — Edita título, detalhes, prioridade, prazo ou referência: #extrhferiaseditar <id> <campo> <valor>.
-- extrhtreinamentover — Consulta detalhes e histórico básico: #extrhtreinamentover <id>.
-- extrhtreinamentoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extrhtreinamentoeditar <id> <campo> <valor>.
-- extrhfeedbackver — Consulta detalhes e histórico básico: #extrhfeedbackver <id>.
-- extrhfeedbackeditar — Edita título, detalhes, prioridade, prazo ou referência: #extrhfeedbackeditar <id> <campo> <valor>.
-- extrhdocumentover — Consulta detalhes e histórico básico: #extrhdocumentover <id>.
-- extrhdocumentoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extrhdocumentoeditar <id> <campo> <valor>.
-- extrhdesligamentover — Consulta detalhes e histórico básico: #extrhdesligamentover <id>.
-- extrhdesligamentoeditar — Edita título, detalhes, prioridade, prazo ou referência: #extrhdesligamentoeditar <id> <campo> <valor>.
-- extrhbeneficiover — Consulta detalhes e histórico básico: #extrhbeneficiover <id>.
-- extrhbeneficioeditar — Edita título, detalhes, prioridade, prazo ou referência: #extrhbeneficioeditar <id> <campo> <valor>.
+- extrhcandidatover — Consulta candidatos em processo seletivo pelo ID: #extrhcandidatover <id>.
+- extrhcandidatoeditar — Edita campos permitidos do registro de candidatos em processo seletivo: #extrhcandidatoeditar <id> <campo> <valor>.
+- extrhentrevistaver — Consulta entrevistas agendadas pelo ID: #extrhentrevistaver <id>.
+- extrhentrevistaeditar — Edita campos permitidos do registro de entrevistas agendadas: #extrhentrevistaeditar <id> <campo> <valor>.
+- extrhadmissaover — Consulta checklists de admissão pelo ID: #extrhadmissaover <id>.
+- extrhadmissaoeditar — Edita campos permitidos do registro de checklists de admissão: #extrhadmissaoeditar <id> <campo> <valor>.
+- extrhintegracaover — Consulta planos de integração pelo ID: #extrhintegracaover <id>.
+- extrhintegracaoeditar — Edita campos permitidos do registro de planos de integração: #extrhintegracaoeditar <id> <campo> <valor>.
+- extrhferiasver — Consulta solicitações de férias pelo ID: #extrhferiasver <id>.
+- extrhferiaseditar — Edita campos permitidos do registro de solicitações de férias: #extrhferiaseditar <id> <campo> <valor>.
+- extrhtreinamentover — Consulta treinamentos internos pelo ID: #extrhtreinamentover <id>.
+- extrhtreinamentoeditar — Edita campos permitidos do registro de treinamentos internos: #extrhtreinamentoeditar <id> <campo> <valor>.
+- extrhfeedbackver — Consulta feedbacks de desenvolvimento pelo ID: #extrhfeedbackver <id>.
+- extrhfeedbackeditar — Edita campos permitidos do registro de feedbacks de desenvolvimento: #extrhfeedbackeditar <id> <campo> <valor>.
+- extrhdocumentover — Consulta documentos funcionais pendentes pelo ID: #extrhdocumentover <id>.
+- extrhdocumentoeditar — Edita campos permitidos do registro de documentos funcionais pendentes: #extrhdocumentoeditar <id> <campo> <valor>.
+- extrhdesligamentover — Consulta checklists de desligamento pelo ID: #extrhdesligamentover <id>.
+- extrhdesligamentoeditar — Edita campos permitidos do registro de checklists de desligamento: #extrhdesligamentoeditar <id> <campo> <valor>.
+- extrhbeneficiover — Consulta solicitações de benefícios pelo ID: #extrhbeneficiover <id>.
+- extrhbeneficioeditar — Edita campos permitidos do registro de solicitações de benefícios: #extrhbeneficioeditar <id> <campo> <valor>.
 
 ## rpg
 - campanha — Campanha encadeada persistente com quatro etapas e recompensas únicas
