@@ -18,6 +18,7 @@
 - [x] Consultar e revogar link de convite.
 - [x] Configurar mensagens temporárias com durações válidas.
 - [x] Testes automatizados e inclusão nos menus.
+- [x] Foto de boas-vindas HTTPS opcional por grupo, com fallback em texto.
 
 ## v6.3.0 — Lote 2: transferência de itens entre jogadores
 - [x] Reservar itens no envio para evitar gasto/duplicação antes da resposta.
@@ -32,16 +33,11 @@
 - [x] Persistência, limite por perfil e testes automatizados.
 
 ## v6.5.0 — Lote 4: guildas cooperativas
-- [x] Tesouraria persistente e consulta de contribuições.
-- [x] Depósitos por membros e saques exclusivos do líder.
-- [x] Expulsão de membros e transferência de liderança.
-- [x] Testes de integridade de saldo e autorização.
-
-## v6.6.0 — Lote 5: gestão de lembretes
-- [x] IDs persistentes e migração transparente dos lembretes antigos.
-- [x] Listar lembretes próprios com destino e prazo restante.
-- [x] Cancelar e reagendar com validação de propriedade e prazo.
-- [x] Preservar limites existentes e cobrir os fluxos com testes.
+- [x] Tesouraria persistente e extrato das maiores contribuições.
+- [x] Depósitos de membros com registro individual.
+- [x] Saque limitado ao líder e ao saldo disponível.
+- [x] Expulsão de membros e transferência de liderança com autorização.
+- [x] Testes offline de depósitos, saques, limites e permissões.
 
 ## Melhorias futuras
 - Confirmação confiável de pagamentos e renovação de aluguel.

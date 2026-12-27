@@ -1,13 +1,5 @@
 # Changelog
 
-## [6.6.0] — Lote 5: gestão de lembretes
-
-- `#meuslembretes`: lista lembretes próprios com ID, destino e tempo restante.
-- `#cancelarlembrete`: cancela lembrete pendente do próprio usuário.
-- `#adiarlembrete`: reagenda lembrete entre 1 minuto e 7 dias.
-- `#lembrete` passa a retornar ID; lembretes antigos recebem IDs automaticamente sem perder dados.
-- Mantidos limites de cinco lembretes por usuário e 500 no total.
-
 ## [6.5.0] — Lote 4: guildas cooperativas
 
 - `#guildabanco`: consulta saldo e maiores contribuições.
@@ -26,6 +18,7 @@
 - `#removeramigo`: desfaz a relação nos dois perfis.
 - Pedidos exigem consentimento, persistem no banco de personagens e respeitam limite de 50 amigos por perfil.
 
+
 ## [6.3.0] — Lote 2: transferência de itens entre jogadores
 
 - `#enviaritem`: reserva itens do inventário e cria uma oferta ao destinatário.
@@ -33,6 +26,24 @@
 - `#aceitaritem`: entrega a reserva ao destinatário, respeitando o limite de pilha.
 - `#recusaritem` e `#cancelaritem`: devolvem a reserva sem perda de itens.
 - As ofertas ficam no mesmo armazenamento persistente do RPG, com estado de escrow; testes cobrem autorização, limites, aceitação, recusa e cancelamento.
+
+
+## [Não lançado] — boas-vindas com foto por grupo
+
+- Adicionada configuração de imagem HTTPS independente por grupo ao comando existente `#boasvindas foto <URL|off>`.
+- O evento de entrada envia a imagem com legenda e menções; URL ausente/inválida ou falha no envio usa fallback em texto.
+- Testes offline cobrem validação de URL, isolamento por grupo, configuração e fallback sem WhatsApp/internet.
+- Inventário mantém a contagem de comandos: recurso integrado ao comando `boasvindas`, sem novo comando canônico.
+
+
+## [6.2.0] — Lote 1: ferramentas administrativas de grupo
+
+- `#nomegrupo`: altera o assunto do grupo pela API do WhatsApp.
+- `#descricaogrupo`: consulta ou atualiza a descrição.
+- `#linkgrupo`: obtém o convite atual; `#revogarlink` invalida o anterior.
+- `#mensagenstemporarias`: configura expiração em off, 24h, 7d ou 90d.
+- Todos exigem grupo e administrador; testes automatizados offline cobrem operações, validação e autorização.
+
 
 ## [6.2.0] — Lote 1: ferramentas administrativas de grupo
 
