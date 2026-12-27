@@ -191,3 +191,16 @@ A central cria chamados privados por solicitante e equipe, com SLA e filas por g
 - `#estoquevalidade`, `#estoquepereciveis`, `#estoqueperda` — validade e perdas.
 - `#estoquecustos`, `#estoqueprecos`, `#estoquebuscar`, `#estoquerelatorio`, `#estoqueexportar` — análise e exportação.
 - `#estoqueconfig`, `#estoqueconfigurar`, `#estoquecategorias`, `#estoquebalanco`, `#estoquedashboard` — configuração e painel.
+
+
+## CRM (v7.3.0)
+
+- `#contatoadd <nome> <telefone> [origem]`, `#contatos`, `#contatover`, `#contatobuscar`, `#contatoeditar`, `#contatoremover`, `#contatoatribuir` — cadastro e gestão de contatos.
+- `#contatoetapa`, `#contatoetapas`, `#contatoetapaadd`, `#contatoetaparemover` — pipeline configurável.
+- `#contatotag`, `#contatotags`, `#contatonota`, `#contatonotas`, `#contatohistorico` — organização e histórico.
+- `#contatooptin`, `#contatooptout`, `#contatoexportar`, `#contatoimportar` — consentimento e portabilidade.
+- `#leadadd`, `#leads`, `#leadconverter`, `#leadperdido`, `#leadprioridade`, `#leadorigem`, `#leadorigens`, `#leadorigemadd`, `#leadorigemremover` — aquisição e qualificação.
+- `#crmtarefacriar`, `#crmtarefas`, `#crmtarefaver`, `#crmtarefaconcluir`, `#crmtarefacancelar`, `#crmtarefareagendar`, `#crmtarefaatribuir` — tarefas comerciais.
+- `#lembreteadd`, `#lembretes`, `#lembreteremover` — lembretes.
+- `#segmentoadd`, `#segmentos`, `#segmentover`, `#segmentoremo`, `#segmentotag` — segmentação dinâmica.
+- `#crmrelatorio`, `#crmfunil`, `#crmatividade`, `#crmconfig`, `#crmconfigurar`, `#crmexportar`, `#crmconsentimentos` — análise e governança.
