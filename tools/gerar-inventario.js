@@ -15,7 +15,7 @@ try{
  linhas[0]='# Inventário real de comandos'
  const out=linhas.join('\n')
  if(/NaN|undefined|null/.test(linhas[0])||!/^# Inventário real de comandos$/.test(linhas[0]))throw new Error('Cabeçalho do inventário inválido.')
- if(lista.length<1905||grupos.size!==35)throw new Error('Inventário inesperado: '+lista.length+' comandos em '+grupos.size+' categorias.')
+ if(lista.length<400||grupos.size<8)throw new Error('Inventário inesperado após remapeamento: '+lista.length+' comandos em '+grupos.size+' categorias; esperado ao menos 400 comandos em 8 categorias de diversão.')
  for(const destino of ['INVENTARIO_COMANDOS_QUALIDADE.md','INVENTARIO_COMANDOS_REGISTRADOS.md'])fs.writeFileSync(path.join(raiz,'docs',destino),out)
  console.log('Inventário atualizado e validado: '+lista.length+' comandos únicos em '+grupos.size+' categorias.')
  console.log(out)

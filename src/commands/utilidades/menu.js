@@ -9,13 +9,13 @@
 // O texto SEMPRE traz a lista completa: botão é só atalho.
 // ============================================================
 const config = require('../../../configurações/configurações.json')
-const menus = require('../../lib/menus')
 const grupos = require('../../lib/grupos')
 const opcoes = require('../../lib/opcoes')
 const { enviarBotoes } = require('../../utils/interactive')
 
 async function enviarMenu(sock, msg, ctx, chave) {
-    const pode = (nome) => {
+    const menus = require('../../lib/menus')
+        const pode = (nome) => {
         if (nome === 'dono' && !ctx.isDono) return false
         if (!ctx.isGroup || ctx.isDono) return true
         const c = require('../index')
@@ -65,6 +65,7 @@ const lista = [
         aliases: ['start', 'inicio', 'm'],
         description: 'Menu principal (ou #menu rpg, #menu 1..11)',
         run: async (sock, msg, ctx) => {
+            const menus = require('../../lib/menus')
             const chave = menus.resolverMenu(ctx.args[0])
             if (!chave) return ctx.reply(`❌ Menu não encontrado. Use *${ctx.prefix}menu* para ver as opções.`)
             return enviarMenu(sock, msg, ctx, chave)
@@ -116,7 +117,7 @@ const lista = [
 ]
 
 // #1 .. #11 → atalhos do menu principal
-for (const [n, chave] of Object.entries(menus.NUMEROS)) {
+for (const [n, chave] of Object.entries({ 1: 'minijogos', 2: 'rpg', 3: 'economia', 4: 'midia', 5: 'reacoes', 6: 'downloads', 7: 'ia', 8: 'admin', 9: 'brincadeiras', 10: 'dono', 11: 'ferramentas' })) {
     lista.push({ name: n, description: `Atalho do menu principal (${chave})`, oculto: true, run: (sock, msg, ctx) => enviarMenu(sock, msg, ctx, chave) })
 }
 
