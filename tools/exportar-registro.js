@@ -7,7 +7,7 @@ Module._initPaths()
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'tiger-registro-')),old=process.cwd(),log=console.log
 try{
  process.chdir(tmp);console.log=()=>{}
- const commands=require(path.join(root,'src/commands')),lista=commands[Symbol.for('garcom.lista')]||[]
+ const commands=require(path.join(root,'src/commands')),lista=(commands[Symbol.for('garcom.lista')]||[]).filter(c=>!/^Atalho do menu principal \(/.test(String(c.description||'')))
  const rows=lista.map(c=>({name:c.name,category:c.categoria||'geral',description:c.description||''}))
  try{require(path.join(root,'src/lib/store'))._esquecerTudo()}catch{}
  process.stdout.write(JSON.stringify(rows))
