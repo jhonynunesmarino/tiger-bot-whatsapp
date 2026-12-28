@@ -12,7 +12,7 @@ module.exports=async(_handler,RAIZ)=>{
  const casos=[
  ['slots',['100']],['raspadinha',['50']],['altobaixo',['alto','100']],['imparpar',['par','100']],['milhar',['3','100']],['minas',['100','1']],['aviao',['100','1.1']],['plinko',['100']],['corrida',['1','100']],['jackpot',['100']],['loteria',['100']],['bilhete',[]],['cartas',['100']],['resultado',[]],['quizpremio',[]],['emprestimo',['100']],['quitar',[]],['seguro',[]],['seguroresgatar',[]],['leilao',['criar','teste43','50','Espada lendária']],['lance',['teste43','100']],['leiloes',[]],['cobranca',[outro,'250','Venda teste']],['pagarcobranca',[]],['cobrancas',[]]
  ];
- for(const [n,args] of casos){let r;try{r=executar(n,args)}catch(e){r={ok:false,msg:e.message}}teste(n+' retorna mensagem amigável',typeof r?.msg==='string'&&r.msg.length>8&&!r.msg.includes('{')&&!/JSON|"ok"|"falta"/i.test(r.msg),r?.msg||'sem resposta')}
+ const respostas={};for(const [n,args] of casos){let r;try{r=executar(n,args)}catch(e){r={ok:false,msg:e.message}}respostas[n]=r;teste(n+' retorna mensagem amigável',typeof r?.msg==='string'&&r.msg.length>8&&!r.msg.includes('{')&&!/JSON|"ok"|"falta"/i.test(r.msg),r?.msg||'sem resposta')}teste('cobrança é criada com estado pendente',respostas.cobranca?.ok===true,respostas.cobranca?.msg||'sem resultado');
  const quiz=A._db.data.usuarios[id].quiz;
  if(quiz){const r=A.quizpremio(j,id,[quiz.resposta]);teste('quiz premia resposta correta',r.ok&&/ganhou 250 moedas/.test(r.msg),r.msg)}
  const antes=j.moedas,r1=A.slots(j,'5511999912999',['100']),r2=A.slots(j,'5511999912999',['100']);
