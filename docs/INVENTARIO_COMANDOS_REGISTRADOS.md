@@ -6,7 +6,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 
 | Categoria | Comandos |
 |---|---:|
-| brincadeiras | 130 |
+| brincadeiras | 155 |
 | clans | 75 |
 | dados | 12 |
 | dono | 4 |
