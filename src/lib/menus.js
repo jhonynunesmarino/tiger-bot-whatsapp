@@ -13,13 +13,14 @@ const CATEGORIAS = [
     [1, 'minijogos', '🎮', 'Jogos / Minijogos', 'partidas rápidas, desafios e placares'],
     [2, 'rpg', '⚔️', 'RPG', 'personagem, pets, clãs, dungeons e batalhas'],
     [3, 'economia', '🪙', 'Economia do jogo', 'daily, banco, loja e moedas virtuais'],
-    [4, 'midia', '🖼️', 'Figurinhas e mídia', 'stickers, packs, memes e conversões permitidas'],
-    [5, 'perfil', '💞', 'Reações e Anime', 'interações sociais, perfil e conquistas'],
-    [6, 'pesquisa', '🤖', 'IA interativa', 'resumos, tradução, conversa e pesquisa'],
-    [7, 'admin', '🛡️', 'Grupo divertido / Admin', 'welcome, proteção, avisos e atividade'],
-    [8, 'brincadeiras', '🎭', 'Brincadeiras', 'verdade, desafio, roleta e quizzes'],
-    [9, 'dono', '👑', 'Dono / Premium / VIP', 'planos, aluguel e controles do bot'],
-    [10, 'ferramentas', '🧰', 'Utilidades leves', 'ajuda, status e ferramentas rápidas']
+    [4, 'midia', '🖼️', 'Figurinhas', 'stickers, conversões e pacotes de mídia'],
+    [5, 'reacoes', '💞', 'Reações / Anime', 'interações sociais e perfil'],
+    [6, 'downloads', '📥', 'Downloads / Mídia', 'conteúdo permitido, limites e conversões'],
+    [7, 'ia', '🤖', 'IA interativa', 'conversa, resumo, tradução e criação'],
+    [8, 'admin', '🛡️', 'Grupo divertido / Admin', 'welcome, proteção, avisos e atividade'],
+    [9, 'brincadeiras', '🎭', 'Brincadeiras', 'verdade, desafio, roleta e quizzes'],
+    [10, 'dono', '👑', 'Dono / Premium / VIP', 'planos, aluguel e controles do bot'],
+    [11, 'ferramentas', '🧰', 'Utilidades leves', 'ajuda, status e ferramentas rápidas']
 ]
 
 const MENUS = {
@@ -154,6 +155,30 @@ const MENUS = {
         , ['Identidade, metas e diário', [['amizadesolicitar', "Envia solicitação de amizade para um usuário identificado.", '👤'],['amizadespendentes', "Lista solicitações de amizade recebidas e enviadas.", '👤'],['amizadever', "Consulta estado e data de uma solicitação de amizade.", '👤'],['amizadeaceitar', "Aceita solicitação de amizade pendente pelo identificador.", '👤'],['amizaderecusar', "Recusa solicitação de amizade pendente pelo identificador.", '👤'],['metapessoalcriar', "Cria meta pessoal com prazo e critério mensurável.", '👤'],['metaspessoais', "Lista metas pessoais ativas e concluídas.", '👤'],['metapessoalver', "Consulta progresso, prazo e critério de uma meta pessoal.", '👤'],['metapessoalatualizar', "Atualiza progresso e prazo de uma meta pessoal.", '👤'],['metapessoalconcluir', "Conclui meta pessoal e registra o resultado alcançado.", '👤'],['selocriar', "Registra selo pessoal com nome, critério e evidência textual.", '👤'],['selos', "Lista selos pessoais conquistados ou em avaliação.", '👤'],['selover', "Consulta critério e evidência de um selo pessoal.", '👤'],['seloeditar', "Edita descrição ou evidência de um selo pessoal.", '👤'],['seloremover', "Retira selo pessoal e registra a justificativa.", '👤'],['diariopessoaladd', "Cria entrada privada no diário pessoal do usuário.", '👤'],['diariopessoal', "Lista entradas do diário pessoal sem expor dados de outros usuários.", '👤'],['diariopessoalver', "Lê entrada do diário pessoal pertencente ao próprio usuário.", '👤'],['diariopessoaleditar', "Edita entrada do diário pessoal do próprio usuário.", '👤'],['diariopessoalapagar', "Arquiva entrada do diário pessoal do próprio usuário.", '👤']]]
             ,['Lote 24 — perfil', [['l24perfilperfiltitulocriar', 'Cria títulos de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfiltitulocriar <título> | <detalhes>.', '✨'], ['l24perfilperfiltitulolistar', 'Lista títulos de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfiltitulolistar [estado].', '✨'], ['l24perfilperfiltitulover', 'Consulta detalhes de títulos de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfiltitulover <id>.', '✨'], ['l24perfilperfiltituloeditar', 'Edita títulos de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfiltituloeditar <id> <campo> <valor>.', '✨'], ['l24perfilperfilemblemacriar', 'Cria emblemas de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilemblemacriar <título> | <detalhes>.', '✨'], ['l24perfilperfilemblemalistar', 'Lista emblemas de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilemblemalistar [estado].', '✨'], ['l24perfilperfilemblemaver', 'Consulta detalhes de emblemas de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilemblemaver <id>.', '✨'], ['l24perfilperfilemblemaeditar', 'Edita emblemas de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilemblemaeditar <id> <campo> <valor>.', '✨'], ['l24perfilperfilprivacidadecriar', 'Cria preferências de privacidade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilprivacidadecriar <título> | <detalhes>.', '✨'], ['l24perfilperfilprivacidadelistar', 'Lista preferências de privacidade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilprivacidadelistar [estado].', '✨'], ['l24perfilperfilprivacidadever', 'Consulta detalhes de preferências de privacidade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilprivacidadever <id>.', '✨'], ['l24perfilperfilprivacidadeeditar', 'Edita preferências de privacidade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilprivacidadeeditar <id> <campo> <valor>.', '✨'], ['l24perfilperfilmetacriar', 'Cria metas pessoais com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilmetacriar <título> | <detalhes>.', '✨'], ['l24perfilperfilmetalistar', 'Lista metas pessoais com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilmetalistar [estado].', '✨'], ['l24perfilperfilmetaver', 'Consulta detalhes de metas pessoais com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilmetaver <id>.', '✨'], ['l24perfilperfilmetaeditar', 'Edita metas pessoais com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilmetaeditar <id> <campo> <valor>.', '✨'], ['l24perfilperfilcartaocriar', 'Cria cartões de apresentação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilcartaocriar <título> | <detalhes>.', '✨'], ['l24perfilperfilcartaolistar', 'Lista cartões de apresentação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilcartaolistar [estado].', '✨'], ['l24perfilperfilcartaover', 'Consulta detalhes de cartões de apresentação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilcartaover <id>.', '✨'], ['l24perfilperfilcartaoeditar', 'Edita cartões de apresentação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilcartaoeditar <id> <campo> <valor>.', '✨']]]],
         botoes: [{ text: '🪪 Cartão', id: 'cartao' }, { text: '📊 Estatísticas', id: 'estatisticas' }]
+    },
+    reacoes: {
+        titulo: '💞 REAÇÕES E PERFIL', pai: 'principal',
+        grupos: [
+            ['Interações sociais', [['abraco', 'abraçar alguém marcado', '🤗'], ['tocaaqui', 'toca aqui', '🙏'], ['aplaudir', 'aplaudir participante', '👏'], ['parabenizar', 'parabenizar alguém', '🎉'], ['amizades', 'lista de amizades', '👥'], ['solicitaramizade', 'enviar pedido de amizade', '🤝'], ['aceitaramizade', 'aceitar amizade', '💚']]],
+            ['Perfil e conquistas', [['perfil', 'seu perfil de jogador', '👤'], ['cartao', 'cartão de jogador', '🪪'], ['conquistas', 'conquistas desbloqueadas', '🏅'], ['titulos', 'títulos conquistados', '🎖️'], ['estatisticas', 'estatísticas pessoais', '📊']]]
+        ],
+        botoes: [{ text: '🤗 Abraçar', id: 'abraco' }, { text: '🪪 Meu cartão', id: 'cartao' }]
+    },
+    downloads: {
+        titulo: '📥 DOWNLOADS E MÍDIA PERMITIDA', pai: 'principal',
+        intro: 'Use somente links e conteúdos que você tem direito de baixar. Os limites de tamanho e duração são aplicados pelo bot.',
+        grupos: [
+            ['Áudio e vídeo', [['play <nome>', 'buscar mídia disponível', '🎵'], ['playaudio <link>', 'baixar áudio permitido', '🎧'], ['playvideo <link>', 'baixar vídeo permitido', '📺'], ['video <link>', 'baixar foto/vídeo compatível', '🎬']]],
+            ['Limites e validação', [['midialimite', 'consultar limites de mídia', '📏'], ['midialinkvalidar', 'validar link HTTPS e autorização', '🔒'], ['midiaformatos', 'formatos aceitos', '📄'], ['midiaanalise', 'analisar arquivo recebido', '🔎']]]
+        ]
+    },
+    ia: {
+        titulo: '🤖 IA INTERATIVA', pai: 'principal',
+        grupos: [
+            ['Conversa', [['ia <pergunta>', 'conversar com o assistente', '💬'], ['ia status', 'verificar configuração da IA', '⚙️'], ['ia limpar', 'limpar histórico temporário', '🧹']]],
+            ['Transformar e aprender', [['iaresumir', 'resumir texto em tópicos', '📝'], ['iatraduzir', 'traduzir mantendo o sentido', '🌎'], ['iarevisar', 'revisar gramática e clareza', '✍️'], ['iaexplicar', 'explicar assunto com exemplos', '💡'], ['iaideias', 'gerar ideias sobre um tema', '✨'], ['iaquiz', 'criar perguntas de quiz', '🧠'], ['iaflashcards', 'criar cartões de estudo', '🗂️']]]
+        ],
+        botoes: [{ text: '💬 Conversar', id: 'ia' }, { text: '📝 Resumir', id: 'iaresumir' }]
     },
     midia: {
         titulo: '🖼️ FIGURINHAS E MÍDIA', pai: 'principal',
@@ -356,7 +381,7 @@ const NUMEROS = Object.fromEntries(CATEGORIAS.map(([n, chave]) => [n, chave]))
 const APELIDOS = {
     rpg: 'rpg', diversao: 'brincadeiras', admin: 'admin', administracao: 'admin', dados: 'dados', dado: 'dados', jogos: 'minijogos', minijogos: 'minijogos', minijogo: 'minijogos',
     brincadeiras: 'brincadeiras', brincadeira: 'brincadeiras', rank: 'rankings', rankings: 'rankings', ranking: 'rankings',
-    perfil: 'perfil', pesquisa: 'pesquisa', pesquisar: 'pesquisa', busca: 'pesquisa', ajuda: 'ajuda', help: 'ajuda', principal: 'principal',
+    perfil: 'perfil', pesquisa: 'pesquisa', pesquisar: 'pesquisa', busca: 'pesquisa', reacoes: 'reacoes', anime: 'reacoes', downloads: 'downloads', baixar: 'downloads', ia: 'ia', assistente: 'ia', ajuda: 'ajuda', help: 'ajuda', principal: 'principal',
     personagem: 'personagem', heroi: 'personagem', atributos: 'personagem', habilidades: 'personagem', classes: 'personagem',
     inventario: 'inventario', mochila: 'inventario', equipamentos: 'inventario', equipamento: 'inventario',
     loja: 'loja', mercado: 'loja', combate: 'combate', luta: 'combate', dungeons: 'dungeons', dungeon: 'dungeons', masmorras: 'dungeons', masmorra: 'dungeons',
