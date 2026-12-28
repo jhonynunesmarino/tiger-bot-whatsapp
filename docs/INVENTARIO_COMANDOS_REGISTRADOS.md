@@ -1,12 +1,12 @@
 # Inventário real de comandos
 
-Total: **722 comandos únicos registrados** em **11 categorias**.
+Total: **1225 comandos únicos registrados** em **11 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
 | Categoria | Comandos |
 |---|---:|
-| brincadeiras | 128 |
+| brincadeiras | 631 |
 | clans | 75 |
 | dados | 12 |
 | dono | 4 |
@@ -148,6 +148,509 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - placarcharada — Placar das charadas neste chat
 - quem — Sorteia um participante do grupo
 
+- quizanimais — Quiz relampago tematico: Animais.
+- anagramaanimais — Anagrama tematico: Animais.
+- emojianimais — Codigo de emojis tematico: Animais.
+- charadaanimais — Charada tematico: Animais.
+- intrusoanimais — Encontre o intruso tematico: Animais.
+- mimicaanimais — Mimica tematico: Animais.
+- tabuanimais — Palavra proibida tematico: Animais.
+- completaranimais — Complete a pista tematico: Animais.
+- missaoanimais — Missao de aventura tematico: Animais.
+- desafioanimais — Desafio em grupo tematico: Animais.
+- quizaves — Quiz relampago tematico: Aves.
+- anagramaaves — Anagrama tematico: Aves.
+- emojiaves — Codigo de emojis tematico: Aves.
+- charadaaves — Charada tematico: Aves.
+- intrusoaves — Encontre o intruso tematico: Aves.
+- mimicaaves — Mimica tematico: Aves.
+- tabuaves — Palavra proibida tematico: Aves.
+- completaraves — Complete a pista tematico: Aves.
+- missaoaves — Missao de aventura tematico: Aves.
+- desafioaves — Desafio em grupo tematico: Aves.
+- quizoceano — Quiz relampago tematico: Vida marinha.
+- anagramaoceano — Anagrama tematico: Vida marinha.
+- emojioceano — Codigo de emojis tematico: Vida marinha.
+- charadaoceano — Charada tematico: Vida marinha.
+- intrusooceano — Encontre o intruso tematico: Vida marinha.
+- mimicaoceano — Mimica tematico: Vida marinha.
+- tabuoceano — Palavra proibida tematico: Vida marinha.
+- completaroceano — Complete a pista tematico: Vida marinha.
+- missaooceano — Missao de aventura tematico: Vida marinha.
+- desafiooceano — Desafio em grupo tematico: Vida marinha.
+- quizinsetos — Quiz relampago tematico: Insetos.
+- anagramainsetos — Anagrama tematico: Insetos.
+- emojiinsetos — Codigo de emojis tematico: Insetos.
+- charadainsetos — Charada tematico: Insetos.
+- intrusoinsetos — Encontre o intruso tematico: Insetos.
+- mimicainsetos — Mimica tematico: Insetos.
+- tabuinsetos — Palavra proibida tematico: Insetos.
+- completarinsetos — Complete a pista tematico: Insetos.
+- missaoinsetos — Missao de aventura tematico: Insetos.
+- desafioinsetos — Desafio em grupo tematico: Insetos.
+- quizdinossauros — Quiz relampago tematico: Dinossauros.
+- anagramadinossauros — Anagrama tematico: Dinossauros.
+- emojidinossauros — Codigo de emojis tematico: Dinossauros.
+- charadadinossauros — Charada tematico: Dinossauros.
+- intrusodinossauros — Encontre o intruso tematico: Dinossauros.
+- mimicadinossauros — Mimica tematico: Dinossauros.
+- tabudinossauros — Palavra proibida tematico: Dinossauros.
+- completardinossauros — Complete a pista tematico: Dinossauros.
+- missaodinossauros — Missao de aventura tematico: Dinossauros.
+- desafiodinossauros — Desafio em grupo tematico: Dinossauros.
+- quizastronomia — Quiz relampago tematico: Astronomia.
+- anagramaastronomia — Anagrama tematico: Astronomia.
+- emojiastronomia — Codigo de emojis tematico: Astronomia.
+- charadaastronomia — Charada tematico: Astronomia.
+- intrusoastronomia — Encontre o intruso tematico: Astronomia.
+- mimicaastronomia — Mimica tematico: Astronomia.
+- tabuastronomia — Palavra proibida tematico: Astronomia.
+- completarastronomia — Complete a pista tematico: Astronomia.
+- missaoastronomia — Missao de aventura tematico: Astronomia.
+- desafioastronomia — Desafio em grupo tematico: Astronomia.
+- quizplanetas — Quiz relampago tematico: Planetas.
+- anagramaplanetas — Anagrama tematico: Planetas.
+- emojiplanetas — Codigo de emojis tematico: Planetas.
+- charadaplanetas — Charada tematico: Planetas.
+- intrusoplanetas — Encontre o intruso tematico: Planetas.
+- mimicaplanetas — Mimica tematico: Planetas.
+- tabuplanetas — Palavra proibida tematico: Planetas.
+- completarplanetas — Complete a pista tematico: Planetas.
+- missaoplanetas — Missao de aventura tematico: Planetas.
+- desafioplanetas — Desafio em grupo tematico: Planetas.
+- quiznatureza — Quiz relampago tematico: Natureza.
+- anagramanatureza — Anagrama tematico: Natureza.
+- emojinatureza — Codigo de emojis tematico: Natureza.
+- charadanatureza — Charada tematico: Natureza.
+- intrusonatureza — Encontre o intruso tematico: Natureza.
+- mimicanatureza — Mimica tematico: Natureza.
+- tabunatureza — Palavra proibida tematico: Natureza.
+- completarnatureza — Complete a pista tematico: Natureza.
+- missaonatureza — Missao de aventura tematico: Natureza.
+- desafionatureza — Desafio em grupo tematico: Natureza.
+- quizflores — Quiz relampago tematico: Flores.
+- anagramaflores — Anagrama tematico: Flores.
+- emojiflores — Codigo de emojis tematico: Flores.
+- charadaflores — Charada tematico: Flores.
+- intrusoflores — Encontre o intruso tematico: Flores.
+- mimicaflores — Mimica tematico: Flores.
+- tabuflores — Palavra proibida tematico: Flores.
+- completarflores — Complete a pista tematico: Flores.
+- missaoflores — Missao de aventura tematico: Flores.
+- desafioflores — Desafio em grupo tematico: Flores.
+- quizfrutas — Quiz relampago tematico: Frutas.
+- anagramafrutas — Anagrama tematico: Frutas.
+- emojifrutas — Codigo de emojis tematico: Frutas.
+- charadafrutas — Charada tematico: Frutas.
+- intrusofrutas — Encontre o intruso tematico: Frutas.
+- mimicafrutas — Mimica tematico: Frutas.
+- tabufrutas — Palavra proibida tematico: Frutas.
+- completarfrutas — Complete a pista tematico: Frutas.
+- missaofrutas — Missao de aventura tematico: Frutas.
+- desafiofrutas — Desafio em grupo tematico: Frutas.
+- quizvegetais — Quiz relampago tematico: Vegetais.
+- anagramavegetais — Anagrama tematico: Vegetais.
+- emojivegetais — Codigo de emojis tematico: Vegetais.
+- charadavegetais — Charada tematico: Vegetais.
+- intrusovegetais — Encontre o intruso tematico: Vegetais.
+- mimicavegetais — Mimica tematico: Vegetais.
+- tabuvegetais — Palavra proibida tematico: Vegetais.
+- completarvegetais — Complete a pista tematico: Vegetais.
+- missaovegetais — Missao de aventura tematico: Vegetais.
+- desafiovegetais — Desafio em grupo tematico: Vegetais.
+- quizsobremesas — Quiz relampago tematico: Sobremesas.
+- anagramasobremesas — Anagrama tematico: Sobremesas.
+- emojisobremesas — Codigo de emojis tematico: Sobremesas.
+- charadasobremesas — Charada tematico: Sobremesas.
+- intrusosobremesas — Encontre o intruso tematico: Sobremesas.
+- mimicasobremesas — Mimica tematico: Sobremesas.
+- tabusobremesas — Palavra proibida tematico: Sobremesas.
+- completarsobremesas — Complete a pista tematico: Sobremesas.
+- missaosobremesas — Missao de aventura tematico: Sobremesas.
+- desafiosobremesas — Desafio em grupo tematico: Sobremesas.
+- quizcomidas — Quiz relampago tematico: Comidas brasileiras.
+- anagramacomidas — Anagrama tematico: Comidas brasileiras.
+- emojicomidas — Codigo de emojis tematico: Comidas brasileiras.
+- charadacomidas — Charada tematico: Comidas brasileiras.
+- intrusocomidas — Encontre o intruso tematico: Comidas brasileiras.
+- mimicacomidas — Mimica tematico: Comidas brasileiras.
+- tabucomidas — Palavra proibida tematico: Comidas brasileiras.
+- completarcomidas — Complete a pista tematico: Comidas brasileiras.
+- missaocomidas — Missao de aventura tematico: Comidas brasileiras.
+- desafiocomidas — Desafio em grupo tematico: Comidas brasileiras.
+- quizespeciarias — Quiz relampago tematico: Especiarias.
+- anagramaespeciarias — Anagrama tematico: Especiarias.
+- emojiespeciarias — Codigo de emojis tematico: Especiarias.
+- charadaespeciarias — Charada tematico: Especiarias.
+- intrusoespeciarias — Encontre o intruso tematico: Especiarias.
+- mimicaespeciarias — Mimica tematico: Especiarias.
+- tabuespeciarias — Palavra proibida tematico: Especiarias.
+- completarespeciarias — Complete a pista tematico: Especiarias.
+- missaoespeciarias — Missao de aventura tematico: Especiarias.
+- desafioespeciarias — Desafio em grupo tematico: Especiarias.
+- quizmitologia — Quiz relampago tematico: Mitologia.
+- anagramamitologia — Anagrama tematico: Mitologia.
+- emojimitologia — Codigo de emojis tematico: Mitologia.
+- charadamitologia — Charada tematico: Mitologia.
+- intrusomitologia — Encontre o intruso tematico: Mitologia.
+- mimicamitologia — Mimica tematico: Mitologia.
+- tabumitologia — Palavra proibida tematico: Mitologia.
+- completarmitologia — Complete a pista tematico: Mitologia.
+- missaomitologia — Missao de aventura tematico: Mitologia.
+- desafiomitologia — Desafio em grupo tematico: Mitologia.
+- quizfantasia — Quiz relampago tematico: Fantasia.
+- anagramafantasia — Anagrama tematico: Fantasia.
+- emojifantasia — Codigo de emojis tematico: Fantasia.
+- charadafantasia — Charada tematico: Fantasia.
+- intrusofantasia — Encontre o intruso tematico: Fantasia.
+- mimicafantasia — Mimica tematico: Fantasia.
+- tabufantasia — Palavra proibida tematico: Fantasia.
+- completarfantasia — Complete a pista tematico: Fantasia.
+- missaofantasia — Missao de aventura tematico: Fantasia.
+- desafiofantasia — Desafio em grupo tematico: Fantasia.
+- quizcriaturas — Quiz relampago tematico: Criaturas lendarias.
+- anagramacriaturas — Anagrama tematico: Criaturas lendarias.
+- emojicriaturas — Codigo de emojis tematico: Criaturas lendarias.
+- charadacriaturas — Charada tematico: Criaturas lendarias.
+- intrusocriaturas — Encontre o intruso tematico: Criaturas lendarias.
+- mimicacriaturas — Mimica tematico: Criaturas lendarias.
+- tabucriaturas — Palavra proibida tematico: Criaturas lendarias.
+- completarcriaturas — Complete a pista tematico: Criaturas lendarias.
+- missaocriaturas — Missao de aventura tematico: Criaturas lendarias.
+- desafiocriaturas — Desafio em grupo tematico: Criaturas lendarias.
+- quizmagia — Quiz relampago tematico: Objetos magicos.
+- anagramamagia — Anagrama tematico: Objetos magicos.
+- emojimagia — Codigo de emojis tematico: Objetos magicos.
+- charadamagia — Charada tematico: Objetos magicos.
+- intrusomagia — Encontre o intruso tematico: Objetos magicos.
+- mimicamagia — Mimica tematico: Objetos magicos.
+- tabumagia — Palavra proibida tematico: Objetos magicos.
+- completarmagia — Complete a pista tematico: Objetos magicos.
+- missaomagia — Missao de aventura tematico: Objetos magicos.
+- desafiomagia — Desafio em grupo tematico: Objetos magicos.
+- quizcinema — Quiz relampago tematico: Cinema.
+- anagramacinema — Anagrama tematico: Cinema.
+- emojicinema — Codigo de emojis tematico: Cinema.
+- charadacinema — Charada tematico: Cinema.
+- intrusocinema — Encontre o intruso tematico: Cinema.
+- mimicacinema — Mimica tematico: Cinema.
+- tabucinema — Palavra proibida tematico: Cinema.
+- completarcinema — Complete a pista tematico: Cinema.
+- missaocinema — Missao de aventura tematico: Cinema.
+- desafiocinema — Desafio em grupo tematico: Cinema.
+- quizanimacao — Quiz relampago tematico: Animacao.
+- anagramaanimacao — Anagrama tematico: Animacao.
+- emojianimacao — Codigo de emojis tematico: Animacao.
+- charadaanimacao — Charada tematico: Animacao.
+- intrusoanimacao — Encontre o intruso tematico: Animacao.
+- mimicaanimacao — Mimica tematico: Animacao.
+- tabuanimacao — Palavra proibida tematico: Animacao.
+- completaranimacao — Complete a pista tematico: Animacao.
+- missaoanimacao — Missao de aventura tematico: Animacao.
+- desafioanimacao — Desafio em grupo tematico: Animacao.
+- quizseries — Quiz relampago tematico: Series.
+- anagramaseries — Anagrama tematico: Series.
+- emojiseries — Codigo de emojis tematico: Series.
+- charadaseries — Charada tematico: Series.
+- intrusoseries — Encontre o intruso tematico: Series.
+- mimicaseries — Mimica tematico: Series.
+- tabuseries — Palavra proibida tematico: Series.
+- completarseries — Complete a pista tematico: Series.
+- missaoseries — Missao de aventura tematico: Series.
+- desafioseries — Desafio em grupo tematico: Series.
+- quizsuperpoderes — Quiz relampago tematico: Superpoderes.
+- anagramasuperpoderes — Anagrama tematico: Superpoderes.
+- emojisuperpoderes — Codigo de emojis tematico: Superpoderes.
+- charadasuperpoderes — Charada tematico: Superpoderes.
+- intrusosuperpoderes — Encontre o intruso tematico: Superpoderes.
+- mimicasuperpoderes — Mimica tematico: Superpoderes.
+- tabusuperpoderes — Palavra proibida tematico: Superpoderes.
+- completarsuperpoderes — Complete a pista tematico: Superpoderes.
+- missaosuperpoderes — Missao de aventura tematico: Superpoderes.
+- desafiosuperpoderes — Desafio em grupo tematico: Superpoderes.
+- quizquadrinhos — Quiz relampago tematico: Quadrinhos.
+- anagramaquadrinhos — Anagrama tematico: Quadrinhos.
+- emojiquadrinhos — Codigo de emojis tematico: Quadrinhos.
+- charadaquadrinhos — Charada tematico: Quadrinhos.
+- intrusoquadrinhos — Encontre o intruso tematico: Quadrinhos.
+- mimicaquadrinhos — Mimica tematico: Quadrinhos.
+- tabuquadrinhos — Palavra proibida tematico: Quadrinhos.
+- completarquadrinhos — Complete a pista tematico: Quadrinhos.
+- missaoquadrinhos — Missao de aventura tematico: Quadrinhos.
+- desafioquadrinhos — Desafio em grupo tematico: Quadrinhos.
+- quizvideogames — Quiz relampago tematico: Videogames.
+- anagramavideogames — Anagrama tematico: Videogames.
+- emojivideogames — Codigo de emojis tematico: Videogames.
+- charadavideogames — Charada tematico: Videogames.
+- intrusovideogames — Encontre o intruso tematico: Videogames.
+- mimicavideogames — Mimica tematico: Videogames.
+- tabuvideogames — Palavra proibida tematico: Videogames.
+- completarvideogames — Complete a pista tematico: Videogames.
+- missaovideogames — Missao de aventura tematico: Videogames.
+- desafiovideogames — Desafio em grupo tematico: Videogames.
+- quiztabuleiro — Quiz relampago tematico: Jogos de tabuleiro.
+- anagramatabuleiro — Anagrama tematico: Jogos de tabuleiro.
+- emojitabuleiro — Codigo de emojis tematico: Jogos de tabuleiro.
+- charadatabuleiro — Charada tematico: Jogos de tabuleiro.
+- intrusotabuleiro — Encontre o intruso tematico: Jogos de tabuleiro.
+- mimicatabuleiro — Mimica tematico: Jogos de tabuleiro.
+- tabutabuleiro — Palavra proibida tematico: Jogos de tabuleiro.
+- completartabuleiro — Complete a pista tematico: Jogos de tabuleiro.
+- missaotabuleiro — Missao de aventura tematico: Jogos de tabuleiro.
+- desafiotabuleiro — Desafio em grupo tematico: Jogos de tabuleiro.
+- quizcartas — Quiz relampago tematico: Jogos de cartas.
+- anagramacartas — Anagrama tematico: Jogos de cartas.
+- emojicartas — Codigo de emojis tematico: Jogos de cartas.
+- charadacartas — Charada tematico: Jogos de cartas.
+- intrusocartas — Encontre o intruso tematico: Jogos de cartas.
+- mimicacartas — Mimica tematico: Jogos de cartas.
+- tabucartas — Palavra proibida tematico: Jogos de cartas.
+- completarcartas — Complete a pista tematico: Jogos de cartas.
+- missaocartas — Missao de aventura tematico: Jogos de cartas.
+- desafiocartas — Desafio em grupo tematico: Jogos de cartas.
+- quizesportes — Quiz relampago tematico: Esportes.
+- anagramaesportes — Anagrama tematico: Esportes.
+- emojiesportes — Codigo de emojis tematico: Esportes.
+- charadaesportes — Charada tematico: Esportes.
+- intrusoesportes — Encontre o intruso tematico: Esportes.
+- mimicaesportes — Mimica tematico: Esportes.
+- tabuesportes — Palavra proibida tematico: Esportes.
+- completaresportes — Complete a pista tematico: Esportes.
+- missaoesportes — Missao de aventura tematico: Esportes.
+- desafioesportes — Desafio em grupo tematico: Esportes.
+- quizolimpicos — Quiz relampago tematico: Esportes olimpicos.
+- anagramaolimpicos — Anagrama tematico: Esportes olimpicos.
+- emojiolimpicos — Codigo de emojis tematico: Esportes olimpicos.
+- charadaolimpicos — Charada tematico: Esportes olimpicos.
+- intrusoolimpicos — Encontre o intruso tematico: Esportes olimpicos.
+- mimicaolimpicos — Mimica tematico: Esportes olimpicos.
+- tabuolimpicos — Palavra proibida tematico: Esportes olimpicos.
+- completarolimpicos — Complete a pista tematico: Esportes olimpicos.
+- missaoolimpicos — Missao de aventura tematico: Esportes olimpicos.
+- desafioolimpicos — Desafio em grupo tematico: Esportes olimpicos.
+- quizmusica — Quiz relampago tematico: Musica.
+- anagramamusica — Anagrama tematico: Musica.
+- emojimusica — Codigo de emojis tematico: Musica.
+- charadamusica — Charada tematico: Musica.
+- intrusomusica — Encontre o intruso tematico: Musica.
+- mimicamusica — Mimica tematico: Musica.
+- tabumusica — Palavra proibida tematico: Musica.
+- completarmusica — Complete a pista tematico: Musica.
+- missaomusica — Missao de aventura tematico: Musica.
+- desafiomusica — Desafio em grupo tematico: Musica.
+- quizinstrumentos — Quiz relampago tematico: Instrumentos musicais.
+- anagramainstrumentos — Anagrama tematico: Instrumentos musicais.
+- emojiinstrumentos — Codigo de emojis tematico: Instrumentos musicais.
+- charadainstrumentos — Charada tematico: Instrumentos musicais.
+- intrusoinstrumentos — Encontre o intruso tematico: Instrumentos musicais.
+- mimicainstrumentos — Mimica tematico: Instrumentos musicais.
+- tabuinstrumentos — Palavra proibida tematico: Instrumentos musicais.
+- completarinstrumentos — Complete a pista tematico: Instrumentos musicais.
+- missaoinstrumentos — Missao de aventura tematico: Instrumentos musicais.
+- desafioinstrumentos — Desafio em grupo tematico: Instrumentos musicais.
+- quizdanca — Quiz relampago tematico: Dancas.
+- anagramadanca — Anagrama tematico: Dancas.
+- emojidanca — Codigo de emojis tematico: Dancas.
+- charadadanca — Charada tematico: Dancas.
+- intrusodanca — Encontre o intruso tematico: Dancas.
+- mimicadanca — Mimica tematico: Dancas.
+- tabudanca — Palavra proibida tematico: Dancas.
+- completardanca — Complete a pista tematico: Dancas.
+- missaodanca — Missao de aventura tematico: Dancas.
+- desafiodanca — Desafio em grupo tematico: Dancas.
+- quizarte — Quiz relampago tematico: Artes.
+- anagramaarte — Anagrama tematico: Artes.
+- emojiarte — Codigo de emojis tematico: Artes.
+- charadaarte — Charada tematico: Artes.
+- intrusoarte — Encontre o intruso tematico: Artes.
+- mimicaarte — Mimica tematico: Artes.
+- tabuarte — Palavra proibida tematico: Artes.
+- completararte — Complete a pista tematico: Artes.
+- missaoarte — Missao de aventura tematico: Artes.
+- desafioarte — Desafio em grupo tematico: Artes.
+- quizcores — Quiz relampago tematico: Cores.
+- anagramacores — Anagrama tematico: Cores.
+- emojicores — Codigo de emojis tematico: Cores.
+- charadacores — Charada tematico: Cores.
+- intrusocores — Encontre o intruso tematico: Cores.
+- mimicacores — Mimica tematico: Cores.
+- tabucores — Palavra proibida tematico: Cores.
+- completarcores — Complete a pista tematico: Cores.
+- missaocores — Missao de aventura tematico: Cores.
+- desafiocores — Desafio em grupo tematico: Cores.
+- quizgeografia — Quiz relampago tematico: Geografia.
+- anagramageografia — Anagrama tematico: Geografia.
+- emojigeografia — Codigo de emojis tematico: Geografia.
+- charadageografia — Charada tematico: Geografia.
+- intrusogeografia — Encontre o intruso tematico: Geografia.
+- mimicageografia — Mimica tematico: Geografia.
+- tabugeografia — Palavra proibida tematico: Geografia.
+- completargeografia — Complete a pista tematico: Geografia.
+- missaogeografia — Missao de aventura tematico: Geografia.
+- desafiogeografia — Desafio em grupo tematico: Geografia.
+- quizpaises — Quiz relampago tematico: Paises.
+- anagramapaises — Anagrama tematico: Paises.
+- emojipaises — Codigo de emojis tematico: Paises.
+- charadapaises — Charada tematico: Paises.
+- intrusopaises — Encontre o intruso tematico: Paises.
+- mimicapaises — Mimica tematico: Paises.
+- tabupaises — Palavra proibida tematico: Paises.
+- completarpaises — Complete a pista tematico: Paises.
+- missaopaises — Missao de aventura tematico: Paises.
+- desafiopaises — Desafio em grupo tematico: Paises.
+- quizcapitais — Quiz relampago tematico: Capitais.
+- anagramacapitais — Anagrama tematico: Capitais.
+- emojicapitais — Codigo de emojis tematico: Capitais.
+- charadacapitais — Charada tematico: Capitais.
+- intrusocapitais — Encontre o intruso tematico: Capitais.
+- mimicacapitais — Mimica tematico: Capitais.
+- tabucapitais — Palavra proibida tematico: Capitais.
+- completarcapitais — Complete a pista tematico: Capitais.
+- missaocapitais — Missao de aventura tematico: Capitais.
+- desafiocapitais — Desafio em grupo tematico: Capitais.
+- quizidiomas — Quiz relampago tematico: Idiomas.
+- anagramaidiomas — Anagrama tematico: Idiomas.
+- emojiidiomas — Codigo de emojis tematico: Idiomas.
+- charadaidiomas — Charada tematico: Idiomas.
+- intrusoidiomas — Encontre o intruso tematico: Idiomas.
+- mimicaidiomas — Mimica tematico: Idiomas.
+- tabuidiomas — Palavra proibida tematico: Idiomas.
+- completaridiomas — Complete a pista tematico: Idiomas.
+- missaoidiomas — Missao de aventura tematico: Idiomas.
+- desafioidiomas — Desafio em grupo tematico: Idiomas.
+- quizliteratura — Quiz relampago tematico: Literatura.
+- anagramaliteratura — Anagrama tematico: Literatura.
+- emojiliteratura — Codigo de emojis tematico: Literatura.
+- charadaliteratura — Charada tematico: Literatura.
+- intrusoliteratura — Encontre o intruso tematico: Literatura.
+- mimicaliteratura — Mimica tematico: Literatura.
+- tabuliteratura — Palavra proibida tematico: Literatura.
+- completarliteratura — Complete a pista tematico: Literatura.
+- missaoliteratura — Missao de aventura tematico: Literatura.
+- desafioliteratura — Desafio em grupo tematico: Literatura.
+- quizpoesia — Quiz relampago tematico: Poesia.
+- anagramapoesia — Anagrama tematico: Poesia.
+- emojipoesia — Codigo de emojis tematico: Poesia.
+- charadapoesia — Charada tematico: Poesia.
+- intrusopoesia — Encontre o intruso tematico: Poesia.
+- mimicapoesia — Mimica tematico: Poesia.
+- tabupoesia — Palavra proibida tematico: Poesia.
+- completarpoesia — Complete a pista tematico: Poesia.
+- missaopoesia — Missao de aventura tematico: Poesia.
+- desafiopoesia — Desafio em grupo tematico: Poesia.
+- quizciencias — Quiz relampago tematico: Ciencias.
+- anagramaciencias — Anagrama tematico: Ciencias.
+- emojiciencias — Codigo de emojis tematico: Ciencias.
+- charadaciencias — Charada tematico: Ciencias.
+- intrusociencias — Encontre o intruso tematico: Ciencias.
+- mimicaciencias — Mimica tematico: Ciencias.
+- tabuciencias — Palavra proibida tematico: Ciencias.
+- completarciencias — Complete a pista tematico: Ciencias.
+- missaociencias — Missao de aventura tematico: Ciencias.
+- desafiociencias — Desafio em grupo tematico: Ciencias.
+- quizfisica — Quiz relampago tematico: Fisica.
+- anagramafisica — Anagrama tematico: Fisica.
+- emojifisica — Codigo de emojis tematico: Fisica.
+- charadafisica — Charada tematico: Fisica.
+- intrusofisica — Encontre o intruso tematico: Fisica.
+- mimicafisica — Mimica tematico: Fisica.
+- tabufisica — Palavra proibida tematico: Fisica.
+- completarfisica — Complete a pista tematico: Fisica.
+- missaofisica — Missao de aventura tematico: Fisica.
+- desafiofisica — Desafio em grupo tematico: Fisica.
+- quizquimica — Quiz relampago tematico: Quimica.
+- anagramaquimica — Anagrama tematico: Quimica.
+- emojiquimica — Codigo de emojis tematico: Quimica.
+- charadaquimica — Charada tematico: Quimica.
+- intrusoquimica — Encontre o intruso tematico: Quimica.
+- mimicaquimica — Mimica tematico: Quimica.
+- tabuquimica — Palavra proibida tematico: Quimica.
+- completarquimica — Complete a pista tematico: Quimica.
+- missaoquimica — Missao de aventura tematico: Quimica.
+- desafioquimica — Desafio em grupo tematico: Quimica.
+- quizbiologia — Quiz relampago tematico: Biologia.
+- anagramabiologia — Anagrama tematico: Biologia.
+- emojibiologia — Codigo de emojis tematico: Biologia.
+- charadabiologia — Charada tematico: Biologia.
+- intrusobiologia — Encontre o intruso tematico: Biologia.
+- mimicabiologia — Mimica tematico: Biologia.
+- tabubiologia — Palavra proibida tematico: Biologia.
+- completarbiologia — Complete a pista tematico: Biologia.
+- missaobiologia — Missao de aventura tematico: Biologia.
+- desafiobiologia — Desafio em grupo tematico: Biologia.
+- quiztecnologia — Quiz relampago tematico: Tecnologia pop.
+- anagramatecnologia — Anagrama tematico: Tecnologia pop.
+- emojitecnologia — Codigo de emojis tematico: Tecnologia pop.
+- charadatecnologia — Charada tematico: Tecnologia pop.
+- intrusotecnologia — Encontre o intruso tematico: Tecnologia pop.
+- mimicatecnologia — Mimica tematico: Tecnologia pop.
+- tabutecnologia — Palavra proibida tematico: Tecnologia pop.
+- completartecnologia — Complete a pista tematico: Tecnologia pop.
+- missaotecnologia — Missao de aventura tematico: Tecnologia pop.
+- desafiotecnologia — Desafio em grupo tematico: Tecnologia pop.
+- quizinventos — Quiz relampago tematico: Grandes inventos.
+- anagramainventos — Anagrama tematico: Grandes inventos.
+- emojiinventos — Codigo de emojis tematico: Grandes inventos.
+- charadainventos — Charada tematico: Grandes inventos.
+- intrusoinventos — Encontre o intruso tematico: Grandes inventos.
+- mimicainventos — Mimica tematico: Grandes inventos.
+- tabuinventos — Palavra proibida tematico: Grandes inventos.
+- completarinventos — Complete a pista tematico: Grandes inventos.
+- missaoinventos — Missao de aventura tematico: Grandes inventos.
+- desafioinventos — Desafio em grupo tematico: Grandes inventos.
+- quizexploracao — Quiz relampago tematico: Exploracao.
+- anagramaexploracao — Anagrama tematico: Exploracao.
+- emojiexploracao — Codigo de emojis tematico: Exploracao.
+- charadaexploracao — Charada tematico: Exploracao.
+- intrusoexploracao — Encontre o intruso tematico: Exploracao.
+- mimicaexploracao — Mimica tematico: Exploracao.
+- tabuexploracao — Palavra proibida tematico: Exploracao.
+- completarexploracao — Complete a pista tematico: Exploracao.
+- missaoexploracao — Missao de aventura tematico: Exploracao.
+- desafioexploracao — Desafio em grupo tematico: Exploracao.
+- quiztransporte — Quiz relampago tematico: Transportes.
+- anagramatransporte — Anagrama tematico: Transportes.
+- emojitransporte — Codigo de emojis tematico: Transportes.
+- charadatransporte — Charada tematico: Transportes.
+- intrusotransporte — Encontre o intruso tematico: Transportes.
+- mimicatransporte — Mimica tematico: Transportes.
+- tabutransporte — Palavra proibida tematico: Transportes.
+- completartransporte — Complete a pista tematico: Transportes.
+- missaotransporte — Missao de aventura tematico: Transportes.
+- desafiotransporte — Desafio em grupo tematico: Transportes.
+- quizarquitetura — Quiz relampago tematico: Arquitetura.
+- anagramaarquitetura — Anagrama tematico: Arquitetura.
+- emojiarquitetura — Codigo de emojis tematico: Arquitetura.
+- charadaarquitetura — Charada tematico: Arquitetura.
+- intrusoarquitetura — Encontre o intruso tematico: Arquitetura.
+- mimicaarquitetura — Mimica tematico: Arquitetura.
+- tabuarquitetura — Palavra proibida tematico: Arquitetura.
+- completararquitetura — Complete a pista tematico: Arquitetura.
+- missaoarquitetura — Missao de aventura tematico: Arquitetura.
+- desafioarquitetura — Desafio em grupo tematico: Arquitetura.
+- quizfolclore — Quiz relampago tematico: Folclore brasileiro.
+- anagramafolclore — Anagrama tematico: Folclore brasileiro.
+- emojifolclore — Codigo de emojis tematico: Folclore brasileiro.
+- charadafolclore — Charada tematico: Folclore brasileiro.
+- intrusofolclore — Encontre o intruso tematico: Folclore brasileiro.
+- mimicafolclore — Mimica tematico: Folclore brasileiro.
+- tabufolclore — Palavra proibida tematico: Folclore brasileiro.
+- completarfolclore — Complete a pista tematico: Folclore brasileiro.
+- missaofolclore — Missao de aventura tematico: Folclore brasileiro.
+- desafiofolclore — Desafio em grupo tematico: Folclore brasileiro.
+- quizenigmas — Quiz relampago tematico: Enigmas e padroes.
+- anagramaenigmas — Anagrama tematico: Enigmas e padroes.
+- emojienigmas — Codigo de emojis tematico: Enigmas e padroes.
+- charadaenigmas — Charada tematico: Enigmas e padroes.
+- intrusoenigmas — Encontre o intruso tematico: Enigmas e padroes.
+- mimicaenigmas — Mimica tematico: Enigmas e padroes.
+- tabuenigmas — Palavra proibida tematico: Enigmas e padroes.
+- completarenigmas — Complete a pista tematico: Enigmas e padroes.
+- missaoenigmas — Missao de aventura tematico: Enigmas e padroes.
+- desafioenigmas — Desafio em grupo tematico: Enigmas e padroes.
+- lote40 — Catalogo paginado dos 500 novos desafios tematicos.
+- lote40responder — Responde ao desafio tematico aberto no chat.
+- lote40placar — Mostra o placar local dos desafios tematicos.
 ## clans
 - guildaconvidar — Convida um jogador com personagem para a guilda: #guildaconvidar @pessoa.
 - guildaconvites — Lista convites de guilda recebidos e enviados ainda pendentes.
