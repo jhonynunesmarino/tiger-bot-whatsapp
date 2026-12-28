@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **2705 comandos únicos registrados** em **35 categorias**.
+Total: **2905 comandos únicos registrados** em **35 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -9,38 +9,38 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | agendamentos | 51 |
 | agricultura | 50 |
 | atendimento | 73 |
-| brincadeiras | 89 |
+| brincadeiras | 109 |
 | clans | 75 |
 | comercio | 110 |
 | construcao | 50 |
-| crm | 131 |
+| crm | 151 |
 | dados | 12 |
 | dono | 4 |
 | educacao | 90 |
-| estoque | 130 |
-| eventos | 130 |
+| estoque | 150 |
+| eventos | 150 |
 | financas | 91 |
-| geral | 62 |
+| geral | 82 |
 | grupo | 69 |
 | imobiliario | 50 |
 | juridico | 70 |
 | logistica | 91 |
 | marketing | 111 |
-| minijogos | 77 |
+| minijogos | 97 |
 | oficina | 50 |
-| perfil | 75 |
+| perfil | 95 |
 | producao | 90 |
 | projetos | 70 |
 | qualidade | 70 |
 | restaurantes | 50 |
 | rh | 110 |
 | rpg | 96 |
-| suporteti | 90 |
+| suporteti | 110 |
 | sustentabilidade | 50 |
-| trocas | 65 |
+| trocas | 85 |
 | turismo | 50 |
 | utilidades | 133 |
-| votacoes | 90 |
+| votacoes | 110 |
 
 ## agendamentos
 - agendar — Cria reserva: #agendar AAAA-MM-DD HH:MM serviço [profissional].
@@ -313,6 +313,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l24brincadeirasvotacaorelampagolistar — Lista votações relâmpago com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasvotacaorelampagolistar [estado].
 - l24brincadeirasvotacaorelampagover — Consulta detalhes de votações relâmpago com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasvotacaorelampagover <id>.
 - l24brincadeirasvotacaorelampagoeditar — Edita votações relâmpago com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasvotacaorelampagoeditar <id> <campo> <valor>.
+- l25brincadeirasdesafiocriar — Cria desafios cooperativos com validação de campos, escopo e histórico auditável. Uso: #l25brincadeirasdesafiocriar <título> | <detalhes>.
+- l25brincadeirasdesafiolistar — Lista desafios cooperativos do escopo atual, com estado, responsável e atualização recente.
+- l25brincadeirasdesafiover — Consulta detalhes, participantes, métricas e histórico de desafios cooperativos. Uso: #l25brincadeirasdesafiover <id>.
+- l25brincadeirasdesafioparticipar — Registra sua participação em desafios cooperativos, validando autorização e registrando auditoria. Uso: #l25brincadeirasdesafioparticipar <id> [dados].
+- l25brincadeirastriviacriar — Cria salas de trivia com validação de campos, escopo e histórico auditável. Uso: #l25brincadeirastriviacriar <título> | <detalhes>.
+- l25brincadeirastrivialistar — Lista salas de trivia do escopo atual, com estado, responsável e atualização recente.
+- l25brincadeirastriviaver — Consulta detalhes, participantes, métricas e histórico de salas de trivia. Uso: #l25brincadeirastriviaver <id>.
+- l25brincadeirastriviaresponder — Registra resposta e pontuação em salas de trivia, validando autorização e registrando auditoria. Uso: #l25brincadeirastriviaresponder <id> [dados].
+- l25brincadeirassugestaocriar — Cria sugestões da comunidade com validação de campos, escopo e histórico auditável. Uso: #l25brincadeirassugestaocriar <título> | <detalhes>.
+- l25brincadeirassugestaolistar — Lista sugestões da comunidade do escopo atual, com estado, responsável e atualização recente.
+- l25brincadeirassugestaover — Consulta detalhes, participantes, métricas e histórico de sugestões da comunidade. Uso: #l25brincadeirassugestaover <id>.
+- l25brincadeirassugestaovotar — Registra voto único na sugestão em sugestões da comunidade, validando autorização e registrando auditoria. Uso: #l25brincadeirassugestaovotar <id> [dados].
+- l25brincadeirassorteiocriar — Cria sorteios de grupo com validação de campos, escopo e histórico auditável. Uso: #l25brincadeirassorteiocriar <título> | <detalhes>.
+- l25brincadeirassorteiolistar — Lista sorteios de grupo do escopo atual, com estado, responsável e atualização recente.
+- l25brincadeirassorteiover — Consulta detalhes, participantes, métricas e histórico de sorteios de grupo. Uso: #l25brincadeirassorteiover <id>.
+- l25brincadeirassorteiosortear — Sorteia um participante inscrito em sorteios de grupo, validando autorização e registrando auditoria. Uso: #l25brincadeirassorteiosortear <id> [dados].
+- l25brincadeirasequipecriar — Cria equipes de atividade com validação de campos, escopo e histórico auditável. Uso: #l25brincadeirasequipecriar <título> | <detalhes>.
+- l25brincadeirasequipelistar — Lista equipes de atividade do escopo atual, com estado, responsável e atualização recente.
+- l25brincadeirasequipever — Consulta detalhes, participantes, métricas e histórico de equipes de atividade. Uso: #l25brincadeirasequipever <id>.
+- l25brincadeirasequipeentrar — Adiciona participante à equipe em equipes de atividade, validando autorização e registrando auditoria. Uso: #l25brincadeirasequipeentrar <id> [dados].
 
 ## clans
 - guildaconvidar — Convida um jogador com personagem para a guilda: #guildaconvidar @pessoa.
@@ -687,6 +707,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l24crmiafontelistar — Lista fontes autorizadas para consulta com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiafontelistar [estado].
 - l24crmiafontever — Consulta detalhes de fontes autorizadas para consulta com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiafontever <id>.
 - l24crmiafonteeditar — Edita fontes autorizadas para consulta com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiafonteeditar <id> <campo> <valor>.
+- l25crmleadcriar — Cria leads comerciais com validação de campos, escopo e histórico auditável. Uso: #l25crmleadcriar <título> | <detalhes>.
+- l25crmleadlistar — Lista leads comerciais do escopo atual, com estado, responsável e atualização recente.
+- l25crmleadver — Consulta detalhes, participantes, métricas e histórico de leads comerciais. Uso: #l25crmleadver <id>.
+- l25crmleadatribuir — Atribui lead a um responsável em leads comerciais, validando autorização e registrando auditoria. Uso: #l25crmleadatribuir <id> [dados].
+- l25crmretornocriar — Cria tarefas de follow-up com validação de campos, escopo e histórico auditável. Uso: #l25crmretornocriar <título> | <detalhes>.
+- l25crmretornolistar — Lista tarefas de follow-up do escopo atual, com estado, responsável e atualização recente.
+- l25crmretornover — Consulta detalhes, participantes, métricas e histórico de tarefas de follow-up. Uso: #l25crmretornover <id>.
+- l25crmretornoconcluir — Conclui follow-up com resultado em tarefas de follow-up, validando autorização e registrando auditoria. Uso: #l25crmretornoconcluir <id> [dados].
+- l25crmsegmentocriar — Cria segmentos de contatos com validação de campos, escopo e histórico auditável. Uso: #l25crmsegmentocriar <título> | <detalhes>.
+- l25crmsegmentolistar — Lista segmentos de contatos do escopo atual, com estado, responsável e atualização recente.
+- l25crmsegmentover — Consulta detalhes, participantes, métricas e histórico de segmentos de contatos. Uso: #l25crmsegmentover <id>.
+- l25crmsegmentopublicar — Publica segmento após validação em segmentos de contatos, validando autorização e registrando auditoria. Uso: #l25crmsegmentopublicar <id> [dados].
+- l25crmfunilcriar — Cria oportunidades do funil com validação de campos, escopo e histórico auditável. Uso: #l25crmfunilcriar <título> | <detalhes>.
+- l25crmfunillistar — Lista oportunidades do funil do escopo atual, com estado, responsável e atualização recente.
+- l25crmfunilver — Consulta detalhes, participantes, métricas e histórico de oportunidades do funil. Uso: #l25crmfunilver <id>.
+- l25crmfunilavancar — Avança oportunidade para a próxima etapa em oportunidades do funil, validando autorização e registrando auditoria. Uso: #l25crmfunilavancar <id> [dados].
+- l25crmcampanhacriar — Cria campanhas de relacionamento com validação de campos, escopo e histórico auditável. Uso: #l25crmcampanhacriar <título> | <detalhes>.
+- l25crmcampanhalistar — Lista campanhas de relacionamento do escopo atual, com estado, responsável e atualização recente.
+- l25crmcampanhaver — Consulta detalhes, participantes, métricas e histórico de campanhas de relacionamento. Uso: #l25crmcampanhaver <id>.
+- l25crmcampanhadisparar — Registra disparo autorizado da campanha em campanhas de relacionamento, validando autorização e registrando auditoria. Uso: #l25crmcampanhadisparar <id> [dados].
 
 ## dados
 - dado — Lança um dado de 6 lados
@@ -931,6 +971,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l24estoquemidiacolecaolistar — Lista coleções de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidiacolecaolistar [estado].
 - l24estoquemidiacolecaover — Consulta detalhes de coleções de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidiacolecaover <id>.
 - l24estoquemidiacolecaoeditar — Edita coleções de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidiacolecaoeditar <id> <campo> <valor>.
+- l25estoquerecebimentocriar — Cria recebimentos de mercadoria com validação de campos, escopo e histórico auditável. Uso: #l25estoquerecebimentocriar <título> | <detalhes>.
+- l25estoquerecebimentolistar — Lista recebimentos de mercadoria do escopo atual, com estado, responsável e atualização recente.
+- l25estoquerecebimentover — Consulta detalhes, participantes, métricas e histórico de recebimentos de mercadoria. Uso: #l25estoquerecebimentover <id>.
+- l25estoquerecebimentoconferir — Confere e incorpora quantidade recebida em recebimentos de mercadoria, validando autorização e registrando auditoria. Uso: #l25estoquerecebimentoconferir <id> [dados].
+- l25estoqueseparacaocriar — Cria ordens de separação com validação de campos, escopo e histórico auditável. Uso: #l25estoqueseparacaocriar <título> | <detalhes>.
+- l25estoqueseparacaolistar — Lista ordens de separação do escopo atual, com estado, responsável e atualização recente.
+- l25estoqueseparacaover — Consulta detalhes, participantes, métricas e histórico de ordens de separação. Uso: #l25estoqueseparacaover <id>.
+- l25estoqueseparacaoreservar — Reserva unidades disponíveis para separação em ordens de separação, validando autorização e registrando auditoria. Uso: #l25estoqueseparacaoreservar <id> [dados].
+- l25estoqueexpedicaocriar — Cria expedições de pedidos com validação de campos, escopo e histórico auditável. Uso: #l25estoqueexpedicaocriar <título> | <detalhes>.
+- l25estoqueexpedicaolistar — Lista expedições de pedidos do escopo atual, com estado, responsável e atualização recente.
+- l25estoqueexpedicaover — Consulta detalhes, participantes, métricas e histórico de expedições de pedidos. Uso: #l25estoqueexpedicaover <id>.
+- l25estoqueexpedicaodespachar — Baixa unidades reservadas e despacha pedido em expedições de pedidos, validando autorização e registrando auditoria. Uso: #l25estoqueexpedicaodespachar <id> [dados].
+- l25estoqueinventariocriar — Cria contagens de inventário com validação de campos, escopo e histórico auditável. Uso: #l25estoqueinventariocriar <título> | <detalhes>.
+- l25estoqueinventariolistar — Lista contagens de inventário do escopo atual, com estado, responsável e atualização recente.
+- l25estoqueinventariover — Consulta detalhes, participantes, métricas e histórico de contagens de inventário. Uso: #l25estoqueinventariover <id>.
+- l25estoqueinventarioreconciliar — Reconcilia saldo físico informado em contagens de inventário, validando autorização e registrando auditoria. Uso: #l25estoqueinventarioreconciliar <id> [dados].
+- l25estoquerequisicaocriar — Cria requisições de materiais com validação de campos, escopo e histórico auditável. Uso: #l25estoquerequisicaocriar <título> | <detalhes>.
+- l25estoquerequisicaolistar — Lista requisições de materiais do escopo atual, com estado, responsável e atualização recente.
+- l25estoquerequisicaover — Consulta detalhes, participantes, métricas e histórico de requisições de materiais. Uso: #l25estoquerequisicaover <id>.
+- l25estoquerequisicaoaprovar — Aprova requisição e registra responsável em requisições de materiais, validando autorização e registrando auditoria. Uso: #l25estoquerequisicaoaprovar <id> [dados].
 
 ## eventos
 - exteventospatrocinioadd — Registra cotas de patrocínio.
@@ -1063,6 +1123,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l24eventoseconomiabonuslistar — Lista bônus de atividade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventoseconomiabonuslistar [estado].
 - l24eventoseconomiabonusver — Consulta detalhes de bônus de atividade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventoseconomiabonusver <id>.
 - l24eventoseconomiabonuseditar — Edita bônus de atividade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventoseconomiabonuseditar <id> <campo> <valor>.
+- l25eventoseventocriar — Cria eventos do grupo com validação de campos, escopo e histórico auditável. Uso: #l25eventoseventocriar <título> | <detalhes>.
+- l25eventoseventolistar — Lista eventos do grupo do escopo atual, com estado, responsável e atualização recente.
+- l25eventoseventover — Consulta detalhes, participantes, métricas e histórico de eventos do grupo. Uso: #l25eventoseventover <id>.
+- l25eventoseventopublicar — Publica evento e abre inscrições em eventos do grupo, validando autorização e registrando auditoria. Uso: #l25eventoseventopublicar <id> [dados].
+- l25eventosinscricaocriar — Cria inscrições de participantes com validação de campos, escopo e histórico auditável. Uso: #l25eventosinscricaocriar <título> | <detalhes>.
+- l25eventosinscricaolistar — Lista inscrições de participantes do escopo atual, com estado, responsável e atualização recente.
+- l25eventosinscricaover — Consulta detalhes, participantes, métricas e histórico de inscrições de participantes. Uso: #l25eventosinscricaover <id>.
+- l25eventosinscricaoinscrever — Registra participante na lista do evento em inscrições de participantes, validando autorização e registrando auditoria. Uso: #l25eventosinscricaoinscrever <id> [dados].
+- l25eventoscredencialcriar — Cria credenciais de acesso com validação de campos, escopo e histórico auditável. Uso: #l25eventoscredencialcriar <título> | <detalhes>.
+- l25eventoscredenciallistar — Lista credenciais de acesso do escopo atual, com estado, responsável e atualização recente.
+- l25eventoscredencialver — Consulta detalhes, participantes, métricas e histórico de credenciais de acesso. Uso: #l25eventoscredencialver <id>.
+- l25eventoscredencialcheckin — Valida presença e registra check-in em credenciais de acesso, validando autorização e registrando auditoria. Uso: #l25eventoscredencialcheckin <id> [dados].
+- l25eventosesperacriar — Cria listas de espera com validação de campos, escopo e histórico auditável. Uso: #l25eventosesperacriar <título> | <detalhes>.
+- l25eventosesperalistar — Lista listas de espera do escopo atual, com estado, responsável e atualização recente.
+- l25eventosesperaver — Consulta detalhes, participantes, métricas e histórico de listas de espera. Uso: #l25eventosesperaver <id>.
+- l25eventosesperaentrar — Adiciona participante à fila de espera em listas de espera, validando autorização e registrando auditoria. Uso: #l25eventosesperaentrar <id> [dados].
+- l25eventossessaocriar — Cria sessões de programação com validação de campos, escopo e histórico auditável. Uso: #l25eventossessaocriar <título> | <detalhes>.
+- l25eventossessaolistar — Lista sessões de programação do escopo atual, com estado, responsável e atualização recente.
+- l25eventossessaover — Consulta detalhes, participantes, métricas e histórico de sessões de programação. Uso: #l25eventossessaover <id>.
+- l25eventossessaoencerrar — Encerra sessão e consolida presença em sessões de programação, validando autorização e registrando auditoria. Uso: #l25eventossessaoencerrar <id> [dados].
 
 ## financas
 - extfinancascentrocustoadd — Registra centros de custo.
@@ -1221,6 +1301,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l24geraldonobeneficiolistar — Lista benefícios do proprietário com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geraldonobeneficiolistar [estado].
 - l24geraldonobeneficiover — Consulta detalhes de benefícios do proprietário com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geraldonobeneficiover <id>.
 - l24geraldonobeneficioeditar — Edita benefícios do proprietário com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geraldonobeneficioeditar <id> <campo> <valor>.
+- l25geralavisocriar — Cria avisos globais do bot com validação de campos, escopo e histórico auditável. Uso: #l25geralavisocriar <título> | <detalhes>.
+- l25geralavisolistar — Lista avisos globais do bot do escopo atual, com estado, responsável e atualização recente.
+- l25geralavisover — Consulta detalhes, participantes, métricas e histórico de avisos globais do bot. Uso: #l25geralavisover <id>.
+- l25geralavisopublicar — Publica aviso global aos grupos em avisos globais do bot, validando autorização e registrando auditoria. Uso: #l25geralavisopublicar <id> [dados].
+- l25geralrespostacriar — Cria respostas automáticas com validação de campos, escopo e histórico auditável. Uso: #l25geralrespostacriar <título> | <detalhes>.
+- l25geralrespostalistar — Lista respostas automáticas do escopo atual, com estado, responsável e atualização recente.
+- l25geralrespostaver — Consulta detalhes, participantes, métricas e histórico de respostas automáticas. Uso: #l25geralrespostaver <id>.
+- l25geralrespostaativar — Ativa resposta automática cadastrada em respostas automáticas, validando autorização e registrando auditoria. Uso: #l25geralrespostaativar <id> [dados].
+- l25geralmanutencaocriar — Cria janelas de manutenção com validação de campos, escopo e histórico auditável. Uso: #l25geralmanutencaocriar <título> | <detalhes>.
+- l25geralmanutencaolistar — Lista janelas de manutenção do escopo atual, com estado, responsável e atualização recente.
+- l25geralmanutencaover — Consulta detalhes, participantes, métricas e histórico de janelas de manutenção. Uso: #l25geralmanutencaover <id>.
+- l25geralmanutencaoconcluir — Conclui janela e registra retorno do serviço em janelas de manutenção, validando autorização e registrando auditoria. Uso: #l25geralmanutencaoconcluir <id> [dados].
+- l25geralcotacriar — Cria cotas operacionais com validação de campos, escopo e histórico auditável. Uso: #l25geralcotacriar <título> | <detalhes>.
+- l25geralcotalistar — Lista cotas operacionais do escopo atual, com estado, responsável e atualização recente.
+- l25geralcotaver — Consulta detalhes, participantes, métricas e histórico de cotas operacionais. Uso: #l25geralcotaver <id>.
+- l25geralcotareservar — Reserva cota operacional para um recurso em cotas operacionais, validando autorização e registrando auditoria. Uso: #l25geralcotareservar <id> [dados].
+- l25geralrotinacriar — Cria rotinas administrativas com validação de campos, escopo e histórico auditável. Uso: #l25geralrotinacriar <título> | <detalhes>.
+- l25geralrotinalistar — Lista rotinas administrativas do escopo atual, com estado, responsável e atualização recente.
+- l25geralrotinaver — Consulta detalhes, participantes, métricas e histórico de rotinas administrativas. Uso: #l25geralrotinaver <id>.
+- l25geralrotinaativar — Ativa rotina e registra execução inicial em rotinas administrativas, validando autorização e registrando auditoria. Uso: #l25geralrotinaativar <id> [dados].
 
 ## grupo
 - aluguel — Aluguel do bot no grupo
@@ -1703,6 +1803,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l24minijogospalpiteesportivolistar — Lista palpites recreativos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogospalpiteesportivolistar [estado].
 - l24minijogospalpiteesportivover — Consulta detalhes de palpites recreativos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogospalpiteesportivover <id>.
 - l24minijogospalpiteesportivoeditar — Edita palpites recreativos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogospalpiteesportivoeditar <id> <campo> <valor>.
+- l25minijogostorneiocriar — Cria torneios rápidos com validação de campos, escopo e histórico auditável. Uso: #l25minijogostorneiocriar <título> | <detalhes>.
+- l25minijogostorneiolistar — Lista torneios rápidos do escopo atual, com estado, responsável e atualização recente.
+- l25minijogostorneiover — Consulta detalhes, participantes, métricas e histórico de torneios rápidos. Uso: #l25minijogostorneiover <id>.
+- l25minijogostorneioinscrever — Inscreve jogador no torneio em torneios rápidos, validando autorização e registrando auditoria. Uso: #l25minijogostorneioinscrever <id> [dados].
+- l25minijogoschefemundocriar — Cria raides de chefe mundial com validação de campos, escopo e histórico auditável. Uso: #l25minijogoschefemundocriar <título> | <detalhes>.
+- l25minijogoschefemundolistar — Lista raides de chefe mundial do escopo atual, com estado, responsável e atualização recente.
+- l25minijogoschefemundover — Consulta detalhes, participantes, métricas e histórico de raides de chefe mundial. Uso: #l25minijogoschefemundover <id>.
+- l25minijogoschefemundoatacar — Registra dano e contribuição do jogador em raides de chefe mundial, validando autorização e registrando auditoria. Uso: #l25minijogoschefemundoatacar <id> [dados].
+- l25minijogosmissaocriar — Cria missões de jogo com validação de campos, escopo e histórico auditável. Uso: #l25minijogosmissaocriar <título> | <detalhes>.
+- l25minijogosmissaolistar — Lista missões de jogo do escopo atual, com estado, responsável e atualização recente.
+- l25minijogosmissaover — Consulta detalhes, participantes, métricas e histórico de missões de jogo. Uso: #l25minijogosmissaover <id>.
+- l25minijogosmissaoprogredir — Adiciona progresso mensurável à missão em missões de jogo, validando autorização e registrando auditoria. Uso: #l25minijogosmissaoprogredir <id> [dados].
+- l25minijogostemporadacriar — Cria temporadas competitivas com validação de campos, escopo e histórico auditável. Uso: #l25minijogostemporadacriar <título> | <detalhes>.
+- l25minijogostemporadalistar — Lista temporadas competitivas do escopo atual, com estado, responsável e atualização recente.
+- l25minijogostemporadaver — Consulta detalhes, participantes, métricas e histórico de temporadas competitivas. Uso: #l25minijogostemporadaver <id>.
+- l25minijogostemporadaaderir — Inscreve jogador na temporada em temporadas competitivas, validando autorização e registrando auditoria. Uso: #l25minijogostemporadaaderir <id> [dados].
+- l25minijogosclassificatoriacriar — Cria séries classificatórias com validação de campos, escopo e histórico auditável. Uso: #l25minijogosclassificatoriacriar <título> | <detalhes>.
+- l25minijogosclassificatorialistar — Lista séries classificatórias do escopo atual, com estado, responsável e atualização recente.
+- l25minijogosclassificatoriaver — Consulta detalhes, participantes, métricas e histórico de séries classificatórias. Uso: #l25minijogosclassificatoriaver <id>.
+- l25minijogosclassificatoriapontuar — Registra pontos na série em séries classificatórias, validando autorização e registrando auditoria. Uso: #l25minijogosclassificatoriapontuar <id> [dados].
 
 ## oficina
 - veiculooficinaadd — Cadastra veículo atendido pela oficina.
@@ -1833,6 +1953,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l24perfilperfilcartaolistar — Lista cartões de apresentação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilcartaolistar [estado].
 - l24perfilperfilcartaover — Consulta detalhes de cartões de apresentação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilcartaover <id>.
 - l24perfilperfilcartaoeditar — Edita cartões de apresentação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilcartaoeditar <id> <campo> <valor>.
+- l25perfilapresentacaocriar — Cria cartões de apresentação com validação de campos, escopo e histórico auditável. Uso: #l25perfilapresentacaocriar <título> | <detalhes>.
+- l25perfilapresentacaolistar — Lista cartões de apresentação do escopo atual, com estado, responsável e atualização recente.
+- l25perfilapresentacaover — Consulta detalhes, participantes, métricas e histórico de cartões de apresentação. Uso: #l25perfilapresentacaover <id>.
+- l25perfilapresentacaopublicar — Publica cartão no perfil do usuário em cartões de apresentação, validando autorização e registrando auditoria. Uso: #l25perfilapresentacaopublicar <id> [dados].
+- l25perfilprivacidadecriar — Cria preferências de privacidade com validação de campos, escopo e histórico auditável. Uso: #l25perfilprivacidadecriar <título> | <detalhes>.
+- l25perfilprivacidadelistar — Lista preferências de privacidade do escopo atual, com estado, responsável e atualização recente.
+- l25perfilprivacidadever — Consulta detalhes, participantes, métricas e histórico de preferências de privacidade. Uso: #l25perfilprivacidadever <id>.
+- l25perfilprivacidadeaplicar — Aplica preferência de visibilidade escolhida em preferências de privacidade, validando autorização e registrando auditoria. Uso: #l25perfilprivacidadeaplicar <id> [dados].
+- l25perfilmetacriar — Cria metas pessoais com validação de campos, escopo e histórico auditável. Uso: #l25perfilmetacriar <título> | <detalhes>.
+- l25perfilmetalistar — Lista metas pessoais do escopo atual, com estado, responsável e atualização recente.
+- l25perfilmetaver — Consulta detalhes, participantes, métricas e histórico de metas pessoais. Uso: #l25perfilmetaver <id>.
+- l25perfilmetaprogredir — Atualiza progresso numérico da meta em metas pessoais, validando autorização e registrando auditoria. Uso: #l25perfilmetaprogredir <id> [dados].
+- l25perfilconquistacriar — Cria conquistas pessoais com validação de campos, escopo e histórico auditável. Uso: #l25perfilconquistacriar <título> | <detalhes>.
+- l25perfilconquistalistar — Lista conquistas pessoais do escopo atual, com estado, responsável e atualização recente.
+- l25perfilconquistaver — Consulta detalhes, participantes, métricas e histórico de conquistas pessoais. Uso: #l25perfilconquistaver <id>.
+- l25perfilconquistavalidar — Valida conquista com evidência registrada em conquistas pessoais, validando autorização e registrando auditoria. Uso: #l25perfilconquistavalidar <id> [dados].
+- l25perfilpresencacriar — Cria registros de presença com validação de campos, escopo e histórico auditável. Uso: #l25perfilpresencacriar <título> | <detalhes>.
+- l25perfilpresencalistar — Lista registros de presença do escopo atual, com estado, responsável e atualização recente.
+- l25perfilpresencaver — Consulta detalhes, participantes, métricas e histórico de registros de presença. Uso: #l25perfilpresencaver <id>.
+- l25perfilpresencaregistrar — Registra presença em atividade em registros de presença, validando autorização e registrando auditoria. Uso: #l25perfilpresencaregistrar <id> [dados].
 
 ## producao
 - extproducaoordemmanutencaoadd — Registra ordens de manutenção.
@@ -2424,6 +2564,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l24suportetigrupoacessolistar — Lista revisões de acesso do grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupoacessolistar [estado].
 - l24suportetigrupoacessover — Consulta detalhes de revisões de acesso do grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupoacessover <id>.
 - l24suportetigrupoacessoeditar — Edita revisões de acesso do grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupoacessoeditar <id> <campo> <valor>.
+- l25suportetiincidentecriar — Cria incidentes de TI com validação de campos, escopo e histórico auditável. Uso: #l25suportetiincidentecriar <título> | <detalhes>.
+- l25suportetiincidentelistar — Lista incidentes de TI do escopo atual, com estado, responsável e atualização recente.
+- l25suportetiincidentever — Consulta detalhes, participantes, métricas e histórico de incidentes de TI. Uso: #l25suportetiincidentever <id>.
+- l25suportetiincidenteresolver — Resolve incidente com nota técnica em incidentes de TI, validando autorização e registrando auditoria. Uso: #l25suportetiincidenteresolver <id> [dados].
+- l25suportetibackupcriar — Cria execuções de backup com validação de campos, escopo e histórico auditável. Uso: #l25suportetibackupcriar <título> | <detalhes>.
+- l25suportetibackuplistar — Lista execuções de backup do escopo atual, com estado, responsável e atualização recente.
+- l25suportetibackupver — Consulta detalhes, participantes, métricas e histórico de execuções de backup. Uso: #l25suportetibackupver <id>.
+- l25suportetibackupverificar — Valida integridade e resultado do backup em execuções de backup, validando autorização e registrando auditoria. Uso: #l25suportetibackupverificar <id> [dados].
+- l25suportetiacessocriar — Cria solicitações de acesso com validação de campos, escopo e histórico auditável. Uso: #l25suportetiacessocriar <título> | <detalhes>.
+- l25suportetiacessolistar — Lista solicitações de acesso do escopo atual, com estado, responsável e atualização recente.
+- l25suportetiacessover — Consulta detalhes, participantes, métricas e histórico de solicitações de acesso. Uso: #l25suportetiacessover <id>.
+- l25suportetiacessoaprovar — Aprova acesso com justificativa e responsável em solicitações de acesso, validando autorização e registrando auditoria. Uso: #l25suportetiacessoaprovar <id> [dados].
+- l25suportetimudancacriar — Cria mudanças de infraestrutura com validação de campos, escopo e histórico auditável. Uso: #l25suportetimudancacriar <título> | <detalhes>.
+- l25suportetimudancalistar — Lista mudanças de infraestrutura do escopo atual, com estado, responsável e atualização recente.
+- l25suportetimudancaver — Consulta detalhes, participantes, métricas e histórico de mudanças de infraestrutura. Uso: #l25suportetimudancaver <id>.
+- l25suportetimudancaimplementar — Registra implementação e janela aplicada em mudanças de infraestrutura, validando autorização e registrando auditoria. Uso: #l25suportetimudancaimplementar <id> [dados].
+- l25suportetiativocriar — Cria ativos de tecnologia com validação de campos, escopo e histórico auditável. Uso: #l25suportetiativocriar <título> | <detalhes>.
+- l25suportetiativolistar — Lista ativos de tecnologia do escopo atual, com estado, responsável e atualização recente.
+- l25suportetiativover — Consulta detalhes, participantes, métricas e histórico de ativos de tecnologia. Uso: #l25suportetiativover <id>.
+- l25suportetiativoauditar — Registra auditoria de ativo e condição em ativos de tecnologia, validando autorização e registrando auditoria. Uso: #l25suportetiativoauditar <id> [dados].
 
 ## sustentabilidade
 - energiaregistro — Registra consumo de energia por unidade e período.
@@ -2544,6 +2704,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l24trocaslojarecompensalistar — Lista recompensas resgatáveis com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojarecompensalistar [estado].
 - l24trocaslojarecompensaver — Consulta detalhes de recompensas resgatáveis com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojarecompensaver <id>.
 - l24trocaslojarecompensaeditar — Edita recompensas resgatáveis com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojarecompensaeditar <id> <campo> <valor>.
+- l25trocasanunciocriar — Cria anúncios de troca com validação de campos, escopo e histórico auditável. Uso: #l25trocasanunciocriar <título> | <detalhes>.
+- l25trocasanunciolistar — Lista anúncios de troca do escopo atual, com estado, responsável e atualização recente.
+- l25trocasanunciover — Consulta detalhes, participantes, métricas e histórico de anúncios de troca. Uso: #l25trocasanunciover <id>.
+- l25trocasanunciopublicar — Publica anúncio no mercado do grupo em anúncios de troca, validando autorização e registrando auditoria. Uso: #l25trocasanunciopublicar <id> [dados].
+- l25trocasofertacriar — Cria ofertas de negociação com validação de campos, escopo e histórico auditável. Uso: #l25trocasofertacriar <título> | <detalhes>.
+- l25trocasofertalistar — Lista ofertas de negociação do escopo atual, com estado, responsável e atualização recente.
+- l25trocasofertaver — Consulta detalhes, participantes, métricas e histórico de ofertas de negociação. Uso: #l25trocasofertaver <id>.
+- l25trocasofertaaceitar — Aceita oferta e marca negociação como acordada em ofertas de negociação, validando autorização e registrando auditoria. Uso: #l25trocasofertaaceitar <id> [dados].
+- l25trocaslistacriar — Cria listas de procura com validação de campos, escopo e histórico auditável. Uso: #l25trocaslistacriar <título> | <detalhes>.
+- l25trocaslistalistar — Lista listas de procura do escopo atual, com estado, responsável e atualização recente.
+- l25trocaslistaver — Consulta detalhes, participantes, métricas e histórico de listas de procura. Uso: #l25trocaslistaver <id>.
+- l25trocaslistareservar — Reserva item procurado para negociação em listas de procura, validando autorização e registrando auditoria. Uso: #l25trocaslistareservar <id> [dados].
+- l25trocaspedidocriar — Cria pedidos de troca com validação de campos, escopo e histórico auditável. Uso: #l25trocaspedidocriar <título> | <detalhes>.
+- l25trocaspedidolistar — Lista pedidos de troca do escopo atual, com estado, responsável e atualização recente.
+- l25trocaspedidover — Consulta detalhes, participantes, métricas e histórico de pedidos de troca. Uso: #l25trocaspedidover <id>.
+- l25trocaspedidoaprovar — Aprova pedido de troca entre participantes em pedidos de troca, validando autorização e registrando auditoria. Uso: #l25trocaspedidoaprovar <id> [dados].
+- l25trocasentregacriar — Cria entregas de negociação com validação de campos, escopo e histórico auditável. Uso: #l25trocasentregacriar <título> | <detalhes>.
+- l25trocasentregalistar — Lista entregas de negociação do escopo atual, com estado, responsável e atualização recente.
+- l25trocasentregaver — Consulta detalhes, participantes, métricas e histórico de entregas de negociação. Uso: #l25trocasentregaver <id>.
+- l25trocasentregaentregar — Confirma entrega e conclui negociação em entregas de negociação, validando autorização e registrando auditoria. Uso: #l25trocasentregaentregar <id> [dados].
 
 ## turismo
 - turismopacoteadd — Cadastra pacote turístico com duração e inclusões.
@@ -2824,3 +3004,23 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l24votacoesgrupomoderacaolistar — Lista protocolos de moderação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24votacoesgrupomoderacaolistar [estado].
 - l24votacoesgrupomoderacaover — Consulta detalhes de protocolos de moderação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24votacoesgrupomoderacaover <id>.
 - l24votacoesgrupomoderacaoeditar — Edita protocolos de moderação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24votacoesgrupomoderacaoeditar <id> <campo> <valor>.
+- l25votacoespropostacriar — Cria propostas de deliberação com validação de campos, escopo e histórico auditável. Uso: #l25votacoespropostacriar <título> | <detalhes>.
+- l25votacoespropostalistar — Lista propostas de deliberação do escopo atual, com estado, responsável e atualização recente.
+- l25votacoespropostaver — Consulta detalhes, participantes, métricas e histórico de propostas de deliberação. Uso: #l25votacoespropostaver <id>.
+- l25votacoespropostasubmeter — Submete proposta para apreciação em propostas de deliberação, validando autorização e registrando auditoria. Uso: #l25votacoespropostasubmeter <id> [dados].
+- l25votacoesassembleiacriar — Cria assembleias do grupo com validação de campos, escopo e histórico auditável. Uso: #l25votacoesassembleiacriar <título> | <detalhes>.
+- l25votacoesassembleialistar — Lista assembleias do grupo do escopo atual, com estado, responsável e atualização recente.
+- l25votacoesassembleiaver — Consulta detalhes, participantes, métricas e histórico de assembleias do grupo. Uso: #l25votacoesassembleiaver <id>.
+- l25votacoesassembleiacomparecer — Registra presença de participante em assembleias do grupo, validando autorização e registrando auditoria. Uso: #l25votacoesassembleiacomparecer <id> [dados].
+- l25votacoesenquetecriar — Cria enquetes consultivas com validação de campos, escopo e histórico auditável. Uso: #l25votacoesenquetecriar <título> | <detalhes>.
+- l25votacoesenquetelistar — Lista enquetes consultivas do escopo atual, com estado, responsável e atualização recente.
+- l25votacoesenquetever — Consulta detalhes, participantes, métricas e histórico de enquetes consultivas. Uso: #l25votacoesenquetever <id>.
+- l25votacoesenquetevotar — Registra voto único por participante em enquetes consultivas, validando autorização e registrando auditoria. Uso: #l25votacoesenquetevotar <id> [dados].
+- l25votacoescredenciamentocriar — Cria credenciamentos eleitorais com validação de campos, escopo e histórico auditável. Uso: #l25votacoescredenciamentocriar <título> | <detalhes>.
+- l25votacoescredenciamentolistar — Lista credenciamentos eleitorais do escopo atual, com estado, responsável e atualização recente.
+- l25votacoescredenciamentover — Consulta detalhes, participantes, métricas e histórico de credenciamentos eleitorais. Uso: #l25votacoescredenciamentover <id>.
+- l25votacoescredenciamentovalidar — Valida eleitor e elegibilidade em credenciamentos eleitorais, validando autorização e registrando auditoria. Uso: #l25votacoescredenciamentovalidar <id> [dados].
+- l25votacoesapuracaocriar — Cria atas de apuração com validação de campos, escopo e histórico auditável. Uso: #l25votacoesapuracaocriar <título> | <detalhes>.
+- l25votacoesapuracaolistar — Lista atas de apuração do escopo atual, com estado, responsável e atualização recente.
+- l25votacoesapuracaover — Consulta detalhes, participantes, métricas e histórico de atas de apuração. Uso: #l25votacoesapuracaover <id>.
+- l25votacoesapuracaocertificar — Certifica apuração e congela resultado em atas de apuração, validando autorização e registrando auditoria. Uso: #l25votacoesapuracaocertificar <id> [dados].

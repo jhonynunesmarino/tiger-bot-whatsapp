@@ -14,7 +14,7 @@ module.exports = async (_handler, R) => {
     ]
     teste('50 nomes canônicos distintos e registrados', nomes.length===50 && new Set(nomes).size===50 && nomes.every(n=>commands[n]?.name===n))
     teste('todos os comandos são executáveis e da categoria votacoes', nomes.every(n=>commands[n].categoria==='votacoes' && typeof commands[n].run==='function'))
-    teste('a categoria de restrição contém os 90 comandos', require(path.join(R,'src/lib/grupos')).CATEGORIAS.votacoes[1].length===90)
+    teste('a categoria de restrição contém os 110 comandos', require(path.join(R,'src/lib/grupos')).CATEGORIAS.votacoes[1].length===110)
     V.resetar()
     const G='120363000000000001@g.us', H='120363000000000002@g.us'
     const A='5511999000001', B='5511999000002', C='5511999000003', D='5511999000004'
