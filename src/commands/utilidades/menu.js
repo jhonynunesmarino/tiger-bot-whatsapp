@@ -9,12 +9,12 @@
 // O texto SEMPRE traz a lista completa: botão é só atalho.
 // ============================================================
 const config = require('../../../configurações/configurações.json')
-const menus = require('../../lib/menus')
 const grupos = require('../../lib/grupos')
 const opcoes = require('../../lib/opcoes')
 const { enviarBotoes } = require('../../utils/interactive')
 
 async function enviarMenu(sock, msg, ctx, chave) {
+    const menus = require('../../lib/menus')
     const pode = (nome) => {
         if (nome === 'dono' && !ctx.isDono) return false
         if (!ctx.isGroup || ctx.isDono) return true
