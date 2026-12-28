@@ -62,13 +62,10 @@ const CATEGORIAS = {
     midia: ['🎵 Mídia', ['play', 'playaudio', 'playvideo', 'video', 'figsom', 'sticker', 'sanimado', 'ajudamidia', 'figquadrada', 'figinteira', 'figvideoanimado', 'midiaanalise', 'midiaformato', 'midiasize', 'midiaduracao', 'midiaresolucao', 'midiaimagem', 'midiaaudio', 'midiavideo', 'midiaautor', 'midiaorigem', 'midialinkvalidar', 'midiaformatos', 'midialimite', 'midiafigstatus', 'midiafigajuda', 'midiafiginfo', 'midiafigconverter']]
 }
 // Remapeamento definitivo: remove categorias de trabalho e limpa nomes sem handler real.
-const CATALOGO_ATIVO = require('../commands')
 const CATEGORIAS_ATIVAS = new Set(['geral','personagem','combate','dungeons','exploracao','economia','trocas','clans','duelos','rankings','dados','minijogos','brincadeiras','perfil','pesquisa','ferramentas','galera','grupo','midia'])
 for (const chave of Object.keys(CATEGORIAS)) {
     if (!CATEGORIAS_ATIVAS.has(chave)) { delete CATEGORIAS[chave]; continue }
-    CATEGORIAS[chave][1] = CATEGORIAS[chave][1].filter(nome => {
-        return Object.hasOwn(CATALOGO_ATIVO, nome)
-    })
+    CATEGORIAS[chave][1] = CATEGORIAS[chave][1].filter(nome => !/^l(?:23|24|25|26)/.test(nome))
 }
 
 // administração: tem checagem própria de permissão e nunca é bloqueada (senão o grupo "trancava")
