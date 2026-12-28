@@ -38,6 +38,7 @@ async function converter(entrada, saida, animada, inteira = false) {
 }
 
 async function figurinha(sock, msg, ctx, exigirAnimada) {
+    const ErroMidia = getMidia().ErroMidia
     const achado = getMidia().encontrar(msg)
     if (!achado) {
         return ctx.reply(`⚠️ Responda a ${exigirAnimada ? 'um *vídeo ou GIF*' : 'uma *foto ou vídeo*'} com *${ctx.prefix}${ctx.command}* (ou envie com esse comando na legenda).`)
@@ -49,14 +50,14 @@ async function figurinha(sock, msg, ctx, exigirAnimada) {
     try {
         const dados = await getMidia().baixar(achado)
         const real = getMidia().identificar(dados)
-        if (!real) throw new getMidia().ErroMidia('formato não compatível. Use JPG, PNG, WebP parado, GIF, MP4 ou WebM')
-        if (exigirAnimada && real !== 'video') throw new getMidia().ErroMidia(`isso é uma foto. Para figurinha parada use ${ctx.prefix}sticker`)
+        if (!real) throw new ErroMidia('formato não compatível. Use JPG, PNG, WebP parado, GIF, MP4 ou WebM')
+        if (exigirAnimada && real !== 'video') throw new ErroMidia(`isso é uma foto. Para figurinha parada use ${ctx.prefix}sticker`)
         dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fig-'))
         const entrada = path.join(dir, 'in'), saida = path.join(dir, 'fig.webp')
         fs.writeFileSync(entrada, dados)
         const { duracao } = await getMidia().conferir(entrada)
-        if (real === 'video' && duracao > getMidia().MAX_DURACAO) throw new getMidia().ErroMidia(`vídeo longo demais (máximo ${getMidia().MAX_DURACAO}s; a figurinha usa os primeiros ${SEGUNDOS}s)`)
-        if (!(await converter(entrada, saida, real === 'video', inteira))) throw new getMidia().ErroMidia('a figurinha ficou grande demais. Tente um vídeo mais curto ou parado')
+        if (real === 'video' && duracao > getMidia().MAX_DURACAO) throw new ErroMidia(`vídeo longo demais (máximo ${getMidia().MAX_DURACAO}s; a figurinha usa os primeiros ${SEGUNDOS}s)`)
+        if (!(await converter(entrada, saida, real === 'video', inteira))) throw new ErroMidia('a figurinha ficou grande demais. Tente um vídeo mais curto ou parado')
         await sock.sendMessage(ctx.from, { sticker: fs.readFileSync(saida) }, citavel(msg) ? { quoted: msg } : {})
     } catch (e) {
         if (!(e instanceof getMidia().ErroMidia)) console.error('[sticker]', e.message)
