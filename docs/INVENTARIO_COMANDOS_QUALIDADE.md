@@ -293,6 +293,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - concursover — Consulta regras e inscrições de um concurso de mídia.
 - concursoparticipar — Inscreve participante em concurso de mídia com referência enviada.
 - concursoencerrar — Encerra concurso de mídia e registra resultado informado pelo organizador.
+- l24brincadeirasdesafiotematicocriar — Cria desafios temáticos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasdesafiotematicocriar <título> | <detalhes>.
+- l24brincadeirasdesafiotematicolistar — Lista desafios temáticos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasdesafiotematicolistar [estado].
+- l24brincadeirasdesafiotematicover — Consulta detalhes de desafios temáticos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasdesafiotematicover <id>.
+- l24brincadeirasdesafiotematicoeditar — Edita desafios temáticos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasdesafiotematicoeditar <id> <campo> <valor>.
+- l24brincadeirasrodaopinioescriar — Cria rodas de opinião com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasrodaopinioescriar <título> | <detalhes>.
+- l24brincadeirasrodaopinioeslistar — Lista rodas de opinião com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasrodaopinioeslistar [estado].
+- l24brincadeirasrodaopinioesver — Consulta detalhes de rodas de opinião com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasrodaopinioesver <id>.
+- l24brincadeirasrodaopinioeseditar — Edita rodas de opinião com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasrodaopinioeseditar <id> <campo> <valor>.
+- l24brincadeirasduelocriativocriar — Cria duelos criativos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasduelocriativocriar <título> | <detalhes>.
+- l24brincadeirasduelocriativolistar — Lista duelos criativos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasduelocriativolistar [estado].
+- l24brincadeirasduelocriativover — Consulta detalhes de duelos criativos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasduelocriativover <id>.
+- l24brincadeirasduelocriativoeditar — Edita duelos criativos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasduelocriativoeditar <id> <campo> <valor>.
+- l24brincadeirashistoriacoletivacriar — Cria histórias coletivas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirashistoriacoletivacriar <título> | <detalhes>.
+- l24brincadeirashistoriacoletivalistar — Lista histórias coletivas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirashistoriacoletivalistar [estado].
+- l24brincadeirashistoriacoletivaver — Consulta detalhes de histórias coletivas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirashistoriacoletivaver <id>.
+- l24brincadeirashistoriacoletivaeditar — Edita histórias coletivas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirashistoriacoletivaeditar <id> <campo> <valor>.
+- l24brincadeirasvotacaorelampagocriar — Cria votações relâmpago com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasvotacaorelampagocriar <título> | <detalhes>.
+- l24brincadeirasvotacaorelampagolistar — Lista votações relâmpago com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasvotacaorelampagolistar [estado].
+- l24brincadeirasvotacaorelampagover — Consulta detalhes de votações relâmpago com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasvotacaorelampagover <id>.
+- l24brincadeirasvotacaorelampagoeditar — Edita votações relâmpago com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasvotacaorelampagoeditar <id> <campo> <valor>.
 
 ## clans
 - guildaconvidar — Convida um jogador com personagem para a guilda: #guildaconvidar @pessoa.
@@ -647,6 +667,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l23crmriscoclientelistar — Lista riscos de retenção de clientes com validação e histórico próprios.
 - l23crmriscoclientever — Consulta detalhes e histórico de riscos de retenção de clientes com validação e histórico próprios.
 - l23crmriscoclienteeditar — Edita campo permitido de riscos de retenção de clientes com validação e histórico próprios.
+- l24crmiapromptcriar — Cria modelos de perguntas para IA com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiapromptcriar <título> | <detalhes>.
+- l24crmiapromptlistar — Lista modelos de perguntas para IA com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiapromptlistar [estado].
+- l24crmiapromptver — Consulta detalhes de modelos de perguntas para IA com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiapromptver <id>.
+- l24crmiaprompteditar — Edita modelos de perguntas para IA com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiaprompteditar <id> <campo> <valor>.
+- l24crmiaresumocriar — Cria preferências de resumo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiaresumocriar <título> | <detalhes>.
+- l24crmiaresumolistar — Lista preferências de resumo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiaresumolistar [estado].
+- l24crmiaresumover — Consulta detalhes de preferências de resumo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiaresumover <id>.
+- l24crmiaresumoeditar — Edita preferências de resumo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiaresumoeditar <id> <campo> <valor>.
+- l24crmiatraducaocriar — Cria glossários de tradução com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiatraducaocriar <título> | <detalhes>.
+- l24crmiatraducaolistar — Lista glossários de tradução com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiatraducaolistar [estado].
+- l24crmiatraducaover — Consulta detalhes de glossários de tradução com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiatraducaover <id>.
+- l24crmiatraducaoeditar — Edita glossários de tradução com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiatraducaoeditar <id> <campo> <valor>.
+- l24crmiacontextocriar — Cria contextos de conversa com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiacontextocriar <título> | <detalhes>.
+- l24crmiacontextolistar — Lista contextos de conversa com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiacontextolistar [estado].
+- l24crmiacontextover — Consulta detalhes de contextos de conversa com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiacontextover <id>.
+- l24crmiacontextoeditar — Edita contextos de conversa com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiacontextoeditar <id> <campo> <valor>.
+- l24crmiafontecriar — Cria fontes autorizadas para consulta com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiafontecriar <título> | <detalhes>.
+- l24crmiafontelistar — Lista fontes autorizadas para consulta com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiafontelistar [estado].
+- l24crmiafontever — Consulta detalhes de fontes autorizadas para consulta com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiafontever <id>.
+- l24crmiafonteeditar — Edita fontes autorizadas para consulta com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiafonteeditar <id> <campo> <valor>.
 
 ## dados
 - dado — Lança um dado de 6 lados
@@ -871,6 +911,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l23estoqueplanoenderecamentolistar — Lista planos de endereçamento de armazenagem com validação e histórico próprios.
 - l23estoqueplanoenderecamentover — Consulta detalhes e histórico de planos de endereçamento de armazenagem com validação e histórico próprios.
 - l23estoqueplanoenderecamentoeditar — Edita campo permitido de planos de endereçamento de armazenagem com validação e histórico próprios.
+- l24estoquefigurinhafilacriar — Cria fila de figurinhas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquefigurinhafilacriar <título> | <detalhes>.
+- l24estoquefigurinhafilalistar — Lista fila de figurinhas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquefigurinhafilalistar [estado].
+- l24estoquefigurinhafilaver — Consulta detalhes de fila de figurinhas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquefigurinhafilaver <id>.
+- l24estoquefigurinhafilaeditar — Edita fila de figurinhas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquefigurinhafilaeditar <id> <campo> <valor>.
+- l24estoquemidialegendacriar — Cria legendas de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidialegendacriar <título> | <detalhes>.
+- l24estoquemidialegendalistar — Lista legendas de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidialegendalistar [estado].
+- l24estoquemidialegendaver — Consulta detalhes de legendas de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidialegendaver <id>.
+- l24estoquemidialegendaeditar — Edita legendas de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidialegendaeditar <id> <campo> <valor>.
+- l24estoquemidialicencacriar — Cria registros de licença de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidialicencacriar <título> | <detalhes>.
+- l24estoquemidialicencalistar — Lista registros de licença de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidialicencalistar [estado].
+- l24estoquemidialicencaver — Consulta detalhes de registros de licença de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidialicencaver <id>.
+- l24estoquemidialicencaeditar — Edita registros de licença de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidialicencaeditar <id> <campo> <valor>.
+- l24estoquemidiacatalogocriar — Cria catálogos de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidiacatalogocriar <título> | <detalhes>.
+- l24estoquemidiacatalogolistar — Lista catálogos de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidiacatalogolistar [estado].
+- l24estoquemidiacatalogover — Consulta detalhes de catálogos de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidiacatalogover <id>.
+- l24estoquemidiacatalogoeditar — Edita catálogos de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidiacatalogoeditar <id> <campo> <valor>.
+- l24estoquemidiacolecaocriar — Cria coleções de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidiacolecaocriar <título> | <detalhes>.
+- l24estoquemidiacolecaolistar — Lista coleções de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidiacolecaolistar [estado].
+- l24estoquemidiacolecaover — Consulta detalhes de coleções de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidiacolecaover <id>.
+- l24estoquemidiacolecaoeditar — Edita coleções de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidiacolecaoeditar <id> <campo> <valor>.
 
 ## eventos
 - exteventospatrocinioadd — Registra cotas de patrocínio.
@@ -983,6 +1043,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l23eventosrelatoriopublicolistar — Lista relatórios de público e participação com validação e histórico próprios.
 - l23eventosrelatoriopublicover — Consulta detalhes e histórico de relatórios de público e participação com validação e histórico próprios.
 - l23eventosrelatoriopublicoeditar — Edita campo permitido de relatórios de público e participação com validação e histórico próprios.
+- l24eventosxptemporadacriar — Cria temporadas de experiência com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosxptemporadacriar <título> | <detalhes>.
+- l24eventosxptemporadalistar — Lista temporadas de experiência com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosxptemporadalistar [estado].
+- l24eventosxptemporadaver — Consulta detalhes de temporadas de experiência com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosxptemporadaver <id>.
+- l24eventosxptemporadaeditar — Edita temporadas de experiência com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosxptemporadaeditar <id> <campo> <valor>.
+- l24eventosxpmissaocriar — Cria missões de experiência com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosxpmissaocriar <título> | <detalhes>.
+- l24eventosxpmissaolistar — Lista missões de experiência com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosxpmissaolistar [estado].
+- l24eventosxpmissaover — Consulta detalhes de missões de experiência com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosxpmissaover <id>.
+- l24eventosxpmissaoeditar — Edita missões de experiência com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosxpmissaoeditar <id> <campo> <valor>.
+- l24eventosnivelrecompensacriar — Cria recompensas por nível com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosnivelrecompensacriar <título> | <detalhes>.
+- l24eventosnivelrecompensalistar — Lista recompensas por nível com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosnivelrecompensalistar [estado].
+- l24eventosnivelrecompensaver — Consulta detalhes de recompensas por nível com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosnivelrecompensaver <id>.
+- l24eventosnivelrecompensaeditar — Edita recompensas por nível com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosnivelrecompensaeditar <id> <campo> <valor>.
+- l24eventoseconomiametacriar — Cria metas de economia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventoseconomiametacriar <título> | <detalhes>.
+- l24eventoseconomiametalistar — Lista metas de economia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventoseconomiametalistar [estado].
+- l24eventoseconomiametaver — Consulta detalhes de metas de economia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventoseconomiametaver <id>.
+- l24eventoseconomiametaeditar — Edita metas de economia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventoseconomiametaeditar <id> <campo> <valor>.
+- l24eventoseconomiabonuscriar — Cria bônus de atividade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventoseconomiabonuscriar <título> | <detalhes>.
+- l24eventoseconomiabonuslistar — Lista bônus de atividade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventoseconomiabonuslistar [estado].
+- l24eventoseconomiabonusver — Consulta detalhes de bônus de atividade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventoseconomiabonusver <id>.
+- l24eventoseconomiabonuseditar — Edita bônus de atividade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventoseconomiabonuseditar <id> <campo> <valor>.
 
 ## financas
 - extfinancascentrocustoadd — Registra centros de custo.
@@ -1121,6 +1201,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - cotaver — Consulta limite, consumo e saldo de uma cota de uso.
 - cotaeditar — Ajusta limite ou período de renovação de uma cota do bot.
 - cotaremover — Remove uma cota de uso específica e registra a alteração.
+- l24geralfigurinhapacotecriar — Cria pacotes de figurinhas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralfigurinhapacotecriar <título> | <detalhes>.
+- l24geralfigurinhapacotelistar — Lista pacotes de figurinhas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralfigurinhapacotelistar [estado].
+- l24geralfigurinhapacotever — Consulta detalhes de pacotes de figurinhas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralfigurinhapacotever <id>.
+- l24geralfigurinhapacoteeditar — Edita pacotes de figurinhas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralfigurinhapacoteeditar <id> <campo> <valor>.
+- l24geralfigurinhafavoritacriar — Cria figurinhas favoritas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralfigurinhafavoritacriar <título> | <detalhes>.
+- l24geralfigurinhafavoritalistar — Lista figurinhas favoritas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralfigurinhafavoritalistar [estado].
+- l24geralfigurinhafavoritaver — Consulta detalhes de figurinhas favoritas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralfigurinhafavoritaver <id>.
+- l24geralfigurinhafavoritaeditar — Edita figurinhas favoritas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralfigurinhafavoritaeditar <id> <campo> <valor>.
+- l24geralpremiumplanocriar — Cria planos premium com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralpremiumplanocriar <título> | <detalhes>.
+- l24geralpremiumplanolistar — Lista planos premium com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralpremiumplanolistar [estado].
+- l24geralpremiumplanover — Consulta detalhes de planos premium com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralpremiumplanover <id>.
+- l24geralpremiumplanoeditar — Edita planos premium com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralpremiumplanoeditar <id> <campo> <valor>.
+- l24geralaluguelciclocriar — Cria ciclos de aluguel com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralaluguelciclocriar <título> | <detalhes>.
+- l24geralaluguelciclolistar — Lista ciclos de aluguel com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralaluguelciclolistar [estado].
+- l24geralaluguelciclover — Consulta detalhes de ciclos de aluguel com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralaluguelciclover <id>.
+- l24geralaluguelcicloeditar — Edita ciclos de aluguel com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralaluguelcicloeditar <id> <campo> <valor>.
+- l24geraldonobeneficiocriar — Cria benefícios do proprietário com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geraldonobeneficiocriar <título> | <detalhes>.
+- l24geraldonobeneficiolistar — Lista benefícios do proprietário com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geraldonobeneficiolistar [estado].
+- l24geraldonobeneficiover — Consulta detalhes de benefícios do proprietário com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geraldonobeneficiover <id>.
+- l24geraldonobeneficioeditar — Edita benefícios do proprietário com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geraldonobeneficioeditar <id> <campo> <valor>.
 
 ## grupo
 - aluguel — Aluguel do bot no grupo
@@ -1583,6 +1683,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - copaver — Consulta chave, participantes e rodada de uma copa.
 - copainscrever — Inscreve jogador em copa de minijogos com vaga disponível.
 - copaencerrar — Encerra copa de minijogos e registra classificação final.
+- l24minijogosquizpersonalizadocriar — Cria quizzes personalizados com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosquizpersonalizadocriar <título> | <detalhes>.
+- l24minijogosquizpersonalizadolistar — Lista quizzes personalizados com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosquizpersonalizadolistar [estado].
+- l24minijogosquizpersonalizadover — Consulta detalhes de quizzes personalizados com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosquizpersonalizadover <id>.
+- l24minijogosquizpersonalizadoeditar — Edita quizzes personalizados com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosquizpersonalizadoeditar <id> <campo> <valor>.
+- l24minijogostorneiorelampagocriar — Cria torneios relâmpago com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogostorneiorelampagocriar <título> | <detalhes>.
+- l24minijogostorneiorelampagolistar — Lista torneios relâmpago com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogostorneiorelampagolistar [estado].
+- l24minijogostorneiorelampagover — Consulta detalhes de torneios relâmpago com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogostorneiorelampagover <id>.
+- l24minijogostorneiorelampagoeditar — Edita torneios relâmpago com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogostorneiorelampagoeditar <id> <campo> <valor>.
+- l24minijogosmissaodiariacriar — Cria missões diárias com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosmissaodiariacriar <título> | <detalhes>.
+- l24minijogosmissaodiarialistar — Lista missões diárias com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosmissaodiarialistar [estado].
+- l24minijogosmissaodiariaver — Consulta detalhes de missões diárias com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosmissaodiariaver <id>.
+- l24minijogosmissaodiariaeditar — Edita missões diárias com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosmissaodiariaeditar <id> <campo> <valor>.
+- l24minijogosduelopontoscriar — Cria duelos por pontos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosduelopontoscriar <título> | <detalhes>.
+- l24minijogosduelopontoslistar — Lista duelos por pontos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosduelopontoslistar [estado].
+- l24minijogosduelopontosver — Consulta detalhes de duelos por pontos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosduelopontosver <id>.
+- l24minijogosduelopontoseditar — Edita duelos por pontos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosduelopontoseditar <id> <campo> <valor>.
+- l24minijogospalpiteesportivocriar — Cria palpites recreativos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogospalpiteesportivocriar <título> | <detalhes>.
+- l24minijogospalpiteesportivolistar — Lista palpites recreativos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogospalpiteesportivolistar [estado].
+- l24minijogospalpiteesportivover — Consulta detalhes de palpites recreativos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogospalpiteesportivover <id>.
+- l24minijogospalpiteesportivoeditar — Edita palpites recreativos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogospalpiteesportivoeditar <id> <campo> <valor>.
 
 ## oficina
 - veiculooficinaadd — Cadastra veículo atendido pela oficina.
@@ -1693,6 +1813,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - diariopessoalver — Lê entrada do diário pessoal pertencente ao próprio usuário.
 - diariopessoaleditar — Edita entrada do diário pessoal do próprio usuário.
 - diariopessoalapagar — Arquiva entrada do diário pessoal do próprio usuário.
+- l24perfilperfiltitulocriar — Cria títulos de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfiltitulocriar <título> | <detalhes>.
+- l24perfilperfiltitulolistar — Lista títulos de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfiltitulolistar [estado].
+- l24perfilperfiltitulover — Consulta detalhes de títulos de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfiltitulover <id>.
+- l24perfilperfiltituloeditar — Edita títulos de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfiltituloeditar <id> <campo> <valor>.
+- l24perfilperfilemblemacriar — Cria emblemas de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilemblemacriar <título> | <detalhes>.
+- l24perfilperfilemblemalistar — Lista emblemas de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilemblemalistar [estado].
+- l24perfilperfilemblemaver — Consulta detalhes de emblemas de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilemblemaver <id>.
+- l24perfilperfilemblemaeditar — Edita emblemas de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilemblemaeditar <id> <campo> <valor>.
+- l24perfilperfilprivacidadecriar — Cria preferências de privacidade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilprivacidadecriar <título> | <detalhes>.
+- l24perfilperfilprivacidadelistar — Lista preferências de privacidade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilprivacidadelistar [estado].
+- l24perfilperfilprivacidadever — Consulta detalhes de preferências de privacidade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilprivacidadever <id>.
+- l24perfilperfilprivacidadeeditar — Edita preferências de privacidade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilprivacidadeeditar <id> <campo> <valor>.
+- l24perfilperfilmetacriar — Cria metas pessoais com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilmetacriar <título> | <detalhes>.
+- l24perfilperfilmetalistar — Lista metas pessoais com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilmetalistar [estado].
+- l24perfilperfilmetaver — Consulta detalhes de metas pessoais com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilmetaver <id>.
+- l24perfilperfilmetaeditar — Edita metas pessoais com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilmetaeditar <id> <campo> <valor>.
+- l24perfilperfilcartaocriar — Cria cartões de apresentação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilcartaocriar <título> | <detalhes>.
+- l24perfilperfilcartaolistar — Lista cartões de apresentação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilcartaolistar [estado].
+- l24perfilperfilcartaover — Consulta detalhes de cartões de apresentação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilcartaover <id>.
+- l24perfilperfilcartaoeditar — Edita cartões de apresentação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilcartaoeditar <id> <campo> <valor>.
 
 ## producao
 - extproducaoordemmanutencaoadd — Registra ordens de manutenção.
@@ -2264,6 +2404,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l23suportetimapadependencialistar — Lista mapas de dependência entre serviços com validação e histórico próprios.
 - l23suportetimapadependenciaver — Consulta detalhes e histórico de mapas de dependência entre serviços com validação e histórico próprios.
 - l23suportetimapadependenciaeditar — Edita campo permitido de mapas de dependência entre serviços com validação e histórico próprios.
+- l24suportetigrupopainelcriar — Cria painéis de administração de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupopainelcriar <título> | <detalhes>.
+- l24suportetigrupopainellistar — Lista painéis de administração de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupopainellistar [estado].
+- l24suportetigrupopainelver — Consulta detalhes de painéis de administração de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupopainelver <id>.
+- l24suportetigrupopaineleditar — Edita painéis de administração de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupopaineleditar <id> <campo> <valor>.
+- l24suportetibotlimitecriar — Cria limites operacionais do bot com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetibotlimitecriar <título> | <detalhes>.
+- l24suportetibotlimitelistar — Lista limites operacionais do bot com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetibotlimitelistar [estado].
+- l24suportetibotlimitever — Consulta detalhes de limites operacionais do bot com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetibotlimitever <id>.
+- l24suportetibotlimiteeditar — Edita limites operacionais do bot com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetibotlimiteeditar <id> <campo> <valor>.
+- l24suportetigrupoalertacriar — Cria alertas de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupoalertacriar <título> | <detalhes>.
+- l24suportetigrupoalertalistar — Lista alertas de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupoalertalistar [estado].
+- l24suportetigrupoalertaver — Consulta detalhes de alertas de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupoalertaver <id>.
+- l24suportetigrupoalertaeditar — Edita alertas de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupoalertaeditar <id> <campo> <valor>.
+- l24suportetigrupobackupcriar — Cria rotinas de backup de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupobackupcriar <título> | <detalhes>.
+- l24suportetigrupobackuplistar — Lista rotinas de backup de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupobackuplistar [estado].
+- l24suportetigrupobackupver — Consulta detalhes de rotinas de backup de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupobackupver <id>.
+- l24suportetigrupobackupeditar — Edita rotinas de backup de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupobackupeditar <id> <campo> <valor>.
+- l24suportetigrupoacessocriar — Cria revisões de acesso do grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupoacessocriar <título> | <detalhes>.
+- l24suportetigrupoacessolistar — Lista revisões de acesso do grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupoacessolistar [estado].
+- l24suportetigrupoacessover — Consulta detalhes de revisões de acesso do grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupoacessover <id>.
+- l24suportetigrupoacessoeditar — Edita revisões de acesso do grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupoacessoeditar <id> <campo> <valor>.
 
 ## sustentabilidade
 - energiaregistro — Registra consumo de energia por unidade e período.
@@ -2364,6 +2524,26 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - colecaover — Consulta itens reunidos e faltantes em uma coleção.
 - colecaoeditar — Atualiza lista de itens de uma coleção temática.
 - colecaoarquivar — Arquiva coleção concluída ou abandonada sem apagar o histórico.
+- l24trocaslojavitrinecriar — Cria vitrines da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojavitrinecriar <título> | <detalhes>.
+- l24trocaslojavitrinelistar — Lista vitrines da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojavitrinelistar [estado].
+- l24trocaslojavitrinever — Consulta detalhes de vitrines da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojavitrinever <id>.
+- l24trocaslojavitrineeditar — Edita vitrines da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojavitrineeditar <id> <campo> <valor>.
+- l24trocaslojacupomcriar — Cria cupons da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojacupomcriar <título> | <detalhes>.
+- l24trocaslojacupomlistar — Lista cupons da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojacupomlistar [estado].
+- l24trocaslojacupomver — Consulta detalhes de cupons da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojacupomver <id>.
+- l24trocaslojacupomeditar — Edita cupons da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojacupomeditar <id> <campo> <valor>.
+- l24trocaslojavipcriar — Cria benefícios VIP da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojavipcriar <título> | <detalhes>.
+- l24trocaslojaviplistar — Lista benefícios VIP da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojaviplistar [estado].
+- l24trocaslojavipver — Consulta detalhes de benefícios VIP da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojavipver <id>.
+- l24trocaslojavipeditar — Edita benefícios VIP da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojavipeditar <id> <campo> <valor>.
+- l24trocaslojapedidocriar — Cria pedidos da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojapedidocriar <título> | <detalhes>.
+- l24trocaslojapedidolistar — Lista pedidos da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojapedidolistar [estado].
+- l24trocaslojapedidover — Consulta detalhes de pedidos da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojapedidover <id>.
+- l24trocaslojapedidoeditar — Edita pedidos da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojapedidoeditar <id> <campo> <valor>.
+- l24trocaslojarecompensacriar — Cria recompensas resgatáveis com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojarecompensacriar <título> | <detalhes>.
+- l24trocaslojarecompensalistar — Lista recompensas resgatáveis com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojarecompensalistar [estado].
+- l24trocaslojarecompensaver — Consulta detalhes de recompensas resgatáveis com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojarecompensaver <id>.
+- l24trocaslojarecompensaeditar — Edita recompensas resgatáveis com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojarecompensaeditar <id> <campo> <valor>.
 
 ## turismo
 - turismopacoteadd — Cadastra pacote turístico com duração e inclusões.
@@ -2624,169 +2804,6 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l23votacoespedidorecontagemlistar — Lista pedidos de recontagem de votos com validação e histórico próprios.
 - l23votacoespedidorecontagemver — Consulta detalhes e histórico de pedidos de recontagem de votos com validação e histórico próprios.
 - l23votacoespedidorecontagemeditar — Edita campo permitido de pedidos de recontagem de votos com validação e histórico próprios.
-
-## Lote 24 — novos comandos
-
-- l24brincadeirasdesafiotematicocriar — Cria desafios temáticos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasdesafiotematicocriar <título> | <detalhes>.
-- l24brincadeirasdesafiotematicolistar — Lista desafios temáticos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasdesafiotematicolistar [estado].
-- l24brincadeirasdesafiotematicover — Consulta detalhes de desafios temáticos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasdesafiotematicover <id>.
-- l24brincadeirasdesafiotematicoeditar — Edita desafios temáticos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasdesafiotematicoeditar <id> <campo> <valor>.
-- l24brincadeirasrodaopinioescriar — Cria rodas de opinião com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasrodaopinioescriar <título> | <detalhes>.
-- l24brincadeirasrodaopinioeslistar — Lista rodas de opinião com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasrodaopinioeslistar [estado].
-- l24brincadeirasrodaopinioesver — Consulta detalhes de rodas de opinião com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasrodaopinioesver <id>.
-- l24brincadeirasrodaopinioeseditar — Edita rodas de opinião com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasrodaopinioeseditar <id> <campo> <valor>.
-- l24brincadeirasduelocriativocriar — Cria duelos criativos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasduelocriativocriar <título> | <detalhes>.
-- l24brincadeirasduelocriativolistar — Lista duelos criativos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasduelocriativolistar [estado].
-- l24brincadeirasduelocriativover — Consulta detalhes de duelos criativos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasduelocriativover <id>.
-- l24brincadeirasduelocriativoeditar — Edita duelos criativos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasduelocriativoeditar <id> <campo> <valor>.
-- l24brincadeirashistoriacoletivacriar — Cria histórias coletivas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirashistoriacoletivacriar <título> | <detalhes>.
-- l24brincadeirashistoriacoletivalistar — Lista histórias coletivas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirashistoriacoletivalistar [estado].
-- l24brincadeirashistoriacoletivaver — Consulta detalhes de histórias coletivas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirashistoriacoletivaver <id>.
-- l24brincadeirashistoriacoletivaeditar — Edita histórias coletivas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirashistoriacoletivaeditar <id> <campo> <valor>.
-- l24brincadeirasvotacaorelampagocriar — Cria votações relâmpago com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasvotacaorelampagocriar <título> | <detalhes>.
-- l24brincadeirasvotacaorelampagolistar — Lista votações relâmpago com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasvotacaorelampagolistar [estado].
-- l24brincadeirasvotacaorelampagover — Consulta detalhes de votações relâmpago com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasvotacaorelampagover <id>.
-- l24brincadeirasvotacaorelampagoeditar — Edita votações relâmpago com validação, isolamento por grupo e trilha de auditoria. Uso: #l24brincadeirasvotacaorelampagoeditar <id> <campo> <valor>.
-- l24minijogosquizpersonalizadocriar — Cria quizzes personalizados com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosquizpersonalizadocriar <título> | <detalhes>.
-- l24minijogosquizpersonalizadolistar — Lista quizzes personalizados com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosquizpersonalizadolistar [estado].
-- l24minijogosquizpersonalizadover — Consulta detalhes de quizzes personalizados com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosquizpersonalizadover <id>.
-- l24minijogosquizpersonalizadoeditar — Edita quizzes personalizados com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosquizpersonalizadoeditar <id> <campo> <valor>.
-- l24minijogostorneiorelampagocriar — Cria torneios relâmpago com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogostorneiorelampagocriar <título> | <detalhes>.
-- l24minijogostorneiorelampagolistar — Lista torneios relâmpago com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogostorneiorelampagolistar [estado].
-- l24minijogostorneiorelampagover — Consulta detalhes de torneios relâmpago com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogostorneiorelampagover <id>.
-- l24minijogostorneiorelampagoeditar — Edita torneios relâmpago com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogostorneiorelampagoeditar <id> <campo> <valor>.
-- l24minijogosmissaodiariacriar — Cria missões diárias com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosmissaodiariacriar <título> | <detalhes>.
-- l24minijogosmissaodiarialistar — Lista missões diárias com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosmissaodiarialistar [estado].
-- l24minijogosmissaodiariaver — Consulta detalhes de missões diárias com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosmissaodiariaver <id>.
-- l24minijogosmissaodiariaeditar — Edita missões diárias com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosmissaodiariaeditar <id> <campo> <valor>.
-- l24minijogosduelopontoscriar — Cria duelos por pontos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosduelopontoscriar <título> | <detalhes>.
-- l24minijogosduelopontoslistar — Lista duelos por pontos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosduelopontoslistar [estado].
-- l24minijogosduelopontosver — Consulta detalhes de duelos por pontos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosduelopontosver <id>.
-- l24minijogosduelopontoseditar — Edita duelos por pontos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogosduelopontoseditar <id> <campo> <valor>.
-- l24minijogospalpiteesportivocriar — Cria palpites recreativos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogospalpiteesportivocriar <título> | <detalhes>.
-- l24minijogospalpiteesportivolistar — Lista palpites recreativos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogospalpiteesportivolistar [estado].
-- l24minijogospalpiteesportivover — Consulta detalhes de palpites recreativos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogospalpiteesportivover <id>.
-- l24minijogospalpiteesportivoeditar — Edita palpites recreativos com validação, isolamento por grupo e trilha de auditoria. Uso: #l24minijogospalpiteesportivoeditar <id> <campo> <valor>.
-- l24geralfigurinhapacotecriar — Cria pacotes de figurinhas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralfigurinhapacotecriar <título> | <detalhes>.
-- l24geralfigurinhapacotelistar — Lista pacotes de figurinhas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralfigurinhapacotelistar [estado].
-- l24geralfigurinhapacotever — Consulta detalhes de pacotes de figurinhas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralfigurinhapacotever <id>.
-- l24geralfigurinhapacoteeditar — Edita pacotes de figurinhas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralfigurinhapacoteeditar <id> <campo> <valor>.
-- l24geralfigurinhafavoritacriar — Cria figurinhas favoritas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralfigurinhafavoritacriar <título> | <detalhes>.
-- l24geralfigurinhafavoritalistar — Lista figurinhas favoritas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralfigurinhafavoritalistar [estado].
-- l24geralfigurinhafavoritaver — Consulta detalhes de figurinhas favoritas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralfigurinhafavoritaver <id>.
-- l24geralfigurinhafavoritaeditar — Edita figurinhas favoritas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralfigurinhafavoritaeditar <id> <campo> <valor>.
-- l24geralpremiumplanocriar — Cria planos premium com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralpremiumplanocriar <título> | <detalhes>.
-- l24geralpremiumplanolistar — Lista planos premium com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralpremiumplanolistar [estado].
-- l24geralpremiumplanover — Consulta detalhes de planos premium com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralpremiumplanover <id>.
-- l24geralpremiumplanoeditar — Edita planos premium com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralpremiumplanoeditar <id> <campo> <valor>.
-- l24geralaluguelciclocriar — Cria ciclos de aluguel com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralaluguelciclocriar <título> | <detalhes>.
-- l24geralaluguelciclolistar — Lista ciclos de aluguel com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralaluguelciclolistar [estado].
-- l24geralaluguelciclover — Consulta detalhes de ciclos de aluguel com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralaluguelciclover <id>.
-- l24geralaluguelcicloeditar — Edita ciclos de aluguel com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geralaluguelcicloeditar <id> <campo> <valor>.
-- l24geraldonobeneficiocriar — Cria benefícios do proprietário com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geraldonobeneficiocriar <título> | <detalhes>.
-- l24geraldonobeneficiolistar — Lista benefícios do proprietário com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geraldonobeneficiolistar [estado].
-- l24geraldonobeneficiover — Consulta detalhes de benefícios do proprietário com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geraldonobeneficiover <id>.
-- l24geraldonobeneficioeditar — Edita benefícios do proprietário com validação, isolamento por grupo e trilha de auditoria. Uso: #l24geraldonobeneficioeditar <id> <campo> <valor>.
-- l24trocaslojavitrinecriar — Cria vitrines da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojavitrinecriar <título> | <detalhes>.
-- l24trocaslojavitrinelistar — Lista vitrines da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojavitrinelistar [estado].
-- l24trocaslojavitrinever — Consulta detalhes de vitrines da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojavitrinever <id>.
-- l24trocaslojavitrineeditar — Edita vitrines da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojavitrineeditar <id> <campo> <valor>.
-- l24trocaslojacupomcriar — Cria cupons da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojacupomcriar <título> | <detalhes>.
-- l24trocaslojacupomlistar — Lista cupons da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojacupomlistar [estado].
-- l24trocaslojacupomver — Consulta detalhes de cupons da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojacupomver <id>.
-- l24trocaslojacupomeditar — Edita cupons da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojacupomeditar <id> <campo> <valor>.
-- l24trocaslojavipcriar — Cria benefícios VIP da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojavipcriar <título> | <detalhes>.
-- l24trocaslojaviplistar — Lista benefícios VIP da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojaviplistar [estado].
-- l24trocaslojavipver — Consulta detalhes de benefícios VIP da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojavipver <id>.
-- l24trocaslojavipeditar — Edita benefícios VIP da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojavipeditar <id> <campo> <valor>.
-- l24trocaslojapedidocriar — Cria pedidos da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojapedidocriar <título> | <detalhes>.
-- l24trocaslojapedidolistar — Lista pedidos da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojapedidolistar [estado].
-- l24trocaslojapedidover — Consulta detalhes de pedidos da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojapedidover <id>.
-- l24trocaslojapedidoeditar — Edita pedidos da loja com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojapedidoeditar <id> <campo> <valor>.
-- l24trocaslojarecompensacriar — Cria recompensas resgatáveis com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojarecompensacriar <título> | <detalhes>.
-- l24trocaslojarecompensalistar — Lista recompensas resgatáveis com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojarecompensalistar [estado].
-- l24trocaslojarecompensaver — Consulta detalhes de recompensas resgatáveis com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojarecompensaver <id>.
-- l24trocaslojarecompensaeditar — Edita recompensas resgatáveis com validação, isolamento por grupo e trilha de auditoria. Uso: #l24trocaslojarecompensaeditar <id> <campo> <valor>.
-- l24perfilperfiltitulocriar — Cria títulos de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfiltitulocriar <título> | <detalhes>.
-- l24perfilperfiltitulolistar — Lista títulos de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfiltitulolistar [estado].
-- l24perfilperfiltitulover — Consulta detalhes de títulos de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfiltitulover <id>.
-- l24perfilperfiltituloeditar — Edita títulos de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfiltituloeditar <id> <campo> <valor>.
-- l24perfilperfilemblemacriar — Cria emblemas de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilemblemacriar <título> | <detalhes>.
-- l24perfilperfilemblemalistar — Lista emblemas de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilemblemalistar [estado].
-- l24perfilperfilemblemaver — Consulta detalhes de emblemas de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilemblemaver <id>.
-- l24perfilperfilemblemaeditar — Edita emblemas de perfil com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilemblemaeditar <id> <campo> <valor>.
-- l24perfilperfilprivacidadecriar — Cria preferências de privacidade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilprivacidadecriar <título> | <detalhes>.
-- l24perfilperfilprivacidadelistar — Lista preferências de privacidade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilprivacidadelistar [estado].
-- l24perfilperfilprivacidadever — Consulta detalhes de preferências de privacidade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilprivacidadever <id>.
-- l24perfilperfilprivacidadeeditar — Edita preferências de privacidade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilprivacidadeeditar <id> <campo> <valor>.
-- l24perfilperfilmetacriar — Cria metas pessoais com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilmetacriar <título> | <detalhes>.
-- l24perfilperfilmetalistar — Lista metas pessoais com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilmetalistar [estado].
-- l24perfilperfilmetaver — Consulta detalhes de metas pessoais com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilmetaver <id>.
-- l24perfilperfilmetaeditar — Edita metas pessoais com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilmetaeditar <id> <campo> <valor>.
-- l24perfilperfilcartaocriar — Cria cartões de apresentação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilcartaocriar <título> | <detalhes>.
-- l24perfilperfilcartaolistar — Lista cartões de apresentação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilcartaolistar [estado].
-- l24perfilperfilcartaover — Consulta detalhes de cartões de apresentação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilcartaover <id>.
-- l24perfilperfilcartaoeditar — Edita cartões de apresentação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24perfilperfilcartaoeditar <id> <campo> <valor>.
-- l24crmiapromptcriar — Cria modelos de perguntas para IA com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiapromptcriar <título> | <detalhes>.
-- l24crmiapromptlistar — Lista modelos de perguntas para IA com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiapromptlistar [estado].
-- l24crmiapromptver — Consulta detalhes de modelos de perguntas para IA com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiapromptver <id>.
-- l24crmiaprompteditar — Edita modelos de perguntas para IA com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiaprompteditar <id> <campo> <valor>.
-- l24crmiaresumocriar — Cria preferências de resumo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiaresumocriar <título> | <detalhes>.
-- l24crmiaresumolistar — Lista preferências de resumo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiaresumolistar [estado].
-- l24crmiaresumover — Consulta detalhes de preferências de resumo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiaresumover <id>.
-- l24crmiaresumoeditar — Edita preferências de resumo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiaresumoeditar <id> <campo> <valor>.
-- l24crmiatraducaocriar — Cria glossários de tradução com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiatraducaocriar <título> | <detalhes>.
-- l24crmiatraducaolistar — Lista glossários de tradução com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiatraducaolistar [estado].
-- l24crmiatraducaover — Consulta detalhes de glossários de tradução com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiatraducaover <id>.
-- l24crmiatraducaoeditar — Edita glossários de tradução com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiatraducaoeditar <id> <campo> <valor>.
-- l24crmiacontextocriar — Cria contextos de conversa com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiacontextocriar <título> | <detalhes>.
-- l24crmiacontextolistar — Lista contextos de conversa com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiacontextolistar [estado].
-- l24crmiacontextover — Consulta detalhes de contextos de conversa com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiacontextover <id>.
-- l24crmiacontextoeditar — Edita contextos de conversa com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiacontextoeditar <id> <campo> <valor>.
-- l24crmiafontecriar — Cria fontes autorizadas para consulta com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiafontecriar <título> | <detalhes>.
-- l24crmiafontelistar — Lista fontes autorizadas para consulta com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiafontelistar [estado].
-- l24crmiafontever — Consulta detalhes de fontes autorizadas para consulta com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiafontever <id>.
-- l24crmiafonteeditar — Edita fontes autorizadas para consulta com validação, isolamento por grupo e trilha de auditoria. Uso: #l24crmiafonteeditar <id> <campo> <valor>.
-- l24estoquefigurinhafilacriar — Cria fila de figurinhas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquefigurinhafilacriar <título> | <detalhes>.
-- l24estoquefigurinhafilalistar — Lista fila de figurinhas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquefigurinhafilalistar [estado].
-- l24estoquefigurinhafilaver — Consulta detalhes de fila de figurinhas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquefigurinhafilaver <id>.
-- l24estoquefigurinhafilaeditar — Edita fila de figurinhas com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquefigurinhafilaeditar <id> <campo> <valor>.
-- l24estoquemidialegendacriar — Cria legendas de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidialegendacriar <título> | <detalhes>.
-- l24estoquemidialegendalistar — Lista legendas de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidialegendalistar [estado].
-- l24estoquemidialegendaver — Consulta detalhes de legendas de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidialegendaver <id>.
-- l24estoquemidialegendaeditar — Edita legendas de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidialegendaeditar <id> <campo> <valor>.
-- l24estoquemidialicencacriar — Cria registros de licença de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidialicencacriar <título> | <detalhes>.
-- l24estoquemidialicencalistar — Lista registros de licença de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidialicencalistar [estado].
-- l24estoquemidialicencaver — Consulta detalhes de registros de licença de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidialicencaver <id>.
-- l24estoquemidialicencaeditar — Edita registros de licença de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidialicencaeditar <id> <campo> <valor>.
-- l24estoquemidiacatalogocriar — Cria catálogos de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidiacatalogocriar <título> | <detalhes>.
-- l24estoquemidiacatalogolistar — Lista catálogos de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidiacatalogolistar [estado].
-- l24estoquemidiacatalogover — Consulta detalhes de catálogos de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidiacatalogover <id>.
-- l24estoquemidiacatalogoeditar — Edita catálogos de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidiacatalogoeditar <id> <campo> <valor>.
-- l24estoquemidiacolecaocriar — Cria coleções de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidiacolecaocriar <título> | <detalhes>.
-- l24estoquemidiacolecaolistar — Lista coleções de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidiacolecaolistar [estado].
-- l24estoquemidiacolecaover — Consulta detalhes de coleções de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidiacolecaover <id>.
-- l24estoquemidiacolecaoeditar — Edita coleções de mídia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24estoquemidiacolecaoeditar <id> <campo> <valor>.
-- l24eventosxptemporadacriar — Cria temporadas de experiência com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosxptemporadacriar <título> | <detalhes>.
-- l24eventosxptemporadalistar — Lista temporadas de experiência com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosxptemporadalistar [estado].
-- l24eventosxptemporadaver — Consulta detalhes de temporadas de experiência com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosxptemporadaver <id>.
-- l24eventosxptemporadaeditar — Edita temporadas de experiência com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosxptemporadaeditar <id> <campo> <valor>.
-- l24eventosxpmissaocriar — Cria missões de experiência com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosxpmissaocriar <título> | <detalhes>.
-- l24eventosxpmissaolistar — Lista missões de experiência com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosxpmissaolistar [estado].
-- l24eventosxpmissaover — Consulta detalhes de missões de experiência com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosxpmissaover <id>.
-- l24eventosxpmissaoeditar — Edita missões de experiência com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosxpmissaoeditar <id> <campo> <valor>.
-- l24eventosnivelrecompensacriar — Cria recompensas por nível com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosnivelrecompensacriar <título> | <detalhes>.
-- l24eventosnivelrecompensalistar — Lista recompensas por nível com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosnivelrecompensalistar [estado].
-- l24eventosnivelrecompensaver — Consulta detalhes de recompensas por nível com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosnivelrecompensaver <id>.
-- l24eventosnivelrecompensaeditar — Edita recompensas por nível com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventosnivelrecompensaeditar <id> <campo> <valor>.
-- l24eventoseconomiametacriar — Cria metas de economia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventoseconomiametacriar <título> | <detalhes>.
-- l24eventoseconomiametalistar — Lista metas de economia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventoseconomiametalistar [estado].
-- l24eventoseconomiametaver — Consulta detalhes de metas de economia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventoseconomiametaver <id>.
-- l24eventoseconomiametaeditar — Edita metas de economia com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventoseconomiametaeditar <id> <campo> <valor>.
-- l24eventoseconomiabonuscriar — Cria bônus de atividade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventoseconomiabonuscriar <título> | <detalhes>.
-- l24eventoseconomiabonuslistar — Lista bônus de atividade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventoseconomiabonuslistar [estado].
-- l24eventoseconomiabonusver — Consulta detalhes de bônus de atividade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventoseconomiabonusver <id>.
-- l24eventoseconomiabonuseditar — Edita bônus de atividade com validação, isolamento por grupo e trilha de auditoria. Uso: #l24eventoseconomiabonuseditar <id> <campo> <valor>.
 - l24votacoesgruporegracriar — Cria regras operacionais de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24votacoesgruporegracriar <título> | <detalhes>.
 - l24votacoesgruporegralistar — Lista regras operacionais de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24votacoesgruporegralistar [estado].
 - l24votacoesgruporegraver — Consulta detalhes de regras operacionais de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24votacoesgruporegraver <id>.
@@ -2807,25 +2824,3 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l24votacoesgrupomoderacaolistar — Lista protocolos de moderação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24votacoesgrupomoderacaolistar [estado].
 - l24votacoesgrupomoderacaover — Consulta detalhes de protocolos de moderação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24votacoesgrupomoderacaover <id>.
 - l24votacoesgrupomoderacaoeditar — Edita protocolos de moderação com validação, isolamento por grupo e trilha de auditoria. Uso: #l24votacoesgrupomoderacaoeditar <id> <campo> <valor>.
-- l24suportetigrupopainelcriar — Cria painéis de administração de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupopainelcriar <título> | <detalhes>.
-- l24suportetigrupopainellistar — Lista painéis de administração de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupopainellistar [estado].
-- l24suportetigrupopainelver — Consulta detalhes de painéis de administração de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupopainelver <id>.
-- l24suportetigrupopaineleditar — Edita painéis de administração de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupopaineleditar <id> <campo> <valor>.
-- l24suportetibotlimitecriar — Cria limites operacionais do bot com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetibotlimitecriar <título> | <detalhes>.
-- l24suportetibotlimitelistar — Lista limites operacionais do bot com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetibotlimitelistar [estado].
-- l24suportetibotlimitever — Consulta detalhes de limites operacionais do bot com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetibotlimitever <id>.
-- l24suportetibotlimiteeditar — Edita limites operacionais do bot com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetibotlimiteeditar <id> <campo> <valor>.
-- l24suportetigrupoalertacriar — Cria alertas de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupoalertacriar <título> | <detalhes>.
-- l24suportetigrupoalertalistar — Lista alertas de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupoalertalistar [estado].
-- l24suportetigrupoalertaver — Consulta detalhes de alertas de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupoalertaver <id>.
-- l24suportetigrupoalertaeditar — Edita alertas de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupoalertaeditar <id> <campo> <valor>.
-- l24suportetigrupobackupcriar — Cria rotinas de backup de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupobackupcriar <título> | <detalhes>.
-- l24suportetigrupobackuplistar — Lista rotinas de backup de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupobackuplistar [estado].
-- l24suportetigrupobackupver — Consulta detalhes de rotinas de backup de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupobackupver <id>.
-- l24suportetigrupobackupeditar — Edita rotinas de backup de grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupobackupeditar <id> <campo> <valor>.
-- l24suportetigrupoacessocriar — Cria revisões de acesso do grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupoacessocriar <título> | <detalhes>.
-- l24suportetigrupoacessolistar — Lista revisões de acesso do grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupoacessolistar [estado].
-- l24suportetigrupoacessover — Consulta detalhes de revisões de acesso do grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupoacessover <id>.
-- l24suportetigrupoacessoeditar — Edita revisões de acesso do grupo com validação, isolamento por grupo e trilha de auditoria. Uso: #l24suportetigrupoacessoeditar <id> <campo> <valor>.
-
-Aliases são atalhos e não aumentam o total.
