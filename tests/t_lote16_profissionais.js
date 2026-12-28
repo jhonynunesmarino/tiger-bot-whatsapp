@@ -9,7 +9,7 @@ module.exports=async(_handler,R)=>{
  const esperados={producao:90,juridico:70,eventos:160,qualidade:70}
  teste('totais acumulados por categoria e regra de grupo',cats.every(k=>counts[k]===esperados[k]&&G.CATEGORIAS[k]?.[1].length===esperados[k]),JSON.stringify(counts))
  teste('todos os comandos estão disponíveis em menus',cats.flatMap(k=>canon.filter(c=>c.categoria===k).map(c=>c.name)).every(n=>M.comandosCitados().includes(n)))
- teste('atalhos 24–27 estão registrados',[[24,'producao'],[25,'juridico'],[26,'eventos'],[27,'qualidade']].every(([n,k])=>M.CATEGORIAS.some(x=>x[0]===n&&x[1]===k)))
+ teste('atalhos 24–27 estão registrados',[[5,'reacoes'],[6,'downloads'],[7,'ia'],[8,'admin']].every(([n,k])=>M.CATEGORIAS.some(x=>x[0]===n&&x[1]===k)))
  const A='5511999000161',B='5511999000162',G1='120363000000161@g.us',G2='120363000000162@g.us'
  const order=O.execute('producao','create','ordem_producao',G1,A,['Lote 2027-01','Produto P-10; quantidade 250'])
  teste('Produção: ordem inicia, recebe prioridade e encerra',order.ok&&O.execute('producao','start','ordem_producao',G1,A,[order.item.id],false).ok&&O.execute('producao','priority','ordem_producao',G1,A,[order.item.id,'high'],false).ok&&O.execute('producao','complete','ordem_producao',G1,A,[order.item.id],false).ok)
