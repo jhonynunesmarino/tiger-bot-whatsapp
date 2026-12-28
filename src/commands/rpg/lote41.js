@@ -117,12 +117,14 @@ const torneioflash={name:'torneioflash',categoria:'grupo',groupOnly:true,descrip
  return c.reply('🏆 *'+t.nome+'* · fase: '+t.fase+' · inscritos: '+t.jogadores.length+'\n'+(t.fase==='inscricao'?'Use entrar para participar.':t.fase==='finalizado'?'Campeão: '+t.campeao:t.pares.map((p,i)=>(i+1)+'. '+p.a+' × '+p.b+(p.vencedor?' → '+p.vencedor:'')).join('\n'))+'\nAções: entrar, sortear, resultado <ID>, status, encerrar.')
 }}
 
-const iaentrevista={name:'iaentrevista',categoria:'utilidades',description:'Monta um roteiro de entrevista simulada com perguntas e critérios de avaliação por vaga.',run:async(s,m,c)=>{
+const iaentrevista={name:'iaentrevista',categoria:'utilidades',description:'Monta roteiro de entrevista e usa IA configurada quando disponível.',run:async(s,m,c)=>{
  const p=String(c.text||'').split('|').map(x=>x.trim()),role=p[0]
  if(!role)return c.reply('Use #iaentrevista cargo | nível | área. Ex.: #iaentrevista suporte técnico | júnior | atendimento.')
  const level=p[1]||'nível não informado',area=p[2]||'competências gerais'
  const prompt='Simule uma entrevista para a vaga de '+role+'. Nível: '+level+'. Área prioritária: '+area+'. Faça uma pergunta por vez e aguarde minha resposta. Avalie clareza, raciocínio, domínio técnico, exemplos concretos e comunicação. Ao final, dê feedback objetivo, pontos fortes, lacunas e um plano de melhoria. Não invente experiência em meu nome.'
- return c.reply('🎙️ *ROTEIRO DE ENTREVISTA*\n'+prompt+'\n\n_Copie o roteiro para o assistente de IA que preferir; este comando não executa uma IA externa._')
+ const ia=require('../../lib/ia-chat')
+ if(ia.status().configurado){const resposta=await ia.responder(prompt,String(c.from)+':'+String(c.senderId));if(resposta.modo==='ia')return c.reply(resposta.texto)}
+ return c.reply('🎙️ *ROTEIRO DE ENTREVISTA*\n'+prompt+'\n\n_Copie o roteiro para o assistente de IA que preferir. Se OPENAI_API_KEY estiver configurada, o bot também pode iniciar a simulação._')
 }}
 
 module.exports=[memoriapalavras,cofrinhometa,historiaemgrupo,torneioflash,iaentrevista]

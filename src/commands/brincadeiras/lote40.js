@@ -78,10 +78,13 @@ const licencalink={name:'licencalink',categoria:'utilidades',description:'Valida
  return c.reply('✅ HTTPS aceito para análise: '+u.hostname+'. A autorização foi declarada por você, não verificada pelo bot. Respeite os termos do site e os direitos do titular.')
 }}
 
-const iaprompt={name:'iaprompt',categoria:'utilidades',description:'Monta prompt estruturado com objetivo, público, formato e restrições.',run:async(s,m,c)=>{
+const iaprompt={name:'iaprompt',categoria:'utilidades',description:'Monta prompt estruturado e usa IA configurada quando disponível.',run:async(s,m,c)=>{
  const p=String(c.text||'').split('|').map(x=>x.trim()),goal=p[0]
  if(!goal)return c.reply('Use #iaprompt objetivo | público | formato | restrições')
- return c.reply('🧩 PROMPT ESTRUTURADO\nAtue como especialista no tema. Objetivo: '+goal+'. Público: '+(p[1]||'público geral')+'. Formato: '+(p[2]||'tópicos claros')+'. Restrições: '+(p[3]||'não invente fatos; sinalize incertezas')+'. Revise coerência e clareza antes de concluir.\nCopie o texto para o assistente de IA que preferir.')
+ const prompt='Atue como especialista no tema. Objetivo: '+goal+'. Público: '+(p[1]||'público geral')+'. Formato: '+(p[2]||'tópicos claros')+'. Restrições: '+(p[3]||'não invente fatos; sinalize incertezas')+'. Revise coerência e clareza antes de concluir.'
+ const ia=require('../../lib/ia-chat')
+ if(ia.status().configurado){const resposta=await ia.responder(prompt,String(c.from)+':'+String(c.senderId));if(resposta.modo==='ia')return c.reply(resposta.texto)}
+ return c.reply('🧩 PROMPT ESTRUTURADO\n'+prompt+'\nCopie o texto para o assistente de IA que preferir. Se OPENAI_API_KEY estiver configurada, o bot também pode executar o prompt diretamente.')
 }}
 
 const turnosgrupo={name:'turnosgrupo',categoria:'grupo',groupOnly:true,description:'Fila de fala isolada por grupo, com entrada, saída, chamada e limpeza.',run:async(s,m,c)=>{
