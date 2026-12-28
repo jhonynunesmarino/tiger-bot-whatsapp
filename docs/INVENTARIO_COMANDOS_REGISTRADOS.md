@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **738 comandos únicos registrados** em **11 categorias**.
+Total: **763 comandos únicos registrados** em **11 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -14,7 +14,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | grupo | 71 |
 | minijogos | 99 |
 | perfil | 56 |
-| rpg | 99 |
+| rpg | 124 |
 | trocas | 45 |
 | utilidades | 104 |
 
@@ -624,6 +624,32 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - conquistas — Suas conquistas
 - guilda — Guildas: criar <nome> · entrar <nome> · sair · info · membros
 - perfil — Seu perfil: RPG, minijogos e brincadeiras
+
+- minerar — mineração por região.
+- buscartesouro — baús escondidos.
+- coletarervas — coleta botânica.
+- mapearregiao — cartografia persistente.
+- estudarbestiario — estudo de monstros.
+- rastrear — rastros de criaturas.
+- decifrarruna — enigmas rúnicos.
+- arqueologia — escavação de artefatos.
+- pescarraro — peixes raros.
+- pescarlegendario — pesca lendária.
+- desmontaritem — recupera fragmentos de equipamento.
+- cozinharaventura — refeição de aventura.
+- treinararma — domínio por arma.
+- domarcriatura — domesticação de criaturas.
+- petapelido — apelido do pet ativo.
+- petexpedicao — expedição do companheiro.
+- petduelo — duelo entre pets.
+- forjarmarca — marca personalizada na arma.
+- portalinstavel — portal entre regiões.
+- desafioarena — ondas da arena.
+- esquivartreino — treino de reflexos.
+- alquimiapratica — prática profissional de alquimia.
+- cacarecompensa — contrato de monstro.
+- guildaexpedicao — expedição de guilda.
+- purificarreliquia — purificação de materiais.
 
 ## trocas
 - enviaritem — Reserva e oferece itens do inventário a outro personagem: #enviaritem @pessoa <item> [quantidade].
