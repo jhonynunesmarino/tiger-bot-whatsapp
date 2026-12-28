@@ -24,7 +24,6 @@ async function iniciar() {
     await carregar('Minijogos', () => require('./src/lib/minijogos/jogos-sala'))
     await carregar('RPG', () => require('./src/lib/rpg/mundo'))
     await carregar('Perfis e rankings', () => require('./src/lib/perfil'))
-    await carregar('Mídia', () => require('./src/lib/midia'))
     await carregar('Administração', () => require('./src/lib/grupos'))
     const nucleo = await carregar('Conexão', () => require('./connect'))
 
