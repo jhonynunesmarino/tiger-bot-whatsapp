@@ -1457,15 +1457,22 @@ const LOTE25_COMMANDS=require('../commands/lote25')
 for(const cat of ["brincadeiras","minijogos","crm","estoque","eventos","geral","trocas","perfil","suporteti","votacoes"]){const destino=MENUS[cat]?cat:null;const itens=LOTE25_COMMANDS.filter(c=>c.categoria===cat).map(c=>[c.name,c.description,'🧩']);if(itens.length&&MENUS[destino])MENUS[destino].grupos.push(['Fluxos operacionais — Lote 25',itens])}
 const LOTE26_COMMANDS=require('../commands/lote26')
 for(const cat of ["brincadeiras","minijogos","crm","estoque","eventos","geral","perfil","suporteti","trocas","votacoes"]){const destino=MENUS[cat]?cat:null;const itens=LOTE26_COMMANDS.filter(c=>c.categoria===cat).map(c=>[c.name,c.description,'🧭']);if(itens.length&&MENUS[destino])MENUS[destino].grupos.push(['Operações finais — Lote 26',itens])}
+const LEGADO_INTERNO = [...LOTE25_COMMANDS, ...LOTE26_COMMANDS].filter(c => ['geral', 'trocas'].includes(c.categoria))
+MENUS.legado_interno = {
+    titulo: 'Arquivo interno de comandos não exibidos',
+    grupos: [['Referências internas', LEGADO_INTERNO.map(c => [c.name, c.description, '📦'])]]
+}
 const CATEGORIAS_PUBLICAS = new Set(CATEGORIAS.map(([, chave]) => chave))
 
+const MENUS_OCULTOS = new Set(['dados', 'rankings', 'perfil', 'pesquisa', 'ajuda', 'legado_interno'])
+
 function menuVisivel(chave, vistos = new Set()) {
-    if (!chave || vistos.has(chave)) return false
+    if (!chave || vistos.has(chave) || MENUS_OCULTOS.has(chave)) return false
     if (chave === 'principal') return true
     const menu = MENUS[chave]
     if (!menu) return false
     if (CATEGORIAS_PUBLICAS.has(chave)) return true
-    if (!menu.pai) return false
+    if (menu.pai === 'principal' || !menu.pai) return false
     const proximos = new Set(vistos)
     proximos.add(chave)
     return menuVisivel(menu.pai, proximos)
@@ -1487,6 +1494,7 @@ function filtrar(chave, pode, vistos = new Set()) {
         const [nome, sub] = c.split(' ')
         if (nome !== 'menu') return pode(nome)
         const destino = resolverMenu(sub)
+        if (!destino || (destino === 'dono' && !pode('dono'))) return false
         if (vistos.has(destino)) return true
         const f = filtrar(destino, pode, new Set(vistos))
         return Boolean(f && (f.itens?.length || f.grupos?.length))
