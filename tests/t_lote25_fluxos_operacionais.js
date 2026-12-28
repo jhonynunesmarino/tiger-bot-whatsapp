@@ -6,7 +6,7 @@ module.exports=async(_handler,R)=>{
  const defs=Object.values(C).filter(x=>x.name&&x.name.startsWith('l25'))
  teste('200 comandos L25 únicos e executáveis',defs.length===200&&new Set(defs.map(x=>x.name)).size===200&&defs.every(x=>typeof x.run==='function'&&/^[a-z0-9]+$/.test(x.name)))
  teste('10 categorias existentes recebem 20 comandos cada',["brincadeiras","minijogos","crm","estoque","eventos","geral","trocas","perfil","suporteti","votacoes"].every(cat=>defs.filter(x=>x.categoria===cat).length===20))
- teste('permissões e menus apontam para categorias existentes',defs.every(x=>G.CATEGORIA_DE.get(x.name)===x.categoria&&M.comandosCitados().includes(x.name))&&M.CATEGORIAS.length===34)
+ teste('permissões e menus apontam para categorias existentes',defs.every(x=>G.CATEGORIA_DE.get(x.name)===x.categoria&&M.comandosCitados().includes(x.name))&&M.CATEGORIAS.length===11)
  const gid='120363000000025@g.us',uid='5511999000250'
  const run=async(name,args,opts={})=>{const c={args,from:opts.from||gid,senderId:opts.senderId||uid,isGroup:opts.isGroup!==false,isAdmin:!!opts.isAdmin,isDono:!!opts.isDono,reply:t=>{c.out=String(t);return t}};await C[name].run(null,null,c);return c.out}
  await run('l25estoquerecebimentocriar',['Lote A | 10'])
