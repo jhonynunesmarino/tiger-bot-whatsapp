@@ -28,7 +28,7 @@ module.exports=async(_handler,R)=>{
  teste('portfólios pessoais isolados por usuário',hidden.includes('não encontrado'))
  const p=require(path.join(R,'package.json')),l=require(path.join(R,'package-lock.json')),inv=require('fs').readFileSync(path.join(R,'docs/INVENTARIO_COMANDOS_REGISTRADOS.md'),'utf8')
  teste('versão 9.0.0 sincronizada',p.version==='9.0.0'&&l.version==='9.0.0'&&l.packages[''].version==='9.0.0')
-  teste('inventário registra 3000 comandos',inv.includes('3000 comandos únicos registrados'))
+  teste('inventário registra 3000 comandos',inv.includes('3000 comandos únicos registrados'),inv.slice(0,180))
   teste('inventário registra 35 categorias',inv.includes('35 categorias'))
   teste('inventário não contém NaN ou undefined',!/NaN|undefined/.test(inv))
 }
