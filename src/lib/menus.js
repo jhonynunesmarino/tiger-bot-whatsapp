@@ -1431,7 +1431,7 @@ for(const [menu,itens] of Object.entries(EXTENSOES_LOTE23))if(MENUS[menu])MENUS[
 const LOTE25_COMMANDS=require('../commands/lote25')
 for(const cat of ["brincadeiras","minijogos","crm","estoque","eventos","geral","trocas","perfil","suporteti","votacoes"]){const destino=MENUS[cat]?cat:null;const itens=LOTE25_COMMANDS.filter(c=>c.categoria===cat).map(c=>[c.name,c.description,'🧩']);if(itens.length&&MENUS[destino])MENUS[destino].grupos.push(['Fluxos operacionais — Lote 25',itens])}
 const LOTE26_COMMANDS=require('../commands/lote26')
-for(const cat of ["brincadeiras","minijogos","crm","estoque","eventos","geral","perfil","suporteti","trocas","votacoes"]){const destino=MENUS[cat]?cat:'admin';const itens=LOTE26_COMMANDS.filter(c=>c.categoria===cat).map(c=>[c.name,c.description,'🧭']);if(itens.length&&MENUS[destino])MENUS[destino].grupos.push(['Operações finais — Lote 26',itens])}
+for(const cat of ["brincadeiras","minijogos","crm","estoque","eventos","geral","perfil","suporteti","trocas","votacoes"]){const destino=MENUS[cat]?cat:null;const itens=LOTE26_COMMANDS.filter(c=>c.categoria===cat).map(c=>[c.name,c.description,'🧭']);if(itens.length&&MENUS[destino])MENUS[destino].grupos.push(['Operações finais — Lote 26',itens])}
 const CATEGORIAS_PUBLICAS = new Set(CATEGORIAS.map(([, chave]) => chave))
 
 function menuVisivel(chave, vistos = new Set()) {
