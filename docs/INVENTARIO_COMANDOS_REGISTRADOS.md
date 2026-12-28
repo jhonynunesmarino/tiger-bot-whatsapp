@@ -659,7 +659,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - cassinominas — Escolha uma casa segura em tabuleiro 3×3 com mina escondida.
 - cassinoaviao — Jogo de voo: defina multiplicador de saque antes da queda aleatória.
 - cassinoplinko — Solte uma bolinha em sete casas com multiplicadores diferentes.
-- cassinocorrida — Escolha um dos quatro cavalos e dispute uma corrida simulada.
+- cassinocavalos — Escolha um dos quatro cavalos e dispute uma corrida simulada.
 - cassinojackpot — Contribua para jackpot progressivo de moedas fictícias com chance de levar o pote.
 - cassinoloteria — Compra bilhete para sorteio diário com número aleatório e prêmio acumulado.
 - cassinobilhete — Consulta os números de bilhetes comprados no sorteio atual.
@@ -670,12 +670,12 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - economiaquitar — Quita integralmente o empréstimo virtual e libera novo crédito.
 - economiaseguro — Compra proteção para a próxima aposta, com reembolso parcial se perder.
 - economiaseguroresgatar — Resgata reembolso de seguro após perder uma aposta protegida.
-- economialeiloes — Lista leilões virtuais abertos, lances atuais e tempo restante.
+- economiacontrato — Cria, consulta, lista ou cancela ofertas de crédito entre jogadores.
 - economiacobranca — Emite cobrança virtual para outro jogador com valor, descrição e prazo.
 - economiapagarcobranca — Paga uma cobrança recebida e transfere o valor ao criador.
 - economiacobrancas — Consulta cobranças virtuais emitidas e recebidas, com seus estados.
-- economialeilao — Cria, consulta ou encerra leilão de item fictício com prazo e maior lance.
-- economialance — Registra lance crescente em leilão aberto, devolvendo o lance anterior.
+- economiaaceitarcontrato — Aceita oferta de crédito reservada e recebe prazo de sete dias.
+- economiapagarcontrato — Quita contrato de crédito entre jogadores com juros e multa por atraso.
 ## trocas
 - enviaritem — Reserva e oferece itens do inventário a outro personagem: #enviaritem @pessoa <item> [quantidade].
 - itenspendentes — Lista envios de itens aguardando sua decisão ou resposta.
