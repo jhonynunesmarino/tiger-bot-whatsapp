@@ -675,9 +675,9 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 ## utilidades
 - figurinhainfo — Identifica mídia respondida e indica conversor adequado sem baixar o arquivo.
 - licencalink — Valida estrutura HTTPS e lembra que autorização não é verificada automaticamente.
-- iaprompt — Monta prompt estruturado com objetivo, público, formato e restrições.
+- iajogocriativo — Cria uma proposta de minijogo original para o grupo e usa IA configurada quando disponível.
 - emojiunicode — Inspeciona grafemas e pontos de código Unicode de um emoji ou sequência.
-- iaentrevista — Monta um roteiro de entrevista simulada com perguntas e critérios de avaliação por vaga.
+- iaaventura — Cria aventura interativa original e usa IA configurada para conduzir a narrativa.
 - atalhos — Lista as abreviações dos comandos
 - comandos — Lista todos os comandos por categoria
 - calc — Calculadora: #calc 25% de 80 · #calc (10+5)*3

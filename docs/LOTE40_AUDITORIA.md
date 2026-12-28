@@ -7,7 +7,7 @@
 - Novos comandos distintos nesta branch: **16**.
 - Total candidato: **738 comandos canônicos únicos / 11 categorias**.
 - Aliases e atalhos automáticos de menu não são contados.
-- A implementação anterior de 50 temas × 10 modos e os três auxiliares artificiais foram removidos da PR antes da versão final.
+- A implementação reprovada de 50 temas × 10 modos e os três auxiliares artificiais foram removidos da PR.
 
 ## Lote 40 — 11 comandos autorais
 
@@ -17,8 +17,8 @@
 - `figurinhainfo` — identifica a mídia respondida e orienta o fluxo sem baixar o arquivo.
 - `animepersona` — avatar de anime original com elemento, talento, relíquia e atributos.
 - `licencalink` — valida estrutura HTTPS e exige declaração de autorização; não verifica direitos.
-- `iaprompt` — construtor de prompt por objetivo, público, formato e restrições.
-- `turnosgrupo` — fila de fala isolada por grupo, com controles de administração.
+- `iajogocriativo` — cria minijogo original para grupo e chama a IA configurada quando disponível.
+- `turnosgrupo` — fila de fala isolada por grupo, com controles administrativos.
 - `tribunalgrupo` — julgamento fictício com voto individual e resultado por maioria.
 - `donodiagnostico` — diagnóstico operacional exclusivo do dono, sem exibir segredos.
 - `emojiunicode` — inspeção de grafemas e pontos de código Unicode.
@@ -29,21 +29,22 @@
 - `cofrinhometa` — meta de fichas com transferência entre carteira e poupança recreativa persistida.
 - `historiaemgrupo` — história colaborativa por grupo, com limite de contribuições.
 - `torneioflash` — torneio com inscrições, confrontos sorteados, registro de vencedores e campeão.
-- `iaentrevista` — roteiro de entrevista simulada por vaga, nível e área, sem alegar executar IA externa.
+- `iaaventura` — aventura interativa original conduzida pela IA configurada, com fallback de roteiro local.
 
-## Qualidade e CI
+## Qualidade, performance e CI
 
 - Comparação automática: 722 base, 16 novos, 0 removidos, 738 finais.
 - Inventário: 738 comandos em 11 categorias.
 - Suíte: **1.387 testes aprovados, 0 falhas**.
 - Sintaxe JavaScript: aprovada.
-- Benchmark CI: startup 59,31 → 64,39 ms (+8,6%); ping 0,034 → 0,034 ms (0%); RSS 65,78 → 66,05 MB (+0,4%). A inicialização subiu neste ensaio; a latência simulada do ping e a memória ficaram estáveis. Não é medição de rede WhatsApp.
-- O código de reprodução rápida da PR #37 e as otimizações da PR #39 não foram alterados.
+- Benchmark CI: startup 75,51 → 80,81 ms (+7,0%); ping 0,063 → 0,058 ms (-7,9%); RSS 66,01 → 66,19 MB (+0,3%). O ping simulado melhorou; startup subiu 5,30 ms neste ensaio e memória permaneceu praticamente estável. Não é medição de rede WhatsApp.
+- As implementações completas foram movidas para `src/lib/fun`; os módulos em `src/commands` agora registram metadados leves e carregam handlers sob demanda.
+- Os arquivos de reprodução rápida da PR #37 e as otimizações da PR #39 não foram alterados.
 
 ## Limpeza e escopo
 
 - Os 2.343 comandos profissionais removidos na PR #38 continuam ausentes.
-- A auditoria do ZIP original permanece: 9 já existiam, 99 da Etapa 3 foram integrados na PR #38, 1 comercial foi excluído e 391 de texto/matemática/cotidiano/organização ficaram fora do escopo.
-- Esses 391 itens não são contados como comandos de diversão.
-- A meta de 5.000 é uma meta de longo prazo; esta branch propõe 16 novos comandos reais, não 5.000.
+- Auditoria dos 500 extras originais: 9 já existiam, 99 da Etapa 3 foram integrados na PR #38, 1 comercial foi excluído e 391 de texto/matemática/cotidiano/organização ficaram fora do escopo.
+- Esses 391 itens não são contados como diversão.
+- A meta de 5.000 é de longo prazo; esta branch propõe 16 comandos reais, não 5.000.
 - A PR continua aberta e **não foi mergeada**. Aguarda revisão independente do Muse.
