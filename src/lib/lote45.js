@@ -113,7 +113,7 @@ function cenaVotar(s,m,c){
 }
 function cenaCapitulo(s,m,c){
  const x=db.data.cenas[chave(c)];if(!x)return resposta(c,erro('Nenhum capítulo aguarda apuração.'))
- if(x.estado==='pausa'){x.estado='decisao';db.salvar();return resposta(c,'📖 *CAPÍTULO '+x.capitulo+'*\\nA equipe precisa decidir como reagir ao encontro.\\nA) negociar e descobrir a intenção; B) preparar uma estratégia de fuga.\\nUse #cenavotar A ou B.')}
+ if(x.estado==='pausa'){x.estado='decisao';db.salvar();return resposta(c,'📖 *CAPÍTULO '+x.capitulo+'*\nA equipe precisa decidir como reagir ao encontro.\nA) negociar e descobrir a intenção; B) preparar uma estratégia de fuga.\nUse #cenavotar A ou B.')}
  if(x.estado!=='decisao')return resposta(c,erro('Nenhum capítulo aguarda apuração.'))
  const a=Object.values(x.votos).filter(v=>v==='a').length,b=Object.values(x.votos).filter(v=>v==='b').length,escolha=a===b?'a':a>b?'a':'b'
  const textoCap=escolha==='a'?'A torre revela um mapa vivo e uma guardiã desafia o grupo a provar sua coragem.':'As lanternas conduzem a um jardim noturno; uma criatura ferida oferece uma aliança.'
