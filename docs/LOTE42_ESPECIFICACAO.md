@@ -1,4 +1,4 @@
-# Lote 42 — especificação de expansão (110 candidatos)
+# Lote 42 — especificação de expansão (101 candidatos)
 
 **Estado:** branch de trabalho criada a partir da main pós-PR #40. Este documento é planejamento, não inventário nem afirmação de comandos implementados. Nenhum nome abaixo conta para o total até existir handler próprio, registro, menu e teste.
 
@@ -17,7 +17,7 @@
 | Brincadeiras | 10 | improviso, desenho, mímica, debate, enigmas e desafios de grupo |
 | Dono / Premium / VIP | 10 | checklists de operação, permissões, backup, rotação de credenciais e auditoria segura |
 | Utilidades leves | 10 | texto, palíndromo, anagrama, Morse, Braille, Unicode, sorteios e fusos |
-| **Total de candidatos** | **101** | A lista final será ampliada para 110 somente se cada recurso passar revisão de duplicidade e utilidade. |
+| **Total de candidatos** | **101** | A lista final poderá ser ampliada somente se cada recurso passar revisão de duplicidade e utilidade. |
 
 ## Regras de implementação
 
