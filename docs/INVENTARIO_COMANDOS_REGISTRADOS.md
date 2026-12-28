@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **788 comandos únicos registrados** em **11 categorias**.
+Total: **813 comandos únicos registrados** em **11 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -149,6 +149,31 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - placarcharada — Placar das charadas neste chat
 - quem — Sorteia um participante do grupo
 - historiaemgrupo — Escreva uma história em grupo, com contribuições curtas e ordem preservada.
+- legendadesafio — Abre disputa de legendas textuais com tema e votação anônima.
+- legendasubmeter — Envia legenda única para a disputa coletiva.
+- legendavotar — Vota uma vez em legenda alheia sem revelar placar parcial.
+- legendaresultado — Encerra disputa e revela classificação por votos.
+- rimaprimeiro — Abre duelo de rimas com palavra-alvo e terminação obrigatória.
+- rimaresponder — Registra rima inédita por pessoa e pontua variedade.
+- rimaplacar — Encerra duelo e revela a roda de rimas.
+- palavracorrente — Joga corrente validando letra final e evitando repetição.
+- palavracorrentefim — Encerra corrente e mostra sequência e participação.
+- telefoneabrir — Inicia telefone sem fio e guarda frase original.
+- telefonepassar — Repassa mensagem alterada; cada membro participa uma vez.
+- telefonecomparar — Revela original e versão final e mede fidelidade.
+- debateabrir — Abre debate binário com tema e lados SIM/NÃO.
+- debateargumentar — Registra argumento por pessoa em um dos lados.
+- debatevotar — Computa voto secreto sem autoavaliação.
+- debateresultado — Encerra debate e compara votos e argumentos.
+- duelomimica — Sorteia missão de mímica e abre palpites do grupo.
+- mimicachute — Envia palpite e premia o primeiro acerto da mímica.
+- mimicapontuar — Revela missão de mímica e encerra rodada.
+- emojibatalha — Abre enigma visual com sequência de emojis.
+- emojichute — Tenta decifrar sequência e premia primeiro acerto.
+- emojipontuar — Revela solução do enigma de emojis.
+- sloganbatalha — Abre batalha de slogans com tema e júri.
+- slogansubmeter — Inscreve uma frase original por pessoa.
+- sloganjulgar — Vota em slogan alheio e apura a disputa.
 
 ## clans
 - guildaconvidar — Convida um jogador com personagem para a guilda: #guildaconvidar @pessoa.
