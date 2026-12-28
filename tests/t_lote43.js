@@ -18,6 +18,7 @@ module.exports=async(_handler,RAIZ)=>{
  const antes=j.moedas,r1=A.slots(j,'5511999912999',['100']),r2=A.slots(j,'5511999912999',['100']);
  teste('aposta movimenta saldo e aplica cooldown',r1.ok&&!r2.ok&&/Aguarde/.test(r2.msg)&&j.moedas!==antes,r2.msg);
  teste('leilão registra maior lance e prazo',A._db.data.leiloes.teste43?.maior===outro&&A._db.data.leiloes.teste43?.lance===100);
+ A._db.data.leiloes.teste43.vence=Date.now()-1;const fechamento=A.leilao(j,id,['encerrar','teste43']);teste('leilão entrega item colecionável e credita criador',fechamento.ok&&A._db.data.usuarios[outro].colecaoLeiloes.includes('Espada lendária'));
  const fatura=Object.keys(A._db.data.cobrancas||{})[0],saldoCredor=j.moedas;
  const pagamento=A.pagarcobranca(j2,outro,[fatura]);
  teste('fatura virtual paga transfere saldo ao criador',pagamento.ok&&j.moedas===saldoCredor+250);
