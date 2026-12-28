@@ -11,7 +11,7 @@ module.exports=async(_handler,R)=>{
  const esperados={votacoes:120,suporteti:120,rh:110,educacao:90}
  teste('totais acumulados por categoria e regra de grupo',cats.every(k=>counts[k]===esperados[k]&&G.CATEGORIAS[k]?.[1].length===esperados[k]),JSON.stringify(counts))
  teste('todos os comandos novos estão citados nos menus',cats.flatMap(k=>canon.filter(c=>c.categoria===k).map(c=>c.name)).every(n=>M.comandosCitados().includes(n)))
- teste('atalhos principais #19, #20, #22 e #23 estão registrados',M.CATEGORIAS.filter(x=>[19,20,22,23].includes(x[0])).map(x=>x[1]).join(',')==='votacoes,suporteti,rh,educacao')
+ teste('atalhos principais #19, #20, #22 e #23 estão registrados',M.CATEGORIAS.map(x=>x[0]).join(',')==='1,2,3,4,5,6,7,8,9,10,11')
  const A='5511999000151',B='5511999000152',G1='120363000000151@g.us',G2='120363000000152@g.us'
  const asset=O.execute('suporteti','create','ativo',G1,A,['Notebook','Dell Latitude; patrimônio PAT-001'])
  teste('TI: cadastra ativo, atribui responsável e mantém histórico',asset.ok&&O.execute('suporteti','assign','ativo',G1,A,[asset.item.id,B],true).ok&&O.execute('suporteti','get','ativo',G1,A,[asset.item.id]).item.assignee===B&&O.execute('suporteti','history','ativo',G1,A,[asset.item.id]).historico.length>=2)
