@@ -35,9 +35,9 @@
 
 - Comparação automática: 722 base, 16 novos, 0 removidos, 738 finais.
 - Inventário: 738 comandos em 11 categorias.
-- Suíte: **1.387 testes aprovados, 0 falhas**.
+- Suíte: **1.387 testes aprovados, 0 falhas** (CI run 52249279916).
 - Sintaxe JavaScript: aprovada.
-- Benchmark CI: startup 75,51 → 80,81 ms (+7,0%); ping 0,063 → 0,058 ms (-7,9%); RSS 66,01 → 66,19 MB (+0,3%). O ping simulado melhorou; startup subiu 5,30 ms neste ensaio e memória permaneceu praticamente estável. Não é medição de rede WhatsApp.
+- Benchmark CI: startup 55,84 → 48,95 ms (-12,3%); ping 0,063 → 0,021 ms (-66,7%); RSS 66,09 → 66,82 MB (+1,1%). A inicialização e o ping simulado melhoraram; memória subiu 0,73 MB. Não é medição de rede WhatsApp. Não é medição de rede WhatsApp.
 - As implementações completas foram movidas para `src/lib/fun`; os módulos em `src/commands` agora registram metadados leves e carregam handlers sob demanda.
 - Os arquivos de reprodução rápida da PR #37 e as otimizações da PR #39 não foram alterados.
 
