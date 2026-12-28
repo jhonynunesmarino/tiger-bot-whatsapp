@@ -1,39 +1,29 @@
-const { teste, secao } = require('./_helpers')
-const path = require('path')
-
-module.exports = async (_handler, RAIZ) => {
-    const commands = require(path.join(RAIZ, 'src/commands'))
-    const lote = require(path.join(RAIZ, 'src/commands/brincadeiras/lote40'))
-    const jogos = lote.filter(c => c.lote40)
-    secao('Lote 40 — 500 desafios temáticos')
-    teste('500 comandos novos no lote', jogos.length === 500, String(jogos.length))
-    const nomes = jogos.map(c => c.name)
-    teste('nomes canônicos únicos sem aliases', new Set(nomes).size === 500)
-    teste('todos os 500 comandos foram registrados', jogos.every(c => commands[c.name]?.name === c.name))
-    teste('todos pertencem à categoria de brincadeiras', jogos.every(c => c.categoria === 'brincadeiras'))
-    const saidas = []
-    for (let i = 0; i < jogos.length; i++) {
-        await jogos[i].run(null, null, {
-            from: 'lote40-teste-' + i, senderId: 'jogador-' + i, pushname: 'Teste',
-            prefix: '#', command: jogos[i].name, args: [],
-            reply: async texto => { saidas.push(String(texto)) }
-        })
-    }
-    teste('cada comando inicia um desafio com instruções', saidas.length === 500 && saidas.every(x => x.length > 30))
-    const primeiro = jogos[0]
-    const contexto = {
-        from: 'lote40-resposta-teste', senderId: 'jogador-correto', pushname: 'Teste',
-        prefix: '#', command: primeiro.name, args: [], text: '',
-        reply: async texto => { saidas.push(String(texto)) }
-    }
-    await primeiro.run(null, null, contexto)
-    const responder = lote.find(c => c.name === 'lote40responder')
-    await responder.run(null, null, { ...contexto, command: 'lote40responder', text: 'onca', args: ['onca'] })
-    teste('resposta correta valida a rodada e concede ponto', saidas.at(-1).includes('Correto!'))
-    const catalogo = lote.find(c => c.name === 'lote40')
-    await catalogo.run(null, null, { ...contexto, command: 'lote40', args: ['20'], text: '20' })
-    teste('catálogo pagina os 500 desafios até a página 20', saidas.at(-1).includes('20/20') && saidas.at(-1).includes('#desafioenigmas'))
-    const placar = lote.find(c => c.name === 'lote40placar')
-    await placar.run(null, null, { ...contexto, command: 'lote40placar', args: [], text: '' })
-    teste('placar apresenta os pontos conquistados', saidas.at(-1).includes('jogador-correto'))
+const {teste,secao}=require('./_helpers')
+const path=require('path')
+module.exports=async(_handler,RAIZ)=>{
+ const fs=require('fs'),lote=require(path.join(RAIZ,'src/commands/brincadeiras/lote40')),registry=require(path.join(RAIZ,'src/commands'))
+ const names=lote.map(c=>c.name)
+ secao('Lote 40 — diversidade funcional')
+ teste('11 comandos autorais, sem inflar com 500 combinações',names.length===11,String(names.length))
+ teste('nomes canônicos únicos',new Set(names).size===names.length)
+ teste('sem aliases contados',lote.every(c=>!c.aliases||!c.aliases.length))
+ teste('handlers realmente distintos',new Set(lote.map(c=>c.run)).size===lote.length)
+ teste('todos registrados',lote.every(c=>registry[c.name]&&registry[c.name].name===c.name))
+ const src=fs.readFileSync(path.join(RAIZ,'src/commands/brincadeiras/lote40.js'),'utf8')
+ teste('sem gerador tema × modo ou palavra fixa',!/TEMAS\s*=|MODOS\s*=|lote40responder|for\s*\([^)]*TEMAS/i.test(src))
+ const out=[],ctx=(extra={})=>({from:'lote40-g',senderId:'5511999990000',pushname:'Teste',prefix:'#',args:[],text:'',isGroup:true,isAdmin:true,isDono:false,reply:async t=>{out.push(String(t));return t},...extra})
+ const cmd=n=>lote.find(x=>x.name===n)
+ await cmd('codigoquatro').run(null,null,ctx());teste('quebra-código abre jogo com limite',/8 tentativas/.test(out.at(-1)))
+ await cmd('trilhaheroi').run(null,null,ctx({args:['iniciar']}));teste('RPG inicia aventura com bifurcação',/ponte suspensa/.test(out.at(-1)))
+ await cmd('trilhaheroi').run(null,null,ctx({args:['1']}));teste('RPG altera estado após escolha',/tábua|bolsa|ponte/i.test(out.at(-1)))
+ await cmd('cofreduelo').run(null,null,ctx({args:['saldo'],senderId:'5511888880000'}));teste('cassino usa fichas virtuais identificadas',/100/.test(out.at(-1))&&/fichas/.test(out.at(-1)))
+ await cmd('iaprompt').run(null,null,ctx({text:'roteiro | iniciantes | tópicos | não inventar dados'}));teste('prompt estrutura quatro dimensões',/iniciantes/.test(out.at(-1))&&/não inventar dados/.test(out.at(-1)))
+ await cmd('emojiunicode').run(null,null,ctx({text:'🐯'}));teste('inspector Unicode apresenta code point',/U\+1F405/.test(out.at(-1)))
+ await cmd('turnosgrupo').run(null,null,ctx({args:['entrar']}));teste('fila registra participante',/entrou/.test(out.at(-1)))
+ await cmd('tribunalgrupo').run(null,null,ctx({args:['abrir','quem pegou a pizza?']}));teste('tribunal abre caso informado',/TRIBUNAL ABERTO/.test(out.at(-1)))
+ await cmd('tribunalgrupo').run(null,null,ctx({args:['votar','culpado'],senderId:'5511777770000'}));teste('tribunal aceita voto individual',/Voto registrado/.test(out.at(-1)))
+ await cmd('licencalink').run(null,null,ctx({text:'http://example.com'}));teste('validador rejeita HTTP',/HTTPS/.test(out.at(-1)))
+ await cmd('figurinhainfo').run(null,{message:{}},ctx());teste('diagnóstico de figurinha orienta sem baixar',/Responda a uma foto/.test(out.at(-1)))
+ await cmd('animepersona').run(null,null,ctx());teste('avatar gera personagem original',/AVATAR ORIGINAL/.test(out.at(-1)))
+ await cmd('donodiagnostico').run({user:{id:'bot'}},null,ctx());teste('diagnóstico do dono não revela segredo',/Nenhuma chave/.test(out.at(-1)))
 }

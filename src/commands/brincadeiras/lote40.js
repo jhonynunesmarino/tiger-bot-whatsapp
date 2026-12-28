@@ -1,142 +1,121 @@
-// Lote 40 — 500 minijogos temáticos originais, sem aliases.
-// Cada par tema × mecânica registra um comando canônico próprio.
-const TEMAS = [
- ['animais','Animais','🐾',['onca','tamandua','capivara','lobo','raposa','pinguim','golfinho','tartaruga','camaleao','coruja']],
- ['aves','Aves','🦜',['arara','tucano','aguia','falcao','corvo','andorinha','flamingo','pavao','cisne','canario']],
- ['oceano','Vida marinha','🌊',['coral','polvo','arraia','lagosta','medusa','marlin','atum','concha','recife','anemona']],
- ['insetos','Insetos','🦋',['abelha','formiga','borboleta','libelula','besouro','grilo','cigarra','joaninha','vespa','mariposa']],
- ['dinossauros','Dinossauros','🦖',['tiranossauro','triceratops','estegossauro','velociraptor','braquiossauro','anquilossauro','espinossauro','parasaurolofo','alossauro','oviraptor']],
- ['astronomia','Astronomia','🌌',['nebulosa','galaxia','cometa','asteroide','meteoro','supernova','quasar','pulsar','exoplaneta','cosmos']],
- ['planetas','Planetas','🪐',['mercurio','venus','terra','marte','jupiter','saturno','urano','netuno','ceres','plutao']],
- ['natureza','Natureza','🌿',['cachoeira','floresta','deserto','geleira','vulcao','savana','manguezal','canion','pradaria','pantano']],
- ['flores','Flores','🌺',['girassol','orquidea','hibisco','lavanda','tulipa','camelia','petunia','margarida','azaleia','hortensia']],
- ['frutas','Frutas','🍉',['acerola','amora','banana','caju','figo','goiaba','jabuticaba','kiwi','manga','pitaya']],
- ['vegetais','Vegetais','🥕',['abobora','berinjela','beterraba','brocolis','cenoura','chuchu','inhame','mandioca','pepino','rabanete']],
- ['sobremesas','Sobremesas','🍰',['pudim','brigadeiro','quindim','pavlova','cheesecake','brownie','manjar','gelatina','tiramisu','panqueca']],
- ['comidas','Comidas brasileiras','🍲',['feijoada','moqueca','acaraje','lasanha','risoto','escondidinho','farofa','canjica','tapioca','cuscuz']],
- ['especiarias','Especiarias','🌶️',['canela','cravo','nozmoscada','curcuma','gengibre','cardamomo','paprica','cominho','baunilha','alecrim']],
- ['mitologia','Mitologia','⚡',['zeus','hera','poseidon','atena','apolo','artemis','ares','hermes','afrodite','hades']],
- ['fantasia','Fantasia','🧙',['dragao','elfo','orc','gnomo','fada','centauro','grifo','unicornio','feiticeiro','duende']],
- ['criaturas','Criaturas lendarias','👻',['vampiro','lobisomem','zumbi','fantasma','sereia','kraken','golem','banshee','quimera','espectro']],
- ['magia','Objetos magicos','🔮',['grimorio','varinha','caldeirao','encantamento','portal','runas','pocao','amuleto','cristal','feitico']],
- ['cinema','Cinema','🎬',['diretor','roteiro','claquete','estreia','figurino','cenografia','trailer','elenco','camera','edicao']],
- ['animacao','Animacao','🎨',['desenho','stopmotion','anime','cartoon','storyboard','render','personagem','dublagem','quadro','animador']],
- ['series','Series','📺',['episodio','temporada','piloto','finale','spinof','maratona','streaming','cliffhanger','abertura','recapitulacao']],
- ['superpoderes','Superpoderes','🦸',['invisibilidade','telepatia','telecinese','voo','superforca','metamorfose','regeneracao','velocidade','precognicao','camuflagem']],
- ['quadrinhos','Quadrinhos','💥',['gibi','balao','vinheta','onomatopeia','heroi','vilao','editor','ilustrador','roteirista','graphicnovel']],
- ['videogames','Videogames','🎮',['joystick','console','avatar','checkpoint','levelup','savegame','respawn','hitbox','skin','speedrun']],
- ['tabuleiro','Jogos de tabuleiro','🎲',['xadrez','damas','go','domino','detetive','ludo','war','carcassonne','monopoly','scrabble']],
- ['cartas','Jogos de cartas','🃏',['baralho','curinga','as','rei','dama','valete','truco','poker','canastra','blackjack']],
- ['esportes','Esportes','🏅',['futebol','basquete','volei','handebol','tenis','beisebol','criquete','rugby','esgrima','judo']],
- ['olimpicos','Esportes olimpicos','🥇',['atletismo','natacao','ginastica','remo','ciclismo','saltos','hipismo','canoagem','taekwondo','patinacao']],
- ['musica','Musica','🎵',['melodia','ritmo','acorde','refrao','harmonia','improviso','compasso','tonalidade','solo','dueto']],
- ['instrumentos','Instrumentos musicais','🎻',['violao','piano','violino','flauta','bateria','trompete','saxofone','harpa','clarinete','acordeao']],
- ['danca','Dancas','💃',['samba','forro','tango','salsa','ballet','frevo','maracatu','flamenco','breakdance','valsa']],
- ['arte','Artes','🖼️',['pintura','escultura','colagem','aquarela','gravura','mosaico','ceramica','origami','grafite','ilustracao']],
- ['cores','Cores','🌈',['vermelho','azul','amarelo','verde','roxo','laranja','cinza','magenta','ciano','turquesa']],
- ['geografia','Geografia','🗺️',['peninsula','arquipelago','istmo','delta','planalto','vale','cordilheira','fiorde','desfiladeiro','planicie']],
- ['paises','Paises','🌍',['brasil','canada','japao','egito','india','italia','quenia','peru','grecia','nepal']],
- ['capitais','Capitais','🏙️',['brasilia','ottawa','toquio','cairo','nova_delhi','lisboa','roma','nairobi','lima','atenas']],
- ['idiomas','Idiomas','🗣️',['portugues','espanhol','ingles','frances','italiano','alemao','japones','arabe','russo','coreano']],
- ['literatura','Literatura','📚',['romance','conto','cronica','novela','ensaio','biografia','epopeia','ficcao','fabula','satira']],
- ['poesia','Poesia','✒️',['soneto','haicai','verso','estrofe','rima','metafora','aliteracao','ode','acrostico','cordel']],
- ['ciencias','Ciencias','🔬',['hipotese','experimento','observacao','teoria','amostra','variavel','metodo','dado','analise','descoberta']],
- ['fisica','Fisica','⚛️',['gravidade','inercia','friccao','energia','momento','pressao','magnetismo','eletricidade','onda','atomo']],
- ['quimica','Quimica','🧪',['molecula','elemento','ligacao','solucao','solvente','catalisador','polimero','oxidacao','acido','base']],
- ['biologia','Biologia','🧬',['celula','mitose','dna','genoma','enzima','bacteria','fungo','ecossistema','clorofila','mutacao']],
- ['tecnologia','Tecnologia pop','🤖',['algoritmo','hardware','software','servidor','interface','robotica','criptografia','sensor','pixel','holograma']],
- ['inventos','Grandes inventos','💡',['bussola','imprensa','telefone','radio','televisao','pararraios','locomotiva','helicoptero','termometro','binoculo']],
- ['exploracao','Exploracao','🧭',['expedicao','submarino','astronauta','cartografia','acampamento','escalada','mergulho','observatorio','trilha','caverna']],
- ['transporte','Transportes','🚲',['bicicleta','patinete','skate','bonde','metro','navio','veleiro','dirigivel','teleferico','monociclo']],
- ['arquitetura','Arquitetura','🏛️',['arco','domo','coluna','abobada','fachada','vitral','obelisco','torre','ponte','pavilhao']],
- ['folclore','Folclore brasileiro','🪇',['saci','curupira','boitata','caipora','iara','negrinho','mulasemcabeca','corpseco','mapinguari','boto']],
- ['enigmas','Enigmas e padroes','🧩',['paradoxo','labirinto','criptograma','enigma','ilusao','simetria','fractal','caleidoscopio','palindromo','ambigrama']]
-]
-const MODOS = [
- ['quiz','Quiz relampago'], ['anagrama','Anagrama'], ['emoji','Codigo de emojis'],
- ['charada','Charada'], ['intruso','Encontre o intruso'], ['mimica','Mimica'],
- ['tabu','Palavra proibida'], ['completar','Complete a pista'],
- ['missao','Missao de aventura'], ['desafio','Desafio em grupo']
-]
-const partidas = new Map()
-const pontos = new Map()
-const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')
-const EMOJIS = ['🍎','🐝','🐱','🐬','🐘','🦊','🍇','🏠','🧊','🃏','🔑','🦁','🌙','🌊','🦉','🐼','👑','⭐','🌴','☂️','🚀','🌋','🌈','🐺','❌','🧩']
-function codificar(palavra) {
- return [...norm(palavra)].map(c => EMOJIS[c.charCodeAt(0)-97] || '🔹').join(' ')
-}
-function embaralhar(palavra) {
- const a=[...palavra]
- if(a.length<3)return a.reverse().join('')
- const k=Math.max(1,Math.floor(a.length/3))
- return a.slice(k).concat(a.slice(0,k)).join('')
-}
-function prompt(modo, tema, palavra, intruso) {
- const letras=[...palavra]
- if(modo==='quiz')return tema[2]+' *Quiz '+tema[1]+'*\\nQual palavra desta categoria tem '+letras.length+' letras, comeca por *'+letras[0]+'* e termina por *'+letras[letras.length-1]+'*?'
- if(modo==='anagrama')return '🔀 *Anagrama '+tema[1]+'*\\nOrganize as letras: *'+embaralhar(palavra)+'*'
- if(modo==='emoji')return '🔐 *Codigo de emojis '+tema[1]+'*\\nDecifre: '+codificar(palavra)+'\\n_(a=🍎, b=🐝, c=🐱 ... z=🧩)_'
- if(modo==='charada')return '🧩 *Charada '+tema[1]+'*\\nSou uma palavra desta categoria. Tenho '+letras.length+' letras; comeco com *'+letras[0]+'* e termino com *'+letras[letras.length-1]+'*. Quem sou?'
- if(modo==='intruso')return '🕵️ *Intruso '+tema[1]+'*\\nQual item nao pertence a categoria?\\n'+intruso.map((x,i)=>(i+1)+'. '+x).join('\\n')+'\\nResponda com o numero.'
- if(modo==='mimica')return '🎭 *Mimica '+tema[1]+'*\\nRepresente sem falar: *'+palavra+'*. O grupo tenta descobrir com #lote40responder.'
- if(modo==='tabu')return '🤐 *Palavra proibida '+tema[1]+'*\\nExplique *'+palavra+'* sem falar a palavra, sem soletrar e sem traduzir. O grupo tenta adivinhar.'
- if(modo==='completar')return '✍️ *Complete a pista '+tema[1]+'*\\nNa categoria '+tema[1]+', qual palavra tem '+letras.length+' letras e comeca com *'+letras[0]+'*? Complete: ______.'
- if(modo==='missao')return '⚔️ *Missao '+tema[1]+'*\\nSeu personagem encontrou um selo antigo. Para abrir o portal, descubra a palavra de '+letras.length+' letras que comeca com *'+letras[0]+'* e termina com *'+letras[letras.length-1]+'*.'
- return '🏆 *Desafio em grupo '+tema[1]+'*\\nPrimeira pessoa a descobrir a palavra de '+letras.length+' letras, inicial *'+letras[0]+'*, final *'+letras[letras.length-1]+'*, vence a rodada.'
-}
-const comandos = []
-for (let ti=0;ti<TEMAS.length;ti++) {
- const tema=TEMAS[ti]
- for (let mi=0;mi<MODOS.length;mi++) {
-  const [modo,titulo]=MODOS[mi]
-  const palavra=tema[3][mi]
-  const nome=modo+tema[0]
-  comandos.push({
-   name:nome, categoria:'brincadeiras', lote40:true,
-   description:titulo+' tematico: '+tema[1]+'.',
-   run:async(_sock,_msg,ctx)=>{
-    let resposta=palavra, extras=[]
-    if(modo==='intruso'){
-     const outra=TEMAS[(ti+7)%TEMAS.length]
-     resposta=outra[3][(mi+3)%10]
-     extras=[...tema[3].filter(x=>x!==palavra).slice(0,3),resposta]
-     for(let i=extras.length-1;i>0;i--){const j=(ti+mi+i)% (i+1);[extras[i],extras[j]]=[extras[j],extras[i]]}
-     resposta=String(extras.indexOf(resposta)+1)
-    }
-    partidas.set(ctx.from,{resposta:norm(resposta),modo,tema:tema[1],autor:ctx.senderId,tentativas:0})
-    if(partidas.size>500)partidas.delete(partidas.keys().next().value)
-    return ctx.reply(prompt(modo,tema,palavra,extras)+'\\n\\n💬 Responda com *'+ctx.prefix+'lote40responder <resposta>*.')
-   }
-  })
+// Lote 40 — tranche revisada: mecânicas autorais e independentes, sem matriz gerada.
+const crypto=require('crypto')
+const {criarStore}=require('../../lib/store')
+const midia=require('../../lib/midia')
+const codigos=new Map(), trilhas=new Map(), filas=new Map(), tribunais=new Map()
+const cassino=criarStore('lote40-cassino',{jogadores:{}})
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+const rnd=n=>crypto.randomInt(0,n)
+const key=c=>String(c.from)+':'+String(c.senderId)
+const wallet=id=>cassino.data.jogadores[id]||(cassino.data.jogadores[id]={fichas:100,partidas:0,ganhos:0,perdas:0,historico:[]})
+
+const codigoquatro={name:'codigoquatro',categoria:'minijogos',description:'Quebra-código com quatro dígitos únicos e pistas de posição.',run:async(s,m,c)=>{
+ const id=String(c.from),guess=String(c.args[0]||'')
+ if(norm(guess)==='parar'){codigos.delete(id);return c.reply('Rodada encerrada.')}
+ if(!/^\d{4}$/.test(guess)||new Set(guess).size!==4){
+  const digits=[...'0123456789'];for(let i=digits.length-1;i>0;i--){const j=rnd(i+1);[digits[i],digits[j]]=[digits[j],digits[i]]}
+  codigos.set(id,{secret:digits.slice(0,4).join(''),tries:0})
+  return c.reply('🔐 QUEBRA-CÓDIGO\nDescubra quatro dígitos diferentes. Cada palpite informa quantos estão na posição certa e quantos aparecem em outra posição. Você tem 8 tentativas. Use #codigoquatro parar para encerrar.')
  }
-}
-comandos.push({
- name:'lote40',categoria:'brincadeiras',description:'Catalogo paginado dos 500 novos desafios tematicos.',
- run:async(_s,_m,ctx)=>{
-  const pagina=Math.max(1,Math.min(20,Number(ctx.args?.[0])||1))
-  const inicio=(pagina-1)*25
-  const lista=comandos.filter(c=>c.lote40).slice(inicio,inicio+25)
-  return ctx.reply('🎮 *CATALOGO LOTE 40 — '+pagina+'/20*\\n\\n'+lista.map(c=>'• #'+c.name+' — '+c.description).join('\\n')+'\\n\\nProxima pagina: *'+ctx.prefix+'lote40 '+Math.min(20,pagina+1)+'*')
- }
-})
-comandos.push({
- name:'lote40responder',categoria:'brincadeiras',description:'Responde ao desafio tematico aberto no chat.',
- run:async(_s,_m,ctx)=>{
-  const p=partidas.get(ctx.from)
-  if(!p)return ctx.reply('Nao ha desafio aberto. Escolha um comando do catalogo #lote40.')
-  const resposta=norm(ctx.text)
-  if(resposta!==p.resposta){p.tentativas++;return ctx.reply('❌ Ainda nao. Tente novamente; tentativa '+p.tentativas+'.')}
-  partidas.delete(ctx.from)
-  pontos.set(ctx.senderId,(pontos.get(ctx.senderId)||0)+1)
-  return ctx.reply('🏆 Correto! +1 ponto para '+(ctx.pushname||'jogador')+'. Tema: '+p.tema+'.')
- }
-})
-comandos.push({
- name:'lote40placar',categoria:'brincadeiras',description:'Mostra o placar local dos desafios tematicos.',
- run:async(_s,_m,ctx)=>{
-  const top=[...pontos.entries()].sort((a,b)=>b[1]-a[1]).slice(0,10)
-  return ctx.reply('🏅 *PLACAR LOTE 40*\\n'+(top.length?top.map((x,i)=>(i+1)+'. '+x[0]+' — '+x[1]+' ponto(s)').join('\\n'):'Ainda sem pontos. Comece com #lote40.'))
- }
-})
-module.exports = comandos
-module.exports._estado = { partidas, pontos, temas:TEMAS, modos:MODOS }
+ const game=codigos.get(id);if(!game)return c.reply('Não há rodada aberta. Comece com #codigoquatro.')
+ const exact=[...guess].filter((d,i)=>game.secret[i]===d).length
+ const present=[...guess].filter(d=>game.secret.includes(d)).length-exact
+ game.tries++
+ if(exact===4){codigos.delete(id);return c.reply('🏆 Código quebrado em '+game.tries+'/8 tentativas!')}
+ if(game.tries>=8){codigos.delete(id);return c.reply('🔒 Tentativas esgotadas. O código era '+game.secret+'.')}
+ return c.reply('🔎 '+exact+' na posição certa · '+present+' em outra posição. Tentativa '+game.tries+'/8.')
+}}
+
+const trilhaheroi={name:'trilhaheroi',categoria:'rpg',description:'Aventura narrativa ramificada com vida, itens e escolhas.',run:async(s,m,c)=>{
+ const id=key(c),a=norm(c.args[0])
+ if(a==='status'){const p=trilhas.get(id);return c.reply(p?'🧭 '+p.local+' · ❤️ '+p.hp+'/3 · 🪙 '+p.gold+' · 🎒 '+(p.item||'sem item'):'Sem expedição ativa. Use #trilhaheroi iniciar.')}
+ if(a==='reiniciar'){trilhas.delete(id);return c.reply('Expedição encerrada. Use #trilhaheroi iniciar.')}
+ if(a==='iniciar'||!trilhas.has(id)){trilhas.set(id,{hp:3,gold:0,item:'',local:'Encruzilhada',step:0});return c.reply('⚔️ TRILHA DA LUA PARTIDA\nDuas rotas: 1) ponte suspensa; 2) bosque de lanternas. Escolha #trilhaheroi 1 ou 2. Consulte #trilhaheroi status.')}
+ const p=trilhas.get(id)
+ if(p.step===0&&a==='1'){p.step=1;p.local='Ponte suspensa';p.hp--;return c.reply('🌉 Uma tábua cede: -1 ❤️. Você vê uma bolsa presa no corrimão. 1) pegar a bolsa; 2) atravessar com cuidado.')}
+ if(p.step===0&&a==='2'){p.step=2;p.local='Bosque das lanternas';p.item='bússola de cobre';return c.reply('🌲 Uma coruja deixa uma bússola de cobre. 1) seguir as luzes; 2) procurar pegadas.')}
+ if(p.step===1&&a==='1'){p.gold+=12;p.step=3;p.local='Margem leste';return c.reply('🪙 Você recolhe 12 moedas e alcança a margem leste. Trilha concluída!')}
+ if(p.step===1&&a==='2'){p.step=3;p.local='Margem oeste';return c.reply('🪵 Você atravessa devagar e chega à margem oeste sem perder mais vida. Trilha concluída!')}
+ if(p.step===2&&a==='1'){p.gold+=8;p.step=3;p.local='Clareira';return c.reply('✨ A bússola revela um esconderijo com 8 moedas. Trilha concluída!')}
+ if(p.step===2&&a==='2'){p.hp=Math.min(3,p.hp+1);p.step=3;p.local='Ninho da coruja';return c.reply('🦉 A coruja guia você e recupera 1 ❤️. Trilha concluída!')}
+ if(p.step===3)return c.reply('🏁 Trilha concluída. Veja #trilhaheroi status ou use reiniciar.')
+ return c.reply('Escolha inválida nesta etapa. Consulte #trilhaheroi status.')
+}}
+
+const cofreduelo={name:'cofreduelo',categoria:'economia',description:'Cassino recreativo de fichas separadas do RPG, com aposta e histórico.',run:async(s,m,c)=>{
+ const p=wallet(String(c.senderId)),a=norm(c.args[0]),bet=Number(c.args[1]),side=norm(c.args[2])
+ if(!a||a==='regras')return c.reply('🎰 COFRE-DUELO\nFichas recreativas, sem valor real e separadas das moedas do RPG. Use #cofreduelo apostar 10 par|impar ou #cofreduelo saldo. Acerto paga 2x a aposta.')
+ if(a==='saldo')return c.reply('🪙 Fichas: '+p.fichas+' · partidas: '+p.partidas+' · vitórias: '+p.ganhos+' · derrotas: '+p.perdas+'\n'+(p.historico.slice(-4).reverse().join('\n')||'Sem partidas.'))
+ if(a!=='apostar')return c.reply('Use apostar <5-50> par|impar ou saldo.')
+ if(!Number.isInteger(bet)||bet<5||bet>50)return c.reply('Aposta deve ser de 5 a 50 fichas.')
+ if(!['par','impar'].includes(side))return c.reply('Escolha par ou impar.')
+ if(p.fichas<bet)return c.reply('Fichas insuficientes. Saldo: '+p.fichas)
+ const n=rnd(10),win=(n%2===0)===(side==='par');p.partidas++
+ if(win){p.fichas+=bet;p.ganhos++}else{p.fichas-=bet;p.perdas++}
+ p.historico.push((win?'Ganhou ':'Perdeu ')+bet+' · saiu '+n);p.historico=p.historico.slice(-20);cassino.salvar()
+ return c.reply((win?'🎉 Acertou! ':'🎲 Não foi desta vez. ')+'Número '+n+'. Saldo: '+p.fichas+' fichas.')
+}}
+
+const figurinhainfo={name:'figurinhainfo',categoria:'utilidades',description:'Identifica mídia respondida e indica conversor adequado sem baixar o arquivo.',run:async(s,m,c)=>{
+ const a=midia.encontrar(m);if(!a)return c.reply('🖼️ Responda a uma foto, GIF ou vídeo com #figurinhainfo. Este comando não baixa nem altera o arquivo.')
+ const tipo=a.tipo||'mídia',mime=(a.midia&&a.midia.mimetype)||a.mimetype||'não informado'
+ const next=tipo==='video'?'#sanimado ou #figsom':tipo==='image'?'#sticker':'#midiaanalise'
+ return c.reply('🖼️ ANÁLISE RÁPIDA\nTipo: '+tipo+'\nFormato: '+mime+'\nPróximo passo: '+next+'. Nenhum arquivo foi baixado ou enviado.')
+}}
+
+const animepersona={name:'animepersona',categoria:'perfil',description:'Gera avatar de anime original com elemento, talento e atributos sorteados.',run:async(s,m,c)=>{
+ const pool=[['Guardião das Marés','água','proteger aliados','Tridente de coral'],['Mensageira do Eclipse','sombra','movimento veloz','Leque lunar'],['Ferreiro Celeste','metal','forjar barreiras','Martelo estelar'],['Cartógrafa dos Ventos','ar','ler correntes','Bússola viva'],['Jardineiro de Cristal','natureza','curar feridas','Sementes prismáticas'],['Cronista do Trovão','raio','interromper ataques','Pena elétrica']]
+ const x=pool[rnd(pool.length)]
+ return c.reply('🎴 AVATAR ORIGINAL — '+c.pushname+'\nArquétipo: '+x[0]+'\nElemento: '+x[1]+'\nTalento: '+x[2]+'\nRelíquia: '+x[3]+'\n⚔️ Poder '+(5+rnd(6))+'/10 · 🛡️ Técnica '+(5+rnd(6))+'/10 · 🔮 Foco '+(5+rnd(6))+'/10\nPersonagem autoral, sem representar personagem de anime existente.')
+}}
+
+const licencalink={name:'licencalink',categoria:'utilidades',description:'Valida estrutura HTTPS e lembra que autorização não é verificada automaticamente.',run:async(s,m,c)=>{
+ const parts=String(c.text||'').trim().split(/\s+/);let u
+ try{u=new URL(parts[0])}catch{return c.reply('Envie URL completa: #licencalink https://site.exemplo/arquivo tenho-direito')}
+ if(u.protocol!=='https:')return c.reply('⛔ Só aceito HTTPS.')
+ if(u.username||u.password||!u.hostname||u.hostname==='localhost'||/^\d{1,3}(\.\d{1,3}){3}$/.test(u.hostname)||/\.(local|internal)$/i.test(u.hostname))return c.reply('⛔ Host local, IP direto ou credenciais na URL são rejeitados.')
+ if(parts[1]!=='tenho-direito')return c.reply('⚖️ Formato HTTPS válido. Para prosseguir, declare tenho-direito. Isso não comprova licença nem autorização.')
+ return c.reply('✅ HTTPS aceito para análise: '+u.hostname+'. A autorização foi declarada por você, não verificada pelo bot. Respeite os termos do site e os direitos do titular.')
+}}
+
+const iaprompt={name:'iaprompt',categoria:'utilidades',description:'Monta prompt estruturado com objetivo, público, formato e restrições.',run:async(s,m,c)=>{
+ const p=String(c.text||'').split('|').map(x=>x.trim()),goal=p[0]
+ if(!goal)return c.reply('Use #iaprompt objetivo | público | formato | restrições')
+ return c.reply('🧩 PROMPT ESTRUTURADO\nAtue como especialista no tema. Objetivo: '+goal+'. Público: '+(p[1]||'público geral')+'. Formato: '+(p[2]||'tópicos claros')+'. Restrições: '+(p[3]||'não invente fatos; sinalize incertezas')+'. Revise coerência e clareza antes de concluir.\nCopie o texto para o assistente de IA que preferir.')
+}}
+
+const turnosgrupo={name:'turnosgrupo',categoria:'grupo',groupOnly:true,description:'Fila de fala isolada por grupo, com entrada, saída, chamada e limpeza.',run:async(s,m,c)=>{
+ const id=String(c.from),a=norm(c.args[0]);let q=filas.get(id);if(!q){q=[];filas.set(id,q)}
+ if(a==='entrar'){if(q.some(x=>x.id===c.senderId))return c.reply('Você já está na fila.');q.push({id:c.senderId,nome:c.pushname});return c.reply(c.pushname+' entrou em '+q.length+'º lugar.')}
+ if(a==='sair'){const i=q.findIndex(x=>x.id===c.senderId);if(i<0)return c.reply('Você não está na fila.');q.splice(i,1);return c.reply('Você saiu da fila.')}
+ if(a==='proximo'){if(!c.isAdmin&&!c.isDono)return c.reply('Apenas admins podem chamar a próxima pessoa.');const n=q.shift();return c.reply(n?'🎙️ Próxima pessoa: '+n.nome:'Fila vazia.')}
+ if(a==='limpar'){if(!c.isAdmin&&!c.isDono)return c.reply('Apenas admins podem limpar a fila.');q.length=0;return c.reply('Fila zerada.')}
+ return c.reply('📋 FILA DE FALA\n'+(q.map((x,i)=>(i+1)+'. '+x.nome).join('\n')||'Ninguém na fila.')+'\nUse entrar, sair, ver. Admin: próximo, limpar.')
+}}
+
+const tribunalgrupo={name:'tribunalgrupo',categoria:'brincadeiras',groupOnly:true,description:'Julgamento fictício com votação individual e veredito por maioria.',run:async(s,m,c)=>{
+ const id=String(c.from),a=norm(c.args[0]);let t=tribunais.get(id)
+ if(a==='abrir'){if(!c.isAdmin&&!c.isDono)return c.reply('Apenas admins podem abrir julgamento.');const caso=c.args.slice(1).join(' ').trim();if(caso.length<8)return c.reply('Descreva o caso: #tribunalgrupo abrir quem pegou o último pedaço de pizza?');tribunais.set(id,{caso,votos:new Map()});return c.reply('⚖️ TRIBUNAL ABERTO\n'+caso+'\nVote: #tribunalgrupo votar culpado ou inocente. Um voto por pessoa.')}
+ if(!t)return c.reply('Não há julgamento aberto. Admin: #tribunalgrupo abrir <caso>.')
+ if(a==='votar'){const v=norm(c.args[1]);if(!['culpado','inocente'].includes(v))return c.reply('Vote culpado ou inocente.');if(t.votos.has(c.senderId))return c.reply('Seu voto já foi registrado.');t.votos.set(c.senderId,v);return c.reply('🗳️ Voto registrado.')}
+ const count=()=>{const vs=[...t.votos.values()],g=vs.filter(x=>x==='culpado').length;return [g,vs.length-g]}
+ if(a==='resultado'){const [g,i]=count();return c.reply('⚖️ '+t.caso+'\nCulpado: '+g+' · inocente: '+i+' · votos: '+t.votos.size)}
+ if(a==='encerrar'){if(!c.isAdmin&&!c.isDono)return c.reply('Apenas admins podem encerrar.');const [g,i]=count();tribunais.delete(id);return c.reply('🔨 '+(g===i?'Empate, sem veredito.':g>i?'Maioria votou culpado.':'Maioria votou inocente.')+' ('+g+' × '+i+').')}
+ return c.reply('Ações: abrir <caso>, votar culpado|inocente, resultado, encerrar.')
+}}
+
+const donodiagnostico={name:'donodiagnostico',categoria:'geral',ownerOnly:true,description:'Diagnóstico operacional sem exibir tokens, chaves ou segredos.',run:async(sock,m,c)=>{
+ let ia='não configurada';try{ia=require('../../lib/ia-chat').status().configurado?'configurada':'não configurada'}catch{}
+ const mem=process.memoryUsage()
+ return c.reply('🛠️ DIAGNÓSTICO\nWhatsApp: '+(sock&&sock.user?'conectado':'sem sessão no contexto')+'\nIA: '+ia+'\nUptime: '+Math.floor(process.uptime()/60)+' min\nRSS: '+Math.round(mem.rss/1048576)+' MB\nNode: '+process.version+'\nNenhuma chave ou segredo é exibido.')
+}}
+
+const emojiunicode={name:'emojiunicode',categoria:'utilidades',description:'Inspeciona grafemas e pontos de código Unicode de um emoji ou sequência.',run:async(s,m,c)=>{
+ const input=String(c.text||'').trim();if(!input)return c.reply('Envie um emoji: #emojiunicode 🐯')
+ const chars=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('pt',{granularity:'grapheme'}).segment(input)].map(x=>x.segment):[...input]
+ const rows=chars.slice(0,8).map((g,i)=>(i+1)+'. '+g+' → '+[...g].map(ch=>'U+'+ch.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')).join(' + '))
+ return c.reply('🔤 INSPEÇÃO UNICODE\n'+rows.join('\n')+'\nGrafemas: '+chars.length)
+}}
+
+module.exports=[codigoquatro,trilhaheroi,cofreduelo,figurinhainfo,animepersona,licencalink,iaprompt,turnosgrupo,tribunalgrupo,donodiagnostico,emojiunicode]
+module.exports._estado={codigos,trilhas,filas,tribunais,cassino}

@@ -31,6 +31,7 @@ const MENUS = {
     },
     brincadeiras: {
         titulo: '🎭 DIVERSÃO', pai: 'principal',
+        itens: [['tribunalgrupo', 'Julgamento fictício com votação.', '✨']],
         grupos: [
             ['Verdade e opinião', [['verdadeoudesafio', 'verdade ou desafio', '🎭'], ['verdade', 'pergunta de verdade', '💬'], ['desafio', 'desafio leve', '🎯'], ['eununca', 'eu nunca...', '🙈'], ['provavel', 'quem é mais provável?', '👉'], ['escolha', 'você prefere?', '⚖️'], ['pergunta', 'puxa assunto', '❓']]],
             ['Quiz e adivinhação', [['quiz', 'pergunta rápida', '🧠'], ['resp A', 'responde o quiz', '✍️'], ['adivinhequem', 'quem sou eu?', '🕵️'], ['dica', 'mais uma dica', '💡'], ['chute', 'seu palpite', '🗣️'], ['desistir', 'revela a resposta (admin)', '🏳️']]],
@@ -44,6 +45,7 @@ const MENUS = {
     },
     minijogos: {
         titulo: '🎮 MENU DE MINIJOGOS', pai: 'principal',
+        itens: [['codigoquatro', 'Quebra-código de quatro dígitos.', '✨']],
         intro: 'Digite o nome do jogo para abrir a sala. Outros mandam *{p}jogo entrar*; o dono, *{p}jogo iniciar*.',
         grupos: [
             ['Tabuleiro e cartas', [['velha', 'jogo da velha', '❌'], ['ligue4', 'ligue 4', '🔴'], ['batalha', 'batalha naval', '🚢'], ['memoria', 'jogo da memória', '🧠'], ['21', 'blackjack', '🃏'], ['pedir', '21: mais uma carta', '➕'], ['parar', '21: para', '✋']]],
@@ -58,6 +60,7 @@ const MENUS = {
     },
     rpg: {
         titulo: '⚔️ MENU RPG',
+        itens: [['trilhaheroi', 'Aventura narrativa ramificada.', '✨']],
         pai: 'principal',
         grupos: [
             ['🧙 Herói', [['menu personagem', 'ficha, atributos, habilidades, descanso'], ['menu inventario', 'mochila, equipamentos e itens'], ['menu pets', 'seus companheiros']]],
@@ -109,7 +112,7 @@ const MENUS = {
     },
     economia: {
         titulo: '🪙 ECONOMIA DO JOGO', pai: 'rpg',
-        itens: [['trabalhar', 'ganha moedas e XP (1h)'], ['diario', 'recompensa diária'], ['transferir', 'envia moedas (taxa 5%)'], ['loja', 'loja'], ['vender', 'vende itens'],['vipstatus','Consulta se a assinatura VIP está ativa e sua validade.'],['vipassinar','Compra 30 dias VIP com moedas virtuais do RPG.'],['viprenovar','Renova VIP por 30 dias usando moedas virtuais.'],['vipcancelar','Cancela benefícios VIP pessoais.'],['vipbeneficios','Lista benefícios e condições do plano VIP.'],['vipbonus','Resgata bônus periódico disponível a assinantes VIP.'],['vipexpira','Consulta quando termina o período VIP.'],['viptransferir','Presenteia sete dias VIP a usuário mencionado, mediante taxa.'],['vipcupons','Consulta informações sobre cupons promocionais.'],['vipresgatar','Resgata cupom VIP válido, se houver campanha ativa.'],['economiacarteira','Consulta saldo de moedas na carteira do RPG.'],['economiabanco','Consulta saldo armazenado no banco virtual.'],['economiadepositar','Transfere moedas da carteira para o banco virtual.'],['economiasacar','Retira moedas do banco virtual para a carteira.'],['economiaextrato','Consulta saldo e informações do extrato bancário.'],['economiapoupanca','Reserva moedas na poupança virtual.'],['economiaresgatar','Resgata saldo reservado na poupança.'],['economiainvestir','Reserva moedas em carteira de investimento virtual.'],['economiainvestimentos','Consulta valores reservados em poupança e investimento.'],['economiaregras','Explica regras da economia virtual e ausência de valor real.']],
+        itens: [['trabalhar', 'ganha moedas e XP (1h)'], ['diario', 'recompensa diária'], ['transferir', 'envia moedas (taxa 5%)'], ['loja', 'loja'], ['vender', 'vende itens'],['vipstatus','Consulta se a assinatura VIP está ativa e sua validade.'],['vipassinar','Compra 30 dias VIP com moedas virtuais do RPG.'],['viprenovar','Renova VIP por 30 dias usando moedas virtuais.'],['vipcancelar','Cancela benefícios VIP pessoais.'],['vipbeneficios','Lista benefícios e condições do plano VIP.'],['vipbonus','Resgata bônus periódico disponível a assinantes VIP.'],['vipexpira','Consulta quando termina o período VIP.'],['viptransferir','Presenteia sete dias VIP a usuário mencionado, mediante taxa.'],['vipcupons','Consulta informações sobre cupons promocionais.'],['vipresgatar','Resgata cupom VIP válido, se houver campanha ativa.'],['economiacarteira','Consulta saldo de moedas na carteira do RPG.'],['economiabanco','Consulta saldo armazenado no banco virtual.'],['economiadepositar','Transfere moedas da carteira para o banco virtual.'],['economiasacar','Retira moedas do banco virtual para a carteira.'],['economiaextrato','Consulta saldo e informações do extrato bancário.'],['economiapoupanca','Reserva moedas na poupança virtual.'],['economiaresgatar','Resgata saldo reservado na poupança.'],['economiainvestir','Reserva moedas em carteira de investimento virtual.'],['economiainvestimentos','Consulta valores reservados em poupança e investimento.'],['economiaregras','Explica regras da economia virtual e ausência de valor real.'], ['cofreduelo', 'Cassino de fichas virtuais.', '✨']],
         rapidos: [['💼 Trabalhar', 'trabalhar'], ['🎁 Diário', 'diario'], ['🏪 Loja', 'loja'], ['🎒 Mochila', 'inventario'], ['🏆 Mais ricos', 'rank moedas']]
     },
     profissoes: {
@@ -158,6 +161,7 @@ const MENUS = {
     },
     reacoes: {
         titulo: '💞 REAÇÕES E PERFIL', pai: 'principal',
+        itens: [['animepersona', 'Avatar de anime original.', '✨']],
         grupos: [
             ['Interações sociais', [['abraco', 'abraçar alguém marcado', '🤗'], ['tocaaqui', 'toca aqui', '🙏'], ['aplaudir', 'aplaudir participante', '👏'], ['parabenizar', 'parabenizar alguém', '🎉'], ['amizades', 'lista de amizades', '👥'], ['solicitaramizade', 'enviar pedido de amizade', '🤝'], ['aceitaramizade', 'aceitar amizade', '💚']]],
             ['Perfil e conquistas', [['perfil', 'seu perfil de jogador', '👤'], ['cartao', 'cartão de jogador', '🪪'], ['conquistas', 'conquistas desbloqueadas', '🏅'], ['titulos', 'títulos conquistados', '🎖️'], ['estatisticas', 'estatísticas pessoais', '📊']]]
@@ -166,6 +170,7 @@ const MENUS = {
     },
     downloads: {
         titulo: '📥 DOWNLOADS E MÍDIA PERMITIDA', pai: 'principal',
+        itens: [['licencalink', 'Validação HTTPS e declaração de autorização.', '✨']],
         intro: 'Use somente links e conteúdos que você tem direito de baixar. Os limites de tamanho e duração são aplicados pelo bot.',
         grupos: [
             ['Áudio e vídeo', [['play <nome>', 'buscar mídia disponível', '🎵'], ['playaudio <link>', 'baixar áudio permitido', '🎧'], ['playvideo <link>', 'baixar vídeo permitido', '📺'], ['video <link>', 'baixar foto/vídeo compatível', '🎬']]],
@@ -174,6 +179,7 @@ const MENUS = {
     },
     ia: {
         titulo: '🤖 IA INTERATIVA', pai: 'principal',
+        itens: [['iaprompt', 'Construtor de prompt estruturado.', '✨']],
         grupos: [
             ['Conversa', [['ia <pergunta>', 'conversar com o assistente', '💬'], ['ia status', 'verificar configuração da IA', '⚙️'], ['ia limpar', 'limpar histórico temporário', '🧹']]],
             ['Transformar e aprender', [['iaresumir', 'resumir texto em tópicos', '📝'], ['iatraduzir', 'traduzir mantendo o sentido', '🌎'], ['iarevisar', 'revisar gramática e clareza', '✍️'], ['iaexplicar', 'explicar assunto com exemplos', '💡'], ['iaideias', 'gerar ideias sobre um tema', '✨'], ['iaquiz', 'criar perguntas de quiz', '🧠'], ['iaflashcards', 'criar cartões de estudo', '🗂️']]]
@@ -182,6 +188,7 @@ const MENUS = {
     },
     midia: {
         titulo: '🖼️ FIGURINHAS E MÍDIA', pai: 'principal',
+        itens: [['figurinhainfo', 'Diagnóstico de mídia para figurinha.', '✨']],
         intro: 'Para figurinhas, envie o arquivo com o comando na legenda ou responda a ele.',
         grupos: [
             ['Música e vídeo', [['play <nome>', 'busca música: áudio ou vídeo', '🎵'], ['playaudio <link>', 'só o áudio', '🎧'], ['playvideo <link>', 'só o vídeo', '📺'], ['video <link>', 'baixa vídeo/foto do link', '🎬']]],
@@ -192,6 +199,7 @@ const MENUS = {
     },
     admin: {
         titulo: '🛡️ GRUPO DIVERTIDO / ADMIN', pai: 'principal',
+        itens: [['turnosgrupo', 'Fila de fala com controle de admin.', '✨']],
         intro: '👑 só o dono · 🛡️ admin do grupo',
         grupos: [
             ['Grupo', [['regras', 'ver/definir', '📜'], ['boasvindas', 'entrada com foto 🛡️', '👋'], ['despedida', 'texto de saída 🛡️', '👋'], ['enquete', 'votação', '📊'], ['aniversario', 'aniversários', '🎂'], ['nomegrupo', 'altera nome 🛡️', '✏️'], ['descricaogrupo', 'altera descrição 🛡️', '📝'], ['linkgrupo', 'link convite 🛡️', '🔗'], ['revogarlink', 'gera novo link 🛡️', '🔒'], ['mensagenstemporarias', 'expiração 🛡️', '⏳'], ['menu denuncias', 'triagem privada 🛡️', '📩']]],
@@ -213,6 +221,7 @@ const MENUS = {
     },
     dono: {
         titulo: '👑 MENU DO DONO / PREMIUM / VIP / ALUGUEL', pai: 'admin',
+        itens: [['donodiagnostico', 'Diagnóstico operacional do dono.', '✨']],
         grupos: [
             ['Bot', [['grupo', 'comandos por grupo', '👥'], ['aluguel', 'liberar e cobrar', '💳'], ['antilink', 'AntiLink', '🔗'], ['testebotao', 'testa botões', '🔘']]],
             ['RPG', [['darmoedas', 'dá moedas', '💰'], ['daritem', 'dá item', '🎁'], ['resetarrpg', 'apaga personagem', '♻️'], ['backup', 'cópia dos dados', '💾']]],
@@ -222,6 +231,7 @@ const MENUS = {
     },
     ferramentas: {
         titulo: '🧰 UTILIDADES E PESQUISA', pai: 'principal',
+        itens: [['emojiunicode', 'Inspeção de pontos de código Unicode.', '✨']],
         grupos: [
             ['Úteis', [['calc', 'calculadora', '🧮'], ['converter', 'unidades', '📏'], ['clima', 'previsão do tempo', '🌦️'], ['cotacao', 'dólar, euro, bitcoin', '💱'], ['cep', 'endereço pelo CEP', '📮'], ['traduzir', 'tradutor', '🌍'], ['senha', 'senha forte', '🔐'], ['lembrete', 'aviso depois', '⏰'], ['meuslembretes', 'lista seus lembretes', '📋'], ['cancelarlembrete', 'cancela um aviso pendente', '🗑️'], ['adiarlembrete', 'reagenda um aviso', '🕒'], ['denunciar', 'reporta participante aos admins', '🛡️'], ['retirardenuncia', 'retira sua denúncia', '↩️']]],
             ['Internet e assistente', [['ia', 'conversa com assistente opcional', '🤖'], ['menu pesquisa', 'menu de pesquisa', '🔎']]],
