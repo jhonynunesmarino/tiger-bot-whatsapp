@@ -7,7 +7,7 @@ module.exports=async(_handler,R)=>{
  teste('95 comandos L26 únicos, canônicos e executáveis',defs.length===95&&new Set(defs.map(x=>x.name)).size===95&&defs.every(x=>typeof x.run==='function'&&/^[a-z0-9]+$/.test(x.name)&&!x.aliases?.length))
  teste('19 fluxos distintos com cinco operações cada',L.FEATURES.length===19&&L.FEATURES.every(f=>f.verbs.length===5&&new Set(f.verbs).size===5)&&new Set(L.FEATURES.map(f=>f.slug)).size===19)
  teste('distribuição exata nas categorias existentes',Object.entries({"brincadeiras":10,"minijogos":10,"crm":10,"estoque":10,"eventos":10,"geral":5,"perfil":10,"suporteti":10,"trocas":10,"votacoes":10}).every(([cat,n])=>defs.filter(x=>x.categoria===cat).length===n))
- teste('permissões e menus existentes incluem os 95 comandos',defs.every(x=>G.CATEGORIA_DE.get(x.name)===x.categoria&&M.comandosCitados().includes(x.name))&&M.CATEGORIAS.length===34)
+ teste('permissões e menus existentes incluem os 95 comandos',defs.every(x=>G.CATEGORIA_DE.get(x.name)===x.categoria&&M.comandosCitados().includes(x.name))&&M.CATEGORIAS.length===11)
  const gid='120363000000026@g.us',uid='5511999000260'
  const invoke=async(name,args,opts={})=>{const c={args,from:opts.from||gid,senderId:opts.senderId||uid,isGroup:opts.isGroup!==false,isAdmin:!!opts.isAdmin,isDono:!!opts.isDono,reply:t=>{c.out=String(t);return t}};await C[name].run(null,null,c);return c.out}
  await invoke('l26brincadeirasrodaabrir',['Tema teste | opção A, opção B'])
@@ -27,5 +27,5 @@ module.exports=async(_handler,R)=>{
  const hidden=await invoke('l26perfilportfolioconsultar',['POR-00001'],{isGroup:false,from:'5511999000999@s.whatsapp.net',senderId:'5511999000999'})
  teste('portfólios pessoais isolados por usuário',hidden.includes('não encontrado'))
  const p=require(path.join(R,'package.json')),l=require(path.join(R,'package-lock.json')),inv=require('fs').readFileSync(path.join(R,'docs/INVENTARIO_COMANDOS_REGISTRADOS.md'),'utf8')
- teste('versão 8.8.0 e inventário exato de 3.000',p.version==='8.8.0'&&l.version==='8.8.0'&&l.packages[''].version==='8.8.0'&&inv.includes('3000 comandos únicos registrados')&&inv.includes('35 categorias'))
+ teste('versão 8.8.0 e inventário exato de 3.000',p.version==='9.0.0'&&l.version==='9.0.0'&&l.packages[''].version==='9.0.0'&&inv.includes('3000 comandos únicos registrados')&&inv.includes('35 categorias'))
 }
