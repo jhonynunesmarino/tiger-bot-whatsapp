@@ -1,8 +1,8 @@
 // ============================================================
 // 🏰 #menu — menu principal e submenus (RPG, dados, minijogos...)
 // ------------------------------------------------------------
-//   #menu           menu principal           #menu 1..35 ou #menu rpg
-//   #1 ... #35       atalhos numéricos #1 a #35 (ocultos)
+//   #menu           menu principal           #menu 1..11 ou #menu rpg
+//   #1 ... #35       atalhos numéricos #1 a #11 (ocultos)
 //   #ajuda          menu de ajuda            #comandos  lista completa
 // Botões interativos quando o Baileys aceitar; se falhar (ou se
 // "botoes": false na configuração), cai sozinho para texto puro.
@@ -115,7 +115,7 @@ const lista = [
     }
 ]
 
-// #1 .. #35 → atalhos do menu principal
+// #1 .. #11 → atalhos do menu principal
 for (const [n, chave] of Object.entries(menus.NUMEROS)) {
     lista.push({ name: n, description: `Atalho do menu principal (${chave})`, oculto: true, run: (sock, msg, ctx) => enviarMenu(sock, msg, ctx, chave) })
 }
