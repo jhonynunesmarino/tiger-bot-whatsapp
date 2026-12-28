@@ -212,7 +212,7 @@ const MENUS = {
         rapidos: [['📰 Notícias do dia', 'noticias Brasil hoje'], ['🔎 Como pesquisar', 'pesquisar']]
     },
     dono: {
-        titulo: '👑 DONO / PREMIUM / VIP / ALUGUEL', pai: 'admin',
+        titulo: '👑 MENU DO DONO / PREMIUM / VIP / ALUGUEL', pai: 'admin',
         grupos: [
             ['Bot', [['grupo', 'comandos por grupo', '👥'], ['aluguel', 'liberar e cobrar', '💳'], ['antilink', 'AntiLink', '🔗'], ['testebotao', 'testa botões', '🔘']]],
             ['RPG', [['darmoedas', 'dá moedas', '💰'], ['daritem', 'dá item', '🎁'], ['resetarrpg', 'apaga personagem', '♻️'], ['backup', 'cópia dos dados', '💾']]],
