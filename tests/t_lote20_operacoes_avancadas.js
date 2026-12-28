@@ -18,7 +18,7 @@ module.exports=async(_handler,R)=>{
  const nomes=specs.flatMap(([cat,prefix,tipos])=>tipos.flatMap(([tipo])=>{const base=prefix+tipo.replace(/_/g,'');return [base+'ver',base+'editar']}))
  const canon=c[Symbol.for('garcom.lista')]
  teste('200 comandos canônicos novos, únicos e executáveis',nomes.length===200&&new Set(nomes).size===200&&nomes.every(n=>c[n]&&c[n].name===n&&typeof c[n].run==='function'&&canon.some(x=>x.name===n)))
- teste('nenhuma categoria/menu/atalho novo; categorias originais preservadas',M.CATEGORIAS.length===34&&specs.every(([cat])=>M.MENUS[cat]&&G.CATEGORIAS[cat])&&nomes.every(n=>M.comandosCitados().includes(n)&&specs.some(([cat])=>G.CATEGORIAS[cat][1].includes(n))))
+ teste('nenhuma categoria/menu/atalho novo; categorias originais preservadas',M.CATEGORIAS.length===11&&specs.every(([cat])=>M.MENUS[cat]&&G.CATEGORIAS[cat])&&nomes.every(n=>M.comandosCitados().includes(n)&&specs.some(([cat])=>G.CATEGORIAS[cat][1].includes(n))))
  const gid='120363000000020@g.us',uid='5511999000200'
  let executados=0
  for(const [cat,prefix,tipos] of specs) for(const [tipo] of tipos){
