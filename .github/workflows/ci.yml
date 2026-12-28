@@ -30,3 +30,5 @@ jobs:
         run: npm run check
       - name: Run complete test suite
         run: npm test
+      - name: Benchmark baseline vs candidate (real measurements)
+        run: node tools/benchmark-performance.js /tmp/tiger-main .
