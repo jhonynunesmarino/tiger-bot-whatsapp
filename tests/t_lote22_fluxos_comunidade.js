@@ -12,7 +12,7 @@ module.exports=async(_handler,R)=>{
  teste('nenhum menu ou categoria de navegação foi criado',M.CATEGORIAS.length===11&&!Object.keys(M.MENUS).some(k=>/lote22|comunidade22/i.test(k)))
  const pkg=require(path.join(R,'package.json')),lock=require(path.join(R,'package-lock.json')),inventario=require('fs').readFileSync(path.join(R,'docs/INVENTARIO_COMANDOS_REGISTRADOS.md'),'utf8')
  teste('versão 8.8.0 sincronizada em package.json e package-lock',pkg.version==='9.0.0'&&lock.version==='9.0.0'&&lock.packages[''].version==='9.0.0')
- teste('inventário registra 3000 comandos',inventario.includes('3000 comandos únicos registrados'))
+ teste('inventário registra 3000 comandos',inventario.includes('3000 comandos únicos registrados'),inventario.slice(0,180))
  teste('inventário registra 35 categorias',inventario.includes('35 categorias'))
  teste('inventário não contém NaN ou undefined',!/NaN|undefined/.test(inventario))
  const uid='5511999000220',buyer='5511999000221',third='5511999000222',gid='120363000000022@g.us'
