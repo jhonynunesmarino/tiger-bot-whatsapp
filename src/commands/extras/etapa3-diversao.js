@@ -62,7 +62,7 @@ game('ordemsorteio','Sorteia a ordem dos nomes',s=>shuffle(list(s,2)).map((x,i)=
 game('times','Divide nomes em dois times',s=>{const a=shuffle(list(s,2));return '🔵 '+a.filter((_,i)=>i%2===0).join(', ')+'\n🔴 '+a.filter((_,i)=>i%2).join(', ')},'Ana, Bia, Caio, Duda'),
 game('grupos3','Divide nomes em três equipes',s=>{const a=shuffle(list(s,3));return [0,1,2].map(g=>'Equipe '+(g+1)+': '+a.filter((_,i)=>i%3===g).join(', ')).join('\n')},'Ana, Bia, Caio, Duda, Edu, Fê'),
 game('duplas','Forma duplas aleatórias',s=>{const a=shuffle(list(s,2)),o=[];while(a.length)o.push(a.splice(0,2).join(' + '));return o.join('\n')},'Ana, Bia, Caio, Duda'),
-game('amigosecreto','Sorteia uma corrente de amigo secreto',s=>{const a=shuffle(list(s,3));return a.map((x,i)=>x+' → '+a[(i+1)%a.length]).join('\n')+'\n_Resultado visível no chat._','Ana, Bia, Caio'),
+game('amigosecreto','Sorteia uma corrente de amigo secreto',s=>{const a=shuffle(list(s,3));return a.map((x,i)=>x+' → '+a[(i+1)%a.length]).join('\n')+'\n_Resultado visível no chat._'},'Ana, Bia, Caio'),
 game('ganhadores','Sorteia N vencedores de uma lista',s=>{const m=s.match(/^(\d+)\s+(.+)$/);if(!m)throw Error('Use N nomes.');const a=list(m[2]);return shuffle(a).slice(0,int(m[1],1,a.length)).map(x=>'🏆 '+x).join('\n')},'2 Ana, Bia, Caio'),
 game('palito','Sorteia quem perde no palitinho',s=>'🥢 Palito menor: *'+pick(list(s,2))+'*','Ana, Bia, Caio'),
 game('numero','Sorteia um número entre mínimo e máximo',s=>{const [a,b]=s.split(/\s+/).map(Number);if(!Number.isInteger(a)||!Number.isInteger(b)||b<a||b-a>1e9)throw Error('Informe mínimo e máximo válidos.');return '🎲 '+(a+rand(b-a+1))},'1 100'),
