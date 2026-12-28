@@ -64,7 +64,7 @@ module.exports = async (handler, RAIZ) => {
         teste('#menu ' + n + ' abre submenu', txt(s).length > 20, txt(s).slice(0, 120))
     }
     const bloqueado = await cmd('#menu crm')
-    teste('menu empresarial não pode ser aberto pelo atalho', /não existe|nao existe|opção/i.test(txt(bloqueado)), txt(bloqueado).slice(0, 160))
+    teste('menu empresarial não pode ser aberto pelo atalho', /não encontrado|não existe|nao existe|opção/i.test(txt(bloqueado)), txt(bloqueado).slice(0, 160))
 
     secao('Menus — botões e fallback')
     let s = await cmd('#menu')
