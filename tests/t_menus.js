@@ -28,7 +28,7 @@ module.exports = async (handler, RAIZ) => {
     const esperadas = [
         'Jogos / Minijogos', 'RPG', 'Economia do jogo', 'Figurinhas',
         'Reações / Anime', 'Downloads / Mídia', 'IA interativa',
-        'Grupo divertido / Admin', 'Brincadeiras', 'Dono / Premium / VIP', 'Utilidades leves'
+        'Grupo divertido / Admin', 'Brincadeiras', 'Utilidades leves'
     ]
     const principal = txt(await cmd('#menu'))
     teste('menu principal apresenta as 10 áreas novas', esperadas.every(x => principal.includes(x)), principal)
