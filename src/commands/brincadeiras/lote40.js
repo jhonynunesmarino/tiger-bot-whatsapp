@@ -29,7 +29,7 @@ const TEMAS = [
  ['cartas','Jogos de cartas','🃏',['baralho','curinga','as','rei','dama','valete','truco','poker','canastra','blackjack']],
  ['esportes','Esportes','🏅',['futebol','basquete','volei','handebol','tenis','beisebol','criquete','rugby','esgrima','judo']],
  ['olimpicos','Esportes olimpicos','🥇',['atletismo','natacao','ginastica','remo','ciclismo','saltos','hipismo','canoagem','taekwondo','patinacao']],
- ['musica','Musica','🎵',['melodia','ritmo','acorde','refrao','estrofe','improviso','compasso','tonalidade','solo','dueto']],
+ ['musica','Musica','🎵',['melodia','ritmo','acorde','refrao','harmonia','improviso','compasso','tonalidade','solo','dueto']],
  ['instrumentos','Instrumentos musicais','🎻',['violao','piano','violino','flauta','bateria','trompete','saxofone','harpa','clarinete','acordeao']],
  ['danca','Dancas','💃',['samba','forro','tango','salsa','ballet','frevo','maracatu','flamenco','breakdance','valsa']],
  ['arte','Artes','🖼️',['pintura','escultura','colagem','aquarela','gravura','mosaico','ceramica','origami','grafite','ilustracao']],
