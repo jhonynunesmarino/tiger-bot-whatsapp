@@ -374,6 +374,16 @@ for (const [chave, m] of Object.entries(MENUS)) {
     m.rapidos = itensDe(m).filter(([c]) => !c.includes('<')).slice(0, 10).map(([c]) => [c.charAt(0).toUpperCase() + c.slice(1), c])
 }
 
+// Catálogo do lote 40 acessível pelas áreas de jogos, RPG e brincadeiras.
+const atalhosLote40 = [
+    ['lote40', 'abre o catálogo paginado de 500 desafios', '🎮'],
+    ['lote40responder', 'responde ao desafio aberto', '💬'],
+    ['lote40placar', 'placar dos desafios temáticos', '🏅']
+]
+for (const chave of ['minijogos', 'rpg', 'brincadeiras']) {
+    if (MENUS[chave]?.grupos) MENUS[chave].grupos.push(['Lote 40 · 500 desafios temáticos', atalhosLote40])
+}
+
 // Números do menu principal → chave
 const NUMEROS = Object.fromEntries(CATEGORIAS.map(([n, chave]) => [n, chave]))
 // Menus só anunciam comandos que o carregador realmente registrou.
