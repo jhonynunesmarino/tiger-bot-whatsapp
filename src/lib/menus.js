@@ -384,6 +384,13 @@ for (const chave of ['minijogos', 'rpg', 'brincadeiras']) {
     if (MENUS[chave]?.grupos) MENUS[chave].grupos.push(['Lote 40 · 500 desafios temáticos', atalhosLote40])
 }
 
+// Os 500 comandos individuais também aparecem no menu estrutural, agrupados por mecânica.
+const lote40Jogos = require('../commands/brincadeiras/lote40').filter(c => c.lote40)
+for (const modo of ['quiz', 'anagrama', 'emoji', 'charada', 'intruso', 'mimica', 'tabu', 'completar', 'missao', 'desafio']) {
+    const itens = lote40Jogos.filter(c => c.name.startsWith(modo)).map(c => [c.name, c.description, '🎮'])
+    if (itens.length) MENUS.brincadeiras.grupos.push(['Lote 40 · ' + modo, itens])
+}
+
 // Números do menu principal → chave
 const NUMEROS = Object.fromEntries(CATEGORIAS.map(([n, chave]) => [n, chave]))
 // Menus só anunciam comandos que o carregador realmente registrou.
