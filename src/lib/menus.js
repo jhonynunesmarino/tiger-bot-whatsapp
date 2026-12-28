@@ -487,7 +487,7 @@ function filtrar(chave, pode, vistos = new Set()) {
     return f
 }
 
-function montarTexto(chave, prefix = '#', pode) {
+function montarTextoSemCache(chave, prefix = '#', pode) {
     const m = filtrar(chave, pode)
     if (!m) return null
     const p = (t) => t.replace(/\{p\}/g, prefix)
@@ -538,6 +538,18 @@ function montarTexto(chave, prefix = '#', pode) {
         corpo += (corpo ? separador() + '\n' : '') + tituloSecao + linha(linhas)
     }
     return cabecalho + '\n' + corpo + rodape
+}
+
+// Cache limitado para menus públicos sem filtro dinâmico por grupo.
+const cacheTextoMenus = new Map()
+function montarTexto(chave, prefix = '#', pode) {
+    if (pode) return montarTextoSemCache(chave, prefix, pode)
+    const key = chave + '\\0' + prefix
+    if (cacheTextoMenus.has(key)) return cacheTextoMenus.get(key)
+    const texto = montarTextoSemCache(chave, prefix)
+    if (cacheTextoMenus.size >= 128) cacheTextoMenus.delete(cacheTextoMenus.keys().next().value)
+    cacheTextoMenus.set(key, texto)
+    return texto
 }
 
 // Todos os "primeiros termos" de comando citados nos menus (para o teste de consistência)

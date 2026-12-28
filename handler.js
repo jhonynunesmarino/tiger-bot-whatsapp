@@ -10,6 +10,7 @@
 const fs = require('fs')
 const path = require('path')
 const commands = require('./src/commands')
+const indiceComandos = commands[Symbol.for('garcom.indice')] || new Map(Object.entries(commands))
 const config = require('./configurações/configurações.json')
 require('./src/lib/env').carregarEnv()
 const prefix = String(process.env.BOT_PREFIX || config.prefix || '#')
@@ -38,9 +39,11 @@ const DONOS = new Set([].concat(numerodono || []).map(normalizarId).filter(Boole
 const cacheGrupo = new Map()
 async function obterGroupMetadata(sock, jid) {
     const salvo = cacheGrupo.get(jid)
-    if (salvo && Date.now() - salvo.at < 5000) return salvo.metadata
+    if (salvo && Date.now() - salvo.at < 15000) return salvo.metadata
     const metadata = await sock.groupMetadata(jid)
-    cacheGrupo.set(jid, { at: Date.now(), metadata })
+    const porId = new Map()
+    for (const p of metadata?.participants || []) for (const id of [p?.id, p?.lid, p?.phoneNumber]) { const n = normalizarId(id); if (n) porId.set(n, p) }
+    cacheGrupo.set(jid, { at: Date.now(), metadata, porId })
     return metadata
 }
 
@@ -103,15 +106,19 @@ function emFila(chave, fn) {
 // quem apaga o link é este trecho. Relê o arquivo só se ele mudou.
 // ---------------------------------------------------------------------
 const ARQ_ANTILINK = path.join(process.cwd(), 'dados', 'antilink.json')
-const antiLink = { data: {}, mtimeMs: 0 }
+const antiLink = { data: {}, mtimeMs: 0, checkedAt: 0 }
 function antiLinkLigado(grupo) {
-    try {
-        const mtimeMs = fs.statSync(ARQ_ANTILINK).mtimeMs
-        if (mtimeMs !== antiLink.mtimeMs) {
-            antiLink.data = JSON.parse(fs.readFileSync(ARQ_ANTILINK, 'utf8')) || {}
-            antiLink.mtimeMs = mtimeMs
-        }
-    } catch { /* arquivo ainda não existe */ }
+    const agora = Date.now()
+    if (agora - antiLink.checkedAt >= 2000) {
+        antiLink.checkedAt = agora
+        try {
+            const mtimeMs = fs.statSync(ARQ_ANTILINK).mtimeMs
+            if (mtimeMs !== antiLink.mtimeMs) {
+                antiLink.data = JSON.parse(fs.readFileSync(ARQ_ANTILINK, 'utf8')) || {}
+                antiLink.mtimeMs = mtimeMs
+            }
+        } catch { antiLink.data = {}; antiLink.mtimeMs = 0 }
+    }
     return antiLink.data[grupo] === true
 }
 const TEM_LINK = /(https?:\/\/|www\.|chat\.whatsapp\.com\/|t\.me\/|discord\.gg\/|discord\.com\/invite\/)/i
@@ -153,12 +160,14 @@ module.exports = async function handler(sock, msg) {
     if (viaBotao && cliqueDuplicado(`${senderId0}|${from}|${body}`)) return
 
     const isCmd = body.startsWith(prefix)
-    const [primeira = '', ...args] = body.slice(prefix.length).trim().split(/\s+/)
+    const partesComando = isCmd ? body.slice(prefix.length).trim().split(/\s+/) : []
+    const primeira = partesComando.shift() || ''
+    const args = partesComando
     let command = primeira.toLowerCase()
     // "#Caçar" e "#Missões" valem como "#cacar" e "#missoes"
-    if (!Object.hasOwn(commands, command)) {
+    if (!indiceComandos.has(command)) {
         const semAcento = command.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-        if (Object.hasOwn(commands, semAcento)) command = semAcento
+        if (indiceComandos.has(semAcento)) command = semAcento
     }
     const text = args.join(' ')
 
@@ -168,7 +177,7 @@ module.exports = async function handler(sock, msg) {
     const isDono = [rawId, normalizarId(msg.key.participantAlt), isGroup ? '' : normalizarId(msg.key.remoteJidAlt)].some((id) => DONOS.has(id))
     if (isCmd && !isDono && lote22.bloqueado(senderId)) { if (limitar(`${senderId}:bloqueio-lote22`, 60000)) await sock.sendMessage(from, { text: '⛔ Seu acesso ao bot foi bloqueado pelo administrador.' }); return }
     // hasOwn: "#constructor" ou "#__proto__" não são comandos
-    const comando = isCmd && Object.hasOwn(commands, command) ? commands[command] : null
+    const comando = isCmd ? indiceComandos.get(command) || null : null
 
     // 💳 Aluguel: grupo sem aluguel em dia só recebe o aviso (o dono passa sempre)
     if (isGroup && !isDono && !aluguel.liberado(from) && comando?.name !== 'aluguel') {
@@ -193,10 +202,11 @@ module.exports = async function handler(sock, msg) {
     }
 
     // Admin: o WhatsApp novo identifica por id OU por lid, então testa os dois
-    const acha = (alvos) => participants.find((p) => {
-        const ids = [normalizarId(p?.id), normalizarId(p?.lid), normalizarId(p?.phoneNumber)]
-        return alvos.some((a) => a && ids.includes(a))
-    })
+    const indiceGrupo = isGroup ? cacheGrupo.get(from)?.porId : null
+    const acha = (alvos) => {
+        for (const alvo of alvos) { const p = alvo && indiceGrupo?.get(alvo); if (p) return p }
+        return null
+    }
     const isAdmin = Boolean(isGroup && acha([rawId, normalizarId(msg.key.participantAlt)])?.admin)
     const isBotAdmin = Boolean(isGroup && acha([normalizarId(sock.user?.id), normalizarId(sock.user?.lid)])?.admin)
     const isDonoOuAdmin = isDono || isAdmin
