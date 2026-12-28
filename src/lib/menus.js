@@ -442,7 +442,6 @@ for (const cat of ['brincadeiras', 'minijogos']) {
     const itens = EXTRAS_ETAPA3.filter(c => c.categoria === cat).map(c => [c.name, c.description, cat === 'minijogos' ? '🎲' : '🎭'])
     if (itens.length && MENUS[cat]) MENUS[cat].grupos.push(['Diversão original — Etapa 3', itens])
 }
-if (MENUS.admin) MENUS.admin.grupos.push(['Grupo WhatsApp', [['todos', 'menciona os participantes do grupo (admin)', '📣']]])
 const CATEGORIAS_PUBLICAS = new Set(CATEGORIAS.map(([, chave]) => chave))
 
 const MENUS_OCULTOS = new Set(['dados', 'rankings', 'perfil', 'pesquisa', 'ajuda', 'legado_interno'])
