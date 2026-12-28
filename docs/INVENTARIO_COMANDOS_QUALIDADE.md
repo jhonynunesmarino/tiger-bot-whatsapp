@@ -1,8 +1,8 @@
-# Inventário real de comandos — revisão da PR #40
+# Inventário real de comandos
 
-Total previsto após a revisão: **733 comandos canônicos únicos em 11 categorias**.
+Total: **733 comandos únicos registrados** em **11 categorias**.
 
-Base confirmada na `main`: 722 comandos / 11 categorias. Esta branch remove as 500 entradas temáticas geradas e os três comandos auxiliares artificiais do lote anterior e acrescenta somente 11 comandos com mecânicas próprias. Aliases não entram na contagem.
+Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
 | Categoria | Comandos |
 |---|---:|
@@ -18,25 +18,759 @@ Base confirmada na `main`: 722 comandos / 11 categorias. Esta branch remove as 5
 | trocas | 45 |
 | utilidades | 103 |
 
-## Novos comandos do lote 40
+## brincadeiras
+- verdadeoudesafio — Verdade ou desafio (com botões)
+- verdade — Uma pergunta de verdade
+- desafio — Um desafio leve e divertido
+- eununca — Eu nunca... (quem já fez, conta!)
+- provavel — Quem é mais provável de...? (o bot aponta alguém)
+- escolha — Você prefere A ou B?
+- pergunta — Pergunta aleatória para puxar assunto
+- desafiorapido — Desafio relâmpago de palavras
+- roleta — Roleta de atividades (ou de opções suas)
+- quiz — Quiz de conhecimentos gerais (responda com #resp A)
+- resp — Responde ao quiz (A, B, C ou D)
+- adivinhequem — Adivinhe quem sou eu (dicas progressivas)
+- chute — Chuta a resposta do Adivinhe quem
+- dica — Mais uma dica do Adivinhe quem
+- desistir — Revela a resposta do Adivinhe quem e encerra a rodada
+- brincadeiras — Menu de brincadeiras
+- bola — Bola 8 mágica: #bola vou passar?
+- ship — Combina duas pessoas: #ship @a @b
+- chance — Qual a chance? #chance de chover
+- nota — Dá uma nota: #nota meu time
+- piada — Conta uma piada
+- curiosidade — Uma curiosidade
+- elogio — Elogia alguém: #elogio @pessoa
+- frase — Frase para animar o dia
+- sorte — Sua sorte de hoje
+- rodadeperguntas — Abre roda de perguntas e respostas para o grupo.
+- rodaparticipar — Entra na roda de perguntas aberta.
+- rodainiciar — Sorteia participante para iniciar a roda.
+- rodavotar — Registra resposta curta na roda em andamento.
+- rodaresultado — Mostra respostas registradas na roda do grupo.
+- bingogrupo — Cria bingo de grupo com lista de participantes.
+- bingoparticipar — Inscreve usuário no bingo com inscrições abertas.
+- bingosortear — Sorteia número de bingo pelo criador.
+- bingoresultado — Mostra números sorteados e total de inscritos.
+- amigosecretocriar — Abre inscrições para amigo secreto do grupo.
+- amigosecretoparticipar — Inscreve participante no amigo secreto.
+- amigosecretosortear — Sorteia pares de amigo secreto com três ou mais pessoas.
+- amigosecretolista — Consulta no grupo o par individual sorteado.
+- duplacriar — Abre lista de participantes para sorteio de duplas.
+- duplaparticipar — Entra na lista de participantes de duplas.
+- duplasorteio — Sorteia duplas sem repetir participante na mesma rodada.
+- desafiogrupo — Cria desafio social para o grupo participar.
+- desafioparticipar — Registra participação no desafio social aberto.
+- desafiosorteio — Sorteia destaque entre participantes e concede prêmio virtual.
+- desafioranking — Mostra quantidade de participantes do desafio atual.
+- equipediversaocriar — Cria equipe para brincadeiras com nome, tema e limite de integrantes.
+- equipesdiversao — Lista equipes de brincadeiras cadastradas neste grupo.
+- equipediversaover — Consulta integrantes e tema de uma equipe de brincadeiras.
+- equipediversaoentrar — Adiciona participante a equipe de brincadeiras com vaga disponível.
+- equipediversaoencerrar — Encerra equipe de brincadeiras e registra seu resultado.
+- cacatesourocriar — Cria caça ao tesouro com pistas numeradas e solução reservada.
+- cacastouros — Lista caças ao tesouro ativas neste grupo.
+- cacatesourover — Consulta pista liberada e estado de uma caça ao tesouro.
+- cacatesouroetapa — Libera próxima pista e registra avanço da caça ao tesouro.
+- cacatesourofinalizar — Finaliza caça ao tesouro e registra participante vencedor.
+- salatriviacriar — Abre sala de trivia com tema, quantidade de perguntas e anfitrião.
+- salastrivia — Lista salas de trivia abertas para participação.
+- salatriviaver — Consulta tema, participantes e estado de uma sala de trivia.
+- salatriviaparticipar — Registra participante em sala de trivia com vagas disponíveis.
+- salatriviaencerrar — Encerra sala de trivia e consolida pontuação dos participantes.
+- concursocriar — Cria concurso de mídia com tema, regras e período de inscrição.
+- concursos — Lista concursos de mídia abertos e seus prazos.
+- concursover — Consulta regras e inscrições de um concurso de mídia.
+- concursoparticipar — Inscreve participante em concurso de mídia com referência enviada.
+- concursoencerrar — Encerra concurso de mídia e registra resultado informado pelo organizador.
+- tribunalgrupo — Julgamento fictício com votação individual e veredito por maioria.
+- detetive — Resolva um mistério com pistas
+- pista — Mais uma pista do caso do detetive
+- acusar — Acusa um suspeito do caso
+- historia — História coletiva: cada um escreve um pedaço
+- gostosura — Medidor recreativo de fofura
+- inteligencia — Medidor recreativo de esperteza
+- preguica — Medidor recreativo de preguiça
+- sono — Medidor recreativo de sono
+- fome — Medidor recreativo de fome
+- carisma — Medidor recreativo de carisma
+- sortudo — Medidor recreativo de sorte
+- drama — Medidor recreativo de drama
+- fofoca — Medidor recreativo de curiosidade sobre fofoca
+- coragem — Medidor recreativo de coragem
+- paciencia — Medidor recreativo de paciência
+- romantismo — Medidor recreativo de romantismo
+- humor — Medidor recreativo de bom humor
+- criatividade — Medidor recreativo de criatividade
+- foco — Medidor recreativo de foco
+- animacao — Medidor recreativo de animação
+- teimosia — Medidor recreativo de teimosia
+- pontualidade — Medidor recreativo de pontualidade
+- vicio — Medidor recreativo de vício em celular
+- gamer — Medidor recreativo de nível gamer
+- chef — Medidor recreativo de talento na cozinha
+- cantor — Medidor recreativo de talento pra cantar
+- dancarino — Medidor recreativo de talento na dança
+- atleta — Medidor recreativo de espírito atleta
+- detetive2 — Medidor recreativo de faro de detetive
+- biscoito — Biscoito da sorte
+- conselho — Um conselho rápido
+- desculpa — Gerador de desculpas engraçadas
+- apelido — Sorteia um apelido divertido
+- superpoder — Qual seu superpoder hoje?
+- animalsecreto — Seu animal do dia
+- comida — O que comer agora?
+- filme — Sugere um gênero de filme
+- atividade2 — Ideia contra o tédio
+- cantada — Cantada leve e boba
+- trocadilho — Um trocadilho
+- motivo — Um motivo pra sorrir
+- tema — Tema para conversar no grupo
+- mimica — Sorteia algo para mímica
+- desenhar — Sorteia algo para desenhar
+- personagemrpg — Cria ideia de personagem
+- charada — Abre um desafio de perguntas; responda com #rsp
+- charadacasa — Abre um desafio de perguntas; responda com #rsp
+- animal — Abre um desafio de perguntas; responda com #rsp
+- capital — Abre um desafio de perguntas; responda com #rsp
+- bandeira — Abre um desafio de perguntas; responda com #rsp
+- emojifilme — Abre um desafio de perguntas; responda com #rsp
+- emojiditado — Abre um desafio de perguntas; responda com #rsp
+- sequencialogica — Abre um desafio de perguntas; responda com #rsp
+- antonimo — Abre um desafio de perguntas; responda com #rsp
+- coletivo — Abre um desafio de perguntas; responda com #rsp
+- contarapida — Abre um desafio de perguntas; responda com #rsp
+- contamult — Abre um desafio de perguntas; responda com #rsp
+- embaralhada — Abre um desafio de perguntas; responda com #rsp
+- semvogal — Abre um desafio de perguntas; responda com #rsp
+- rsp — Responde à charada aberta no chat
+- entregarresposta — Revela a resposta da charada atual
+- placarcharada — Placar das charadas neste chat
+- quem — Sorteia um participante do grupo
 
-- `codigoquatro` — quebra-código com quatro dígitos únicos, pistas de posição e limite de tentativas.
-- `trilhaheroi` — aventura narrativa com bifurcações, vida, item e desfechos.
-- `cofreduelo` — cassino de fichas recreativas persistidas, separado da economia do RPG.
-- `figurinhainfo` — identifica a mídia respondida e recomenda o fluxo de conversão sem baixar o arquivo.
-- `animepersona` — cria arquétipo original com elemento, talento, relíquia e atributos.
-- `licencalink` — valida HTTPS e exige declaração de autorização, sem afirmar que verifica licenças.
-- `iaprompt` — estrutura prompt por objetivo, público, formato e restrições.
-- `turnosgrupo` — fila de fala isolada por grupo, com controles administrativos.
-- `tribunalgrupo` — julgamento fictício com voto individual e resultado por maioria.
-- `donodiagnostico` — diagnóstico operacional exclusivo do dono, sem expor segredos.
-- `emojiunicode` — inspeção de grafemas e pontos de código Unicode.
+## clans
+- guildaconvidar — Convida um jogador com personagem para a guilda: #guildaconvidar @pessoa.
+- guildaconvites — Lista convites de guilda recebidos e enviados ainda pendentes.
+- guildaaceitarconvite — Aceita um convite recebido: #guildaaceitarconvite <id>.
+- guildarecusarconvite — Recusa um convite recebido: #guildarecusarconvite <id>.
+- guildacancelarconvite — Cancela um convite enviado pela sua guilda: #guildacancelarconvite <id>.
+- guildacandidatar — Envia candidatura: #guildacandidatar <guilda> | <mensagem opcional>.
+- guildacandidaturas — Lista candidaturas pendentes da sua guilda.
+- guildaaprovar — Aprova uma candidatura pendente: #guildaaprovar <id>.
+- guildareprovar — Reprova uma candidatura pendente: #guildareprovar <id>.
+- guildasuspender — Suspende membro da guilda: #guildasuspender @pessoa <motivo>.
+- guildareativar — Reativa membro suspenso: #guildareativar @pessoa.
+- guildaexpulsos — Lista os registros recentes de membros expulsos da guilda.
+- guildaregras — Mostra as regras internas da guilda.
+- guildadefinirregras — Define regras internas: #guildadefinirregras <texto>. Somente líder.
+- guildacargos — Lista cargos e mostra o cargo atual de cada membro.
+- guildaatribuircargo — Atribui cargo: #guildaatribuircargo @pessoa oficial|recrutador|tesoureiro|moderador|membro.
+- guildarevogarcargo — Remove cargo especial e retorna o membro ao cargo padrão.
+- guildapermissoes — Mostra permissões padrão e personalizadas dos cargos.
+- guildadefinirpermissao — Define permissão: #guildadefinirpermissao <cargo> <permissao> on|off.
+- guildahistorico — Consulta auditoria recente da guilda: #guildahistorico [limite].
+- guildaextrato — Consulta entradas e saídas do banco: #guildaextrato [limite].
+- guildacontribuicoes — Lista contribuições individuais de todos os membros.
+- guildameta — Cria meta financeira: #guildameta <valor> <nome da meta>.
+- guildametas — Lista metas financeiras abertas e encerradas.
+- guildadoarmeta — Contribui para uma meta: #guildadoarmeta <id> <valor>.
+- guildaencerrarmeta — Encerra uma meta: #guildaencerrarmeta <id>. Somente líder.
+- guildaarmazem — Consulta itens disponíveis no armazém compartilhado da guilda.
+- guildadoaritem — Deposita item não equipado: #guildadoaritem <id-do-item> [qtd].
+- guildaretiraritem — Retira item do armazém (cargo com permissão): #guildaretiraritem <id-do-item> [qtd].
+- guildalogitens — Consulta o histórico recente do armazém: #guildalogitens [limite].
+- guildaevento — Agenda evento: #guildaevento <tempo> <título> (até 30 dias).
+- guildaeventos — Lista eventos futuros abertos e participantes confirmados.
+- guildaconfirmar — Confirma presença em evento: #guildaconfirmar <id>.
+- guildaencerrar — Encerra evento da guilda: #guildaencerrar <id>.
+- guildatarefa — Cria tarefa cooperativa: #guildatarefa <descrição>.
+- guildatarefas — Lista tarefas abertas e aguardando aprovação.
+- guildaconcluir — Envia tarefa concluída para revisão: #guildaconcluir <id>.
+- guildaverificar — Aprova tarefa enviada por membro: #guildaverificar <id>.
+- guildacancelartarefa — Cancela tarefa em andamento: #guildacancelartarefa <id>.
+- guildaanunciar — Publica comunicado para a guilda: #guildaanunciar <texto>.
+- guildaavisos — Lista comunicados recentes da guilda.
+- guildaatividade — Consulta atividade sua ou de um membro: #guildaatividade [@pessoa].
+- guildaranking — Ranking interno por pontos, contribuições e tarefas aprovadas.
+- guildaperfil — Mostra perfil, descrição, nível coletivo e alianças: #guildaperfil [nome].
+- guildaeditar — Edita descrição pública da guilda: #guildaeditar <texto>. Somente líder.
+- guildaalianca — Propõe aliança: #guildaalianca <nome da guilda>. Somente líder.
+- guildaaliancas — Lista alianças ativas e propostas recebidas.
+- guildaaceitaralianca — Aceita proposta de aliança: #guildaaceitaralianca <id>.
+- guildarecusaralianca — Recusa proposta de aliança: #guildarecusaralianca <id>.
+- guildadesfazeralianca — Desfaz aliança ativa: #guildadesfazeralianca <nome da guilda>. Somente líder.
+- guildabanco — Consulta o saldo e as maiores contribuições do banco da guilda.
+- guildadoar — Deposita moedas pessoais no banco coletivo: #guildadoar <valor>.
+- guildasacar — Saca moedas do banco coletivo (somente líder): #guildasacar <valor>.
+- guildaexpulsar — Remove um membro da guilda (somente líder): #guildaexpulsar @pessoa.
+- guildaliderar — Transfere a liderança para um membro da guilda: #guildaliderar @pessoa.
+- torneiocriar — Cria torneio de RPG no grupo com inscrições abertas.
+- torneios — Lista torneios ainda ativos no grupo atual.
+- torneioentrar — Inscreve personagem em torneio pelo ID.
+- torneiostatus — Consulta estado, rodada e participantes do torneio.
+- torneiocancelar — Cancela torneio aberto criado pelo próprio usuário.
+- torneioiniciar — Gera chaves iniciais para torneio com dois ou mais inscritos.
+- torneioproxima — Avança rodada e registra vencedores do torneio.
+- torneioresultado — Mostra rodadas e vencedores registrados.
+- torneioranking — Lista campeões dos torneios encerrados.
+- temporadastatus — Consulta temporada competitiva do grupo.
+- temporadainiciar — Inicia temporada com duração de 1 a 90 dias (admin).
+- temporadaencerrar — Encerra temporada ativa (admin).
+- temporadapremios — Mostra participação e informações de premiação da temporada.
+- desafioxp — Desafia usuário para disputa amistosa por XP virtual.
+- desafiomoedas — Desafia usuário para disputa amistosa por moedas virtuais.
+- desafiospendentes — Lista desafios recebidos e enviados ainda pendentes.
+- desafioaceitar — Aceita desafio recebido e aplica a recompensa declarada.
+- desafiorecusar — Recusa desafio recebido sem movimentar moedas.
+- desafiocancelar — Cancela desafios enviados ainda pendentes.
+- duelorevanche — Mostra como iniciar revanche sem alterar resultado anterior.
 
-## Integridade preservada
+## dados
+- dado — Lança um dado de 6 lados
+- d4 — Lança 1d4 (aceita modificador, ex.: +3)
+- d6 — Lança 1d6 (aceita modificador, ex.: +3)
+- d8 — Lança 1d8 (aceita modificador, ex.: +3)
+- d10 — Lança 1d10 (aceita modificador, ex.: +3)
+- d12 — Lança 1d12 (aceita modificador, ex.: +3)
+- d20 — Lança 1d20 (aceita modificador, ex.: +3)
+- d100 — Lança 1d100 (aceita modificador, ex.: +3)
+- rolar — Rola dados. Ex.: #rolar 2d6 ou #rolar 1d20+5
+- moeda — Cara ou coroa
+- sorteio — Sorteia um participante ou uma opção
+- dados — Menu e ajuda do sistema de dados
 
-- Os 2.343 comandos profissionais removidos anteriormente não foram reintroduzidos.
-- O módulo de reprodução rápida e as otimizações de performance das PRs #37 e #39 foram preservados.
-- Os 99 comandos RPG/diversão já integrados na PR #38 continuam fora da contagem de novidades deste lote.
-- As 391 entradas restantes do arquivo EXTRAS original continuam fora de escopo; não são contadas como comandos novos.
-- A contagem final será confirmada pelo registro carregado e pelo CI, não por aliases ou nomes gerados.
-- PR #40 permanece aberta e sem merge próprio, aguardando auditoria e aprovação do Muse.
+## dono
+- darmoedas — Dá moedas: #darmoedas @pessoa <valor>
+- daritem — Dá um item: #daritem @pessoa <item> [qtd]
+- resetarrpg — Apaga o personagem de alguém: #resetarrpg @pessoa
+- backup — Copia os dados (dados/*.json) para dados/backups/<data>
+
+## geral
+- antilink — Sem descrição
+- donodiagnostico — Diagnóstico operacional sem exibir tokens, chaves ou segredos.
+- planosbot — Mostra planos de uso e limites sem cobrança automática.
+- aluguelativos — Lista grupos com licença de aluguel vigente.
+- aluguelvencidos — Lista grupos com licença vencida ou sem validade.
+- aluguelproximos — Lista aluguéis que vencem nos próximos sete dias.
+- aluguelresumo — Resume status global, grupos vigentes e vencidos.
+- alugueltrial — Libera período de teste para um grupo: JID dias.
+- aluguelrenovar — Renova prazo de um grupo: JID dias.
+- aluguelrevogar — Revoga licença de um grupo pelo JID.
+- aluguelpreco — Atualiza o preço público do aluguel do bot.
+- aluguelpix — Atualiza a chave Pix exibida nas informações de contratação.
+- aluguelcontato — Atualiza o contato comercial exibido no aluguel.
+- premiumativar — Ativa premium para um usuário: @pessoa dias (0 ilimitado).
+- premiumrevogar — Revoga premium de um usuário mencionado ou informado.
+- premiumstatus — Consulta o status premium do próprio usuário.
+- premiumlista — Lista assinaturas premium vigentes.
+- premiumvalidade — Mostra a data de expiração do premium pessoal.
+- premiumbeneficios — Explica benefícios e limites do plano premium.
+- premiumlimites — Consulta os multiplicadores premium configurados.
+- premiumhistorico — Consulta últimas alterações de premium feitas pelo dono.
+- premiumcupomcriar — Cria cupom de assinatura: CODIGO dias (1-365).
+- avisocriar — Cria aviso oficial do bot com título, mensagem e validade.
+- avisoslistar — Lista avisos oficiais ativos do bot.
+- avisover — Consulta o conteúdo, autor e validade de um aviso oficial.
+- avisoeditar — Edita título ou mensagem de um aviso oficial existente.
+- avisocancelar — Cancela um aviso oficial e registra o motivo.
+- manutencaocriar — Agenda janela de manutenção com início e duração previstos.
+- manutencaolistar — Lista janelas de manutenção futuras e em andamento.
+- manutencaover — Consulta detalhes e estado de uma janela de manutenção.
+- manutencaoeditar — Atualiza horário, duração ou instruções de uma manutenção.
+- manutencaoencerrar — Encerra uma janela de manutenção e registra a conclusão.
+- bloqueiobotadd — Registra usuário bloqueado no controle de acesso do bot.
+- bloqueiosbot — Lista bloqueios administrativos ativos do bot.
+- bloqueiobotver — Consulta motivo, responsável e data de um bloqueio do bot.
+- bloqueiobotmotivo — Atualiza o motivo documentado de um bloqueio do bot.
+- bloqueiobotremover — Remove bloqueio administrativo e grava a revogação.
+- cotaadd — Define cota de uso por usuário ou grupo para um recurso do bot.
+- cotas — Lista cotas de uso configuradas para os recursos do bot.
+- cotaver — Consulta limite, consumo e saldo de uma cota de uso.
+- cotaeditar — Ajusta limite ou período de renovação de uma cota do bot.
+- cotaremover — Remove uma cota de uso específica e registra a alteração.
+- testebotao — Exemplo de mensagem com botões (máx. 3)
+
+## grupo
+- turnosgrupo — Fila de fala isolada por grupo, com entrada, saída, chamada e limpeza.
+- aluguel — Aluguel do bot no grupo
+- nomegrupo — Altera o nome/assunto do grupo: #nomegrupo <novo nome>.
+- descricaogrupo — Consulta ou altera a descrição do grupo: #descricaogrupo <texto>.
+- linkgrupo — Gera e mostra o link de convite atual do grupo.
+- revogarlink — Revoga o link de convite atual e gera um novo código.
+- mensagenstemporarias — Configura mensagens temporárias: off, 24h, 7d ou 90d.
+- denunciar — Registra denúncia privada contra participante: #denunciar @pessoa <motivo>.
+- denuncias — Envia no privado do administrador a lista de denúncias abertas do grupo.
+- resolverdenuncia — Resolve denúncia aberta: #resolverdenuncia <id> [nota interna].
+- retirardenuncia — Retira uma denúncia aberta criada por você: #retirardenuncia <id>.
+- grupo — Restrições por grupo (só o dono)
+- grupostatus — Resume participantes, admins e proteções ativas do grupo.
+- grupoadmins — Lista administradores atuais do grupo.
+- grupolimparavisos — Zera advertências do grupo ou do participante marcado.
+- grupofloodstatus — Consulta limite e janela atuais do anti-flood.
+- grupofloodlimite — Configura anti-flood: quantidade segundos.
+- grupopalavraadd — Adiciona expressão ao filtro de palavras do grupo.
+- grupopalavradel — Remove expressão do filtro de palavras do grupo.
+- grupodescricao — Atualiza descrição do grupo com texto informado.
+- gruponome — Atualiza o nome do grupo.
+- grupolink — Obtém o link de convite atual do grupo.
+- gruporevogarlink — Revoga link anterior e gera novo convite.
+- grupotemporarias — Configura expiração: 0, 86400, 604800 ou 7776000 segundos.
+- grupopromover — Promove participante mencionado a administrador.
+- gruporebaixar — Remove privilégio de administrador do participante.
+- gruporemover — Remove participante mencionado do grupo.
+- grupomencionaradmins — Menciona os administradores disponíveis no grupo.
+- grupomodelosalvar — Salva um modelo das proteções atuais do grupo.
+- grupomodelos — Consulta se há modelo de moderação salvo.
+- grupomodeloaplicar — Reaplica o modelo de proteção salvo para este grupo.
+- gruporegrasstatus — Mostra as regras cadastradas para o grupo.
+- verificacaoabrir — Abre verificação de entrada para um participante do grupo.
+- verificacoes — Lista verificações pendentes e concluídas neste grupo.
+- verificacaover — Consulta respostas e estado de uma verificação de membro.
+- verificacaoaprovar — Aprova verificação de membro após conferência administrativa.
+- verificacaoreprovar — Reprova verificação de membro e registra a justificativa.
+- notadminadd — Registra nota interna sobre uma decisão da administração do grupo.
+- notasadmin — Lista notas internas da equipe administrativa do grupo.
+- notadminver — Consulta uma nota administrativa e seu histórico.
+- notadmineditar — Corrige conteúdo de uma nota administrativa existente.
+- notadminapagar — Arquiva uma nota administrativa sem apagar o histórico.
+- regraavisoadd — Cria regra de advertência com infração e consequência documentadas.
+- regrasaviso — Lista regras de advertência vigentes do grupo.
+- regraavisover — Consulta critérios e consequência de uma regra de advertência.
+- regraavisoeditar — Edita critérios de uma regra de advertência do grupo.
+- regraavisorevogar — Revoga regra de advertência e registra o motivo.
+- escalaadd — Cria escala de plantão com administrador e período de cobertura.
+- escalasadmin — Lista escalas e plantões administrativos do grupo.
+- escalaver — Consulta responsável e período de uma escala administrativa.
+- escalaeditar — Altera responsável ou horário de uma escala administrativa.
+- escalaremover — Encerra escala administrativa e libera o plantão.
+- remover — Remove participante mencionado/respondido.
+- promover — Promove participante a administrador.
+- rebaixar — Rebaixa administrador.
+- advertir — Registra advertência; na terceira tenta remover.
+- advertencias — Consulta advertências.
+- zeraradvertencias — Zera advertências individualmente ou do grupo.
+- fechargrupo — Somente admins podem enviar mensagens.
+- abrirgrupo — Todos podem enviar mensagens.
+- marcar — Menciona no máximo 25 participantes.
+- antiflood — Configura limite por usuário: on/off [3-12] [5-60 segundos].
+- antipalavrao — Liga ou desliga filtro configurável de palavras.
+- palavrao — Adiciona, remove ou lista palavras bloqueadas.
+- despedida — Ativa mensagem de saída personalizada.
+- regras — Mostra as regras do grupo (admin: #regras definir <texto>)
+- boasvindas — Boas-vindas por grupo: liga/desliga, texto personalizado e foto HTTPS opcional
+- enquete — Cria enquete: #enquete Pizza ou lanche? | Pizza | Lanche
+- aniversario — Aniversários do grupo: #aniversario 25/12
+- lembrete — Lembrete: #lembrete 30m tirar o bolo
+
+## minijogos
+- codigoquatro — Quebra-código com quatro dígitos únicos e pistas de posição.
+- escolher — Escolhe uma das opções informadas
+- ordemsorteio — Sorteia a ordem dos nomes
+- times — Divide nomes em dois times
+- grupos3 — Divide nomes em três equipes
+- duplas — Forma duplas aleatórias
+- amigosecreto — Sorteia uma corrente de amigo secreto
+- ganhadores — Sorteia N vencedores de uma lista
+- palito — Sorteia quem perde no palitinho
+- numero — Sorteia um número entre mínimo e máximo
+- megasena — Gera seis números aleatórios (sem aposta)
+- quina — Gera cinco números aleatórios (sem aposta)
+- lotofacil — Gera quinze números aleatórios (sem aposta)
+- cacaniquel — Caça-níquel recreativo sem aposta
+- carta — Tira uma carta do baralho
+- mao — Recebe cinco cartas aleatórias
+- guerracartas — Compara uma carta sua com a do bot
+- parouimpar — Joga par ou ímpar contra o bot
+- maiormenor — Adivinha se o número será maior ou menor que 50
+- chuteaogol — Cobre um pênalti
+- pescar — Pesca um resultado aleatório
+- mina — Escolhe uma casa de campo minado 3×3
+- porta — Escolhe uma de três portas
+- corridacavalo — Aposta em um cavalo numa corrida simulada
+- simnao — Responde sim ou não aleatoriamente
+- quando — Sorteia quando algo pode acontecer
+- elogioaleatorio — Gera um elogio para nome ou texto
+- historinha — Cria uma mini-história com o nome informado
+- nomebanda — Cria um nome divertido de banda
+- senhapalavras — Gera senha mnemônica recreativa (não use como senha real)
+- pin — Gera PIN numérico aleatório de 4 a 12 dígitos
+- corhex — Gera uma cor hexadecimal e RGB
+- moedas3 — Lança de 1 a 20 moedas
+- roletarussa2 — Roleta do mico para escolher uma prenda leve
+- compatibilidade — Calcula compatibilidade recreativa de dois nomes
+- numerosorte — Mostra seu número da sorte do dia
+- cordodia — Mostra sua cor recreativa do dia
+- horoscopo — Horóscopo recreativo por signo
+- memoriaemoji — Desafio de memória com sequência de emojis
+- digitacao — Desafio de digitação rápida
+- categorias — Adedonha: letra e temas
+- ppt — Pedra, papel e tesoura (contra o bot ou duelo com @alguém)
+- forca — Forca (1 a 5 jogadores)
+- adivinha — Adivinha o número de 1 a 100
+- ligue4 — Ligue 4 (contra o bot ou 2 jogadores)
+- 21 — 21 / Blackjack contra a mesa
+- batalha — Batalha naval (contra o bot ou 2 jogadores)
+- velha — Jogo da velha (contra o bot ou 2 jogadores)
+- memoria — Jogo da memória (1 a 4 jogadores)
+- corrida — Corrida maluca: aposte no corredor (sem moedas)
+- maratona — Maratona de quiz: 5 perguntas
+- anagrama — Desafio de palavras embaralhadas
+- impostor — Jogo do impostor (3 a 10 jogadores)
+- pedir — 21: pede mais uma carta
+- parar — 21: para de pedir cartas
+- jogos — Menu de minijogos
+- pptls — Pedra, papel, tesoura, lagarto, Spock
+- rankjogos — Ranking dos minijogos (opcional: #rankjogos forca)
+- caixamisterio — Abre baú diário com recompensa aleatória limitada.
+- roletarecompensa — Gira roleta diária de XP e moedas virtuais.
+- quizpremiado — Inicia pergunta relâmpago com prêmio por acerto.
+- memoriaflash — Exibe sequência curta para memorizar e responder.
+- memoriaresponder — Valida resposta da rodada de memória ativa.
+- numerosecreto — Gera número secreto de 1 a 20 para adivinhação.
+- numeropalpite — Envia palpite para o número secreto em andamento.
+- matematicarelampago — Gera conta de multiplicação com tempo limitado.
+- matematicaresponder — Confere resposta da rodada matemática ativa.
+- palavraoculta — Inicia palavra oculta com letras removidas.
+- palavraresponder — Confere palavra enviada na rodada ativa.
+- desafiodiario — Abre desafio diário de participação em minijogos.
+- desafioresgatar — Resgata prêmio do desafio diário após participação.
+- dueloquiz — Inicia pergunta de conhecimento com tempo limitado.
+- dueloquizresponder — Confere resposta da pergunta de conhecimento ativa.
+- ranksemanal — Mostra ranking de XP acumulado como placar semanal.
+- recordespessoais — Consulta os melhores resultados de progressão do jogador.
+- jogosrecompensas — Explica regras e limites das recompensas dos minijogos.
+- jogosstatus — Consulta status resumido das recompensas do grupo.
+- jogosresgatar — Explica quais prêmios são creditados automaticamente.
+- desafiosemanalcriar — Cria desafio semanal com meta de partidas e recompensa em moedas virtuais.
+- desafiossemanais — Lista desafios semanais ativos e seus objetivos.
+- desafiosemanalver — Consulta progresso individual em um desafio semanal.
+- desafiosemanalentrar — Inscreve jogador em desafio semanal e registra participação.
+- desafiosemanalencerrar — Encerra desafio semanal e consolida participantes registrados.
+- chefemundialinvocar — Abre evento de chefe mundial com vida, nível e janela de participação.
+- chefesmundiais — Lista eventos de chefes mundiais abertos e encerrados.
+- chefemundialver — Consulta vida, dano acumulado e participantes de chefe mundial.
+- chefemundialparticipar — Registra jogador no evento de chefe mundial antes do combate.
+- chefemundialencerrar — Encerra evento de chefe mundial e registra o resultado coletivo.
+- temporadacriar — Cria temporada competitiva com período e pontuação inicial.
+- temporadasjogos — Lista temporadas competitivas de minijogos.
+- temporadaver — Consulta classificação e duração de uma temporada de jogos.
+- temporadaentrar — Inscreve jogador em temporada competitiva de minijogos.
+- temporadafinalizar — Finaliza temporada e congela a classificação registrada.
+- copacriar — Cria copa de minijogos com formato e número máximo de participantes.
+- copasminijogos — Lista copas de minijogos abertas para inscrição.
+- copaver — Consulta chave, participantes e rodada de uma copa.
+- copainscrever — Inscreve jogador em copa de minijogos com vaga disponível.
+- copaencerrar — Encerra copa de minijogos e registra classificação final.
+
+## perfil
+- animepersona — Gera avatar de anime original com elemento, talento e atributos sorteados.
+- solicitaramizade — Envia pedido de amizade a um jogador marcado: #solicitaramizade @pessoa.
+- amizades — Mostra sua lista de amigos e pedidos recebidos/enviados.
+- aceitaramizade — Aceita um pedido de amizade recebido: #aceitaramizade <id>.
+- recusaramizade — Recusa um pedido de amizade recebido: #recusaramizade <id>.
+- removeramigo — Remove uma amizade dos dois perfis: #removeramigo @pessoa.
+- xpstatus — Mostra nível, XP acumulado e progresso até o próximo nível.
+- xpdiario — Resgata bônus diário de XP e moedas uma vez por dia.
+- nivelstatus — Consulta requisitos de XP e progresso do personagem.
+- rankxp — Mostra ranking dos personagens por XP acumulado.
+- rankstreak — Mostra ranking de sequência de atividade diária.
+- streakstatus — Consulta a sequência pessoal de resgates diários.
+- streakresgatar — Resgata recompensa diária e mantém a sequência de dias.
+- perfilbio — Define uma biografia curta no perfil: texto.
+- perfilvisibilidade — Define perfil como publico ou privado.
+- perfilbadge — Equipa selo desbloqueado por nível ou assinatura.
+- perfilbadges — Lista selos disponíveis e requisitos de desbloqueio.
+- perfilprogresso — Mostra barra de progresso de XP e próximo nível.
+- perfilmissao — Gera missão diária individual com objetivo.
+- perfilmissaoresgatar — Resgata prêmio da missão diária concluída.
+- perfilbonus — Consulta bônus de XP e moedas habilitados.
+- perfillimite — Mostra limites de perfil, XP diário e sequência.
+- perfilmedalhas — Consulta medalhas e selo atualmente equipado.
+- perfilhistorico — Mostra atividade recente registrada neste módulo.
+- perfilmeta — Define meta de nível pessoal: 1 a 100.
+- perfilmetaresgatar — Resgata prêmio ao atingir a meta de nível definida.
+- amizadesolicitar — Envia solicitação de amizade para um usuário identificado.
+- amizadespendentes — Lista solicitações de amizade recebidas e enviadas.
+- amizadever — Consulta estado e data de uma solicitação de amizade.
+- amizadeaceitar — Aceita solicitação de amizade pendente pelo identificador.
+- amizaderecusar — Recusa solicitação de amizade pendente pelo identificador.
+- metapessoalcriar — Cria meta pessoal com prazo e critério mensurável.
+- metaspessoais — Lista metas pessoais ativas e concluídas.
+- metapessoalver — Consulta progresso, prazo e critério de uma meta pessoal.
+- metapessoalatualizar — Atualiza progresso e prazo de uma meta pessoal.
+- metapessoalconcluir — Conclui meta pessoal e registra o resultado alcançado.
+- selocriar — Registra selo pessoal com nome, critério e evidência textual.
+- selos — Lista selos pessoais conquistados ou em avaliação.
+- selover — Consulta critério e evidência de um selo pessoal.
+- seloeditar — Edita descrição ou evidência de um selo pessoal.
+- seloremover — Retira selo pessoal e registra a justificativa.
+- diariopessoaladd — Cria entrada privada no diário pessoal do usuário.
+- diariopessoal — Lista entradas do diário pessoal sem expor dados de outros usuários.
+- diariopessoalver — Lê entrada do diário pessoal pertencente ao próprio usuário.
+- diariopessoaleditar — Edita entrada do diário pessoal do próprio usuário.
+- diariopessoalapagar — Arquiva entrada do diário pessoal do próprio usuário.
+- cartao — Seu cartão de jogador
+- estatisticas — Estatísticas detalhadas
+- historico — Últimas partidas de minijogos
+- titulos — Seus títulos (liberados jogando)
+- titulo — Escolhe o título do seu cartão
+- rankgeral — Ranking geral de jogadores (jogos + RPG)
+- abraco — Interação: abraçar alguém (marque com @)
+- tocaaqui — Interação: toca aqui alguém (marque com @)
+- aplaudir — Interação: aplaudir alguém (marque com @)
+- parabenizar — Interação: parabenizar alguém (marque com @)
+
+## rpg
+- trilhaheroi — Aventura narrativa ramificada com vida, itens e escolhas.
+- cofreduelo — Cassino recreativo de fichas separadas do RPG, com aposta e histórico.
+- campanha — Campanha encadeada persistente com quatro etapas e recompensas únicas
+- evento-semanal — Evento semanal determinístico com bônus de exploração e combate
+- cacar — Caça um monstro: #cacar [área]
+- chefe — Enfrenta o chefe da área (1x por hora)
+- combate — Reabre o painel do combate atual (botões)
+- atacar — Ataque básico no combate/duelo
+- habilidade — Usa uma habilidade: #habilidade <número> (sem número abre a lista)
+- fugir — Foge do combate (ou desiste do duelo)
+- trabalhar — Ganha moedas e XP (a cada 1 hora)
+- diario — Recompensa diária (a cada 24 h, com sequência)
+- loja — Loja: #loja [categoria] [classe] [raridade] [slot] [página]  (armas, armaduras, acessorios, pocoes, exclusivos, pergaminhos, materiais, especiais)
+- item — Detalhes de um item: #item <nome>
+- comprar — Compra um item: #comprar <item> [qtd]
+- vender — Vende itens: #vender <item> [qtd] ou #vender tudo (materiais)
+- transferir — Transfere moedas: #transferir @pessoa <valor> (taxa de 5%)
+- racas — Lista as 12 raças ou mostra uma: #racas [nome]
+- raca — Escolhe/troca sua raça: #raca <nome> (1ª troca grátis para fichas sem escolha)
+- classe — Detalhes de uma classe: #classe <nome>
+- comparar — Compara um item com o que você veste: #comparar <item>
+- personagem — Central do personagem: ficha, raça, classe, atributos, equipamentos, poções e descanso
+- inventario — Mochila: #inventario [categoria]
+- equipamentos — Mostra o que você veste e os bônus totais
+- equipar — Equipa uma arma, armadura, capacete, luvas, botas, anel, amuleto ou relíquia
+- desequipar — Remove um equipamento: #desequipar arma|armadura|capacete|luvas|botas|anel|amuleto|acessorio
+- usar — Usa poção/pergaminho/item: #usar [item] (em combate gasta o turno)
+- pocoes — Lista suas poções (em combate abre o seletor)
+- vipstatus — Consulta se a assinatura VIP está ativa e sua validade.
+- vipassinar — Compra 30 dias VIP com moedas virtuais do RPG.
+- viprenovar — Renova VIP por 30 dias usando moedas virtuais.
+- vipcancelar — Cancela benefícios VIP pessoais.
+- vipbeneficios — Lista benefícios e condições do plano VIP.
+- vipbonus — Resgata bônus periódico disponível a assinantes VIP.
+- vipexpira — Consulta quando termina o período VIP.
+- viptransferir — Presenteia sete dias VIP a usuário mencionado, mediante taxa.
+- vipcupons — Consulta informações sobre cupons promocionais.
+- vipresgatar — Resgata cupom VIP válido, se houver campanha ativa.
+- economiacarteira — Consulta saldo de moedas na carteira do RPG.
+- economiabanco — Consulta saldo armazenado no banco virtual.
+- economiadepositar — Transfere moedas da carteira para o banco virtual.
+- economiasacar — Retira moedas do banco virtual para a carteira.
+- economiaextrato — Consulta saldo e informações do extrato bancário.
+- economiapoupanca — Reserva moedas na poupança virtual.
+- economiaresgatar — Resgata saldo reservado na poupança.
+- economiainvestir — Reserva moedas em carteira de investimento virtual.
+- economiainvestimentos — Consulta valores reservados em poupança e investimento.
+- economiaregras — Explica regras da economia virtual e ausência de valor real.
+- receitacriar — Cadastra receita de crafting com materiais e quantidade produzida.
+- receitasoficina — Lista receitas de crafting disponíveis para consulta.
+- receitacraftver — Consulta materiais, nível exigido e resultado de uma receita.
+- receitaeditar — Atualiza materiais ou rendimento de uma receita de crafting.
+- receitaarquivar — Arquiva receita de crafting que não deve mais ser utilizada.
+- ordemcraftcriar — Abre ordem de fabricação com item, quantidade e solicitante.
+- ordenscraft — Lista ordens de fabricação abertas e em execução.
+- ordemcraftver — Consulta materiais, etapa e responsável de uma ordem de fabricação.
+- ordemcraftetapa — Avança etapa de produção e registra observação da ordem.
+- ordemcraftconcluir — Conclui ordem de fabricação após validar a entrega registrada.
+- guildamissaocriar — Cria missão de guilda com objetivo, prazo e recompensa virtual.
+- guildamissoes — Lista missões de guilda disponíveis e em andamento.
+- guildamissaover — Consulta objetivo, participantes e progresso de missão de guilda.
+- guildamissaoeditar — Atualiza objetivo ou prazo de missão de guilda.
+- guildamissaoconcluir — Registra conclusão de missão de guilda e entrega recompensa virtual configurada.
+- pettreinar — Registra sessão de treino de pet com habilidade e duração.
+- pettreinos — Lista sessões de treino de pet do jogador.
+- pettreinaver — Consulta habilidade, duração e resultado de treino de pet.
+- pettreinoeditar — Ajusta habilidade ou observação de uma sessão de treino de pet.
+- pettreinoconcluir — Conclui treino de pet e registra experiência de companheiro.
+- areas — Áreas de exploração e seus chefes
+- explorar — Explora uma área e encontra eventos (a cada 5 min)
+- masmorra — Masmorras: #masmorra (lista) · #masmorra <nome> (entra)
+- missoes — Missões diárias (use #missoes coletar)
+- evento — Evento do dia (bônus de XP/moedas)
+- npcs — Personagens do mundo e seus pedidos
+- falar — Conversa com um NPC: #falar ferreiro
+- entregar — Entrega o pedido de um NPC
+- criar — Cria seu personagem: #criar <classe> [raça] [nome]
+- ficha — Mostra a ficha do seu personagem (ou de quem você marcar)
+- classes — Lista as classes e seus atributos iniciais
+- habilidades — Suas habilidades de classe
+- distribuir — Gasta pontos livres: #distribuir força 2
+- atributos — Seus atributos e pontos livres (com botões para distribuir)
+- descansar — Recupera 100% de vida e mana (recarga de 10 min; não gasta se já estiver cheio)
+- pets — Seus pets e o pet ativo
+- pet — Ativa um pet: #pet <nome>
+- guardarpet — Guarda o pet ativo
+- alimentar — Evolui um pet com rações: #alimentar <pet>
+- profissoes — Suas profissões (ferreiro e alquimista) e atalhos
+- receitas — Lista receitas: #receitas [ferreiro|alquimista]
+- fabricar — Fabrica um item: #fabricar <receita> [qtd]
+- aprimorar — Aprimora um equipamento: #aprimorar <item|slot>
+- duelo — Desafia alguém: #duelo @pessoa [aposta]
+- aceitar — Aceita um desafio de duelo
+- recusar — Recusa/cancela um desafio de duelo pendente
+- rank — Rankings: #rank [nivel|moedas|vitorias|monstros|conquistas|guildas|jogos]
+- conquistas — Suas conquistas
+- guilda — Guildas: criar <nome> · entrar <nome> · sair · info · membros
+- perfil — Seu perfil: RPG, minijogos e brincadeiras
+
+## trocas
+- enviaritem — Reserva e oferece itens do inventário a outro personagem: #enviaritem @pessoa <item> [quantidade].
+- itenspendentes — Lista envios de itens aguardando sua decisão ou resposta.
+- aceitaritem — Aceita um envio pendente e recebe os itens reservados: #aceitaritem <id>.
+- recusaritem — Recusa um envio pendente e devolve os itens reservados ao remetente: #recusaritem <id>.
+- cancelaritem — Cancela um envio ainda pendente e recupera os itens reservados: #cancelaritem <id>.
+- mercadocatalogo — Lista anúncios disponíveis no mercado do RPG.
+- mercadopublicar — Publica item do inventário com preço em moedas virtuais.
+- mercadoanuncios — Lista os anúncios ativos do mercado.
+- mercadoofertar — Envia oferta de preço para um anúncio específico.
+- mercadoofertas — Lista ofertas recebidas nos seus anúncios.
+- mercadoaceitar — Compra anúncio pelo ID e transfere item e moedas.
+- mercadorecusar — Remove oferta recebida de um anúncio seu.
+- mercadoretirar — Retira anúncio e devolve o item reservado ao inventário.
+- mercadocomprar — Compra anúncio ativo pelo ID.
+- mercadovender — Mostra instruções de venda com reserva de inventário.
+- mercadomeus — Lista anúncios próprios e situação de cada um.
+- mercadobuscar — Busca anúncios pelo nome do item.
+- mercadohistorico — Consulta transações e anúncios anteriores do jogador.
+- mercadoreputacao — Mostra vendas concluídas registradas pelo mercado.
+- mercadodenunciar — Denuncia anúncio com ID e justificativa para revisão.
+- mercadobloquear — Bloqueia usuário de interações no mercado.
+- mercadodesbloquear — Remove usuário da lista de bloqueio do mercado.
+- mercadotaxa — Consulta taxa aplicada às vendas concluídas.
+- mercadolimite — Consulta limite de anúncios e faixa de preço.
+- mercadoregras — Mostra regras de escrow, itens e moedas virtuais.
+- leilaocriar — Publica leilão de item com lance inicial e prazo definido.
+- leiloesativos — Lista leilões de itens ainda abertos no mercado virtual.
+- leilaover — Consulta lance atual, vendedor e prazo de um leilão.
+- leilaolance — Registra lance virtual superior no leilão e reserva moedas do participante.
+- leilaofinalizar — Finaliza leilão e registra vencedor e valor do lance.
+- desejoadd — Adiciona item desejado à lista pessoal de procura.
+- desejos — Lista itens desejados e respectivos usuários interessados.
+- desejover — Consulta detalhes de um item na lista de desejos.
+- desejoeditar — Atualiza quantidade ou prioridade de um item desejado.
+- desejoremover — Remove item da lista pessoal de desejos.
+- propostatrocacriar — Cria proposta de troca com itens oferecidos e solicitados.
+- propostastroca — Lista propostas de troca pendentes do mercado virtual.
+- propostatrocaver — Consulta itens, partes e estado de uma proposta de troca.
+- propostatrocaaceitar — Aceita proposta de troca após validar os dois inventários.
+- propostatrocacancelar — Cancela proposta de troca e libera os itens reservados.
+- colecaoadd — Registra coleção temática e os itens que faltam completar.
+- colecoes — Lista coleções pessoais e progresso de conclusão.
+- colecaover — Consulta itens reunidos e faltantes em uma coleção.
+- colecaoeditar — Atualiza lista de itens de uma coleção temática.
+- colecaoarquivar — Arquiva coleção concluída ou abandonada sem apagar o histórico.
+
+## utilidades
+- figurinhainfo — Identifica mídia respondida e indica conversor adequado sem baixar o arquivo.
+- licencalink — Valida estrutura HTTPS e lembra que autorização não é verificada automaticamente.
+- iaprompt — Monta prompt estruturado com objetivo, público, formato e restrições.
+- emojiunicode — Inspeciona grafemas e pontos de código Unicode de um emoji ou sequência.
+- atalhos — Lista as abreviações dos comandos
+- comandos — Lista todos os comandos por categoria
+- calc — Calculadora: #calc 25% de 80 · #calc (10+5)*3
+- converter — Converte unidades: #converter 10 km mi
+- senha — Gera uma senha forte (só no privado): #senha 16
+- clima — Previsão do tempo: #clima Maringá
+- cotacao — Dólar, euro, libra, peso e bitcoin agora
+- cep — Consulta um CEP: #cep 87013-000
+- traduzir — Traduz: #traduzir en bom dia (ou responda uma mensagem)
+- figsom — Vídeo vira figurinha com som: responda um vídeo com #figsom
+- ia — Conversa com IA opcional: #ia <pergunta> · #ia limpar · #ia status
+- meuslembretes — Lista seus lembretes pendentes com ID, destino e prazo restante.
+- cancelarlembrete — Cancela um lembrete seu ainda pendente: #cancelarlembrete <id>.
+- adiarlembrete — Reagenda um lembrete seu a partir de agora: #adiarlembrete <id> <tempo>.
+- iaresumir — Resume texto ou conteúdo fornecido em tópicos claros.
+- iarevisar — Revisa gramática, ortografia e clareza sem inventar fatos.
+- iaexplicar — Explica assunto com linguagem didática e exemplo.
+- iaideias — Gera ideias práticas variadas sobre o tema informado.
+- iaplanejar — Monta plano em etapas com prioridades e riscos.
+- iatraduzir — Traduz texto mantendo tom e sentido.
+- iaformal — Reescreve texto em tom profissional e formal.
+- iasimples — Reescreve conteúdo em linguagem simples e acessível.
+- iaobjetivo — Produz resposta direta e curta sobre o conteúdo.
+- iaemail — Estrutura rascunho de e-mail sem inventar dados.
+- iamensagem — Adapta conteúdo para mensagem curta de WhatsApp.
+- iacodigo — Analisa código e sugere correção segura.
+- iaquiz — Cria perguntas de múltipla escolha sobre o tema.
+- iaflashcards — Cria cartões de estudo em formato pergunta/resposta.
+- iaestudar — Monta roteiro progressivo de estudo com exercícios.
+- iaargumentos — Compara argumentos favoráveis e contrários com equilíbrio.
+- iaorganizar — Organiza texto em checklist e categorias.
+- iafeedback — Fornece feedback construtivo com pontos fortes e melhorias.
+- iaalternativas — Compara alternativas e seus trade-offs.
+- iafontes — Sugere fontes verificáveis e pontos que precisam de checagem.
+- figquadrada — Converte foto/vídeo respondido em figurinha quadrada.
+- figinteira — Converte mídia em figurinha sem cortar as bordas.
+- figvideoanimado — Converte vídeo/GIF respondido em figurinha animada.
+- midiaanalise — Analisa tipo, tamanho, resolução e duração da mídia.
+- midiaformato — Identifica formato real da mídia enviada.
+- midiasize — Mostra tamanho em bytes do arquivo enviado.
+- midiaduracao — Mostra duração do vídeo enviado ou respondido.
+- midiaresolucao — Mostra largura e altura da mídia.
+- midiaimagem — Verifica se o arquivo é uma imagem compatível.
+- midiaaudio — Informa opções de áudio quando o arquivo é vídeo.
+- midiavideo — Verifica se o arquivo contém vídeo compatível.
+- midiaautor — Explica limites de identificação de autoria do arquivo.
+- midiaorigem — Informa a origem conversacional da mídia analisada.
+- midialinkvalidar — Explica validação de links HTTPS e uso autorizado.
+- midiaformatos — Lista formatos aceitos para conversão em figurinha.
+- midialimite — Mostra limites de tamanho e duração do conversor.
+- midiafigstatus — Verifica se a mídia pode seguir para conversão em figurinha.
+- midiafigajuda — Mostra como enviar e responder mídia para converter.
+- midiafiginfo — Mostra metadados técnicos antes de criar figurinha.
+- midiafigconverter — Valida mídia e orienta conversão para figurinha.
+- atalhopessoalcriar — Cria atalho pessoal que expande um texto curto salvo pelo usuário.
+- atalhospessoais — Lista atalhos pessoais disponíveis apenas ao próprio usuário.
+- atalhopessoalver — Consulta expansão e conteúdo de um atalho pessoal.
+- atalhopessoaleditar — Edita texto de expansão de um atalho pessoal existente.
+- atalhopessoalremover — Remove atalho pessoal sem afetar atalhos de outros usuários.
+- promptfavoritoadd — Salva prompt favorito para reutilizar em tarefas de IA.
+- promptsfavoritos — Lista prompts favoritos privados do próprio usuário.
+- promptfavoritover — Consulta texto e finalidade de um prompt favorito.
+- promptfavoritoeditar — Edita instrução de um prompt favorito salvo.
+- promptfavoritoremover — Remove prompt favorito da biblioteca pessoal.
+- notarapidaadd — Salva nota rápida privada com título e conteúdo textual.
+- notasrapidas — Lista notas rápidas pertencentes ao próprio usuário.
+- notarapidaver — Consulta conteúdo de uma nota rápida privada.
+- notarapidaeditar — Atualiza título ou texto de uma nota rápida privada.
+- notarapidaapagar — Arquiva nota rápida sem expor o conteúdo a terceiros.
+- arquivometaregistrar — Registra metadados de arquivo compartilhado sem baixar conteúdo externo.
+- arquivosmeta — Lista referências e metadados de arquivos registrados pelo usuário.
+- arquivometaver — Consulta nome, tipo, origem e licença declarada de arquivo.
+- arquivometeditar — Corrige metadados e declaração de autorização de um arquivo.
+- arquivometaremover — Remove registro de metadados de arquivo do acervo pessoal.
+- ajudamidia — Como usar música, figurinhas e vídeo
+- menu — Menu principal (ou #menu rpg, #menu 1..11)
+- rpg — Menu do RPG
+- menudados — Menu de dados
+- menudiversao — Menu de diversão
+- menuadm — Menu de administração
+- menuperfil — Menu de perfil
+- menurank — Menu de rankings
+- ajuda — Ajuda
+- pesquisar — Pesquisa na internet e escolhe o tipo sozinho: #pesquisar <o que você quer>
+- videos — Pesquisa vídeos: #videos <termos>
+- imagens — Pesquisa imagens: #imagens <termos>
+- noticias — Pesquisa notícias: #noticias <assunto>
+- sites — Pesquisa sites: #sites <termos>
+- wiki — Informações sobre um assunto: #wiki <assunto>
+- codigo — Pesquisa repositórios de código: #codigo <termos>
+- resumo — Resumo completo de um assunto: #resumo <assunto>
+- verificar — Confere se um link parece seguro (sem abrir): #verificar <link>
+- ping — Testa se o bot está online
+- play — Pesquisa uma música e baixa o áudio ou o vídeo: #play <nome>
+- playaudio — Baixa o áudio de uma música (usado pelo botão do #play)
+- playvideo — Baixa o vídeo de uma música (usado pelo botão do #play)
+- sticker — Foto ou vídeo vira figurinha
+- sanimado — Vídeo ou GIF vira figurinha animada
+- video — Baixa o vídeo ou a foto de um link: #link <link> (ou responda uma mensagem com o link)
+
+Aliases são atalhos e não aumentam o total.
