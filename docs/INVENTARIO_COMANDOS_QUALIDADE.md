@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **738 comandos únicos registrados** em **11 categorias**.
+Total: **763 comandos únicos registrados** em **11 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -14,7 +14,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | grupo | 71 |
 | minijogos | 99 |
 | perfil | 56 |
-| rpg | 99 |
+| rpg | 124 |
 | trocas | 45 |
 | utilidades | 104 |
 
@@ -624,6 +624,32 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - conquistas — Suas conquistas
 - guilda — Guildas: criar <nome> · entrar <nome> · sair · info · membros
 - perfil — Seu perfil: RPG, minijogos e brincadeiras
+
+- minerar — Extrai minérios em veios progressivos por região.
+- buscartesouro — Procura baús escondidos; cartografia aumenta a chance.
+- coletarervas — Colhe ervas raras e registra coleção botânica.
+- mapearregiao — Cartografa uma região liberada e registra progresso.
+- estudarbestiario — Estuda monstros derrotados e acumula conhecimento individual.
+- rastrear — Segue rastros e identifica um monstro sem iniciar combate.
+- decifrarruna — Resolve um enigma rúnico com resposta textual e recompensa por acerto.
+- arqueologia — Escava artefatos e mantém coleção arqueológica pessoal.
+- pescarraro — Captura espécies raras e registra coleção de peixes.
+- pescarlegendario — Tenta capturar criatura aquática lendária a partir do nível 15.
+- desmontaritem — Desmonta equipamento guardado e recupera fragmentos.
+- cozinharaventura — Prepara refeição consumindo ingredientes e recupera vida.
+- treinararma — Treina a arma equipada e registra domínio por equipamento.
+- domarcriatura — Tenta domar criatura; duplicatas convertem-se em rações.
+- petapelido — Define apelido persistente para o pet ativo.
+- petexpedicao — Envia pet ativo em expedição com chance de trazer rações.
+- petduelo — Disputa duelo de companheiros com poder baseado no nível do pet.
+- forjarmarca — Grava marca personalizada na arma equipada, consumindo moedas.
+- portalinstavel — Abre portal aleatório entre regiões liberadas e registra descoberta.
+- desafioarena — Enfrenta ondas simuladas e registra recorde pessoal na arena.
+- esquivartreino — Treina reflexos em sequência de obstáculos com pontuação de destreza.
+- alquimiapratica — Pratica teoria alquímica e acumula XP profissional sem fabricar itens.
+- cacarecompensa — Aceita contrato de recompensa individual por monstro específico.
+- guildaexpedicao — Participa de expedição de guilda com resultado pessoal registrado.
+- purificarreliquia — Consome material e mana para produzir essência purificada.
 
 ## trocas
 - enviaritem — Reserva e oferece itens do inventário a outro personagem: #enviaritem @pessoa <item> [quantidade].
