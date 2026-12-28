@@ -160,7 +160,9 @@ module.exports = async function handler(sock, msg) {
     if (viaBotao && cliqueDuplicado(`${senderId0}|${from}|${body}`)) return
 
     const isCmd = body.startsWith(prefix)
-    const [primeira = '', ...args] = body.slice(prefix.length).trim().split(/\s+/)
+    const partesComando = isCmd ? body.slice(prefix.length).trim().split(/\s+/) : []
+    const primeira = partesComando.shift() || ''
+    const args = partesComando
     let command = primeira.toLowerCase()
     // "#Caçar" e "#Missões" valem como "#cacar" e "#missoes"
     if (!indiceComandos.has(command)) {
