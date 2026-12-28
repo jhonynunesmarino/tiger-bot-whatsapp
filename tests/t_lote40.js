@@ -17,7 +17,7 @@ module.exports=async(_handler,RAIZ)=>{
  await cmd('trilhaheroi').run(null,null,ctx({args:['iniciar']}));teste('RPG inicia aventura com bifurcação',/ponte suspensa/.test(out.at(-1)))
  await cmd('trilhaheroi').run(null,null,ctx({args:['1']}));teste('RPG altera estado após escolha',/tábua|bolsa|ponte/i.test(out.at(-1)))
  await cmd('cofreduelo').run(null,null,ctx({args:['saldo'],senderId:'5511888880000'}));teste('cassino usa fichas virtuais identificadas',/100/.test(out.at(-1))&&/fichas/i.test(out.at(-1)))
- await cmd('iaprompt').run(null,null,ctx({text:'roteiro | iniciantes | tópicos | não inventar dados'}));teste('prompt estrutura quatro dimensões',/iniciantes/.test(out.at(-1))&&/não inventar dados/.test(out.at(-1)))
+ await cmd('iajogocriativo').run(null,null,ctx({text:'mistério na ilha | 6 jogadores | engraçado'}));teste('prompt estrutura quatro dimensões',/mistério na ilha/.test(out.at(-1))&&/minijogo original/.test(out.at(-1)))
  await cmd('emojiunicode').run(null,null,ctx({text:'🐯'}));teste('inspector Unicode apresenta code point',/U\+1F42F/.test(out.at(-1)))
  await cmd('turnosgrupo').run(null,null,ctx({args:['entrar']}));teste('fila registra participante',/entrou/.test(out.at(-1)))
  await cmd('tribunalgrupo').run(null,null,ctx({args:['abrir','quem pegou a pizza?']}));teste('tribunal abre caso informado',/TRIBUNAL ABERTO/.test(out.at(-1)))

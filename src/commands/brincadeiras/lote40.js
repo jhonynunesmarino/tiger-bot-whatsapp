@@ -78,13 +78,13 @@ const licencalink={name:'licencalink',categoria:'utilidades',description:'Valida
  return c.reply('✅ HTTPS aceito para análise: '+u.hostname+'. A autorização foi declarada por você, não verificada pelo bot. Respeite os termos do site e os direitos do titular.')
 }}
 
-const iaprompt={name:'iaprompt',categoria:'utilidades',description:'Monta prompt estruturado e usa IA configurada quando disponível.',run:async(s,m,c)=>{
- const p=String(c.text||'').split('|').map(x=>x.trim()),goal=p[0]
- if(!goal)return c.reply('Use #iaprompt objetivo | público | formato | restrições')
- const prompt='Atue como especialista no tema. Objetivo: '+goal+'. Público: '+(p[1]||'público geral')+'. Formato: '+(p[2]||'tópicos claros')+'. Restrições: '+(p[3]||'não invente fatos; sinalize incertezas')+'. Revise coerência e clareza antes de concluir.'
+const iajogocriativo={name:'iajogocriativo',categoria:'utilidades',description:'Cria uma proposta de minijogo original para o grupo e usa IA configurada quando disponível.',run:async(s,m,c)=>{
+ const p=String(c.text||'').split('|').map(x=>x.trim()),theme=p[0]
+ if(!theme)return c.reply('Use #iajogocriativo tema | participantes | tom. Ex.: #iajogocriativo mistério na ilha | 6 jogadores | engraçado')
+ const prompt='Crie um minijogo original e seguro para um grupo de WhatsApp. Tema: '+theme+'. Participantes: '+(p[1]||'4 a 8 pessoas')+'. Tom: '+(p[2]||'leve e divertido')+'. Explique objetivo, regras, turnos, como vencer e uma rodada de exemplo. Não use perguntas de conhecimento com resposta única repetida; inclua escolhas e interação entre participantes.'
  const ia=require('../../lib/ia-chat')
  if(ia.status().configurado){const resposta=await ia.responder(prompt,String(c.from)+':'+String(c.senderId));if(resposta.modo==='ia')return c.reply(resposta.texto)}
- return c.reply('🧩 PROMPT ESTRUTURADO\n'+prompt+'\nCopie o texto para o assistente de IA que preferir. Se OPENAI_API_KEY estiver configurada, o bot também pode executar o prompt diretamente.')
+ return c.reply('🎲 *JOGO CRIATIVO PARA O GRUPO*\\n'+prompt+'\\nCopie o roteiro para a IA que preferir. Se OPENAI_API_KEY estiver configurada, o bot também pode criar o jogo diretamente.')
 }}
 
 const turnosgrupo={name:'turnosgrupo',categoria:'grupo',groupOnly:true,description:'Fila de fala isolada por grupo, com entrada, saída, chamada e limpeza.',run:async(s,m,c)=>{

@@ -27,6 +27,6 @@ module.exports=async(_handler,RAIZ)=>{
  const tournament=lote._estado.torneios.get('lote41-g'),pair=tournament.pares[0]
  await cmd('torneioflash').run(null,null,ctx({args:['resultado',pair.a]}))
  teste('torneio avança e declara campeão com dois participantes',tournament.fase==='finalizado'&&Boolean(tournament.campeao))
- await cmd('iaentrevista').run(null,null,ctx({text:'suporte técnico | júnior | atendimento'}))
- teste('entrevista gera roteiro contextual e critérios',/suporte técnico/.test(out.at(-1))&&/feedback objetivo/.test(out.at(-1)))
+ await cmd('iaaventura').run(null,null,ctx({text:'cidade submersa | fantasia épica | solo'}))
+ teste('entrevista gera roteiro contextual e critérios',/cidade submersa/.test(out.at(-1))&&/três escolhas/.test(out.at(-1)))
 }

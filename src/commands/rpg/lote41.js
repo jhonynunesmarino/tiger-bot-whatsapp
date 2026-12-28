@@ -117,15 +117,15 @@ const torneioflash={name:'torneioflash',categoria:'grupo',groupOnly:true,descrip
  return c.reply('🏆 *'+t.nome+'* · fase: '+t.fase+' · inscritos: '+t.jogadores.length+'\n'+(t.fase==='inscricao'?'Use entrar para participar.':t.fase==='finalizado'?'Campeão: '+t.campeao:t.pares.map((p,i)=>(i+1)+'. '+p.a+' × '+p.b+(p.vencedor?' → '+p.vencedor:'')).join('\n'))+'\nAções: entrar, sortear, resultado <ID>, status, encerrar.')
 }}
 
-const iaentrevista={name:'iaentrevista',categoria:'utilidades',description:'Monta roteiro de entrevista e usa IA configurada quando disponível.',run:async(s,m,c)=>{
- const p=String(c.text||'').split('|').map(x=>x.trim()),role=p[0]
- if(!role)return c.reply('Use #iaentrevista cargo | nível | área. Ex.: #iaentrevista suporte técnico | júnior | atendimento.')
- const level=p[1]||'nível não informado',area=p[2]||'competências gerais'
- const prompt='Simule uma entrevista para a vaga de '+role+'. Nível: '+level+'. Área prioritária: '+area+'. Faça uma pergunta por vez e aguarde minha resposta. Avalie clareza, raciocínio, domínio técnico, exemplos concretos e comunicação. Ao final, dê feedback objetivo, pontos fortes, lacunas e um plano de melhoria. Não invente experiência em meu nome.'
+const iaaventura={name:'iaaventura',categoria:'utilidades',description:'Cria aventura interativa original e usa IA configurada para conduzir a narrativa.',run:async(s,m,c)=>{
+ const p=String(c.text||'').split('|').map(x=>x.trim()),theme=p[0]
+ if(!theme)return c.reply('Use #iaaventura tema | estilo | participantes. Ex.: #iaaventura cidade submersa | fantasia épica | solo')
+ const prompt='Conduza uma aventura interativa original em português. Tema: '+theme+'. Estilo: '+(p[1]||'aventura leve')+'. Participantes: '+(p[2]||'solo')+'. Narre uma cena curta, ofereça três escolhas distintas e aguarde minha decisão antes de avançar. Mantenha continuidade, consequências e segurança; não copie personagens ou universos protegidos.'
  const ia=require('../../lib/ia-chat')
  if(ia.status().configurado){const resposta=await ia.responder(prompt,String(c.from)+':'+String(c.senderId));if(resposta.modo==='ia')return c.reply(resposta.texto)}
- return c.reply('🎙️ *ROTEIRO DE ENTREVISTA*\n'+prompt+'\n\n_Copie o roteiro para o assistente de IA que preferir. Se OPENAI_API_KEY estiver configurada, o bot também pode iniciar a simulação._')
+ return c.reply('🗺️ *AVENTURA INTERATIVA*\\n'+prompt+'\\nCopie o roteiro para a IA que preferir. Se OPENAI_API_KEY estiver configurada, o bot também pode conduzir a aventura diretamente.')
 }}
 
-module.exports=[memoriapalavras,cofrinhometa,historiaemgrupo,torneioflash,iaentrevista]
+
+module.exports=[memoriapalavras,cofrinhometa,historiaemgrupo,torneioflash,iaaventura]
 module.exports._estado={memoria,historias,torneios}
