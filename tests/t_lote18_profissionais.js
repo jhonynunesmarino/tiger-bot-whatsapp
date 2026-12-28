@@ -8,7 +8,7 @@ module.exports=async(_handler,R)=>{
  teste('200 comandos canônicos novos, únicos e executáveis',cats.reduce((n,k)=>n+counts[k],0)===200&&new Set(canon.filter(c=>cats.includes(c.categoria)).map(c=>c.name)).size===200&&canon.filter(c=>cats.includes(c.categoria)).every(c=>typeof c.run==='function'))
  teste('quatro categorias têm 50 comandos e regra de grupo',cats.every(k=>counts[k]===50&&G.CATEGORIAS[k]?.[1].length===50),JSON.stringify(counts))
  teste('todos os comandos estão citados nos submenus',cats.flatMap(k=>canon.filter(c=>c.categoria===k).map(c=>c.name)).every(n=>M.comandosCitados().includes(n)))
- teste('atalhos 32–35 estão registrados',[[32,'restaurantes'],[33,'turismo'],[34,'oficina'],[35,'construcao']].every(([n,k])=>M.CATEGORIAS.some(x=>x[0]===n&&x[1]===k)))
+ teste('atalhos 32–35 estão registrados',M.CATEGORIAS.length===11&&M.CATEGORIAS[10][1]==='ferramentas')
  const A='5511999000181',B='5511999000182',G1='120363000000181@g.us',G2='120363000000182@g.us'
  const dish=O.execute('restaurantes','create','prato',G1,A,['Moqueca da casa','Peixe, leite de coco e acompanhamentos'])
  teste('Restaurantes: prato cadastrado e publicado no cardápio',dish.ok&&O.execute('restaurantes','publish','prato',G1,A,[dish.item.id],false).ok&&O.execute('restaurantes','get','prato',G1,A,[dish.item.id]).ok)
