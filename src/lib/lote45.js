@@ -91,6 +91,13 @@ function cenaRoteiro(s,m,c){
  db.data.cenas[g]={premissa,estado:'decisao',capitulo:1,decisoes:[],votos:{},dono:autor(c),historico:[]};db.salvar()
  return resposta(c,'📖 *ROTEIRO COLETIVO ANIME — CAPÍTULO 1*\n'+premissa+'\nA equipe encontra duas rotas: A) investigar a torre silenciosa; B) seguir as lanternas azuis.\nUse #cenadecisao A ou B para registrar sua escolha.')
 }
+function cenaPersonagem(s,m,c){
+ const x=db.data.cenas[chave(c)];if(!x||x.estado==='encerrada')return resposta(c,erro('Abra uma aventura com #cenaroteiro primeiro.'))
+ const papel=normal(arg(c));const validos=['explorador','diplomata','guardiao','inventor'];if(!validos.includes(papel))return resposta(c,'🎭 Escolha seu papel: explorador, diplomata, guardiao ou inventor.')
+ const id=autor(c);if(x.papeis[id])return resposta(c,erro('Você já escolheu seu papel nesta aventura.'))
+ if(Object.values(x.papeis).includes(papel))return resposta(c,erro('Esse papel já foi escolhido por outra pessoa.'))
+ x.papeis[id]=papel;db.salvar();return resposta(c,'🎭 Você será '+papel+' nesta história. Cada papel é único e ajuda a compor o desfecho coletivo.')
+}
 function cenaDecisao(s,m,c){
  const x=db.data.cenas[chave(c)];if(!x||x.estado!=='decisao')return resposta(c,erro('Não há escolha aberta.'))
  const v=normal(arg(c));if(!['a','b'].includes(v))return resposta(c,'Escolha A ou B.')
@@ -104,7 +111,9 @@ function cenaVotar(s,m,c){
  x.votos[id]=v;db.salvar();return resposta(c,'🌟 Voto registrado sem revelar a parcial.')
 }
 function cenaCapitulo(s,m,c){
- const x=db.data.cenas[chave(c)];if(!x||x.estado!=='decisao')return resposta(c,erro('Nenhum capítulo aguarda apuração.'))
+ const x=db.data.cenas[chave(c)];if(!x)return resposta(c,erro('Nenhum capítulo aguarda apuração.'))
+ if(x.estado==='pausa'){x.estado='decisao';db.salvar();return resposta(c,'📖 *CAPÍTULO '+x.capitulo+'*\\nA equipe precisa decidir como reagir ao encontro.\\nA) negociar e descobrir a intenção; B) preparar uma estratégia de fuga.\\nUse #cenavotar A ou B.')}
+ if(x.estado!=='decisao')return resposta(c,erro('Nenhum capítulo aguarda apuração.'))
  const a=Object.values(x.votos).filter(v=>v==='a').length,b=Object.values(x.votos).filter(v=>v==='b').length,escolha=a===b?'a':a>b?'a':'b'
  const textoCap=escolha==='a'?'A torre revela um mapa vivo e uma guardiã desafia o grupo a provar sua coragem.':'As lanternas conduzem a um jardim noturno; uma criatura ferida oferece uma aliança.'
  x.historico.push({capitulo:x.capitulo,escolha,a,b,texto:textoCap});x.capitulo++;x.estado='pausa';x.votos={};db.salvar()
@@ -152,7 +161,7 @@ function elementoRanking(s,m,c){
 function otakuCapsula(s,m,c){
  const g=chave(c),id=autor(c);db.data.colecoes[g]=db.data.colecoes[g]||{cartas:{},equipados:{},duelos:[]}
  const pool=cartas.filter(card=>!db.data.colecoes[g].cartas[id]?.some(ca=>ca.nome===card.nome))
- if(!pool.length)return resposta(c,'🎴 Seu álbum já está completo! Consulte #otakuc olecao.')
+ if(!pool.length)return resposta(c,'🎴 Seu álbum já está completo! Consulte #otakucolecao.')
  const card=pool[Math.floor(Math.random()*pool.length)];db.data.colecoes[g].cartas[id]=db.data.colecoes[g].cartas[id]||[];db.data.colecoes[g].cartas[id].push(card);db.salvar()
  return resposta(c,'🎁 *CÁPSULA GRATUITA ABERTA!*\nVocê encontrou *'+card.nome+'* ('+card.tipo+', poder '+card.poder+').\nNão há compras nem moedas envolvidas. Consulte #otakuc olecao.')
 }
@@ -177,4 +186,4 @@ function otakuDuelo(s,m,c){
  x.duelos.push({a:id,b:alvo,pa,pb,v,em:agora()});db.salvar()
  return resposta(c,v==='empate'?'⚔️ Duelo equilibrado! As cartas empataram.':'⚔️ '+a.nome+' ('+pa+') contra '+b.nome+' ('+pb+'). Vencedor: @'+v+'!')
 }
-module.exports={db,animeQuiz,animePista,animeChute,animeProxima,animePlacar,cosplayCriar,cosplayMontar,cosplayDetalhe,cosplayVotar,cosplayResultado,cenaRoteiro,cenaDecisao,cenaVotar,cenaCapitulo,cenaCapituloAbrir,cenaEncerrar,elementoSelecionar,elementoTreino,elementoDesafiar,elementoResponder,elementoRanking,otakuCapsula,otakuRevelar,otakuColecao,otakuEquipar,otakuDuelo}
+module.exports={db,animeQuiz,animePista,animeChute,animeProxima,animePlacar,cosplayCriar,cosplayMontar,cosplayDetalhe,cosplayVotar,cosplayResultado,cenaRoteiro,cenaPersonagem,cenaDecisao,cenaVotar,cenaCapitulo,cenaCapituloAbrir,cenaEncerrar,elementoSelecionar,elementoTreino,elementoDesafiar,elementoResponder,elementoRanking,otakuCapsula,otakuRevelar,otakuColecao,otakuEquipar,otakuDuelo}
