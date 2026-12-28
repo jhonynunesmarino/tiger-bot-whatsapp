@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **763 comandos únicos registrados** em **11 categorias**.
+Total: **788 comandos únicos registrados** em **11 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -14,7 +14,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | grupo | 71 |
 | minijogos | 99 |
 | perfil | 56 |
-| rpg | 124 |
+| rpg | 149 |
 | trocas | 45 |
 | utilidades | 104 |
 
@@ -651,6 +651,31 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - guildaexpedicao — expedição de guilda.
 - purificarreliquia — purificação de materiais.
 
+- cassinoslots — Máquina de três símbolos com tabela de pagamentos e aposta limitada.
+- cassinoraspadinha — Raspadinha de símbolos com prêmio por pares ou trinca e recarga horária.
+- cassinoaltobaixo — Aposta se o número sorteado ficará acima ou abaixo de 50.
+- cassinoimparpar — Aposta de par ou ímpar em dois dados com retorno dobrado.
+- cassinoalvodado — Desafio de dado: escolha um alvo e vença superando sua face.
+- cassinominas — Escolha uma casa segura em tabuleiro 3×3 com mina escondida.
+- cassinoaviao — Jogo de voo: defina multiplicador de saque antes da queda aleatória.
+- cassinoplinko — Solte uma bolinha em sete casas com multiplicadores diferentes.
+- cassinocavalos — Escolha um dos quatro cavalos e dispute uma corrida simulada.
+- cassinojackpot — Contribua para jackpot progressivo de moedas fictícias com chance de levar o pote.
+- cassinoloteria — Compra bilhete para sorteio diário com número aleatório e prêmio acumulado.
+- cassinobilhete — Consulta os números de bilhetes comprados no sorteio atual.
+- cassinocartas — Duelo de carta alta contra a banca: vitória dobra, empate devolve.
+- cassinoresultado — Apura o sorteio da loteria após o encerramento e distribui o prêmio.
+- cassinoquizpremio — Quiz relâmpago de conhecimentos gerais com recompensa em moedas fictícias.
+- economiaemprestimo — Solicita crédito fictício com juros fixos de 20% e um contrato pendente por jogador.
+- economiaquitar — Quita integralmente o empréstimo virtual e libera novo crédito.
+- economiaseguro — Compra proteção para a próxima aposta, com reembolso parcial se perder.
+- economiaseguroresgatar — Resgata reembolso de seguro após perder uma aposta protegida.
+- economiacontrato — Cria, consulta, lista ou cancela ofertas de crédito entre jogadores.
+- economiacobranca — Emite cobrança virtual para outro jogador com valor, descrição e prazo.
+- economiapagarcobranca — Paga uma cobrança recebida e transfere o valor ao criador.
+- economiacobrancas — Consulta cobranças virtuais emitidas e recebidas, com seus estados.
+- economiaaceitarcontrato — Aceita oferta de crédito reservada e recebe prazo de sete dias.
+- economiapagarcontrato — Quita contrato de crédito entre jogadores com juros e multa por atraso.
 ## trocas
 - enviaritem — Reserva e oferece itens do inventário a outro personagem: #enviaritem @pessoa <item> [quantidade].
 - itenspendentes — Lista envios de itens aguardando sua decisão ou resposta.
