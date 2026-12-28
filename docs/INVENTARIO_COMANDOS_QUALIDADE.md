@@ -1,22 +1,22 @@
 # Inventário real de comandos
 
-Total: **733 comandos únicos registrados** em **11 categorias**.
+Total: **738 comandos únicos registrados** em **11 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
 | Categoria | Comandos |
 |---|---:|
-| brincadeiras | 129 |
+| brincadeiras | 130 |
 | clans | 75 |
 | dados | 12 |
 | dono | 4 |
 | geral | 43 |
-| grupo | 70 |
-| minijogos | 98 |
+| grupo | 71 |
+| minijogos | 99 |
 | perfil | 56 |
-| rpg | 98 |
+| rpg | 99 |
 | trocas | 45 |
-| utilidades | 103 |
+| utilidades | 104 |
 
 ## brincadeiras
 - verdadeoudesafio — Verdade ou desafio (com botões)
@@ -148,6 +148,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - entregarresposta — Revela a resposta da charada atual
 - placarcharada — Placar das charadas neste chat
 - quem — Sorteia um participante do grupo
+- historiaemgrupo — Escreva uma história em grupo, com contribuições curtas e ordem preservada.
 
 ## clans
 - guildaconvidar — Convida um jogador com personagem para a guilda: #guildaconvidar @pessoa.
@@ -362,6 +363,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - enquete — Cria enquete: #enquete Pizza ou lanche? | Pizza | Lanche
 - aniversario — Aniversários do grupo: #aniversario 25/12
 - lembrete — Lembrete: #lembrete 30m tirar o bolo
+- torneioflash — Organize torneio relâmpago com inscrições, confrontos e avanço de vencedores.
 
 ## minijogos
 - codigoquatro — Quebra-código com quatro dígitos únicos e pistas de posição.
@@ -462,6 +464,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - copaver — Consulta chave, participantes e rodada de uma copa.
 - copainscrever — Inscreve jogador em copa de minijogos com vaga disponível.
 - copaencerrar — Encerra copa de minijogos e registra classificação final.
+- memoriapalavras — Memorize uma sequência aleatória de símbolos e reproduza na ordem exata.
 
 ## perfil
 - animepersona — Gera avatar de anime original com elemento, talento e atributos sorteados.
@@ -590,6 +593,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - pettreinaver — Consulta habilidade, duração e resultado de treino de pet.
 - pettreinoeditar — Ajusta habilidade ou observação de uma sessão de treino de pet.
 - pettreinoconcluir — Conclui treino de pet e registra experiência de companheiro.
+- cofrinhometa — Crie uma meta de fichas e mova saldo entre carteira e poupança recreativa.
 - areas — Áreas de exploração e seus chefes
 - explorar — Explora uma área e encontra eventos (a cada 5 min)
 - masmorra — Masmorras: #masmorra (lista) · #masmorra <nome> (entra)
@@ -673,6 +677,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - licencalink — Valida estrutura HTTPS e lembra que autorização não é verificada automaticamente.
 - iaprompt — Monta prompt estruturado com objetivo, público, formato e restrições.
 - emojiunicode — Inspeciona grafemas e pontos de código Unicode de um emoji ou sequência.
+- iaentrevista — Monta um roteiro de entrevista simulada com perguntas e critérios de avaliação por vaga.
 - atalhos — Lista as abreviações dos comandos
 - comandos — Lista todos os comandos por categoria
 - calc — Calculadora: #calc 25% de 80 · #calc (10+5)*3
