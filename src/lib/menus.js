@@ -376,18 +376,6 @@ for (const [chave, m] of Object.entries(MENUS)) {
 
 // Números do menu principal → chave
 const NUMEROS = Object.fromEntries(CATEGORIAS.map(([n, chave]) => [n, chave]))
-// Menus só anunciam comandos realmente carregados pelo catálogo.
-const REGISTRO_ATIVO = require('../commands')
-const existeNoRegistro = (item) => {
-    const nome = String(item || '').replace(/^#/, '').trim().split(/\s+/)[0]
-    return Boolean(nome && Object.hasOwn(REGISTRO_ATIVO, nome))
-}
-for (const menu of Object.values(MENUS)) {
-    if (menu.itens) menu.itens = menu.itens.filter(([comando]) => existeNoRegistro(comando))
-    if (menu.grupos) menu.grupos = menu.grupos.map(([titulo, itens]) => [titulo, itens.filter(([comando]) => existeNoRegistro(comando))]).filter(([, itens]) => itens.length)
-    if (menu.botoes) menu.botoes = menu.botoes.filter(botao => existeNoRegistro(botao.id))
-    if (menu.rapidos) menu.rapidos = menu.rapidos.filter(([, id]) => existeNoRegistro(id))
-}
 // Menus só anunciam comandos que o carregador realmente registrou.
 // O require é seguro aqui: o comando #menu carrega este módulo sob demanda.
 const REGISTRO_ATIVO = require('../commands')
