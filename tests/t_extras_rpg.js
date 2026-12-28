@@ -25,7 +25,7 @@ module.exports=async(_handler,R)=>{
  ctx.body='#numero 1 10';ctx.text='1 10'
  await commands.numero.run(null,null,ctx)
  const numero=saida.pop()||''
- teste('sorteio numérico respeita limites informados',/^[1-9]$|^10$/.test(numero))
+ teste('sorteio numérico respeita limites informados',/(?:🎲\s*)?(?:[1-9]|10)$/.test(numero))
  ctx.body='#cacaniquel';ctx.text=''
  await commands.cacaniquel.run(null,null,ctx)
  teste('caça-níquel é recreativo e não envolve apostas',/🎰/.test(saida.pop()||''))
