@@ -97,6 +97,7 @@ CATEGORIAS["projetos"][1].push("l23projetosmapastakeholdercriar","l23projetosmap
 CATEGORIAS["votacoes"][1].push("l23votacoescredenciamentoeleitorcriar","l23votacoescredenciamentoeleitorlistar","l23votacoescredenciamentoeleitorver","l23votacoescredenciamentoeleitoreditar","l23votacoesregraelegibilidadecriar","l23votacoesregraelegibilidadelistar","l23votacoesregraelegibilidadever","l23votacoesregraelegibilidadeeditar","l23votacoesapontamentofiscalcriar","l23votacoesapontamentofiscallistar","l23votacoesapontamentofiscalver","l23votacoesapontamentofiscaleditar","l23votacoesataapuracaocriar","l23votacoesataapuracaolistar","l23votacoesataapuracaover","l23votacoesataapuracaoeditar","l23votacoespedidorecontagemcriar","l23votacoespedidorecontagemlistar","l23votacoespedidorecontagemver","l23votacoespedidorecontagemeditar");
 
 for (const cmd of require('../commands/lote25')) { const cat=CATEGORIAS[cmd.categoria]; if(cat&&!cat[1].includes(cmd.name))cat[1].push(cmd.name) }
+for (const cmd of require('../commands/lote26')) { const cat=CATEGORIAS[cmd.categoria]; if(cat&&!cat[1].includes(cmd.name))cat[1].push(cmd.name) }
 const CATEGORIA_DE = new Map()
 for (const [cat, [, nomes]] of Object.entries(CATEGORIAS)) for (const n of nomes) CATEGORIA_DE.set(n, cat)
 

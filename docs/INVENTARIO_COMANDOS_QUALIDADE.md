@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **2905 comandos únicos registrados** em **35 categorias**.
+Total: **3000 comandos únicos registrados** em **35 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -333,6 +333,16 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l25brincadeirasequipelistar — Lista equipes de atividade do escopo atual, com estado, responsável e atualização recente.
 - l25brincadeirasequipever — Consulta detalhes, participantes, métricas e histórico de equipes de atividade. Uso: #l25brincadeirasequipever <id>.
 - l25brincadeirasequipeentrar — Adiciona participante à equipe em equipes de atividade, validando autorização e registrando auditoria. Uso: #l25brincadeirasequipeentrar <id> [dados].
+- l26brincadeirasrodaabrir — abre uma roda com tema e opções delimitadas. Uso: #l26brincadeirasrodaabrir <título> | <detalhes>.
+- l26brincadeirasrodalistar — lista rodas abertas e encerradas do grupo. Uso: #l26brincadeirasrodalistar.
+- l26brincadeirasrodaver — consulta tema, opções, participantes e resultado. Uso: #l26brincadeirasrodaver <id> [dados].
+- l26brincadeirasrodaparticipar — registra participação única na roda selecionada. Uso: #l26brincadeirasrodaparticipar <id> [dados].
+- l26brincadeirasrodaapurar — apura votos por opção e congela o resultado. Uso: #l26brincadeirasrodaapurar <id> [dados].
+- l26brincadeirascacacriar — cria caça com enigma, área e regra de validação. Uso: #l26brincadeirascacacriar <título> | <detalhes>.
+- l26brincadeirascacalistar — lista caças em andamento e concluídas. Uso: #l26brincadeirascacalistar.
+- l26brincadeirascacaver — consulta enigma, pistas liberadas e progresso. Uso: #l26brincadeirascacaver <id> [dados].
+- l26brincadeirascacaregistrarpista — registra pista encontrada com evidência textual. Uso: #l26brincadeirascacaregistrarpista <id> [dados].
+- l26brincadeirascacafinalizar — valida conclusão e encerra a caça. Uso: #l26brincadeirascacafinalizar <id> [dados].
 
 ## clans
 - guildaconvidar — Convida um jogador com personagem para a guilda: #guildaconvidar @pessoa.
@@ -727,6 +737,16 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l25crmcampanhalistar — Lista campanhas de relacionamento do escopo atual, com estado, responsável e atualização recente.
 - l25crmcampanhaver — Consulta detalhes, participantes, métricas e histórico de campanhas de relacionamento. Uso: #l25crmcampanhaver <id>.
 - l25crmcampanhadisparar — Registra disparo autorizado da campanha em campanhas de relacionamento, validando autorização e registrando auditoria. Uso: #l25crmcampanhadisparar <id> [dados].
+- l26crmconsentimentoregistrar — registra finalidade, canal e prova declarada do consentimento. Uso: #l26crmconsentimentoregistrar <título> | <detalhes>.
+- l26crmconsentimentolistar — lista consentimentos por finalidade e estado. Uso: #l26crmconsentimentolistar.
+- l26crmconsentimentoconsultar — consulta escopo, titular, data e histórico do consentimento. Uso: #l26crmconsentimentoconsultar <id> [dados].
+- l26crmconsentimentorevogar — revoga consentimento e bloqueia novas ações vinculadas. Uso: #l26crmconsentimentorevogar <id> [dados].
+- l26crmconsentimentoexportar — exporta comprovante textual do consentimento selecionado. Uso: #l26crmconsentimentoexportar <id> [dados].
+- l26crmretornoabrir — abre retorno com motivo, canal preferido e prazo. Uso: #l26crmretornoabrir <título> | <detalhes>.
+- l26crmretornolistar — lista retornos pendentes e concluídos. Uso: #l26crmretornolistar.
+- l26crmretornover — consulta contexto, responsável e histórico do retorno. Uso: #l26crmretornover <id> [dados].
+- l26crmretornoatribuir — atribui retorno a um responsável identificado. Uso: #l26crmretornoatribuir <id> [dados].
+- l26crmretornoconcluir — conclui retorno com resultado e observação. Uso: #l26crmretornoconcluir <id> [dados].
 
 ## dados
 - dado — Lança um dado de 6 lados
@@ -991,6 +1011,16 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l25estoquerequisicaolistar — Lista requisições de materiais do escopo atual, com estado, responsável e atualização recente.
 - l25estoquerequisicaover — Consulta detalhes, participantes, métricas e histórico de requisições de materiais. Uso: #l25estoquerequisicaover <id>.
 - l25estoquerequisicaoaprovar — Aprova requisição e registra responsável em requisições de materiais, validando autorização e registrando auditoria. Uso: #l25estoquerequisicaoaprovar <id> [dados].
+- l26estoqueloteregistrar — registra lote com produto, origem e saldo inicial. Uso: #l26estoqueloteregistrar <título> | <detalhes>.
+- l26estoquelotelistar — lista lotes por produto e situação. Uso: #l26estoquelotelistar.
+- l26estoqueloteconsultar — consulta origem, saldo, reservas e movimentações do lote. Uso: #l26estoqueloteconsultar <id> [dados].
+- l26estoquelotereservar — reserva unidades do lote sem permitir saldo negativo. Uso: #l26estoquelotereservar <id> [dados].
+- l26estoquelotebloquear — bloqueia lote para impedir novas reservas. Uso: #l26estoquelotebloquear <id> [dados].
+- l26estoquevalidaderegistrar — registra item com lote, quantidade e data de validade. Uso: #l26estoquevalidaderegistrar <título> | <detalhes>.
+- l26estoquevalidadelistar — lista itens ordenados pela data de vencimento. Uso: #l26estoquevalidadelistar.
+- l26estoquevalidadever — consulta lote, saldo e janela de validade cadastrada. Uso: #l26estoquevalidadever <id> [dados].
+- l26estoquevalidadealertar — gera alerta operacional para item dentro da janela informada. Uso: #l26estoquevalidadealertar <id> [dados].
+- l26estoquevalidadebaixar — baixa item vencido ou inutilizado com motivo obrigatório. Uso: #l26estoquevalidadebaixar <id> [dados].
 
 ## eventos
 - exteventospatrocinioadd — Registra cotas de patrocínio.
@@ -1143,6 +1173,16 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l25eventossessaolistar — Lista sessões de programação do escopo atual, com estado, responsável e atualização recente.
 - l25eventossessaover — Consulta detalhes, participantes, métricas e histórico de sessões de programação. Uso: #l25eventossessaover <id>.
 - l25eventossessaoencerrar — Encerra sessão e consolida presença em sessões de programação, validando autorização e registrando auditoria. Uso: #l25eventossessaoencerrar <id> [dados].
+- l26eventoscheckinabrir — abre sessão de credenciamento com regra de entrada. Uso: #l26eventoscheckinabrir <título> | <detalhes>.
+- l26eventoscheckinlistar — lista sessões de credenciamento do evento. Uso: #l26eventoscheckinlistar.
+- l26eventoscheckinver — consulta participantes e presenças da sessão. Uso: #l26eventoscheckinver <id> [dados].
+- l26eventoscheckinregistrar — registra presença individual sem duplicar check-in. Uso: #l26eventoscheckinregistrar <id> [dados].
+- l26eventoscheckinfechar — fecha credenciamento e consolida taxa de presença. Uso: #l26eventoscheckinfechar <id> [dados].
+- l26eventossalacriar — cria sala com local, horário e capacidade inicial. Uso: #l26eventossalacriar <título> | <detalhes>.
+- l26eventossalalistar — lista salas e ocupação atual. Uso: #l26eventossalalistar.
+- l26eventossalaver — consulta capacidade, reservas e participantes da sala. Uso: #l26eventossalaver <id> [dados].
+- l26eventossaladefinircapacidade — altera capacidade respeitando ocupação já confirmada. Uso: #l26eventossaladefinircapacidade <id> [dados].
+- l26eventossalaencerrar — encerra sala e impede novas entradas. Uso: #l26eventossalaencerrar <id> [dados].
 
 ## financas
 - extfinancascentrocustoadd — Registra centros de custo.
@@ -1321,6 +1361,11 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l25geralrotinalistar — Lista rotinas administrativas do escopo atual, com estado, responsável e atualização recente.
 - l25geralrotinaver — Consulta detalhes, participantes, métricas e histórico de rotinas administrativas. Uso: #l25geralrotinaver <id>.
 - l25geralrotinaativar — Ativa rotina e registra execução inicial em rotinas administrativas, validando autorização e registrando auditoria. Uso: #l25geralrotinaativar <id> [dados].
+- l26geralstatusservicoregistrar — registra incidente de serviço com componente afetado. Uso: #l26geralstatusservicoregistrar <título> | <detalhes>.
+- l26geralstatusservicolistar — lista boletins globais de status. Uso: #l26geralstatusservicolistar.
+- l26geralstatusservicoconsultar — consulta impacto, atualizações e estado do incidente. Uso: #l26geralstatusservicoconsultar <id> [dados].
+- l26geralstatusservicoatualizar — adiciona atualização operacional com horário e responsável. Uso: #l26geralstatusservicoatualizar <id> [dados].
+- l26geralstatusservicopublicar — publica boletim global após revisão do proprietário. Uso: #l26geralstatusservicopublicar <id> [dados].
 
 ## grupo
 - aluguel — Aluguel do bot no grupo
@@ -1823,6 +1868,16 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l25minijogosclassificatorialistar — Lista séries classificatórias do escopo atual, com estado, responsável e atualização recente.
 - l25minijogosclassificatoriaver — Consulta detalhes, participantes, métricas e histórico de séries classificatórias. Uso: #l25minijogosclassificatoriaver <id>.
 - l25minijogosclassificatoriapontuar — Registra pontos na série em séries classificatórias, validando autorização e registrando auditoria. Uso: #l25minijogosclassificatoriapontuar <id> [dados].
+- l26minijogoscooperativoiniciar — inicia missão com meta numérica e prazo informado. Uso: #l26minijogoscooperativoiniciar <título> | <detalhes>.
+- l26minijogoscooperativolistar — lista missões disponíveis no grupo. Uso: #l26minijogoscooperativolistar.
+- l26minijogoscooperativover — consulta meta, contribuição acumulada e participantes. Uso: #l26minijogoscooperativover <id> [dados].
+- l26minijogoscooperativocontribuir — registra contribuição numérica individual na missão. Uso: #l26minijogoscooperativocontribuir <id> [dados].
+- l26minijogoscooperativoconcluir — conclui missão somente quando a meta for atingida. Uso: #l26minijogoscooperativoconcluir <id> [dados].
+- l26minijogostemporadacurtacriar — cria temporada com regulamento e duração. Uso: #l26minijogostemporadacurtacriar <título> | <detalhes>.
+- l26minijogostemporadacurtalistar — lista temporadas e seus estados. Uso: #l26minijogostemporadacurtalistar.
+- l26minijogostemporadacurtaver — consulta participantes, placar e regras da temporada. Uso: #l26minijogostemporadacurtaver <id> [dados].
+- l26minijogostemporadacurtapontuar — adiciona pontos inteiros ao placar de um jogador. Uso: #l26minijogostemporadacurtapontuar <id> [dados].
+- l26minijogostemporadacurtafechar — fecha temporada e publica classificação final. Uso: #l26minijogostemporadacurtafechar <id> [dados].
 
 ## oficina
 - veiculooficinaadd — Cadastra veículo atendido pela oficina.
@@ -1973,6 +2028,16 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l25perfilpresencalistar — Lista registros de presença do escopo atual, com estado, responsável e atualização recente.
 - l25perfilpresencaver — Consulta detalhes, participantes, métricas e histórico de registros de presença. Uso: #l25perfilpresencaver <id>.
 - l25perfilpresencaregistrar — Registra presença em atividade em registros de presença, validando autorização e registrando auditoria. Uso: #l25perfilpresencaregistrar <id> [dados].
+- l26perfilportfoliocriar — cria item de portfólio com competência e evidência textual. Uso: #l26perfilportfoliocriar <título> | <detalhes>.
+- l26perfilportfoliolistar — lista itens do portfólio pessoal. Uso: #l26perfilportfoliolistar.
+- l26perfilportfolioconsultar — consulta descrição, evidência e visibilidade do item. Uso: #l26perfilportfolioconsultar <id> [dados].
+- l26perfilportfoliopublicar — publica item no cartão de apresentação do próprio usuário. Uso: #l26perfilportfoliopublicar <id> [dados].
+- l26perfilportfolioarquivar — arquiva item sem apagar seu histórico. Uso: #l26perfilportfolioarquivar <id> [dados].
+- l26perfildisponibilidadedefinir — define janela recorrente com dias e faixa de horário. Uso: #l26perfildisponibilidadedefinir <título> | <detalhes>.
+- l26perfildisponibilidadelistar — lista janelas pessoais cadastradas. Uso: #l26perfildisponibilidadelistar.
+- l26perfildisponibilidadever — consulta janela e bloqueios associados. Uso: #l26perfildisponibilidadever <id> [dados].
+- l26perfildisponibilidadebloquear — bloqueia intervalo pontual sem apagar a regra recorrente. Uso: #l26perfildisponibilidadebloquear <id> [dados].
+- l26perfildisponibilidadeliberar — libera bloqueio selecionado e restaura disponibilidade. Uso: #l26perfildisponibilidadeliberar <id> [dados].
 
 ## producao
 - extproducaoordemmanutencaoadd — Registra ordens de manutenção.
@@ -2584,6 +2649,16 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l25suportetiativolistar — Lista ativos de tecnologia do escopo atual, com estado, responsável e atualização recente.
 - l25suportetiativover — Consulta detalhes, participantes, métricas e histórico de ativos de tecnologia. Uso: #l25suportetiativover <id>.
 - l25suportetiativoauditar — Registra auditoria de ativo e condição em ativos de tecnologia, validando autorização e registrando auditoria. Uso: #l25suportetiativoauditar <id> [dados].
+- l26suportetimudancaabrir — abre mudança com escopo, risco e plano de reversão. Uso: #l26suportetimudancaabrir <título> | <detalhes>.
+- l26suportetimudancalistar — lista mudanças por estado e janela prevista. Uso: #l26suportetimudancalistar.
+- l26suportetimudancaavaliar — avalia risco e registra parecer técnico. Uso: #l26suportetimudancaavaliar <id> [dados].
+- l26suportetimudancaaprovar — aprova mudança somente com plano de reversão informado. Uso: #l26suportetimudancaaprovar <id> [dados].
+- l26suportetimudancaexecutar — registra execução e resultado da mudança aprovada. Uso: #l26suportetimudancaexecutar <id> [dados].
+- l26suportetivulnerabilidaderegistrar — registra achado com ativo, evidência e referência interna. Uso: #l26suportetivulnerabilidaderegistrar <título> | <detalhes>.
+- l26suportetivulnerabilidadelistar — lista achados por estado e prioridade. Uso: #l26suportetivulnerabilidadelistar.
+- l26suportetivulnerabilidadever — consulta evidência, impacto e responsável pelo tratamento. Uso: #l26suportetivulnerabilidadever <id> [dados].
+- l26suportetivulnerabilidadeclassificar — classifica severidade e define prazo de tratamento. Uso: #l26suportetivulnerabilidadeclassificar <id> [dados].
+- l26suportetivulnerabilidademitigar — registra mitigação aplicada sem alegar correção externa. Uso: #l26suportetivulnerabilidademitigar <id> [dados].
 
 ## sustentabilidade
 - energiaregistro — Registra consumo de energia por unidade e período.
@@ -2724,6 +2799,16 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l25trocasentregalistar — Lista entregas de negociação do escopo atual, com estado, responsável e atualização recente.
 - l25trocasentregaver — Consulta detalhes, participantes, métricas e histórico de entregas de negociação. Uso: #l25trocasentregaver <id>.
 - l25trocasentregaentregar — Confirma entrega e conclui negociação em entregas de negociação, validando autorização e registrando auditoria. Uso: #l25trocasentregaentregar <id> [dados].
+- l26trocasmediacaoabrir — abre mediação com partes e objeto da negociação. Uso: #l26trocasmediacaoabrir <título> | <detalhes>.
+- l26trocasmediacaolistar — lista mediações pendentes e concluídas. Uso: #l26trocasmediacaolistar.
+- l26trocasmediacaopropor — registra proposta objetiva de acordo na mediação. Uso: #l26trocasmediacaopropor <id> [dados].
+- l26trocasmediacaoaceitar — registra aceite da proposta pelas partes identificadas. Uso: #l26trocasmediacaoaceitar <id> [dados].
+- l26trocasmediacaoencerrar — encerra mediação com resultado e histórico preservado. Uso: #l26trocasmediacaoencerrar <id> [dados].
+- l26trocasreputacaoregistrar — registra avaliação vinculada a uma transação concluída. Uso: #l26trocasreputacaoregistrar <título> | <detalhes>.
+- l26trocasreputacaolistar — lista avaliações e seus estados de validação. Uso: #l26trocasreputacaolistar.
+- l26trocasreputacaover — consulta avaliação, autor e referência da transação. Uso: #l26trocasreputacaover <id> [dados].
+- l26trocasreputacaocontestar — abre contestação com justificativa textual e evidência. Uso: #l26trocasreputacaocontestar <id> [dados].
+- l26trocasreputacaovalidar — valida avaliação ou contestação com decisão administrativa. Uso: #l26trocasreputacaovalidar <id> [dados].
 
 ## turismo
 - turismopacoteadd — Cadastra pacote turístico com duração e inclusões.
@@ -3024,3 +3109,13 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - l25votacoesapuracaolistar — Lista atas de apuração do escopo atual, com estado, responsável e atualização recente.
 - l25votacoesapuracaover — Consulta detalhes, participantes, métricas e histórico de atas de apuração. Uso: #l25votacoesapuracaover <id>.
 - l25votacoesapuracaocertificar — Certifica apuração e congela resultado em atas de apuração, validando autorização e registrando auditoria. Uso: #l25votacoesapuracaocertificar <id> [dados].
+- l26votacoesdelegacaoabrir — abre registro de delegação com pauta e período de validade. Uso: #l26votacoesdelegacaoabrir <título> | <detalhes>.
+- l26votacoesdelegacaolistar — lista delegações por pauta e situação. Uso: #l26votacoesdelegacaolistar.
+- l26votacoesdelegacaover — consulta delegante, delegado e validade registrada. Uso: #l26votacoesdelegacaover <id> [dados].
+- l26votacoesdelegacaodelegar — registra delegação única para participante elegível. Uso: #l26votacoesdelegacaodelegar <id> [dados].
+- l26votacoesdelegacaorevogar — revoga delegação e impede uso posterior no registro. Uso: #l26votacoesdelegacaorevogar <id> [dados].
+- l26votacoesauditoriaurnainiciar — inicia auditoria com identificação da urna e escopo. Uso: #l26votacoesauditoriaurnainiciar <título> | <detalhes>.
+- l26votacoesauditoriaurnalistar — lista auditorias e seus estados. Uso: #l26votacoesauditoriaurnalistar.
+- l26votacoesauditoriaurnaver — consulta cadeia de conferências e responsáveis. Uso: #l26votacoesauditoriaurnaver <id> [dados].
+- l26votacoesauditoriaurnaregistrar — registra conferência com quantidade e observação verificável. Uso: #l26votacoesauditoriaurnaregistrar <id> [dados].
+- l26votacoesauditoriaurnaselar — sela auditoria e impede alterações posteriores no registro. Uso: #l26votacoesauditoriaurnaselar <id> [dados].
