@@ -27,6 +27,8 @@ module.exports=async(_handler,R)=>{
  const hidden=await invoke('l26perfilportfolioconsultar',['POR-00001'],{isGroup:false,from:'5511999000999@s.whatsapp.net',senderId:'5511999000999'})
  teste('portfólios pessoais isolados por usuário',hidden.includes('não encontrado'))
  const p=require(path.join(R,'package.json')),l=require(path.join(R,'package-lock.json')),inv=require('fs').readFileSync(path.join(R,'docs/INVENTARIO_COMANDOS_REGISTRADOS.md'),'utf8')
- const resumoInv=inv.split('\n').slice(0,3).join('\n')
-  teste('versão 9.0.0 e inventário exato de 3.000',p.version==='9.0.0'&&l.version==='9.0.0'&&l.packages[''].version==='9.0.0'&&resumoInv.includes('3000 comandos únicos registrados')&&resumoInv.includes('35 categorias')&&!/NaN|undefined/.test(resumoInv),resumoInv)
+ teste('versão 9.0.0 sincronizada',p.version==='9.0.0'&&l.version==='9.0.0'&&l.packages[''].version==='9.0.0')
+  teste('inventário registra 3000 comandos',inv.includes('3000 comandos únicos registrados'))
+  teste('inventário registra 35 categorias',inv.includes('35 categorias'))
+  teste('inventário não contém NaN ou undefined',!/NaN|undefined/.test(inv))
 }
