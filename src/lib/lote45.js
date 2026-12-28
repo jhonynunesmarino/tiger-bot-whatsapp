@@ -89,7 +89,7 @@ function cosplayResultado(s,m,c){
 function cenaRoteiro(s,m,c){
  const g=chave(c),premissa=arg(c)||'A equipe encontra uma cidade suspensa entre nuvens';if(premissa.length>110)return resposta(c,erro('A premissa deve ter até 110 caracteres.'))
  db.data.cenas[g]={premissa,estado:'decisao',capitulo:1,decisoes:[],votos:{},papeis:{},dono:autor(c),historico:[]};db.salvar()
- return resposta(c,'📖 *ROTEIRO COLETIVO ANIME — CAPÍTULO 1*\n'+premissa+'\nA equipe encontra duas rotas: A) investigar a torre silenciosa; B) seguir as lanternas azuis.\nUse #cenadecisao A ou B para registrar sua escolha.')
+ return resposta(c,'📖 *ROTEIRO COLETIVO ANIME — CAPÍTULO 1*\n'+premissa+'\nA equipe encontra duas rotas: A) investigar a torre silenciosa; B) seguir as lanternas azuis.\nUse #cenavotar A ou B para registrar sua escolha.')
 }
 function cenaPersonagem(s,m,c){
  const x=db.data.cenas[chave(c)];if(!x||x.estado==='encerrada')return resposta(c,erro('Abra uma aventura com #cenaroteiro primeiro.'))
