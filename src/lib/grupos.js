@@ -80,6 +80,11 @@ const PERFIS = {
     global: { rotulo: 'Global: tudo liberado', modo: 'livre', categorias: [] }
 }
 const APELIDOS = { avisos: 'avisos', aviso: 'avisos', trocar: 'trocas', troca: 'trocas', trocas: 'trocas', clan: 'clans', clans: 'clans', dungeon: 'dungeons', dungeons: 'dungeons', global: 'global', 'global rpg': 'global' }
+// Extras originais de diversão também entram no mapa de permissões do grupo.
+for (const comando of require('../commands/extras/etapa3-diversao')) {
+    const categoria = CATEGORIAS[comando.categoria]
+    if (categoria && !categoria[1].includes(comando.name)) categoria[1].push(comando.name)
+}
 
 const CATEGORIA_DE = new Map()
 for (const [cat, [, nomes]] of Object.entries(CATEGORIAS)) for (const n of nomes) CATEGORIA_DE.set(n, cat)
