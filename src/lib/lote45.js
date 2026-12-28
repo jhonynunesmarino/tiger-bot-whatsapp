@@ -88,11 +88,12 @@ function cosplayResultado(s,m,c){
 }
 function cenaRoteiro(s,m,c){
  const g=chave(c),premissa=arg(c)||'A equipe encontra uma cidade suspensa entre nuvens';if(premissa.length>110)return resposta(c,erro('A premissa deve ter até 110 caracteres.'))
- db.data.cenas[g]={premissa,estado:'decisao',capitulo:1,decisoes:[],votos:{},dono:autor(c),historico:[]};db.salvar()
+ db.data.cenas[g]={premissa,estado:'decisao',capitulo:1,decisoes:[],votos:{},papeis:{},dono:autor(c),historico:[]};db.salvar()
  return resposta(c,'📖 *ROTEIRO COLETIVO ANIME — CAPÍTULO 1*\n'+premissa+'\nA equipe encontra duas rotas: A) investigar a torre silenciosa; B) seguir as lanternas azuis.\nUse #cenadecisao A ou B para registrar sua escolha.')
 }
 function cenaPersonagem(s,m,c){
  const x=db.data.cenas[chave(c)];if(!x||x.estado==='encerrada')return resposta(c,erro('Abra uma aventura com #cenaroteiro primeiro.'))
+ x.papeis ||= {}
  const papel=normal(arg(c));const validos=['explorador','diplomata','guardiao','inventor'];if(!validos.includes(papel))return resposta(c,'🎭 Escolha seu papel: explorador, diplomata, guardiao ou inventor.')
  const id=autor(c);if(x.papeis[id])return resposta(c,erro('Você já escolheu seu papel nesta aventura.'))
  if(Object.values(x.papeis).includes(papel))return resposta(c,erro('Esse papel já foi escolhido por outra pessoa.'))
@@ -135,6 +136,7 @@ function elementoSelecionar(s,m,c){
 }
 function elementoTreino(s,m,c){
  const g=chave(c),id=autor(c),x=db.data.elementos[g];if(!x?.jogadores[id])return resposta(c,erro('Escolha sua afinidade com #elementoselecionar primeiro.'))
+ const espera=limite(c,'elementotreino',20000);if(espera)return resposta(c,'⏳ Aguarde '+espera+' segundo(s) para treinar novamente.')
  const p=x.jogadores[id];p.xp+=12;if(p.xp>=p.nivel*20){p.xp-=p.nivel*20;p.nivel++}
  db.salvar();return resposta(c,'🧘 Treino concluído! '+p.tipo+' nível '+p.nivel+' — '+p.xp+'/'+(p.nivel*20)+' XP.')
 }
@@ -159,6 +161,7 @@ function elementoRanking(s,m,c){
  return resposta(c,'⚡ *ARENA ELEMENTAL*\n'+(lista.map(([id,p],i)=>(i+1)+'. @'+id+' — '+p.tipo+' Nv.'+p.nivel+' / '+p.vitorias+' vitória(s)').join('\n')||'Sem duelistas cadastrados.'))
 }
 function otakuCapsula(s,m,c){
+ const espera=limite(c,'otakucapsula',8000);if(espera)return resposta(c,'⏳ Aguarde '+espera+' segundo(s) para abrir outra cápsula.')
  const g=chave(c),id=autor(c);db.data.colecoes[g]=db.data.colecoes[g]||{cartas:{},equipados:{},duelos:[]}
  const pool=cartas.filter(card=>!db.data.colecoes[g].cartas[id]?.some(ca=>ca.nome===card.nome))
  if(!pool.length)return resposta(c,'🎴 Seu álbum já está completo! Consulte #otakucolecao.')
