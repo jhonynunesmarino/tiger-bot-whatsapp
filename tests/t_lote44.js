@@ -62,5 +62,7 @@ module.exports=async()=>{
  await chamar('sloganjulgar',s,'551100000078','',['3'])
  teste('slogans: inscrições e júri encerram disputa',L.db.data.salas[s+':slogan']?.estado==='encerrado'&&Object.keys(L.db.data.salas[s+':slogan']?.frases||{}).length===3&&Object.keys(L.db.data.salas[s+':slogan']?.votos||{}).length===3,JSON.stringify(L.db.data.salas[s+':slogan']))
  teste('nenhuma das respostas contém JSON ou objeto cru',semJson(),saidas.filter(x=>x.includes('{')||/JSON/i.test(x)).join(' | '))
+ const cd='120363099990009@g.us';await chamar('rimaprimeiro',cd,'551100000091','amizade');await chamar('rimaprimeiro',cd,'551100000091','amizade');
+ teste('cooldown individual bloqueia repetição imediata',saidas.some(x=>x.includes('Aguarde')&&x.includes('segundo(s)')))
  teste('estado persistente isolado por grupo',Object.keys(L.db.data.salas).filter(k=>k.endsWith(':legenda')).length>=1&&Object.keys(L.db.data.salas).filter(k=>k.endsWith(':debate')).length>=1)
 }
