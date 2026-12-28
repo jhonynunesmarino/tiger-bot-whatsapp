@@ -80,8 +80,8 @@ const torneioflash={name:'torneioflash',categoria:'grupo',groupOnly:true,descrip
   if(!c.isAdmin&&!c.isDono)return c.reply('Apenas admins podem criar torneio.')
   const title=c.args.slice(1).join(' ').trim();if(title.length<3)return c.reply('Dê um nome: #torneioflash criar Copa do Grupo')
   if(t&&t.fase!=='finalizado')return c.reply('Já existe torneio ativo neste grupo.')
-  torneios.set(key,{nome:title,fase:'inscricao',rodada:0,jogadores:[],pares:[],bye:null,campeao:null})
-  return c.reply('🏆 Inscrições abertas para '+title+'. Entre com #torneioflash entrar.')
+  torneios.set(key,{nome:title,fase:'inscricao',rodada:0,jogadores:[{id:c.senderId,nome:c.pushname}],pares:[],bye:null,campeao:null})
+  return c.reply('🏆 Inscrições abertas para '+title+'. Você entrou como anfitrião; os demais podem usar #torneioflash entrar.')
  }
  if(!t)return c.reply('Não há torneio ativo. Um admin pode criar com #torneioflash criar <nome>.')
  if(action==='entrar'){
