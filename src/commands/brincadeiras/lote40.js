@@ -1,13 +1,10 @@
 // Lote 40 — tranche revisada: mecânicas autorais e independentes, sem matriz gerada.
-const crypto=require('crypto')
-const {criarStore}=require('../../lib/store')
-const midia=require('../../lib/midia')
 const codigos=new Map(), trilhas=new Map(), filas=new Map(), tribunais=new Map()
-const cassino=criarStore('lote40-cassino',{jogadores:{}})
+let cassino
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-const rnd=n=>crypto.randomInt(0,n)
+const rnd=n=>require('crypto').randomInt(0,n)
 const key=c=>String(c.from)+':'+String(c.senderId)
-const wallet=id=>cassino.data.jogadores[id]||(cassino.data.jogadores[id]={fichas:100,partidas:0,ganhos:0,perdas:0,historico:[]})
+const wallet=id=>{if(!cassino)cassino=require('../../lib/store').criarStore('lote40-cassino',{jogadores:{}});return cassino.data.jogadores[id]||(cassino.data.jogadores[id]={fichas:100,partidas:0,ganhos:0,perdas:0,historico:[]})}
 
 const codigoquatro={name:'codigoquatro',categoria:'minijogos',description:'Quebra-código com quatro dígitos únicos e pistas de posição.',run:async(s,m,c)=>{
  const id=String(c.from),guess=String(c.args[0]||'')
@@ -57,7 +54,7 @@ const cofreduelo={name:'cofreduelo',categoria:'rpg',description:'Cassino recreat
 }}
 
 const figurinhainfo={name:'figurinhainfo',categoria:'utilidades',description:'Identifica mídia respondida e indica conversor adequado sem baixar o arquivo.',run:async(s,m,c)=>{
- const a=midia.encontrar(m);if(!a)return c.reply('🖼️ Responda a uma foto, GIF ou vídeo com #figurinhainfo. Este comando não baixa nem altera o arquivo.')
+ const a=require('../../lib/midia').encontrar(m);if(!a)return c.reply('🖼️ Responda a uma foto, GIF ou vídeo com #figurinhainfo. Este comando não baixa nem altera o arquivo.')
  const tipo=a.tipo||'mídia',mime=(a.midia&&a.midia.mimetype)||a.mimetype||'não informado'
  const next=tipo==='video'?'#sanimado ou #figsom':tipo==='image'?'#sticker':'#midiaanalise'
  return c.reply('🖼️ ANÁLISE RÁPIDA\nTipo: '+tipo+'\nFormato: '+mime+'\nPróximo passo: '+next+'. Nenhum arquivo foi baixado ou enviado.')
@@ -121,4 +118,4 @@ const emojiunicode={name:'emojiunicode',categoria:'utilidades',description:'Insp
 }}
 
 module.exports=[codigoquatro,trilhaheroi,cofreduelo,figurinhainfo,animepersona,licencalink,iajogocriativo,turnosgrupo,tribunalgrupo,donodiagnostico,emojiunicode]
-module.exports._estado={codigos,trilhas,filas,tribunais,cassino}
+module.exports._estado={codigos,trilhas,filas,tribunais}

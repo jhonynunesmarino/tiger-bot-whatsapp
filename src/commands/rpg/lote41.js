@@ -1,12 +1,11 @@
 // Lote 41 — cinco experiências autorais, sem geração em matriz.
-const crypto=require('crypto')
-const {criarStore}=require('../../lib/store')
 const memoria=new Map(),historias=new Map(),torneios=new Map()
-const banco=criarStore('lote40-cassino',{jogadores:{}})
+let banco
 const normal=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-const rnd=n=>crypto.randomInt(0,n)
+const rnd=n=>require('crypto').randomInt(0,n)
 const idctx=c=>String(c.from)+':'+String(c.senderId)
-const carteira=id=>banco.data.jogadores[id]||(banco.data.jogadores[id]={fichas:100,partidas:0,ganhos:0,perdas:0,historico:[]})
+const store=()=>banco||(banco=require('../../lib/store').criarStore('lote40-cassino',{jogadores:{}}))
+const carteira=id=>store().data.jogadores[id]||(store().data.jogadores[id]={fichas:100,partidas:0,ganhos:0,perdas:0,historico:[]})
 const cores=['🐯','🌙','🍀','⚡','🪐','🎈','🦊','🔔','🌊','🍉']
 
 const memoriapalavras={name:'memoriapalavras',categoria:'minijogos',description:'Memorize uma sequência aleatória de símbolos e reproduza na ordem exata.',run:async(s,m,c)=>{
@@ -30,16 +29,16 @@ const cofrinhometa={name:'cofrinhometa',categoria:'rpg',description:'Crie uma me
  if(action==='meta'){
   const target=Number(c.args[1]);if(!Number.isSafeInteger(target)||target<10||target>1000000)return c.reply('Defina uma meta entre 10 e 1.000.000: #cofrinhometa meta 500')
   if(target<p.guardado)return c.reply('A meta não pode ficar abaixo do valor já guardado.')
-  p.meta=target;banco.salvar();return c.reply('🐷 Meta definida: '+target+' fichas. Guardado: '+p.guardado+'.')
+  p.meta=target;store().salvar();return c.reply('🐷 Meta definida: '+target+' fichas. Guardado: '+p.guardado+'.')
  }
  if(action==='guardar'){
   if(!Number.isSafeInteger(amount)||amount<1)return c.reply('Use #cofrinhometa guardar <quantidade>.')
   if(amount>p.fichas)return c.reply('Saldo insuficiente. Carteira: '+p.fichas+'.')
-  p.fichas-=amount;p.guardado+=amount;banco.salvar();return c.reply('🔒 Guardou '+amount+' fichas. Cofrinho: '+p.guardado+' · carteira: '+p.fichas+'.')
+  p.fichas-=amount;p.guardado+=amount;store().salvar();return c.reply('🔒 Guardou '+amount+' fichas. Cofrinho: '+p.guardado+' · carteira: '+p.fichas+'.')
  }
  if(action==='retirar'){
   if(!Number.isSafeInteger(amount)||amount<1||amount>p.guardado)return c.reply('Quantidade inválida. Guardado: '+p.guardado+'.')
-  p.guardado-=amount;p.fichas+=amount;banco.salvar();return c.reply('🔓 Retirou '+amount+' fichas. Cofrinho: '+p.guardado+' · carteira: '+p.fichas+'.')
+  p.guardado-=amount;p.fichas+=amount;store().salvar();return c.reply('🔓 Retirou '+amount+' fichas. Cofrinho: '+p.guardado+' · carteira: '+p.fichas+'.')
  }
  const progresso=p.meta?Math.min(100,Math.floor(p.guardado/p.meta*100)):0
  return c.reply('🐷 *SEU COFRINHO*\nMeta: '+(p.meta||'não definida')+'\nGuardado: '+p.guardado+' fichas\nCarteira: '+p.fichas+' fichas\nProgresso: '+progresso+'%\nUse meta <valor>, guardar <valor> ou retirar <valor>. Fichas sem valor real, separadas do RPG.')
