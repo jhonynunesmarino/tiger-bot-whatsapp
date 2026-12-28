@@ -6,8 +6,8 @@ module.exports=async(_handler,RAIZ)=>{
  teste('25 mecânicas distintas exportadas',nomes.length===25&&nomes.every(n=>typeof A[n]==='function')&&Object.keys(A).filter(n=>!n.startsWith('_')).length===25);
  const registrados=comandos.map(c=>c.name);
  teste('25 comandos canônicos sem aliases',registrados.length===25&&new Set(registrados).size===25&&comandos.every(c=>!c.aliases||!c.aliases.length));
- const id='5511999912345',outro='5511999912346',j=P.novoPersonagem('Teste','guerreiro',Date.now());j.moedas=1000000;J.db.data.jogadores[id]=j;
- const j2=P.novoPersonagem('Segundo','mago',Date.now());j2.moedas=1000000;J.db.data.jogadores[outro]=j2;
+ const id='5511999912345',outro='5511999912346',j=J.criar(id,'Teste','guerreiro');j.moedas=1000000;
+ const j2=J.criar(outro,'Segundo','mago');j2.moedas=1000000;J.salvar();
  const executar=(n,args=[])=>A[n](n==='lance'?j2:j,n==='lance'?outro:id,args);
  const casos=[
  ['slots',['100']],['raspadinha',['50']],['altobaixo',['alto','100']],['imparpar',['par','100']],['milhar',['3','100']],['minas',['100','1']],['aviao',['100','1.1']],['plinko',['100']],['corrida',['1','100']],['jackpot',['100']],['loteria',['100']],['bilhete',[]],['cartas',['100']],['resultado',[]],['quizpremio',[]],['emprestimo',['100']],['quitar',[]],['seguro',[]],['seguroresgatar',[]],['leilao',['criar','teste43','50','Espada lendária']],['lance',['teste43','100']],['leiloes',[]],['cobranca',[outro,'250','Venda teste']],['pagarcobranca',[]],['cobrancas',[]]
