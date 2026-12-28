@@ -42,7 +42,7 @@ const trilhaheroi={name:'trilhaheroi',categoria:'rpg',description:'Aventura narr
  return c.reply('Escolha inválida nesta etapa. Consulte #trilhaheroi status.')
 }}
 
-const cofreduelo={name:'cofreduelo',categoria:'economia',description:'Cassino recreativo de fichas separadas do RPG, com aposta e histórico.',run:async(s,m,c)=>{
+const cofreduelo={name:'cofreduelo',categoria:'rpg',description:'Cassino recreativo de fichas separadas do RPG, com aposta e histórico.',run:async(s,m,c)=>{
  const p=wallet(String(c.senderId)),a=norm(c.args[0]),bet=Number(c.args[1]),side=norm(c.args[2])
  if(!a||a==='regras')return c.reply('🎰 COFRE-DUELO\nFichas recreativas, sem valor real e separadas das moedas do RPG. Use #cofreduelo apostar 10 par|impar ou #cofreduelo saldo. Acerto paga 2x a aposta.')
  if(a==='saldo')return c.reply('🪙 Fichas: '+p.fichas+' · partidas: '+p.partidas+' · vitórias: '+p.ganhos+' · derrotas: '+p.perdas+'\n'+(p.historico.slice(-4).reverse().join('\n')||'Sem partidas.'))
