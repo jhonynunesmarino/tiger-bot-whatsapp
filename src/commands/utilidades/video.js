@@ -4,8 +4,9 @@
 // O download roda "por fora" (sem await no comando): enquanto ele acontece,
 // a pessoa continua usando o bot normalmente.
 // ============================================================
-const video = require('../../lib/video/baixar')
-const { baixarFotos, EH_IMAGEM } = require('../../lib/video/foto')
+let videoModule, fotoModule
+const getVideo = () => videoModule || (videoModule = require('../../lib/video/baixar'))
+const getFoto = () => fotoModule || (fotoModule = require('../../lib/video/foto'))
 const { citavel } = require('../../utils/interactive')
 
 const ESPERA_MS = 30 * 1000       // intervalo entre pedidos da mesma pessoa
@@ -23,6 +24,7 @@ const textoRespondido = (msg) => {
 
 // Manda as fotos do link. Devolve false se não achou nenhuma.
 async function enviarFotos(sock, msg, ctx, url) {
+    const { baixarFotos, EH_IMAGEM } = getFoto()
     const { fotos, soCapa } = await module.exports.fotos(url).catch(() => ({ fotos: [] }))
     for (const [i, f] of fotos.entries()) {
         const legenda = soCapa ? '⚠️ Não consegui o vídeo, essa é só a *capa* dele.' : '🖼️ Aqui está a sua foto.'
@@ -32,6 +34,7 @@ async function enviarFotos(sock, msg, ctx, url) {
 }
 
 async function processar(sock, msg, ctx, url) {
+    const { EH_IMAGEM } = getFoto()
     let r = null
     try {
         // link direto de imagem não passa pelo caminho de vídeo
@@ -44,8 +47,8 @@ async function processar(sock, msg, ctx, url) {
         }
         await sock.sendMessage(ctx.from, { video: { url: r.arquivo }, mimetype: 'video/mp4', caption: '🎬 Aqui está o seu vídeo.' }, citavel(msg) ? { quoted: msg } : {})
     } catch (e) {
-        if (!(e instanceof video.ErroVideo)) console.error('[video]', e)
-        await ctx.reply(`❌ ${e instanceof video.ErroVideo ? e.message : 'Não consegui processar esse link.'}\n_Também não achei foto pública nele._`).catch(() => {})
+        if (!(e instanceof getVideo().ErroVideo)) console.error('[video]', e)
+        await ctx.reply(`❌ ${e instanceof getVideo().ErroVideo ? e.message : 'Não consegui processar esse link.'}\n_Também não achei foto pública nele._`).catch(() => {})
     } finally {
         r?.limpar()
         emAndamento.delete(ctx.senderId)
@@ -56,12 +59,12 @@ module.exports = {
     name: 'video',
     aliases: ['vídeo', 'link', 'baixar'],
     description: 'Baixa o vídeo ou a foto de um link: #link <link> (ou responda uma mensagem com o link)',
-    baixador: video.baixarVideo,          // os testes trocam por um falso
+    baixador: getVideo().baixarVideo,          // os testes trocam por um falso
     fotos: baixarFotos,
     _tarefas: tarefas,
     _resetar: () => { emAndamento.clear(); ultimo.clear() },
     run: async (sock, msg, ctx) => {
-        const url = video.extrairLink(ctx.text) || video.extrairLink(textoRespondido(msg))
+        const url = getVideo().extrairLink(ctx.text) || getVideo().extrairLink(textoRespondido(msg))
         if (!url) return ctx.reply(`🎬 Use: *${ctx.prefix}video <link>*\nOu responda uma mensagem que tenha um link com *${ctx.prefix}video*.\n_Baixa vídeo ou foto de YouTube, TikTok, Instagram, X, Facebook e outros (só postagens públicas)._`)
         if (emAndamento.has(ctx.senderId)) return ctx.reply('⏳ Já estou baixando um vídeo seu. Aguarde terminar.')
         const falta = (ultimo.get(ctx.senderId) || 0) + ESPERA_MS - Date.now()
