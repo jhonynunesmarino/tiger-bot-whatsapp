@@ -21,7 +21,8 @@ module.exports=async(_handler,RAIZ)=>{
  A._db.data.leiloes.teste43.vence=Date.now()-1;const fechamento=A.leilao(j,id,['encerrar','teste43']);teste('leilão entrega item colecionável e credita criador',fechamento.ok&&A._db.data.usuarios[outro].colecaoLeiloes.includes('Espada lendária'));
  const fatura=Object.keys(A._db.data.cobrancas||{})[0],saldoCredor=j.moedas;
  const pagamento=A.pagarcobranca(j2,outro,[fatura]);
- teste('fatura virtual paga transfere saldo ao criador',pagamento.ok&&j.moedas===saldoCredor+250);
+ teste('destinatário de cobrança tem personagem',!!J.pegar(outro));
+ teste('fatura virtual paga transfere saldo ao criador',pagamento.ok&&j.moedas===saldoCredor+250,pagamento.msg+' · fatura '+String(fatura)+' · saldo '+j.moedas+'/'+saldoCredor);
  const seguroId='5511999912998',saldoSeguro=j.moedas,seguro=A.seguro(j,seguroId,[]);
  const aleatorio=Math.random;Math.random=()=>0;
  const apostaSegurada=A.minas(j,seguroId,['100','1']);Math.random=aleatorio;
