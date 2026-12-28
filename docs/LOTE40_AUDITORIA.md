@@ -35,9 +35,9 @@
 
 - Comparação automática: 722 base, 16 novos, 0 removidos, 738 finais.
 - Inventário: 738 comandos em 11 categorias.
-- Suíte: **1.387 testes aprovados, 0 falhas** (CI run 52249429057).
+- Suíte: **1.387 testes aprovados, 0 falhas** (CI run 52249606711).
 - Sintaxe JavaScript: aprovada.
-- Benchmark CI repetido com o mesmo código mostrou alta variação entre runners: startup de -12,3% a +11,3%; ping simulado de -66,7% a +2,3%; RSS de -0,1% a +1,1%. Último ensaio (run 52249429057): startup +11,3%, ping +2,3%, RSS -0,1%. Não há base estável para afirmar ganho ou regressão conclusiva; o benchmark é simulado, não mede rede WhatsApp. Não é medição de rede WhatsApp.
+- Benchmark CI repetido com o mesmo código mostrou variação entre runners: startup de -12,3% a +11,3%; ping simulado de -66,7% a +2,3%; RSS de -0,2% a +1,1%. Último ensaio (run 52249606711): startup -2,9%, ping -3,6%, RSS -0,2%. O resultado mais recente é estável/melhor, mas a dispersão mostra que o microbenchmark tem ruído; não mede rede WhatsApp. Não é medição de rede WhatsApp.
 - As implementações completas foram movidas para `src/lib/fun`; os módulos em `src/commands` agora registram metadados leves e carregam handlers sob demanda.
 - Os arquivos de reprodução rápida da PR #37 e as otimizações da PR #39 não foram alterados.
 
