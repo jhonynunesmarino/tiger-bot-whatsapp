@@ -26,9 +26,9 @@ module.exports = async (handler, RAIZ) => {
     teste('nenhuma função repetida na mesma página', repetidos.length === 0, repetidos.join('; '))
 
     const esperadas = [
-        'Jogos / Minijogos', 'RPG', 'Economia do jogo', 'Figurinhas e mídia',
-        'Reações e Anime', 'IA interativa', 'Grupo divertido / Admin',
-        'Brincadeiras', 'Dono / Premium / VIP', 'Utilidades leves'
+        'Jogos / Minijogos', 'RPG', 'Economia do jogo', 'Figurinhas',
+        'Reações / Anime', 'Downloads / Mídia', 'IA interativa',
+        'Grupo divertido / Admin', 'Brincadeiras', 'Dono / Premium / VIP', 'Utilidades leves'
     ]
     const principal = txt(await cmd('#menu'))
     teste('menu principal apresenta as 10 áreas novas', esperadas.every(x => principal.includes(x)), principal)
@@ -43,8 +43,8 @@ module.exports = async (handler, RAIZ) => {
 
     const rotas = [
         [1, 'minijogos'], [2, 'rpg'], [3, 'economia'], [4, 'midia'],
-        [5, 'perfil'], [6, 'pesquisa'], [7, 'admin'], [8, 'brincadeiras'],
-        [9, 'dono'], [10, 'ferramentas']
+        [5, 'reacoes'], [6, 'downloads'], [7, 'ia'], [8, 'admin'],
+        [9, 'brincadeiras'], [10, 'dono'], [11, 'ferramentas']
     ]
     for (const [numero, chave] of rotas) {
         teste('#menu ' + numero + ' resolve ' + chave, menus.resolverMenu(String(numero)) === chave)
@@ -55,11 +55,11 @@ module.exports = async (handler, RAIZ) => {
         'atendimento', 'agendamentos', 'estoque', 'crm', 'marketing', 'financas',
         'logistica', 'suporteti', 'rh', 'educacao', 'producao', 'juridico',
         'qualidade', 'comercio', 'agricultura', 'imobiliario', 'sustentabilidade',
-        'restaurantes', 'turismo', 'oficina', 'construcao', 'projetos', 'votacoes'
+        'restaurantes', 'turismo', 'oficina', 'construcao', 'projetos', 'votacoes', 'perfil', 'pesquisa'
     ]
     for (const chave of ocultas) teste('menu empresarial oculto: ' + chave, menus.resolverMenu(chave) === null)
 
-    for (let n = 1; n <= 10; n++) {
+    for (let n = 1; n <= 11; n++) {
         const s = await cmd('#menu ' + n)
         teste('#menu ' + n + ' abre submenu', txt(s).length > 20, txt(s).slice(0, 120))
     }
