@@ -45,15 +45,15 @@ const cofrinhometa={name:'cofrinhometa',categoria:'rpg',description:'Crie uma me
  return c.reply('🐷 *SEU COFRINHO*\nMeta: '+(p.meta||'não definida')+'\nGuardado: '+p.guardado+' fichas\nCarteira: '+p.fichas+' fichas\nProgresso: '+progresso+'%\nUse meta <valor>, guardar <valor> ou retirar <valor>. Fichas sem valor real, separadas do RPG.')
 }}
 
-const historiacoletiva={name:'historiacoletiva',categoria:'brincadeiras',groupOnly:true,description:'Escreva uma história em grupo, com contribuições curtas e ordem preservada.',run:async(s,m,c)=>{
+const historiaemgrupo={name:'historiaemgrupo',categoria:'brincadeiras',groupOnly:true,description:'Escreva uma história em grupo, com contribuições curtas e ordem preservada.',run:async(s,m,c)=>{
  const key=String(c.from),action=normal(c.args[0]);let h=historias.get(key)
  if(action==='iniciar'){
-  const theme=c.args.slice(1).join(' ').trim();if(theme.length<3)return c.reply('Dê um tema: #historiacoletiva iniciar viagem ao centro da Terra')
+  const theme=c.args.slice(1).join(' ').trim();if(theme.length<3)return c.reply('Dê um tema: #historiaemgrupo iniciar viagem ao centro da Terra')
   if(h)return c.reply('Já existe uma história em andamento. Use ler ou continuar.')
   historias.set(key,{tema:theme,linhas:[{autor:c.pushname,texto:'Era uma vez: '+theme}]})
-  return c.reply('📖 História aberta! Cada pessoa pode acrescentar uma frase com #historiacoletiva continuar <frase>.')
+  return c.reply('📖 História aberta! Cada pessoa pode acrescentar uma frase com #historiaemgrupo continuar <frase>.')
  }
- if(!h)return c.reply('Não há história ativa. Comece com #historiacoletiva iniciar <tema>.')
+ if(!h)return c.reply('Não há história ativa. Comece com #historiaemgrupo iniciar <tema>.')
  if(action==='continuar'){
   const line=c.args.slice(1).join(' ').trim()
   if(line.length<4||line.length>180)return c.reply('A contribuição deve ter de 4 a 180 caracteres.')
@@ -125,5 +125,5 @@ const iaentrevista={name:'iaentrevista',categoria:'utilidades',description:'Mont
  return c.reply('🎙️ *ROTEIRO DE ENTREVISTA*\n'+prompt+'\n\n_Copie o roteiro para o assistente de IA que preferir; este comando não executa uma IA externa._')
 }}
 
-module.exports=[memoriapalavras,cofrinhometa,historiacoletiva,torneioflash,iaentrevista]
+module.exports=[memoriapalavras,cofrinhometa,historiaemgrupo,torneioflash,iaentrevista]
 module.exports._estado={memoria,historias,torneios}
