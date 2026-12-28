@@ -663,17 +663,17 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - cassinojackpot — Contribua para jackpot progressivo de moedas fictícias com chance de levar o pote.
 - cassinoloteria — Compra bilhete para sorteio diário com número aleatório e prêmio acumulado.
 - cassinobilhete — Consulta os números de bilhetes comprados no sorteio atual.
-- cassinosorteio — Roleta numérica independente: tente acertar faixa premiada de 1 a 20.
+- cassinocartas — Duelo de carta alta contra a banca: vitória dobra, empate devolve.
 - cassinoresultado — Apura o sorteio da loteria após o encerramento e distribui o prêmio.
 - cassinoquizpremio — Quiz relâmpago de conhecimentos gerais com recompensa em moedas fictícias.
 - economiaemprestimo — Solicita crédito fictício com juros fixos de 20% e um contrato pendente por jogador.
 - economiaquitar — Quita integralmente o empréstimo virtual e libera novo crédito.
-- economiacofre — Guarda moedas em cofre pessoal bloqueado por uma hora; também consulta saldo.
-- economiadesbloquear — Resgata moedas do cofre pessoal quando o período de bloqueio termina.
-- economiaindice — Atualiza índice fictício de mercado com oscilação controlada e cooldown.
-- economiaativo — Compra cotas do Índice Tiger com preço variável e saldo de ativos persistente.
-- economiavenderativo — Vende cotas do Índice Tiger pelo preço atual e credita moedas fictícias.
-- economiacarteiraativos — Consulta quantidade de cotas e valor estimado da carteira de ativos.
+- economiaseguro — Compra proteção para a próxima aposta, com reembolso parcial se perder.
+- economiaseguroresgatar — Resgata reembolso de seguro após perder uma aposta protegida.
+- economialeiloes — Lista leilões virtuais abertos, lances atuais e tempo restante.
+- economiacobranca — Emite cobrança virtual para outro jogador com valor, descrição e prazo.
+- economiapagarcobranca — Paga uma cobrança recebida e transfere o valor ao criador.
+- economiacobrancas — Consulta cobranças virtuais emitidas e recebidas, com seus estados.
 - economialeilao — Cria, consulta ou encerra leilão de item fictício com prazo e maior lance.
 - economialance — Registra lance crescente em leilão aberto, devolvendo o lance anterior.
 ## trocas
