@@ -120,5 +120,5 @@ const emojiunicode={name:'emojiunicode',categoria:'utilidades',description:'Insp
  return c.reply('🔤 INSPEÇÃO UNICODE\n'+rows.join('\n')+'\nGrafemas: '+chars.length)
 }}
 
-module.exports=[codigoquatro,trilhaheroi,cofreduelo,figurinhainfo,animepersona,licencalink,iaprompt,turnosgrupo,tribunalgrupo,donodiagnostico,emojiunicode]
+module.exports=[codigoquatro,trilhaheroi,cofreduelo,figurinhainfo,animepersona,licencalink,iajogocriativo,turnosgrupo,tribunalgrupo,donodiagnostico,emojiunicode]
 module.exports._estado={codigos,trilhas,filas,tribunais,cassino}
