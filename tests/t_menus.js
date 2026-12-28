@@ -63,7 +63,7 @@ module.exports = async (handler, RAIZ) => {
         const s = await cmd('#menu ' + n)
         teste('#menu ' + n + ' abre submenu', txt(s).length > 20, txt(s).slice(0, 120))
     }
-    const donoBloqueado = await cmd('#menu dono', { de: '5511999000111' })
+    const donoBloqueado = await cmd('#menu dono', { de: '5588100000001' })
     teste('menu do dono permanece exclusivo', /exclusivo do dono/i.test(txt(donoBloqueado)), txt(donoBloqueado))
     const bloqueado = await cmd('#menu crm')
     teste('menu empresarial não pode ser aberto pelo atalho', /não encontrado|não existe|nao existe|opção/i.test(txt(bloqueado)), txt(bloqueado).slice(0, 160))
