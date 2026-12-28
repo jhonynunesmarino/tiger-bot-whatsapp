@@ -59,8 +59,8 @@ module.exports = {
     name: 'video',
     aliases: ['vídeo', 'link', 'baixar'],
     description: 'Baixa o vídeo ou a foto de um link: #link <link> (ou responda uma mensagem com o link)',
-    baixador: getVideo().baixarVideo,          // os testes trocam por um falso
-    fotos: baixarFotos,
+    baixador: (...args) => getVideo().baixarVideo(...args), // os testes trocam por um falso
+    fotos: (...args) => getFoto().baixarFotos(...args),
     _tarefas: tarefas,
     _resetar: () => { emAndamento.clear(); ultimo.clear() },
     run: async (sock, msg, ctx) => {
