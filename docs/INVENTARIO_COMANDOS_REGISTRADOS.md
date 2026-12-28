@@ -1,12 +1,12 @@
 # Inventário real de comandos
 
-Total: **813 comandos únicos registrados** em **11 categorias**.
+Total: **838 comandos únicos registrados** em **11 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
 | Categoria | Comandos |
 |---|---:|
-| brincadeiras | 155 |
+| brincadeiras | 180 |
 | clans | 75 |
 | dados | 12 |
 | dono | 4 |
@@ -174,6 +174,31 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - sloganbatalha — Abre batalha de slogans com tema e júri.
 - slogansubmeter — Inscreve uma frase original por pessoa.
 - sloganjulgar — Vota em slogan alheio e apura a disputa.
+- animequiz — Abre quiz de obras anime com pistas progressivas e pontuação por acerto.
+- animepista — Libera a próxima pista da obra anime sem entregar a resposta.
+- animechute — Registra palpite de obra anime com limite de tentativas por participante.
+- animeproxima — Avança para uma nova obra depois que a rodada atual termina.
+- animeplacar — Revela classificação de fãs e encerra a rodada atual.
+- cosplaycriar — Abre desfile de cosplay por tema com inscrições e votação separadas.
+- cosplaymontar — Inscreve visual de cosplay com personagem, roupa, acessório e paleta.
+- cosplaydetalhe — Mostra as fichas de visuais inscritos no desfile do grupo.
+- cosplayvotar — Registra voto secreto em visual de outra pessoa no desfile.
+- cosplayresultado — Apura votos do desfile e encerra a competição de cosplay.
+- cenaroteiro — Cria aventura coletiva original em capítulos com escolhas de rota.
+- cenapersonagem — Escolhe papel narrativo individual para influenciar a aventura.
+- cenavotar — Registra voto secreto na decisão narrativa A ou B.
+- cenacapitulo — Apura a rota escolhida e abre o próximo capítulo da história.
+- cenaencerrar — Fecha a aventura e publica o histórico dos capítulos escolhidos.
+- elementoselecionar — Define afinidade elemental permanente do participante na arena do grupo.
+- elementotreino — Treina afinidade elemental e acumula experiência para subir de nível.
+- elementodesafiar — Desafia outro mestre elemental para duelo com vantagem de afinidades.
+- elementoresponder — Aceita duelo elemental e resolve vantagem, nível e resultado.
+- elementoranking — Mostra classificação de mestres por vitórias e nível elemental.
+- otakucapsula — Abre cápsula virtual gratuita e recebe carta colecionável inédita.
+- otakurevelar — Exibe as cartas que o próprio participante já coletou.
+- otakucolecao — Mostra progresso dos álbuns de cartas de todo o grupo.
+- otakuequipar — Equipa uma carta do álbum para disputar duelos de fandom.
+- otakuduelo — Compara cartas equipadas com bônus de afinidade e registra o duelo.
 
 ## clans
 - guildaconvidar — Convida um jogador com personagem para a guilda: #guildaconvidar @pessoa.
