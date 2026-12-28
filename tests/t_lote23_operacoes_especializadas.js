@@ -13,5 +13,5 @@ module.exports=async(_handler,R)=>{
  const denied=O.execute('eventos','edit','plano_contingencia',gid,'5511999000999',[created.item.id,'details','alteração indevida'],false)
  teste('edição respeita autoria e autorização administrativa',!denied.ok)
  const pkg=require(path.join(R,'package.json')),lock=require(path.join(R,'package-lock.json'))
- teste('package.json e package-lock sincronizados em 8.5.0',pkg.version==='8.5.0'&&lock.version==='8.5.0'&&lock.packages[''].version==='8.5.0')
+ teste('package.json e package-lock sincronizados em 8.6.0',pkg.version==='8.6.0'&&lock.version==='8.6.0'&&lock.packages[''].version==='8.6.0')
 }
