@@ -26,4 +26,4 @@ const defs=[
 ['slogansubmeter','Inscreve uma frase original por pessoa na batalha de slogans.',L.sloganSubmeter],
 ['sloganjulgar','Vota uma vez em slogan alheio e apura quando o júri fecha.',L.sloganJulgar]
 ]
-module.exports=defs.map(([name,description,run])=>({name,categoria:'brincadeiras',groupOnly:true,description,run:async(sock,msg,ctx)=>{const key=ctx.from+':cd:'+name,wait=L.db.data.cooldowns[key]||0;if(wait>Date.now())return ctx.reply('⏳ Aguarde '+Math.ceil((wait-Date.now())/1000)+' segundo(s) antes de usar novamente.');L.db.data.cooldowns[key]=Date.now()+5000;L.db.salvar();return run(sock,msg,ctx)}}))
+module.exports=defs.map(([name,description,run])=>({name,categoria:'brincadeiras',groupOnly:true,description,run:async(sock,msg,ctx)=>{const key=ctx.from+':'+ctx.senderId+':cd:'+name,wait=L.db.data.cooldowns[key]||0;if(wait>Date.now())return ctx.reply('⏳ Aguarde '+Math.ceil((wait-Date.now())/1000)+' segundo(s) antes de usar novamente.');L.db.data.cooldowns[key]=Date.now()+5000;L.db.salvar();return run(sock,msg,ctx)}}))
