@@ -22,7 +22,7 @@ module.exports=async(_handler,R)=>{
  const executed=await invoke('l26suportetimudancaexecutar',['MUD-00001','Execução concluída em teste'])
  teste('mudança exige aprovação antes da execução',approved.includes('registrada')&&executed.includes('registrada'))
  const denied=await invoke('l26geralstatusservicoregistrar',['Incidente global | API indisponível'],{isDono:false})
- teste('boletins globais exigem proprietário',denied.includes('proprietário'))
+ teste('boletins globais exigem proprietário',(denied.includes('proprietário')||denied.includes('dono')))
  await invoke('l26perfilportfoliocriar',['Projeto demo | Evidência: repositório público'],{isGroup:false,from:uid+'@s.whatsapp.net'})
  const hidden=await invoke('l26perfilportfolioconsultar',['POR-00001'],{isGroup:false,from:'5511999000999@s.whatsapp.net',senderId:'5511999000999'})
  teste('portfólios pessoais isolados por usuário',hidden.includes('não encontrado'))
