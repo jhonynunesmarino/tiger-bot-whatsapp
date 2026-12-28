@@ -15,7 +15,7 @@ const { enviarBotoes } = require('../../utils/interactive')
 
 async function enviarMenu(sock, msg, ctx, chave) {
     const menus = require('../../lib/menus')
-    const pode = (nome) => {
+        const pode = (nome) => {
         if (nome === 'dono' && !ctx.isDono) return false
         if (!ctx.isGroup || ctx.isDono) return true
         const c = require('../index')
