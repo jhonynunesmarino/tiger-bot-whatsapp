@@ -7,8 +7,8 @@ module.exports=async(_handler,R)=>{
  const cats=['votacoes','suporteti','rh','educacao']
  const grupos=cats.map(k=>G.CATEGORIAS[k])
  const counts=Object.fromEntries(cats.map(k=>[k,canon.filter(c=>c.categoria===k).length]))
- teste('340 comandos acumulados, únicos e executáveis',cats.reduce((n,k)=>n+counts[k],0)===340&&new Set(canon.filter(c=>cats.includes(c.categoria)).map(c=>c.name)).size===340&&canon.filter(c=>cats.includes(c.categoria)).every(c=>typeof c.run==='function'))
- const esperados={votacoes:70,suporteti:70,rh:110,educacao:90}
+ teste('380 comandos acumulados, únicos e executáveis',cats.reduce((n,k)=>n+counts[k],0)===380&&new Set(canon.filter(c=>cats.includes(c.categoria)).map(c=>c.name)).size===380&&canon.filter(c=>cats.includes(c.categoria)).every(c=>typeof c.run==='function'))
+ const esperados={votacoes:90,suporteti:90,rh:110,educacao:90}
  teste('totais acumulados por categoria e regra de grupo',cats.every(k=>counts[k]===esperados[k]&&G.CATEGORIAS[k]?.[1].length===esperados[k]),JSON.stringify(counts))
  teste('todos os comandos novos estão citados nos menus',cats.flatMap(k=>canon.filter(c=>c.categoria===k).map(c=>c.name)).every(n=>M.comandosCitados().includes(n)))
  teste('atalhos principais #19, #20, #22 e #23 estão registrados',M.CATEGORIAS.filter(x=>[19,20,22,23].includes(x[0])).map(x=>x[1]).join(',')==='votacoes,suporteti,rh,educacao')
