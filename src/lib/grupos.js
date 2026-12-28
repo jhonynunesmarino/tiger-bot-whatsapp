@@ -61,6 +61,15 @@ const CATEGORIAS = {
     grupo: ['🛡️ Moderação', ['remover', 'promover', 'rebaixar', 'advertir', 'advertencias', 'zeraradvertencias', 'fechargrupo', 'abrirgrupo', 'marcar', 'antiflood', 'antipalavrao', 'palavrao', 'antilink', 'nomegrupo', 'descricaogrupo', 'linkgrupo', 'revogarlink', 'mensagenstemporarias', 'denunciar', 'denuncias', 'resolverdenuncia', 'retirardenuncia', 'grupostatus', 'grupoadmins', 'grupolimparavisos', 'grupofloodstatus', 'grupofloodlimite', 'grupopalavraadd', 'grupopalavradel', 'grupodescricao', 'gruponome', 'grupolink', 'gruporevogarlink', 'grupotemporarias', 'grupopromover', 'gruporebaixar', 'gruporemover', 'grupomencionaradmins', 'grupomodelosalvar', 'grupomodelos', 'grupomodeloaplicar', 'gruporegrasstatus', 'verificacaoabrir', 'verificacoes', 'verificacaover', 'verificacaoaprovar', 'verificacaoreprovar', 'notadminadd', 'notasadmin', 'notadminver', 'notadmineditar', 'notadminapagar', 'regraavisoadd', 'regrasaviso', 'regraavisover', 'regraavisoeditar', 'regraavisorevogar', 'escalaadd', 'escalasadmin', 'escalaver', 'escalaeditar', 'escalaremover']],
     midia: ['🎵 Mídia', ['play', 'playaudio', 'playvideo', 'video', 'figsom', 'sticker', 'sanimado', 'ajudamidia', 'figquadrada', 'figinteira', 'figvideoanimado', 'midiaanalise', 'midiaformato', 'midiasize', 'midiaduracao', 'midiaresolucao', 'midiaimagem', 'midiaaudio', 'midiavideo', 'midiaautor', 'midiaorigem', 'midialinkvalidar', 'midiaformatos', 'midialimite', 'midiafigstatus', 'midiafigajuda', 'midiafiginfo', 'midiafigconverter']]
 }
+// Remapeamento definitivo: remove categorias de trabalho e limpa nomes sem handler real.
+const CATEGORIAS_ATIVAS = new Set(['geral','personagem','combate','dungeons','exploracao','economia','trocas','clans','duelos','rankings','dados','minijogos','brincadeiras','perfil','pesquisa','ferramentas','galera','grupo','midia'])
+for (const chave of Object.keys(CATEGORIAS)) {
+    if (!CATEGORIAS_ATIVAS.has(chave)) { delete CATEGORIAS[chave]; continue }
+    CATEGORIAS[chave][1] = CATEGORIAS[chave][1].filter(nome => {
+        try { return Object.hasOwn(require('../commands'), nome) } catch { return false }
+    })
+}
+
 // administração: tem checagem própria de permissão e nunca é bloqueada (senão o grupo "trancava")
 const SEMPRE = new Set(['grupo', 'aluguel', 'antilink', 'darmoedas', 'daritem', 'resetarrpg', 'backup', 'remover', 'promover', 'rebaixar', 'advertir', 'advertencias', 'zeraradvertencias', 'fechargrupo', 'abrirgrupo', 'marcar', 'antiflood', 'antipalavrao', 'palavrao', 'despedida', 'nomegrupo', 'descricaogrupo', 'linkgrupo', 'revogarlink', 'mensagenstemporarias'])
 
