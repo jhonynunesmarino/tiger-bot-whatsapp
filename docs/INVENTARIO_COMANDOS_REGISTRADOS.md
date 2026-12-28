@@ -1,22 +1,22 @@
 # Inventário real de comandos
 
-Total: **722 comandos únicos registrados** em **11 categorias**.
+Total: **738 comandos únicos registrados** em **11 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
 | Categoria | Comandos |
 |---|---:|
-| brincadeiras | 128 |
+| brincadeiras | 130 |
 | clans | 75 |
 | dados | 12 |
 | dono | 4 |
-| geral | 42 |
-| grupo | 69 |
-| minijogos | 97 |
-| perfil | 55 |
-| rpg | 96 |
+| geral | 43 |
+| grupo | 71 |
+| minijogos | 99 |
+| perfil | 56 |
+| rpg | 99 |
 | trocas | 45 |
-| utilidades | 99 |
+| utilidades | 104 |
 
 ## brincadeiras
 - verdadeoudesafio — Verdade ou desafio (com botões)
@@ -84,6 +84,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - concursover — Consulta regras e inscrições de um concurso de mídia.
 - concursoparticipar — Inscreve participante em concurso de mídia com referência enviada.
 - concursoencerrar — Encerra concurso de mídia e registra resultado informado pelo organizador.
+- tribunalgrupo — Julgamento fictício com votação individual e veredito por maioria.
 - detetive — Resolva um mistério com pistas
 - pista — Mais uma pista do caso do detetive
 - acusar — Acusa um suspeito do caso
@@ -147,6 +148,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - entregarresposta — Revela a resposta da charada atual
 - placarcharada — Placar das charadas neste chat
 - quem — Sorteia um participante do grupo
+- historiaemgrupo — Escreva uma história em grupo, com contribuições curtas e ordem preservada.
 
 ## clans
 - guildaconvidar — Convida um jogador com personagem para a guilda: #guildaconvidar @pessoa.
@@ -247,6 +249,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 
 ## geral
 - antilink — Sem descrição
+- donodiagnostico — Diagnóstico operacional sem exibir tokens, chaves ou segredos.
 - planosbot — Mostra planos de uso e limites sem cobrança automática.
 - aluguelativos — Lista grupos com licença de aluguel vigente.
 - aluguelvencidos — Lista grupos com licença vencida ou sem validade.
@@ -290,6 +293,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - testebotao — Exemplo de mensagem com botões (máx. 3)
 
 ## grupo
+- turnosgrupo — Fila de fala isolada por grupo, com entrada, saída, chamada e limpeza.
 - aluguel — Aluguel do bot no grupo
 - nomegrupo — Altera o nome/assunto do grupo: #nomegrupo <novo nome>.
 - descricaogrupo — Consulta ou altera a descrição do grupo: #descricaogrupo <texto>.
@@ -359,8 +363,10 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - enquete — Cria enquete: #enquete Pizza ou lanche? | Pizza | Lanche
 - aniversario — Aniversários do grupo: #aniversario 25/12
 - lembrete — Lembrete: #lembrete 30m tirar o bolo
+- torneioflash — Organize torneio relâmpago com inscrições, confrontos e avanço de vencedores.
 
 ## minijogos
+- codigoquatro — Quebra-código com quatro dígitos únicos e pistas de posição.
 - escolher — Escolhe uma das opções informadas
 - ordemsorteio — Sorteia a ordem dos nomes
 - times — Divide nomes em dois times
@@ -458,8 +464,10 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - copaver — Consulta chave, participantes e rodada de uma copa.
 - copainscrever — Inscreve jogador em copa de minijogos com vaga disponível.
 - copaencerrar — Encerra copa de minijogos e registra classificação final.
+- memoriapalavras — Memorize uma sequência aleatória de símbolos e reproduza na ordem exata.
 
 ## perfil
+- animepersona — Gera avatar de anime original com elemento, talento e atributos sorteados.
 - solicitaramizade — Envia pedido de amizade a um jogador marcado: #solicitaramizade @pessoa.
 - amizades — Mostra sua lista de amigos e pedidos recebidos/enviados.
 - aceitaramizade — Aceita um pedido de amizade recebido: #aceitaramizade <id>.
@@ -517,6 +525,8 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - parabenizar — Interação: parabenizar alguém (marque com @)
 
 ## rpg
+- trilhaheroi — Aventura narrativa ramificada com vida, itens e escolhas.
+- cofreduelo — Cassino recreativo de fichas separadas do RPG, com aposta e histórico.
 - campanha — Campanha encadeada persistente com quatro etapas e recompensas únicas
 - evento-semanal — Evento semanal determinístico com bônus de exploração e combate
 - cacar — Caça um monstro: #cacar [área]
@@ -583,6 +593,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - pettreinaver — Consulta habilidade, duração e resultado de treino de pet.
 - pettreinoeditar — Ajusta habilidade ou observação de uma sessão de treino de pet.
 - pettreinoconcluir — Conclui treino de pet e registra experiência de companheiro.
+- cofrinhometa — Crie uma meta de fichas e mova saldo entre carteira e poupança recreativa.
 - areas — Áreas de exploração e seus chefes
 - explorar — Explora uma área e encontra eventos (a cada 5 min)
 - masmorra — Masmorras: #masmorra (lista) · #masmorra <nome> (entra)
@@ -662,6 +673,11 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - colecaoarquivar — Arquiva coleção concluída ou abandonada sem apagar o histórico.
 
 ## utilidades
+- figurinhainfo — Identifica mídia respondida e indica conversor adequado sem baixar o arquivo.
+- licencalink — Valida estrutura HTTPS e lembra que autorização não é verificada automaticamente.
+- iajogocriativo — Cria uma proposta de minijogo original para o grupo e usa IA configurada quando disponível.
+- emojiunicode — Inspeciona grafemas e pontos de código Unicode de um emoji ou sequência.
+- iaaventura — Cria aventura interativa original e usa IA configurada para conduzir a narrativa.
 - atalhos — Lista as abreviações dos comandos
 - comandos — Lista todos os comandos por categoria
 - calc — Calculadora: #calc 25% de 80 · #calc (10+5)*3
