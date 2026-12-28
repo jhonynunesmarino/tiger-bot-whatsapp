@@ -6,7 +6,7 @@ const code = "const path=require('path'),os=require('os'),fs=require('fs')\ncons
 function run(root) {
   const r = spawnSync(process.execPath, ['-e', code, root], { cwd: root, encoding: 'utf8', timeout: 120000 })
   if (r.status !== 0) throw new Error('Benchmark falhou em ' + root + ': ' + (r.stderr || r.stdout))
-  const line = r.stdout.trim().split(/\\r?\\n/).reverse().find(x => x.startsWith('{'))
+  const line = r.stdout.trim().split(/\r?\n/).reverse().find(x => x.startsWith('{'))
   if (!line) throw new Error('Sem resultado de benchmark em ' + root + ': ' + r.stdout)
   return JSON.parse(line)
 }
