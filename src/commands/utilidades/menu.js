@@ -15,7 +15,9 @@ const opcoes = require('../../lib/opcoes')
 const { enviarBotoes } = require('../../utils/interactive')
 
 async function enviarMenu(sock, msg, ctx, chave) {
-    const pode = !ctx.isGroup || ctx.isDono ? null : (nome) => {
+    const pode = (nome) => {
+        if (nome === 'dono' && !ctx.isDono) return false
+        if (!ctx.isGroup || ctx.isDono) return true
         const c = require('../index')
         return !Object.hasOwn(c, nome) || grupos.permitido(ctx.from, c[nome].name)
     }
@@ -61,7 +63,7 @@ const lista = [
     {
         name: 'menu',
         aliases: ['start', 'inicio', 'm'],
-        description: 'Menu principal (ou #menu rpg, #menu 3...)',
+        description: 'Menu principal (ou #menu rpg, #menu 1..11)',
         run: async (sock, msg, ctx) => {
             const chave = menus.resolverMenu(ctx.args[0])
             if (!chave) return ctx.reply(`❌ Menu não encontrado. Use *${ctx.prefix}menu* para ver as opções.`)
@@ -78,7 +80,7 @@ const lista = [
         name: 'menudados',
         description: 'Menu de dados',
         oculto: true,
-        run: (sock, msg, ctx) => enviarMenu(sock, msg, ctx, 'dados')
+        run: (sock, msg, ctx) => enviarMenu(sock, msg, ctx, 'brincadeiras')
     },
     {
         name: 'menudiversao',
@@ -97,19 +99,19 @@ const lista = [
     {
         name: 'menuperfil',
         description: 'Menu de perfil',
-        run: (sock, msg, ctx) => enviarMenu(sock, msg, ctx, 'perfil')
+        run: (sock, msg, ctx) => enviarMenu(sock, msg, ctx, 'reacoes')
     },
     {
         name: 'menurank',
         aliases: ['rankings', 'menurankings'],
         description: 'Menu de rankings',
-        run: (sock, msg, ctx) => enviarMenu(sock, msg, ctx, 'rankings')
+        run: (sock, msg, ctx) => enviarMenu(sock, msg, ctx, 'minijogos')
     },
     {
         name: 'ajuda',
         aliases: ['help', 'ajudar'],
         description: 'Ajuda',
-        run: (sock, msg, ctx) => enviarMenu(sock, msg, ctx, 'ajuda')
+        run: (sock, msg, ctx) => enviarMenu(sock, msg, ctx, 'ferramentas')
     }
 ]
 
