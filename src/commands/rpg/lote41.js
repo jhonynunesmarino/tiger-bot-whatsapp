@@ -123,7 +123,7 @@ const iaaventura={name:'iaaventura',categoria:'utilidades',description:'Cria ave
  const prompt='Conduza uma aventura interativa original em português. Tema: '+theme+'. Estilo: '+(p[1]||'aventura leve')+'. Participantes: '+(p[2]||'solo')+'. Narre uma cena curta, ofereça três escolhas distintas e aguarde minha decisão antes de avançar. Mantenha continuidade, consequências e segurança; não copie personagens ou universos protegidos.'
  const ia=require('../../lib/ia-chat')
  if(ia.status().configurado){const resposta=await ia.responder(prompt,String(c.from)+':'+String(c.senderId));if(resposta.modo==='ia')return c.reply(resposta.texto)}
- return c.reply('🗺️ *AVENTURA INTERATIVA*\\n'+prompt+'\\nCopie o roteiro para a IA que preferir. Se OPENAI_API_KEY estiver configurada, o bot também pode conduzir a aventura diretamente.')
+ return c.reply('🗺️ *AVENTURA INTERATIVA*\n'+prompt+'\nCopie o roteiro para a IA que preferir. Se OPENAI_API_KEY estiver configurada, o bot também pode conduzir a aventura diretamente.')
 }}
 
 

@@ -84,7 +84,7 @@ const iajogocriativo={name:'iajogocriativo',categoria:'utilidades',description:'
  const prompt='Crie um minijogo original e seguro para um grupo de WhatsApp. Tema: '+theme+'. Participantes: '+(p[1]||'4 a 8 pessoas')+'. Tom: '+(p[2]||'leve e divertido')+'. Explique objetivo, regras, turnos, como vencer e uma rodada de exemplo. Não use perguntas de conhecimento com resposta única repetida; inclua escolhas e interação entre participantes.'
  const ia=require('../../lib/ia-chat')
  if(ia.status().configurado){const resposta=await ia.responder(prompt,String(c.from)+':'+String(c.senderId));if(resposta.modo==='ia')return c.reply(resposta.texto)}
- return c.reply('🎲 *JOGO CRIATIVO PARA O GRUPO*\\n'+prompt+'\\nCopie o roteiro para a IA que preferir. Se OPENAI_API_KEY estiver configurada, o bot também pode criar o jogo diretamente.')
+ return c.reply('🎲 *JOGO CRIATIVO PARA O GRUPO*\n'+prompt+'\nCopie o roteiro para a IA que preferir. Se OPENAI_API_KEY estiver configurada, o bot também pode criar o jogo diretamente.')
 }}
 
 const turnosgrupo={name:'turnosgrupo',categoria:'grupo',groupOnly:true,description:'Fila de fala isolada por grupo, com entrada, saída, chamada e limpeza.',run:async(s,m,c)=>{

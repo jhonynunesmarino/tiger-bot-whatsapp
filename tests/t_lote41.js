@@ -28,5 +28,5 @@ module.exports=async(_handler,RAIZ)=>{
  await cmd('torneioflash').run(null,null,ctx({args:['resultado',pair.a]}))
  teste('torneio avança e declara campeão com dois participantes',tournament.fase==='finalizado'&&Boolean(tournament.campeao))
  await cmd('iaaventura').run(null,null,ctx({text:'cidade submersa | fantasia épica | solo'}))
- teste('entrevista gera roteiro contextual e critérios',/cidade submersa/.test(out.at(-1))&&/três escolhas/.test(out.at(-1)))
+ teste('aventura gera escolhas contextuais',/cidade submersa/.test(out.at(-1))&&/três escolhas/.test(out.at(-1)))
 }
