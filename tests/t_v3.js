@@ -22,7 +22,7 @@ module.exports = async (handler, RAIZ) => {
     const de = '5511922220000'
     opcoes._limpar()
     await cmd('#menu', { de })
-    teste('responder "2" depois do menu abre Minijogos', /MINIJOGOS/.test(await cmd('2', { de })))
+    teste('responder "1" depois do menu abre Minijogos', /MINIJOGOS/.test(await cmd('1', { de })))
 
     secao('v3 — jogos de sala')
     motor._resetar()

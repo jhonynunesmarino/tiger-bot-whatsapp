@@ -602,7 +602,7 @@ module.exports = async (handler, RAIZ) => {
     {
         const faltando = menus.comandosCitados().filter((c) => !commands[c])
         teste('todo comando citado nos menus (inclusive botões) existe', faltando.length === 0, faltando.join(','))
-        const chaves = ['principal', 'rpg', 'personagem', 'inventario', 'loja', 'combate', 'dungeons', 'exploracao', 'economia', 'profissoes', 'pets', 'social', 'dados', 'minijogos', 'brincadeiras', 'rankings', 'perfil', 'ajuda']
+        const chaves = ['principal', 'rpg', 'personagem', 'inventario', 'loja', 'combate', 'dungeons', 'exploracao', 'economia', 'profissoes', 'pets', 'social', 'minijogos', 'brincadeiras', 'reacoes', 'downloads', 'ia', 'admin', 'ferramentas']
         teste('todos os menus pedidos existem', chaves.every((k) => menus.MENUS[k]), chaves.filter((k) => !menus.MENUS[k]).join(','))
         for (const k of chaves) {
             const s = await cmd(`#menu ${k === 'minijogos' ? 'jogos' : k}`, '5577222222222')

@@ -79,7 +79,7 @@ module.exports = async (handler, RAIZ) => {
         teste('buscas seguidas da mesma pessoa esperam', /espere/.test(txt(await cmd('#sites dois', u))))
         teste('#verificar explica o risco sem abrir', /NÃO ABRA/.test(txt(await cmd('#verificar https://site.com/a.apk'))) && /Nenhum problema/.test(txt(await cmd('#verificar https://pt.wikipedia.org'))))
         for (const c of ['#buscar x1', '#google x2', '#wiki x3', '#codigo x4', '#web x5', '#news x6', '#foto x7', '#youtube x8']) teste(`${c.split(' ')[0]} responde`, txt(await cmd(c)).length > 0)
-        teste('menu de pesquisa existe', /PESQUISA/.test(txt(await cmd('#menu pesquisa'))))
+        teste('menu de IA existe', /IA INTERATIVA/.test(txt(await cmd('#menu ia'))))
 
         secao('Pesquisa — download de imagem protegido')
         const png = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, 0, 0])

@@ -3,7 +3,7 @@ const fs=require('fs'),path=require('path'),os=require('os')
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'bot-inventory-')),raiz=path.join(__dirname,'..')
 process.chdir(tmp)
 try{
- const commands=require(path.join(raiz,'src/commands')),lista=commands[Symbol.for('garcom.lista')]||[]
+ const commands=require(path.join(raiz,'src/commands')),registrados=commands[Symbol.for('garcom.lista')]||[],lista=registrados.filter(c=>!/^Atalho do menu principal \(/.test(String(c.description||'')))
  const nomes=lista.map(c=>c.name),duplicados=nomes.filter((n,i)=>nomes.indexOf(n)!==i)
  if(duplicados.length)throw new Error('Comandos duplicados: '+[...new Set(duplicados)].join(', '))
  const grupos=new Map();for(const c of lista){const cat=c.categoria||'geral';if(!grupos.has(cat))grupos.set(cat,[]);grupos.get(cat).push(c)}

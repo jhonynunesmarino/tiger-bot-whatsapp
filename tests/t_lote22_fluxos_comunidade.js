@@ -9,10 +9,12 @@ module.exports=async(_handler,R)=>{
  const permissoes={geral:'geral',grupo:'grupo',perfil:'perfil',rpg:'economia',trocas:'trocas',minijogos:'minijogos',brincadeiras:'brincadeiras',utilidades:'ferramentas',atendimento:'atendimento',comercio:'comercio'}
  teste('10 categorias existentes recebem 20 comandos cada nas permissões',specs.every(([area,defs])=>defs.length===20&&defs.every(x=>G.CATEGORIAS[permissoes[area]]?.[1].includes(x[0]))))
  teste('todos os 200 comandos aparecem nos menus existentes',nomes.every(n=>M.comandosCitados().includes(n)))
- teste('nenhum menu ou categoria de navegação foi criado',M.CATEGORIAS.length===34&&!Object.keys(M.MENUS).some(k=>/lote22|comunidade22/i.test(k)))
+ teste('nenhum menu ou categoria de navegação foi criado',M.CATEGORIAS.length===11&&!Object.keys(M.MENUS).some(k=>/lote22|comunidade22/i.test(k)))
  const pkg=require(path.join(R,'package.json')),lock=require(path.join(R,'package-lock.json')),inventario=require('fs').readFileSync(path.join(R,'docs/INVENTARIO_COMANDOS_REGISTRADOS.md'),'utf8')
- teste('versão 8.8.0 sincronizada em package.json e package-lock',pkg.version==='8.8.0'&&lock.version==='8.8.0'&&lock.packages[''].version==='8.8.0')
- teste('inventário documenta 3000 comandos e 35 categorias sem NaN',inventario.includes('3000 comandos únicos registrados')&&inventario.includes('35 categorias')&&!/NaN|undefined/.test(inventario))
+ teste('versão 8.8.0 sincronizada em package.json e package-lock',pkg.version==='9.0.0'&&lock.version==='9.0.0'&&lock.packages[''].version==='9.0.0')
+ teste('inventário registra 2966 comandos',inventario.includes('2966 comandos únicos registrados'),inventario.slice(0,180))
+ teste('inventário registra 35 categorias',inventario.includes('35 categorias'))
+ teste('inventário não contém NaN ou undefined',!/NaN|undefined/.test(inventario))
  const uid='5511999000220',buyer='5511999000221',third='5511999000222',gid='120363000000022@g.us'
  J.criar(uid,'Teste22','guerreiro');J.criar(buyer,'Comprador22','mago');J.criar(third,'Terceiro22','arqueiro')
  const mk=(user,args=[],extra={})=>{const replies=[];return {replies,ctx:{senderId:user,sender:user+'@s.whatsapp.net',from:gid,isGroup:true,isDono:false,isAdmin:false,isDonoOuAdmin:false,isBotAdmin:true,prefix:'#',args,body:'#'+(args[0]||''),text:args.join(' '),participants:[],groupMetadata:{subject:'Grupo teste L22'},msg:{message:{}},reply:async t=>{replies.push(String(t));return true},...extra}}}

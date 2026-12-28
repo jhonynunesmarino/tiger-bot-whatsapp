@@ -22,7 +22,7 @@ module.exports = async (handler, RAIZ) => {
     const errados = Object.entries(ATALHOS).flatMap(([nome, curtos]) => curtos.filter((a) => !commands[nome] || commands[a]?.name !== nome))
     teste('todo atalho chama o comando certo', !errados.length, errados.join(' '))
     teste('#d, #p, #s, #inv e #aj', ['d', 'p', 's', 'inv', 'aj'].map((a) => commands[a]?.name).join() === 'descansar,play,sticker,inventario,ajuda')
-    teste('maiúsculas, espaços e acentos', /AJUDA/.test(await enviar('#AJ')) && /AJUDA/.test(await enviar('   #  Aj  ')) && /MENU/.test(await enviar('#MENU    rpg')))
+    teste('maiúsculas, espaços e acentos', /UTILIDADES|FERRAMENTAS/.test(await enviar('#AJ')) && /UTILIDADES|FERRAMENTAS/.test(await enviar('   #  Aj  ')) && /MENU/.test(await enviar('#MENU    rpg')))
     teste('acento não impede o comando', !/não existe/.test(await enviar('#Caçar')) && (await enviar('#Caçar')).length > 0)
     teste('os argumentos são preservados', /2d6/i.test(await enviar('#R   2d6')))
     teste('palavra sem prefixo ou desconhecida não vira comando', (await enviar('d')) === '' && (await enviar('#xyzabc')) === '')

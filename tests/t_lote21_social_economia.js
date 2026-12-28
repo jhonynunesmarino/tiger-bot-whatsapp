@@ -19,7 +19,7 @@ module.exports=async(_handler,R)=>{
  teste('200 comandos novos, nomes únicos e handlers funcionais',nomes.length===200&&new Set(nomes).size===200&&nomes.every(n=>c[n]&&c[n].name===n&&typeof c[n].run==='function'&&canon.some(x=>x.name===n)))
  teste('200 descrições específicas e sem repetição',new Set(nomes.map(n=>c[n]?.description)).size===200&&nomes.every(n=>String(c[n]?.description||'').length>24))
  teste('10 áreas existentes recebem exatamente 20 comandos cada',specs.every(([cat,perm,menu,ns])=>ns.length===20&&ns.every(n=>c[n].categoria===cat&&G.CATEGORIAS[perm]?.[1].includes(n)&&M.MENUS[menu]&&M.comandosCitados().includes(n))))
- teste('nenhuma categoria principal ou menu novo',M.CATEGORIAS.length===34&&['dono','admin','perfil','economia','loja','rpg','minijogos','brincadeiras','midia','ferramentas'].every(k=>M.MENUS[k]))
+ teste('nenhuma categoria principal ou menu novo',M.CATEGORIAS.length===11&&['dono','admin','perfil','economia','loja','rpg','minijogos','brincadeiras','midia','ferramentas'].every(k=>M.MENUS[k]))
  const uid='5511999000210',buyer='5511999000211',third='5511999000212',gid='120363000000021@g.us'
  J.criar(uid,'Teste21','guerreiro');J.criar(buyer,'Comprador21','mago');J.criar(third,'Terceiro21','arqueiro')
  const mk=(user,args=[],extra={})=>{const replies=[];return {replies,ctx:{senderId:user,sender:user+'@s.whatsapp.net',from:gid,isGroup:true,isDono:false,isAdmin:false,isDonoOuAdmin:false,isBotAdmin:true,prefix:'#',args,body:'#'+(args[0]||''),text:args.join(' '),participants:[],groupMetadata:{subject:'Grupo teste L21'},msg:{message:{}},reply:async t=>{replies.push(String(t));return true},...extra}}}

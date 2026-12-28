@@ -7,11 +7,11 @@ module.exports=async(_handler,R)=>{
  const names=areas.flatMap(([a,p,m,types])=>types.flatMap(t=>{const s='l23'+a+t.replace(/_/g,'');return [s+'criar',s+'listar',s+'ver',s+'editar']}))
  teste('200 comandos L23 carregados, únicos e executáveis',names.length===200&&new Set(names).size===200&&names.every(n=>C[n]&&C[n].name===n&&typeof C[n].run==='function'))
  teste('10 categorias existentes recebem 20 comandos cada nas permissões',areas.every(([a,p,m,types])=>types.length===5&&types.every(t=>{const s='l23'+a+t.replace(/_/g,'');return [s+'criar',s+'listar',s+'ver',s+'editar'].every(n=>G.CATEGORIAS[p]?.[1].includes(n))})))
- teste('200 comandos aparecem nos menus existentes sem criar categorias',names.every(n=>M.comandosCitados().includes(n))&&M.CATEGORIAS.length===34&&areas.every(([a,p,m])=>Boolean(M.MENUS[m])))
+ teste('200 comandos aparecem nos menus existentes sem criar categorias',names.every(n=>M.comandosCitados().includes(n))&&M.CATEGORIAS.length===11&&areas.every(([a,p,m])=>Boolean(M.MENUS[m])))
  const gid='120363000000023@g.us',uid='5511999000230',created=O.execute('eventos','create','plano_contingencia',gid,uid,['Plano de contingência','Equipe de evacuação e ponto de encontro']),listed=O.execute('eventos','list','plano_contingencia',gid,uid,[],false),viewed=O.execute('eventos','get','plano_contingencia',gid,uid,[created.item.id]),edited=O.execute('eventos','edit','plano_contingencia',gid,uid,[created.item.id,'details','Equipe e rota revisadas'],false)
  teste('CRUD cria, lista, consulta e edita com histórico de auditoria',created.ok&&listed.total===1&&viewed.item.id===created.item.id&&edited.ok&&edited.item.details==='Equipe e rota revisadas'&&edited.item.historico.length>=2)
  const denied=O.execute('eventos','edit','plano_contingencia',gid,'5511999000999',[created.item.id,'details','alteração indevida'],false)
  teste('edição respeita autoria e autorização administrativa',!denied.ok)
  const pkg=require(path.join(R,'package.json')),lock=require(path.join(R,'package-lock.json'))
- teste('package.json e package-lock sincronizados em 8.8.0',pkg.version==='8.8.0'&&lock.version==='8.8.0'&&lock.packages[''].version==='8.8.0')
+ teste('package.json e package-lock sincronizados em 9.0.0',pkg.version==='9.0.0'&&lock.version==='9.0.0'&&lock.packages[''].version==='9.0.0')
 }

@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **3000 comandos únicos registrados** em **35 categorias**.
+Total: **2966 comandos únicos registrados** em **35 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -20,7 +20,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | estoque | 160 |
 | eventos | 160 |
 | financas | 91 |
-| geral | 87 |
+| geral | 53 |
 | grupo | 69 |
 | imobiliario | 50 |
 | juridico | 70 |
@@ -2886,40 +2886,6 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 - menuperfil — Menu de perfil
 - menurank — Menu de rankings
 - ajuda — Ajuda
-- 1 — Atalho do menu principal (brincadeiras)
-- 2 — Atalho do menu principal (minijogos)
-- 3 — Atalho do menu principal (rpg)
-- 4 — Atalho do menu principal (dados)
-- 5 — Atalho do menu principal (rankings)
-- 6 — Atalho do menu principal (perfil)
-- 7 — Atalho do menu principal (midia)
-- 8 — Atalho do menu principal (admin)
-- 9 — Atalho do menu principal (ferramentas)
-- 10 — Atalho do menu principal (ajuda)
-- 11 — Atalho do menu principal (projetos)
-- 12 — Atalho do menu principal (atendimento)
-- 13 — Atalho do menu principal (agendamentos)
-- 14 — Atalho do menu principal (estoque)
-- 15 — Atalho do menu principal (crm)
-- 16 — Atalho do menu principal (marketing)
-- 17 — Atalho do menu principal (financas)
-- 18 — Atalho do menu principal (logistica)
-- 19 — Atalho do menu principal (votacoes)
-- 20 — Atalho do menu principal (suporteti)
-- 22 — Atalho do menu principal (rh)
-- 23 — Atalho do menu principal (educacao)
-- 24 — Atalho do menu principal (producao)
-- 25 — Atalho do menu principal (juridico)
-- 26 — Atalho do menu principal (eventos)
-- 27 — Atalho do menu principal (qualidade)
-- 28 — Atalho do menu principal (comercio)
-- 29 — Atalho do menu principal (agricultura)
-- 30 — Atalho do menu principal (imobiliario)
-- 31 — Atalho do menu principal (sustentabilidade)
-- 32 — Atalho do menu principal (restaurantes)
-- 33 — Atalho do menu principal (turismo)
-- 34 — Atalho do menu principal (oficina)
-- 35 — Atalho do menu principal (construcao)
 - pesquisar — Pesquisa na internet e escolhe o tipo sozinho: #pesquisar <o que você quer>
 - videos — Pesquisa vídeos: #videos <termos>
 - imagens — Pesquisa imagens: #imagens <termos>
