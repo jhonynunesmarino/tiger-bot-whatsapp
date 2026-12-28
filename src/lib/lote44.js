@@ -15,9 +15,9 @@ const autor=(ctx)=>ctx.senderId
 const cooldown=(ctx,nome,ms=5000)=>{const k=chave(grupo(ctx),'cd:'+nome),ate=db.data.cooldowns[k]||0;if(ate>agora())return Math.ceil((ate-agora())/1000);db.data.cooldowns[k]=agora()+ms;db.salvar();return 0}
 const msg=(ctx)=>ctx.text||''
 const exigirGrupo=(ctx)=>!!ctx.isGroup
-const aberto=(ctx,nome)=>sala(grupo(ctx),nome)
+const aberto=(g,nome)=>sala(g,nome)
 const criar=(ctx,nome,obj)=>salvar(grupo(ctx),nome,{...obj,criado:agora(),dono:autor(ctx)})
-const fim=(ctx,nome)=>{const s=aberto(ctx,nome);if(s){s.estado='encerrado';s.encerrado=agora();db.salvar()}return s}
+const fim=(ctx,nome)=>{const s=aberto(grupo(ctx),nome);if(s){s.estado='encerrado';s.encerrado=agora();db.salvar()}return s}
 const pontuacao=(g,ids)=>ids.map(id=>fmt(id)+' '+(db.data.pontos[g]?.[id]||0)+' pts').join('\n')
 
 // 1–4: legenda coletiva — submissões únicas, voto secreto por participante e desempate por ordem.
