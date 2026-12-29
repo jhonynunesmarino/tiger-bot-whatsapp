@@ -66,7 +66,7 @@ function formatarListaNumerada(texto, opcoesNumeradas = []) {
     const ops = (opcoesNumeradas || []).filter(o => o && o.rotulo && o.comando)
     if (!ops.length) return String(texto || '')
     const lista = ops.map((o, i) => `${i + 1}. ${o.rotulo} → ${normalizarId(o.comando)}`)
-    return [String(texto || '').trim(), '', ...lista, '', '_Responda com o número da opção._'].filter((v, i, a) => v || (i > 0 && i < a.length - 1)).join('\\n')
+    return [String(texto || '').trim(), '', ...lista, '', '_Responda com o número da opção._'].filter((v, i, a) => v || (i > 0 && i < a.length - 1)).join('\n')
 }
 
 async function enviarBotoes(sock, jid, { text, footer, buttons, quoted, dono, opcoesNumeradas, ...rest }) {
