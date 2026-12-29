@@ -11,7 +11,7 @@ module.exports = async (handler, RAIZ) => {
         "const path=require('path');require(path.join(process.argv[1],'src/commands'));process.stdout.write(String(Object.keys(require.cache).some(p=>p.endsWith('/src/lib/video/baixar.js'))))",
         RAIZ
     ], { encoding: 'utf8' }).trim()
-    teste('#play não carrega o downloader de vídeo antes de #playvideo', lazyVideo === 'false', lazyVideo)
+    teste('#catálogo não carrega o downloader de vídeo antes de #video ou #playvideo', lazyVideo === 'false', lazyVideo)
     const limite = require(path.join(RAIZ, 'src/lib/limite'))
     const txt = (s) => s.enviados.map((e) => e.text || e.caption || '').join('\n')
     const cmd = async (t, de) => { limite._limpar(); handler._resetar(); const s = criarSock(); await handler(s, msgDe(t, { de })); return s }
