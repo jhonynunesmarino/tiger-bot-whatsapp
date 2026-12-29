@@ -11,7 +11,7 @@ function migrarConfiguracaoLegada(){
  if(m.aluguelV1)return
  let alterou=false
  const cfg=configAtual()
- if(!cfg.pix&&A.db.data.pix){cfg.pix=String(A.db.data.pix).trim().slice(0,160);const tmp=configPath+'.tmp';fs.writeFileSync(tmp,JSON.stringify(cfg,null,2)+'\\n');fs.renameSync(tmp,configPath)}
+ if(!cfg.pix&&A.db.data.pix){cfg.pix=String(A.db.data.pix).trim().slice(0,160);const tmp=configPath+'.tmp';fs.writeFileSync(tmp,JSON.stringify(cfg,null,2)+'\n');fs.renameSync(tmp,configPath)}
  db.data.precos=db.data.precos||{}
  if(!db.data.precos.aluguel&&A.db.data.preco){db.data.precos.aluguel=String(A.db.data.preco).slice(0,80);alterou=true}
  m.aluguelV1={em:Date.now(),licencasGrupoMantidas:true}
