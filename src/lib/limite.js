@@ -1,25 +1,27 @@
 // ============================================================
 // 🚧 LIMITE — anti-flood por usuário/ação (em memória)
 // ------------------------------------------------------------
-// limitar("5511...:dado", 1500) → true se pode executar agora (e já
-// marca o instante), false se o usuário repetiu rápido demais.
-// A checagem+marcação é síncrona, então dois comandos simultâneos
-// do mesmo usuário nunca passam juntos.
+// A checagem+marcação é síncrona: duas chamadas concorrentes não passam.
+// O mapa tem teto rígido e política LRU para nunca crescer sem limite.
 // ============================================================
 const ultimo = new Map()
 const MAX_CHAVES = 5000
 
 function limitar(chave, ms, agora = Date.now()) {
     const t = ultimo.get(chave) || 0
-    if (agora - t < ms) return false
-    ultimo.set(chave, agora)
-    // limpeza simples para não crescer sem limite no Termux
-    if (ultimo.size > MAX_CHAVES) {
-        for (const [k, v] of ultimo) if (agora - v > 60000) ultimo.delete(k)
+    if (agora - t < ms) {
+        // Atualiza a posição LRU sem alterar o instante do bloqueio.
+        ultimo.delete(chave)
+        ultimo.set(chave, t)
+        return false
     }
+    ultimo.delete(chave)
+    ultimo.set(chave, agora)
+    while (ultimo.size > MAX_CHAVES) ultimo.delete(ultimo.keys().next().value)
     return true
 }
 
 function _limpar() { ultimo.clear() }
+function _estatisticas() { return { chaves: ultimo.size, maximo: MAX_CHAVES } }
 
-module.exports = { limitar, _limpar }
+module.exports = { limitar, _limpar, _estatisticas }
