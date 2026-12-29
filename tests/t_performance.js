@@ -1,5 +1,5 @@
 const { teste, secao } = require('./_helpers')
-module.exports = async (_handler, RAIZ) => {
+module.exports = async (handler, RAIZ) => {
     const path = require('path')
     const commands = require(path.join(RAIZ, 'src/commands'))
     const indice = commands[Symbol.for('garcom.indice')]
@@ -15,4 +15,17 @@ module.exports = async (_handler, RAIZ) => {
     teste('menus personalizados continuam filtrados dinamicamente', !menus.montarTexto('brincadeiras', '#', () => false)?.includes('#verdadeoudesafio'))
     const store = require(path.join(RAIZ, 'src/lib/store'))
     teste('store expõe cache de instâncias e escrita agrupada', typeof store.criarStore === 'function' && typeof store.salvarTudo === 'function')
+
+    secao('Handler — caches limitados sob carga')
+    handler._resetar()
+    const cacheTest = handler._cacheTest
+    const agora = Date.now()
+    for (let i = 0; i < 10500; i++) cacheTest.jaProcessado('stress-' + i, agora)
+    teste('cache de mensagens vistas tem limite rígido sob alto volume', handler._cacheInfo().vistos <= 10000, JSON.stringify(handler._cacheInfo()))
+    for (let i = 0; i < 4200; i++) cacheTest.cliqueDuplicado('click-' + i, agora)
+    teste('cache de cliques tem limite rígido sob alto volume', handler._cacheInfo().cliques <= 4000, JSON.stringify(handler._cacheInfo()))
+    const sockCache = { groupMetadata: async () => ({ participants: [] }) }
+    for (let i = 0; i < 520; i++) await cacheTest.obterGroupMetadata(sockCache, 'group-' + i)
+    teste('cache de metadados de grupo permanece limitado a 500 grupos', handler._cacheInfo().grupos <= 500, JSON.stringify(handler._cacheInfo()))
+    handler._resetar()
 }

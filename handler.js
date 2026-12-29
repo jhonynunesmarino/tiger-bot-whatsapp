@@ -37,13 +37,23 @@ const DONOS = new Set([].concat(numerodono || []).map(normalizarId).filter(Boole
 // Cache de 5s dos dados do grupo (evita perguntar ao WhatsApp a cada msg)
 // ---------------------------------------------------------------------
 const cacheGrupo = new Map()
+const TTL_CACHE_GRUPO = 15000
+const MAX_CACHE_GRUPOS = 500
 async function obterGroupMetadata(sock, jid) {
+    const agora = Date.now()
     const salvo = cacheGrupo.get(jid)
-    if (salvo && Date.now() - salvo.at < 15000) return salvo.metadata
+    if (salvo && agora - salvo.at < TTL_CACHE_GRUPO) {
+        // LRU: grupos ativos permanecem no cache; os inativos cedem espaço.
+        cacheGrupo.delete(jid)
+        cacheGrupo.set(jid, salvo)
+        return salvo.metadata
+    }
+    if (salvo) cacheGrupo.delete(jid)
     const metadata = await sock.groupMetadata(jid)
     const porId = new Map()
     for (const p of metadata?.participants || []) for (const id of [p?.id, p?.lid, p?.phoneNumber]) { const n = normalizarId(id); if (n) porId.set(n, p) }
-    cacheGrupo.set(jid, { at: Date.now(), metadata, porId })
+    while (cacheGrupo.size >= MAX_CACHE_GRUPOS) cacheGrupo.delete(cacheGrupo.keys().next().value)
+    cacheGrupo.set(jid, { at: agora, metadata, porId })
     return metadata
 }
 
@@ -75,19 +85,38 @@ const pegarTexto = (m) => pegarEntrada(m).texto
 // ---------------------------------------------------------------------
 // 1) o mesmo id de mensagem nunca é processado duas vezes (reentrega do WhatsApp)
 const vistos = new Map()
+const TTL_VISTOS = 120000
+const MAX_VISTOS = 10000
+let insercoesVistos = 0
 function jaProcessado(id, agora = Date.now()) {
     if (!id) return false
     if (vistos.has(id)) return true
     vistos.set(id, agora)
-    if (vistos.size > 3000) for (const [k, t] of vistos) if (agora - t > 120000) vistos.delete(k)
+    // Map preserva a ordem de inserção: limpeza amortizada O(expirados), sem
+    // percorrer milhares de mensagens em toda chamada de handler.
+    if ((++insercoesVistos & 255) === 0 || vistos.size > MAX_VISTOS) {
+        for (const [k, t] of vistos) {
+            if (agora - t <= TTL_VISTOS && vistos.size <= MAX_VISTOS) break
+            vistos.delete(k)
+        }
+    }
     return false
 }
 // 2) duplo toque no mesmo botão (mesmo jogador, mesma ação, <700 ms) conta uma vez só
 const cliques = new Map()
+const TTL_CLIQUES = 5000
+const MAX_CLIQUES = 4000
+let insercoesCliques = 0
 function cliqueDuplicado(chave, agora = Date.now()) {
     const t = cliques.get(chave) || 0
+    cliques.delete(chave)
     cliques.set(chave, agora)
-    if (cliques.size > 2000) for (const [k, v] of cliques) if (agora - v > 5000) cliques.delete(k)
+    if ((++insercoesCliques & 127) === 0 || cliques.size > MAX_CLIQUES) {
+        for (const [k, v] of cliques) {
+            if (agora - v <= TTL_CLIQUES && cliques.size <= MAX_CLIQUES) break
+            cliques.delete(k)
+        }
+    }
     return agora - t < 700
 }
 // 3) fila por jogador: comandos do mesmo jogador rodam em ordem (ninguém "intercala" ações);
@@ -95,7 +124,13 @@ function cliqueDuplicado(chave, agora = Date.now()) {
 const filas = new Map()
 function emFila(chave, fn) {
     const anterior = filas.get(chave) || Promise.resolve()
-    const atual = anterior.then(() => Promise.race([fn(), new Promise((r) => setTimeout(r, 30000).unref?.())]))
+    const atual = anterior.then(() => {
+        let timer
+        return Promise.race([
+            Promise.resolve().then(fn),
+            new Promise((resolve) => { timer = setTimeout(resolve, 30000); timer.unref?.() })
+        ]).finally(() => clearTimeout(timer))
+    })
     filas.set(chave, atual)
     atual.finally(() => { if (filas.get(chave) === atual) filas.delete(chave) }).catch(() => {})
     return atual
@@ -348,4 +383,6 @@ module.exports = async function handler(sock, msg) {
 }
 
 // Só para testes: zera as proteções em memória (ids vistos e duplo clique)
-module.exports._resetar = () => { vistos.clear(); cliques.clear(); filas.clear() }
+module.exports._resetar = () => { vistos.clear(); cliques.clear(); filas.clear(); cacheGrupo.clear(); insercoesVistos = 0; insercoesCliques = 0 }
+module.exports._cacheInfo = () => ({ vistos: vistos.size, cliques: cliques.size, grupos: cacheGrupo.size })
+module.exports._cacheTest = { jaProcessado, cliqueDuplicado, obterGroupMetadata }
