@@ -47,7 +47,7 @@ module.exports = {
         const texto = painel(titulo, [
             { linhas: ['Página *' + pagina + '/' + totalPaginas + '* · ' + itens.length + ' comandos', 'Exibindo ' + (inicio + 1) + '–' + (inicio + fatia.length)] },
             { titulo: 'Comandos disponíveis', linhas },
-            { linhas: ['👑 dono · 🛡️ admin', 'Use *' + ctx.prefix + 'comandos ' + (filtro || 'categoria') + ' ' + (pagina + 1) + '* para avançar.'] }
+            { linhas: ['👑 dono · 🛡️ admin', 'Use *' + ctx.prefix + (filtro ? 'comandos ' + filtro + ' ' + (pagina + 1) : 'comandos ' + (pagina + 1)) + '* para avançar.'] }
         ])
 
         const botoes = []
