@@ -244,10 +244,10 @@ module.exports = async function handler(sock, msg) {
         if (indiceComandos.has(semAcento)) command = semAcento
     }
     const text = args.join(' ')
-    console.log('[mensagem] chat=' + (isGroup ? 'grupo:' : 'privado:') + (normalizarId(from) || 'sem-id') + ' autor=' + (rawId || 'sem-id') + (msg.key.fromMe ? ' fromMe' : '') + ' entrada=' + (viaBotao ? 'botao' : 'texto') + ' comando=' + (isCmd ? prefix + command : '—'))
 
     const senderId = senderId0
     const rawId = normalizarId(sender)
+    console.log('[mensagem] chat=' + (isGroup ? 'grupo:' : 'privado:') + (normalizarId(from) || 'sem-id') + ' autor=' + (rawId || 'sem-id') + (msg.key.fromMe ? ' fromMe' : '') + ' entrada=' + (viaBotao ? 'botao' : 'texto') + ' comando=' + (isCmd ? prefix + command : '—'))
     // no privado o WhatsApp novo pode entregar o remetente como @lid; o número vem em remoteJidAlt
     const isDono = chatProprio || [rawId, normalizarId(msg.key.participantAlt), isGroup ? '' : normalizarId(msg.key.remoteJidAlt)].some((id) => DONOS.has(id))
     if (isCmd && !isDono && lote22.bloqueado(senderId)) { if (limitar(`${senderId}:bloqueio-lote22`, 60000)) await sock.sendMessage(from, { text: '⛔ Seu acesso ao bot foi bloqueado pelo administrador.' }); return }
