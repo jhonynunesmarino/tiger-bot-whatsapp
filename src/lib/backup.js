@@ -61,7 +61,7 @@ function extrair(buf) {
     if(name.startsWith('/') || name.split('/').some(x=>x==='..') || !/^(dados|database)\//.test(name) || name.startsWith('database/nero-qr/') || name.startsWith('database/backups/')) throw new Error('ZIP contém caminho não permitido.')
     if(usize>100*1024*1024) throw new Error('Arquivo acima do limite de restauração (100 MB).')
     const raw=method===0?Buffer.from(data):method===8?zlib.inflateRawSync(data):null
-    if(!raw || raw.length!==usize) throw new Error('Compressão ou tamanho ZIP inválido.')
+    if(!raw || raw.length!==usize || crc32(raw)!==buf.readUInt32LE(p+16)) throw new Error('Compressão, CRC ou tamanho ZIP inválido.')
     out.push({name,data:raw}); p+=46+nl+el+cl
   }
   return out
@@ -71,8 +71,20 @@ function restaurar(nome) {
   const arquivo=path.join(PASTA,nome), base=path.resolve(PASTA), real=path.resolve(arquivo)
   if(!real.startsWith(base+path.sep) || !fs.existsSync(real)) throw new Error('Backup não encontrado.')
   const entries=extrair(fs.readFileSync(real))
-  // Pré-valida tudo antes de tocar no estado atual; escrita atômica por arquivo.
+  // Pré-valida e descompacta tudo antes de tocar no estado atual.
   for(const e of entries){const dest=path.resolve(ROOT,e.name);if(!dest.startsWith(ROOT+path.sep))throw new Error('Caminho de restauração inválido.')}
+  const incluidos=new Set(entries.map(e=>path.resolve(ROOT,e.name)))
+  // Remove apenas arquivos gerenciados pelo snapshot; preserva sessão e a própria coleção de backups.
+  function limpar(dir,prefix){
+    if(!fs.existsSync(dir))return
+    for(const ent of fs.readdirSync(dir,{withFileTypes:true})){
+      if(prefix==='database'&&(ent.name==='nero-qr'||ent.name==='backups'))continue
+      const abs=path.join(dir,ent.name)
+      if(ent.isDirectory()){limpar(abs,prefix+'/'+ent.name);try{if(!fs.readdirSync(abs).length)fs.rmdirSync(abs)}catch{}}
+      else if(ent.isFile()&&!incluidos.has(path.resolve(abs)))fs.unlinkSync(abs)
+    }
+  }
+  limpar(path.join(ROOT,'dados'),'dados');limpar(path.join(ROOT,'database'),'database')
   for(const e of entries){const dest=path.resolve(ROOT,e.name);fs.mkdirSync(path.dirname(dest),{recursive:true});const tmp=dest+'.restore-tmp';fs.writeFileSync(tmp,e.data);fs.renameSync(tmp,dest)}
   return entries.length
 }
