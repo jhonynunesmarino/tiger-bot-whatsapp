@@ -1,7 +1,7 @@
 const { teste, secao, criarSock } = require('./_helpers')
 
 module.exports = async function (handler) {
-    secao('Entrada WhatsApp — self-chat, LID e diagnóstico')
+    secao('Entrada WhatsApp — self-chat, LID e terminal silencioso')
     handler._resetar()
     const logs = []
     const originalLog = console.log
@@ -14,7 +14,7 @@ module.exports = async function (handler) {
             message: { conversation: '#menu' }
         })
         teste('comando #menu enviado pelo próprio aparelho no chat consigo mesmo responde', proprio.enviados.some(x => /MENU PRINCIPAL/.test(x.text || '')), proprio.enviados.map(x => x.text).join(' '))
-        teste('log registra remetente próprio e comando reconhecido', logs.some(x => x.includes('[mensagem]') && x.includes('fromMe') && x.includes('comando=#menu')), logs.join('\n'))
+        teste('handler não polui terminal com log [mensagem]', !logs.some(x => x.includes('[mensagem]')), logs.join('\n'))
 
         const numerico = criarSock()
         await handler(numerico, {
