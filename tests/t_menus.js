@@ -75,10 +75,10 @@ module.exports = async (handler, RAIZ) => {
     teste('fallback em texto quando botões falham', /MENU PRINCIPAL/.test(txt(s)) && s.enviados.length >= 1, txt(s).slice(0, 100))
     s = await cmd('#comandos')
     const catalogo = txt(s)
-    teste('catálogo de comandos usa páginas curtas e cabeçalho padronizado', /CATÁLOGO DE COMANDOS/.test(catalogo) && /Página \\*1\\//.test(catalogo) && catalogo.length < 1800, catalogo.slice(0, 180))
+    teste('catálogo de comandos usa páginas curtas e cabeçalho padronizado', /CATÁLOGO DE COMANDOS/.test(catalogo) && /Página \*1\//.test(catalogo) && catalogo.length < 1800, catalogo.slice(0, 180))
     teste('catálogo oferece navegação interativa ou fallback', s.enviados.some(e => Array.isArray(e.buttons) || /Próxima/.test(e.text || '')), txt(s).slice(-180))
     s = await cmd('#comandos rpg 2')
-    teste('catálogo aceita categoria e número de página', /Página \\*2\\//.test(txt(s)), txt(s).slice(0, 180))
+    teste('catálogo aceita categoria e número de página', /Página \*2\//.test(txt(s)), txt(s).slice(0, 180))
     s = await cmd('#verdadeoudesafio', { grupo: true }, { falhaBotoes: true })
     teste('verdade ou desafio continua funcionando sem botões', txt(s).length > 20)
 }
