@@ -18,14 +18,7 @@ const TEMPO_CONVERSAO = 8 * 60 * 1000
 class ErroVideo extends Error {}            // mensagem pronta para mostrar ao usuário
 
 // Primeiro link http(s) do texto (sem usuário/senha embutidos)
-function extrairLink(texto) {
-    const m = String(texto || '').match(/https?:\/\/[^\s<>"']+/i)
-    if (!m || m[0].length > 2000) return null
-    try {
-        const u = new URL(m[0].replace(/[)\].,;!?]+$/, ''))
-        return u.username || u.password ? null : u.href
-    } catch { return null }
-}
+const { extrairLink } = require('../links')
 
 const tamanhoDe = (dir) => fs.readdirSync(dir).reduce((t, f) => { try { return t + fs.statSync(path.join(dir, f)).size } catch { return t } }, 0)
 
