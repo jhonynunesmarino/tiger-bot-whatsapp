@@ -25,7 +25,7 @@ module.exports = async (_handler, RAIZ) => {
     teste('cache de mensagens vistas tem limite rígido sob alto volume', handler._cacheInfo().vistos <= 10000, JSON.stringify(handler._cacheInfo()))
 
     for (let i = 0; i < 4200; i++) {
-        await handler(sock, { key: { remoteJid: '5511999999999@s.whatsapp.net', id: 'click-' + i, fromMe: false }, message: { buttonsResponseMessage: { selectedButtonId: 'ping' } } })
+        await handler(sock, { key: { remoteJid: '55' + String(6600000000 + i) + '@s.whatsapp.net', id: 'click-' + i, fromMe: false }, message: { buttonsResponseMessage: { selectedButtonId: 'ping' } } })
     }
     teste('cache de cliques tem limite rígido sob alto volume', handler._cacheInfo().cliques <= 4000, JSON.stringify(handler._cacheInfo()))
 
