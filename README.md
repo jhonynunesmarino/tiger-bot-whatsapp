@@ -18,7 +18,7 @@ Bot de WhatsApp em Node.js com Baileys. Esta versão prioriza comandos distintos
 - Finanças por grupo: lançamentos, contas, caixa, recebimentos, pagamentos, conciliação, recorrências e orçamentos.
 - Logística por grupo: entregas, motoristas, veículos, rotas, áreas, taxas, manutenção e comprovantes.
 - Assistente conversacional opcional: `#ia <pergunta>`, `#ia status` e `#ia limpar`; sem chave usa fallback local, com histórico temporário isolado por usuário/conversa.
-- Mídia e utilidades existentes: figurinhas, música/vídeo, pesquisa, notícias, clima, CEP, cotação, tradução, calculadora e lembretes. Lembretes podem ser listados, cancelados e reagendados pelo próprio criador.
+- Mídia e utilidades existentes: figurinhas (incluindo `#addsom`, para anexar áudio a uma figurinha WebP), música/vídeo, pesquisa, notícias, clima, CEP, cotação, tradução, calculadora e lembretes. Lembretes podem ser listados, cancelados e reagendados pelo próprio criador.
 - Aluguel por grupo e comandos de administração do bot existentes.
 
 ## Catálogo e qualidade
