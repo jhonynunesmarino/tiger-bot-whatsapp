@@ -15,9 +15,10 @@ module.exports=async(handler,RAIZ,{tmp})=>{
  teste('restaura conteúdo dos arquivos',n===2&&fs.readFileSync(path.join(isolado,'dados','teste.json'),'utf8').includes('42'))
  teste('não inclui credenciais da sessão WhatsApp',!B.extrair(fs.readFileSync(path.join(B.PASTA,b.nome))).some(x=>x.name.includes('nero-qr')))
  for(let i=0;i<9;i++)B.criar(Date.now()+i*1000)
- const removidos=B.reter(5)
+ const ret=B.definirRetencao(5);const removidos=B.reter(ret)
  teste('retenção mantém exatamente as cinco cópias mais recentes',B.listar().length===5&&removidos>=1,String(B.listar().length))
  let erro=false;try{B.restaurar('../outside.zip')}catch{erro=true}
  teste('bloqueia tentativa de caminho fora da pasta de backups',erro)
+ teste('retenção configurável persiste entre chamadas',B.retencao()===5)
  process.chdir(cwd)
 }
