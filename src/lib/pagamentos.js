@@ -2,7 +2,7 @@ const fs=require('fs'),path=require('path'),crypto=require('crypto')
 const {criarStore}=require('./store')
 const A=require('./aluguel')
 const configPath=path.join(process.cwd(),'configurações','configurações.json')
-const db=criarStore('pagamentos',{pedidos:{},premium:{}})
+const db=criarStore('pagamentos',{pedidos:{},premium:{},precos:{}})
 const DIA=86400000
 const idNovo=()=> 'P'+Date.now().toString(36).toUpperCase()+crypto.randomBytes(2).toString('hex').toUpperCase()
 function configAtual(){return JSON.parse(fs.readFileSync(configPath,'utf8'))}
