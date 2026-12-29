@@ -19,6 +19,7 @@ const social = require('../lib/rpg/social')
 const aluguel = require('../lib/aluguel')
 const backup = require('../lib/backup')
 const pagamentos = require('../lib/pagamentos')
+const identidade = require('../lib/identidade')
 const socialGrupo = require('../lib/social-grupo')
 const moderacaoGrupo = require('../lib/moderacao-grupo')
 const { limparTemporarios } = require('../lib/midia')
@@ -41,7 +42,7 @@ async function varrer(sock, agora = Date.now()) {
         avisos.push([d.grupo, `⌛ O duelo de RPG expirou${d.estado === 'ativo' && d.aposta ? ' (apostas devolvidas)' : ''}.`])
     }
     avisos.push(...aluguel.varrer(agora))
-    avisos.push(...pagamentos.varrer(agora).map(([id, texto]) => [id + '@s.whatsapp.net', texto]))
+    avisos.push(...pagamentos.varrer(agora).map(([id, texto]) => [identidade.jidDe(id) || id + '@s.whatsapp.net', texto]))
     avisos.push(...socialGrupo.varrer(agora))          // lembretes e aniversários
     try { backup.diaria(agora) } catch (e) { console.error('[backup automático]', e.message) }
     for (const [chat, texto, mentions] of avisos) {
