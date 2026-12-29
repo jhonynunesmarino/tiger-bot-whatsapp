@@ -8,7 +8,7 @@ module.exports = async (handler, RAIZ) => {
     const [play] = require(path.join(RAIZ, 'src/commands/utilidades/play'))
     const { execFileSync } = require('child_process')
     const lazyVideo = execFileSync(process.execPath, ['-e',
-        "const path=require('path');require(path.join(process.argv[1],'src/commands/utilidades/play.js'));process.stdout.write(String(Object.keys(require.cache).some(p=>p.endsWith('/src/lib/video/baixar.js'))))",
+        "const path=require('path');require(path.join(process.argv[1],'src/commands'));process.stdout.write(String(Object.keys(require.cache).some(p=>p.endsWith('/src/lib/video/baixar.js'))))",
         RAIZ
     ], { encoding: 'utf8' }).trim()
     teste('#play não carrega o downloader de vídeo antes de #playvideo', lazyVideo === 'false', lazyVideo)
