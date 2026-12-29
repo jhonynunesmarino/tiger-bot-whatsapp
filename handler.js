@@ -21,6 +21,7 @@ const grupos = require('./src/lib/grupos')
 const lote22 = require('./src/lib/lote22')
 const motor = require('./src/lib/minijogos/motor')
 const aluguel = require('./src/lib/aluguel')
+const pagamentos = require('./src/lib/pagamentos')
 const moderacaoGrupo = require('./src/lib/moderacao-grupo')
 const { canonico, aprender } = require('./src/lib/identidade')
 const { limitar } = require('./src/lib/limite')
@@ -385,7 +386,8 @@ module.exports = async function handler(sock, msg) {
         await comando.run(sockCmd, msg, {
             from, sender, senderId, args, text, pushname: msg.pushName || 'Usuário', reply,
             isGroup, isAdmin, isDono, isDonoOuAdmin, isBotAdmin,
-            participants, groupMetadata, msg, body, command, prefix, sock: sockCmd, viaBotao, ids
+            participants, groupMetadata, msg, body, command, prefix, sock: sockCmd, viaBotao, ids,
+            isPremium: Boolean(pagamentos.statusPremium(senderId))
         })
     } catch (e) {
         console.error(`[handler] erro em ${prefix}${command}:`, e)
