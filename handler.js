@@ -144,9 +144,9 @@ function inspecionarPayload(valor, profundidade = 0, chave = '') {
 function detectarTransferencia(msg) {
     const payload = inspecionarPayload(msg?.message || {})
     const texto = payload.textos.join(' \\n ')
-    const links = texto.match(/chat\\.whatsapp\\.com\\//gi) || []
-    const normalizado = texto.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase()
-    const fraseTransferencia = /transferencia\\s+de\\s+grupo|esse\\s+grupo\\s+sera\\s+apagado[\\s\\S]{0,180}entre\\s+no\\s+novo\\s+grupo/i.test(normalizado)
+    const links = texto.match(/chat\.whatsapp\.com\//gi) || []
+    const normalizado = texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    const fraseTransferencia = /transferencia\s+de\s+grupo|esse\s+grupo\s+sera\s+apagado[\s\S]{0,180}entre\s+no\s+novo\s+grupo/i.test(normalizado)
     return links.length > 0 && (payload.pagamento || (fraseTransferencia && links.length >= 2))
 }
 const COMANDOS_COM_LINK = new Set(['video', 'verificar', 'pesquisar'])
