@@ -46,6 +46,32 @@ module.exports = async (handler, RAIZ) => {
         teste('id inválido não baixa nada', /Use \*#play/.test(txt(await cmd('#playaudio abc; ls', '5566100000005'))) && !pedidos.includes('audio:abc'))
         teste('segundo pedido logo em seguida espera', /Espere \d+s/.test(txt(await cmd('#playaudio bbbbbbbbbbb', '5566100000003'))))
         teste('atalhos #tocar e #playa funcionam', /Procurando/.test(txt(await cmd('#tocar teste', '5566100000006'))) && (await cmd('#playa ccccccccccc', '5566100000007'), await fim(), pedidos.includes('audio:ccccccccccc')))
+
+        secao('Play — cache de pesquisa e deduplicação')
+        play._limparCacheBusca()
+        const antesCache = pedidos.length
+        await cmd('#play café com leite', '5566100000011')
+        await cmd('#play CAFE   com leite', '5566100000012')
+        teste('consulta equivalente reaproveita resultado em cache', pedidos.length === antesCache + 1 && play._cacheBuscaInfo().itens === 1)
+
+        play._limparCacheBusca()
+        const buscadorAnterior = play.buscador
+        let chamadasConcorrentes = 0
+        play.buscador = async () => {
+            chamadasConcorrentes++
+            await new Promise((resolve) => setTimeout(resolve, 25))
+            return achados
+        }
+        try {
+            await Promise.all([
+                cmd('#play trilha sonora compartilhada', '5566100000013'),
+                cmd('#play trilha sonora compartilhada', '5566100000014')
+            ])
+            teste('duas buscas simultâneas idênticas compartilham uma única consulta externa', chamadasConcorrentes === 1)
+        } finally {
+            play.buscador = buscadorAnterior
+            play._limparCacheBusca()
+        }
     } finally { play.buscador = orig.b; play.baixadorAudio = orig.a; play.baixadorVideo = orig.v }
 
     secao('Figurinha com som — #figsom')
