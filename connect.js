@@ -96,16 +96,16 @@ async function conectar() {
     })
 
     sock.ev.on('messages.upsert', async ({ messages = [], type }) => {
-        // `append` também carrega mensagens enviadas pelo próprio aparelho (chat consigo mesmo).
-        // Só aceitamos comandos próprios recentes; histórico antigo nunca é reexecutado.
+        console.log('[upsert] tipo=' + String(type || 'desconhecido') + ' mensagens=' + messages.length)
         if (type !== 'notify' && type !== 'append') return
-        console.log('[upsert] tipo=' + type + ' mensagens=' + messages.length)
         for (const msg of messages) {
             if (type === 'append') {
-                if (!msg?.key?.fromMe) continue
+                // append pode conter sync/histórico: só processa mensagens recentes,
+                // recebidas ou enviadas no chat próprio. Histórico antigo é ignorado.
                 const bruto = Number(msg.messageTimestamp?.low ?? msg.messageTimestamp ?? 0)
                 const timestamp = bruto && bruto < 1e12 ? bruto * 1000 : bruto
-                if (timestamp && Date.now() - timestamp > 120000) continue
+                const idade = Date.now() - timestamp
+                if (!timestamp || idade > 120000 || idade < -30000) continue
             }
             // try/catch por mensagem: uma com erro não trava as outras do lote
             try { await handler(sock, msg) } catch (e) { console.error('[handler] falha ao processar mensagem:', e) }
