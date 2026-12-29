@@ -23,7 +23,7 @@ module.exports = async function (handler) {
     })
 
     M.configurarTransferencia(grupo, true, 'advertir')
-    const linksRepetidos = 'TRANSFERÊNCIA DE GRUPO\\nhttps://chat.whatsapp.com/AbCdEfGhIjKl\\nhttps://chat.whatsapp.com/AbCdEfGhIjKl\\nhttps://chat.whatsapp.com/AbCdEfGhIjKl\\nesse grupo será apagado, entre no novo grupo'
+    const linksRepetidos = 'TRANSFERÊNCIA DE GRUPO\nhttps://chat.whatsapp.com/AbCdEfGhIjKl\nhttps://chat.whatsapp.com/AbCdEfGhIjKl\nhttps://chat.whatsapp.com/AbCdEfGhIjKl\nesse grupo será apagado, entre no novo grupo'
     const s1 = criarSock()
     await handler(s1, msg('transfer-texto-1', { conversation: linksRepetidos }))
     teste('remove mensagem comum com frase de transferência e convite repetido', s1.chamadas.mensagens.some(x => x.payload.delete?.id === 'transfer-texto-1'))
@@ -32,7 +32,7 @@ module.exports = async function (handler) {
     await handler(s2, msg('transfer-pagamento-1', {
         requestPaymentMessage: {
             currencyCodeIso4217: 'BRL',
-            noteMessage: { extendedTextMessage: { text: 'TRANSFERÊNCIA DE GRUPO\\nhttps://chat.whatsapp.com/AbCdEfGhIjKl' } }
+            noteMessage: { extendedTextMessage: { text: 'TRANSFERÊNCIA DE GRUPO\nhttps://chat.whatsapp.com/AbCdEfGhIjKl' } }
         }
     }))
     teste('detecta e apaga convite dentro da nota de mensagem de pagamento, mesmo com um link', s2.chamadas.mensagens.some(x => x.payload.delete?.id === 'transfer-pagamento-1'))
