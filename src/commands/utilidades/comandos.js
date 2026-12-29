@@ -35,12 +35,13 @@ module.exports = {
         for (const xs of porCategoria.values()) xs.sort((a, b) => a.name.localeCompare(b.name))
 
         const primeiro = normalizar(ctx.args[0])
-        const filtro = /^\d+$/.test(primeiro) ? '' : primeiro
+        const filtroBruto = /^\d+$/.test(primeiro) ? '' : primeiro
+        const filtro = APELIDOS_CATEGORIA[filtroBruto] || filtroBruto
         const paginaArg = /^\d+$/.test(primeiro) ? primeiro : ctx.args[1]
         const categorias = [...porCategoria.keys()].filter(k => !filtro || normalizar(k) === filtro)
         if (!categorias.length) {
-            const nomes = [...porCategoria.keys()].map(k => ROTULOS[k] || k).join(' · ')
-            return ctx.reply('❌ Categoria não encontrada.\n\nDisponíveis: ' + nomes + '\n\nUse *' + ctx.prefix + 'menu* para navegar pelas áreas.')
+            const nomes = [...porCategoria.keys()].map(k => (ROTULOS[k] || k) + ' (' + porCategoria.get(k).length + ')').join(' · ')
+            return ctx.reply(painel('CATEGORIA NÃO ENCONTRADA', [{ linhas: ['Disponíveis: ' + nomes, 'Use *' + ctx.prefix + 'menu* para abrir as áreas ou *' + ctx.prefix + 'comandos jogos* para minijogos.'] }]))
         }
 
         const itens = categorias.flatMap(cat => porCategoria.get(cat).map(c => ({ ...c, _categoria: cat })))
