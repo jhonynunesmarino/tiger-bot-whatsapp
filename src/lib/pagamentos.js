@@ -10,7 +10,8 @@ function migrarConfiguracaoLegada(){
  const m=db.data.migracoes||(db.data.migracoes={})
  if(m.aluguelV1)return
  let alterou=false
- const cfg=configAtual()
+ let cfg
+ try{cfg=configAtual()}catch{return}
  if(!cfg.pix&&A.db.data.pix){cfg.pix=String(A.db.data.pix).trim().slice(0,160);const tmp=configPath+'.tmp';fs.writeFileSync(tmp,JSON.stringify(cfg,null,2)+'\n');fs.renameSync(tmp,configPath)}
  db.data.precos=db.data.precos||{}
  if(!db.data.precos.aluguel&&A.db.data.preco){db.data.precos.aluguel=String(A.db.data.preco).slice(0,80);alterou=true}
@@ -25,7 +26,7 @@ function configurarPix(chave){
  const c=configAtual();c.pix=String(chave||'').trim().slice(0,160)
  const tmp=configPath+'.tmp';fs.writeFileSync(tmp,JSON.stringify(c,null,2)+'\n');fs.renameSync(tmp,configPath);return c.pix
 }
-function pix(){return String(configAtual().pix||process.env.BOT_PIX||'').trim()}
+function pix(){migrarConfiguracaoLegada();return String(configAtual().pix||process.env.BOT_PIX||'').trim()}
 function criarPedido({usuario,chat,tipo='premium',dias=30,nome='Usuário'}){
  if(!['premium','aluguel'].includes(tipo))throw new Error('Plano inválido.')
  if(!Number.isInteger(Number(dias))||Number(dias)<1||Number(dias)>365)throw new Error('Prazo deve ser de 1 a 365 dias.')
