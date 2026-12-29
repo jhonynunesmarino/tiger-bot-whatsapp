@@ -10,7 +10,7 @@ const { interpretar, consultaBloqueada, limparConsulta } = require('../../lib/pe
 const seguranca = require('../../lib/pesquisa/seguranca')
 const { calcular, numeroBR, termosChave } = require('../../lib/pesquisa/consulta')
 const { wikipediaResumo } = require('../../lib/pesquisa/fontes')
-const { extrairLink } = require('../../lib/video/baixar')
+const { extrairLink } = require('../../lib/links')
 const { enviarBotoes, citavel } = require('../../utils/interactive')
 
 const POR_PAGINA = 5
