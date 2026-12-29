@@ -82,4 +82,4 @@ function diaria(agora=Date.now()) {
   if(agora-ultima<DIA)return null
   const b=criar(agora); fs.writeFileSync(meta,JSON.stringify({ultima:agora})); b.removidos=reter(7); return b
 }
-module.exports={criar,listar,reter,restaurar,diaria,PASTA}
+module.exports={criar,listar,reter,restaurar,diaria,PASTA,extrair}
