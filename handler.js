@@ -220,7 +220,7 @@ module.exports = async function handler(sock, msg) {
 
     const entrada = pegarEntrada(msg.message)
     let body = String(entrada.texto || '').trimStart()
-    if (msg.key.fromMe && !body.startsWith(prefix)) return
+    if (msg.key.fromMe && !body.startsWith(prefix) && !/^\d{1,2}$/.test(body.trim())) return
     let viaBotao = entrada.botao
     aprender(sender, msg.key.participantAlt, isGroup ? '' : msg.key.remoteJidAlt)
     const senderId0 = canonico(normalizarId(sender))
@@ -230,6 +230,7 @@ module.exports = async function handler(sock, msg) {
         const alvoNum = opcoes.resolver(from, senderId0, body.trim())
         if (alvoNum) { body = alvoNum; viaBotao = true }
     }
+    if (msg.key.fromMe && !viaBotao && !body.startsWith(prefix)) return
     if (viaBotao && !body.startsWith(prefix)) body = prefix + body.trim()
     if (viaBotao && cliqueDuplicado(`${senderId0}|${from}|${body}`)) return
 
