@@ -18,7 +18,18 @@ module.exports = async (handler, RAIZ) => {
 
     secao('Handler — caches limitados sob carga')
     handler._resetar()
-    const sock = { user: { id: '5500000000000@s.whatsapp.net' }, sendMessage: async () => ({}) }
+    const cacheTest = handler._cacheTest
+    const agora = Date.now()
+    for (let i = 0; i < 10500; i++) cacheTest.jaProcessado('stress-' + i, agora)
+    teste('cache de mensagens vistas tem limite rígido sob alto volume', handler._cacheInfo().vistos <= 10000, JSON.stringify(handler._cacheInfo()))
+
+    for (let i = 0; i < 4200; i++) cacheTest.cliqueDuplicado('click-' + i, agora)
+    teste('cache de cliques tem limite rígido sob alto volume', handler._cacheInfo().cliques <= 4000, JSON.stringify(handler._cacheInfo()))
+
+    const sockCache = { groupMetadata: async () => ({ participants: [] }) }
+    for (let i = 0; i < 520; i++) await cacheTest.obterGroupMetadata(sockCache, 'group-' + i)
+    teste('cache de metadados de grupo permanece limitado a 500 grupos', handler._cacheInfo().grupos <= 500, JSON.stringify(handler._cacheInfo()))
+    handler._resetar()    const sock = { user: { id: '5500000000000@s.whatsapp.net' }, sendMessage: async () => ({}) }
     for (let i = 0; i < 10500; i++) {
         await handler(sock, { key: { remoteJid: '5511999999999@s.whatsapp.net', id: 'stress-' + i, fromMe: false }, message: { conversation: '#ping' } })
     }
