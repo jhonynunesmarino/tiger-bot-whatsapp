@@ -256,7 +256,7 @@ module.exports = async function handler(sock, msg) {
     const comando = isCmd ? indiceComandos.get(command) || null : null
 
     // 💳 Aluguel: grupo sem aluguel em dia só recebe o aviso (o dono passa sempre)
-    if (isGroup && !isDono && !aluguel.liberado(from) && comando?.name !== 'aluguel') {
+    if (isGroup && !isDono && !aluguel.liberado(from) && !['aluguel', 'planos'].includes(comando?.name)) {
         if (comando && limitar(`${from}:aluguel`, 10 * 60 * 1000)) {
             await sock.sendMessage(from, { text: `⛔ *O bot não está ativo neste grupo.*\n${aluguel.comoPagar(prefix)}` })
         }
