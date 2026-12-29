@@ -36,5 +36,19 @@ module.exports = async function (handler) {
             message: { conversation: '#menu' }
         })
         teste('mensagem própria enviada a outra pessoa não dispara resposta em loop', outroChat.enviados.length === 0)
+        const cache = handler._cacheTest
+        let consultas = 0
+        const fake = { groupMetadata: async () => { consultas++; await new Promise(r => setTimeout(r, 5)); return { id: 'g@g.us', participants: [{ id: '5511999999999@s.whatsapp.net', admin: 'admin' }] } } }
+        handler._resetar()
+        const [m1, m2, m3] = await Promise.all([
+            cache.obterGroupMetadata(fake, 'g@g.us'),
+            cache.obterGroupMetadata(fake, 'g@g.us'),
+            cache.obterGroupMetadata(fake, 'g@g.us')
+        ])
+        teste('consultas simultâneas ao mesmo grupo compartilham uma única chamada', consultas === 1, 'consultas=' + consultas)
+        teste('single-flight entrega o mesmo resultado às mensagens concorrentes', m1 === m2 && m2 === m3)
+        handler._invalidarGrupo('g@g.us')
+        await cache.obterGroupMetadata(fake, 'g@g.us')
+        teste('alteração de participantes permite atualizar metadados imediatamente', consultas === 2, 'consultas=' + consultas)
     } finally { console.log = originalLog }
 }
