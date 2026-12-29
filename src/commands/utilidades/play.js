@@ -8,7 +8,11 @@
 // O download roda "por fora" (sem await no comando) para o bot não travar.
 // ============================================================
 const musica = require('../../lib/musica/play')
-const video = require('../../lib/video/baixar')
+let moduloVideo
+function obterVideo() {
+    if (!moduloVideo) moduloVideo = require('../../lib/video/baixar')
+    return moduloVideo
+}
 const { enviarBotoes, citavel } = require('../../utils/interactive')
 
 const ESPERA_MS = 20 * 1000
@@ -80,7 +84,7 @@ async function entregar(sock, msg, ctx, id, tipo) {
             await sock.sendMessage(ctx.from, { video: { url: r.arquivo }, mimetype: 'video/mp4', caption: '🎬 Aqui está o seu vídeo.' }, q(msg))
         }
     } catch (e) {
-        const esperado = e instanceof musica.ErroMusica || e instanceof video.ErroVideo
+        const esperado = e instanceof musica.ErroMusica || (tipo === 'video' && e instanceof obterVideo().ErroVideo)
         if (!esperado) console.error('[play]', e)
         await ctx.reply(`❌ ${esperado ? e.message : 'Não consegui processar essa música.'}`).catch(() => {})
     } finally {
@@ -115,7 +119,7 @@ const play = {
         description: 'Pesquisa uma música e baixa o áudio ou o vídeo: #play <nome>',
         buscador: musica.pesquisar,           // os testes trocam por um falso
         baixadorAudio: musica.baixarAudio,
-        baixadorVideo: video.baixarVideo,
+        baixadorVideo: (...args) => obterVideo().baixarVideo(...args),
         _tarefas: tarefas,
         _resetar: () => { emAndamento.clear(); ultimo.clear(); buscando.clear() },
         _limparCacheBusca: () => cacheBusca.clear(),
