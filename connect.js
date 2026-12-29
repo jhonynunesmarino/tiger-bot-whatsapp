@@ -52,6 +52,8 @@ async function conectar() {
     })
 
     sock.ev.on('creds.update', saveCreds)
+    // Mudanças de participantes invalidam o cache para não manter permissões antigas.
+    sock.ev.on('group-participants.update', (ev) => handler._invalidarGrupo?.(ev?.id))
 
     // Primeira vez (sem sessão): pede o número e gera o código
     if (!sock.authState.creds.registered) {
