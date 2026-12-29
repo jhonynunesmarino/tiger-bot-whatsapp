@@ -124,7 +124,13 @@ function cliqueDuplicado(chave, agora = Date.now()) {
 const filas = new Map()
 function emFila(chave, fn) {
     const anterior = filas.get(chave) || Promise.resolve()
-    const atual = anterior.then(() => Promise.race([fn(), new Promise((r) => setTimeout(r, 30000).unref?.())]))
+    const atual = anterior.then(() => {
+        let timer
+        return Promise.race([
+            Promise.resolve().then(fn),
+            new Promise((resolve) => { timer = setTimeout(resolve, 30000); timer.unref?.() })
+        ]).finally(() => clearTimeout(timer))
+    })
     filas.set(chave, atual)
     atual.finally(() => { if (filas.get(chave) === atual) filas.delete(chave) }).catch(() => {})
     return atual
