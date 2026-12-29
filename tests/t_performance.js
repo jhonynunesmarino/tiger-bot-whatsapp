@@ -15,4 +15,26 @@ module.exports = async (_handler, RAIZ) => {
     teste('menus personalizados continuam filtrados dinamicamente', !menus.montarTexto('brincadeiras', '#', () => false)?.includes('#verdadeoudesafio'))
     const store = require(path.join(RAIZ, 'src/lib/store'))
     teste('store expõe cache de instâncias e escrita agrupada', typeof store.criarStore === 'function' && typeof store.salvarTudo === 'function')
+
+    secao('Handler — caches limitados sob carga')
+    handler._resetar()
+    const sock = { user: { id: '5500000000000@s.whatsapp.net' }, sendMessage: async () => ({}) }
+    for (let i = 0; i < 10500; i++) {
+        await handler(sock, { key: { remoteJid: '5511999999999@s.whatsapp.net', id: 'stress-' + i, fromMe: false }, message: { conversation: '#ping' } })
+    }
+    teste('cache de mensagens vistas tem limite rígido sob alto volume', handler._cacheInfo().vistos <= 10000, JSON.stringify(handler._cacheInfo()))
+
+    for (let i = 0; i < 4200; i++) {
+        await handler(sock, { key: { remoteJid: '5511999999999@s.whatsapp.net', id: 'click-' + i, fromMe: false }, message: { buttonsResponseMessage: { selectedButtonId: 'ping' } } })
+    }
+    teste('cache de cliques tem limite rígido sob alto volume', handler._cacheInfo().cliques <= 4000, JSON.stringify(handler._cacheInfo()))
+
+    for (let i = 0; i < 520; i++) {
+        await handler({ ...sock, groupMetadata: async () => ({ participants: [] }) }, {
+            key: { remoteJid: '120363000000' + String(i).padStart(6, '0') + '@g.us', participant: '5511999999999@s.whatsapp.net', id: 'group-' + i, fromMe: false },
+            message: { conversation: '#ping' }
+        })
+    }
+    teste('cache de metadados de grupo permanece limitado a 500 grupos', handler._cacheInfo().grupos <= 500, JSON.stringify(handler._cacheInfo()))
+    handler._resetar()
 }
