@@ -10,7 +10,7 @@ module.exports = async (handler, RAIZ) => {
     const lazyVideo = execFileSync(process.execPath, ['-e',
         "const path=require('path');require(path.join(process.argv[1],'src/commands'));const m=Object.values(require.cache).find(x=>x.filename.endsWith('/src/lib/video/baixar.js'));process.stdout.write(m?(m.parent&&m.parent.filename||'loaded'):'false')",
         RAIZ
-    ], { encoding: 'utf8' }).trim().split(/\\r?\\n/).pop()
+    ], { encoding: 'utf8' }).trim().split(/\r?\n/).pop()
     teste('#catálogo não carrega o downloader de vídeo antes de #video ou #playvideo', lazyVideo === 'false', lazyVideo)
     const limite = require(path.join(RAIZ, 'src/lib/limite'))
     const txt = (s) => s.enviados.map((e) => e.text || e.caption || '').join('\n')
