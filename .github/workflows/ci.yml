@@ -32,5 +32,5 @@ jobs:
         run: npm test
       - name: Benchmark baseline vs candidate (real measurements)
         run: node tools/benchmark-performance.js /tmp/tiger-main .
-      - name: Benchmark #play search cache (deterministic provider)
+      - name: "Benchmark #play search cache (deterministic provider)"
         run: node tools/benchmark-play.js /tmp/tiger-main .
