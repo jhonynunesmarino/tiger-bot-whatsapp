@@ -11,7 +11,7 @@
 const config = require('../../../configurações/configurações.json')
 const grupos = require('../../lib/grupos')
 const opcoes = require('../../lib/opcoes')
-const { enviarBotoes } = require('../../utils/interactive')
+const { enviarBotoes, formatarListaNumerada } = require('../../utils/interactive')
 
 async function enviarMenu(sock, msg, ctx, chave) {
     const menus = require('../../lib/menus')
@@ -24,13 +24,23 @@ async function enviarMenu(sock, msg, ctx, chave) {
     if (chave === 'dono' && !ctx.isDono) return ctx.reply('⛔ Menu exclusivo do dono.')
     let texto = menus.montarTexto(chave, ctx.prefix, pode)
     if (chave === 'principal' && ctx.isDono) texto += `\n👑 Dono: *${ctx.prefix}menu dono*`
-    // responder só o número abre a categoria (vale 3 min, só para quem pediu)
+    // A mesma lista alimenta o texto visível e o registro numérico do handler.
     const numerar = () => {
-        if (chave !== 'principal') return
-        opcoes.registrar(ctx.from, ctx.senderId, Object.values(menus.NUMEROS).map((c) => `${ctx.prefix}menu ${c}`), Date.now(), 3 * 60 * 1000)
+        if (chave !== 'principal') return []
+        return Object.entries(menus.NUMEROS).map(([numero, categoria]) => {
+            const rapido = (menus.filtrar(chave, pode).rapidos || []).find(([, id]) => id === `menu ${categoria}`)
+            return { rotulo: rapido?.[0] || `Menu ${categoria}`, comando: `${ctx.prefix}menu ${categoria}`, numero }
+        })
     }
+    const opcoesNumeradas = numerar()
     let m = menus.filtrar(chave, pode)
-        if (config.botoes === false || (!m.botoes && !m.rapidos)) { numerar(); return ctx.reply(texto) }
+    if (config.botoes === false || (!m.botoes && !m.rapidos)) {
+        if (opcoesNumeradas.length) {
+            opcoes.registrar(ctx.from, ctx.senderId, opcoesNumeradas.map(o => o.comando), Date.now(), 3 * 60 * 1000)
+            texto = formatarListaNumerada(texto, opcoesNumeradas)
+        }
+        return ctx.reply(texto)
+    }
     // Padrão de todos os menus: [📋 lista de opções] [🔄 Atualizar] [↩️ Voltar]
     const voltar = !m.pai || chave === 'principal' ? null : (m.pai === 'principal' ? 'menu' : `menu ${m.pai}`)
     const botoes = []
@@ -40,11 +50,10 @@ async function enviarMenu(sock, msg, ctx, chave) {
     if (voltar) botoes.push({ text: '↩️ Voltar', id: voltar })
     else if (botoes.length < 3) botoes.push({ text: '📚 Ajuda', id: 'ajuda' })
     try {
-        await enviarBotoes(sock, ctx.from, { text: texto, footer: config.NomeDoBot, buttons: botoes.slice(0, 3), quoted: msg, dono: ctx.senderId })
+        await enviarBotoes(sock, ctx.from, { text: texto, footer: config.NomeDoBot, buttons: botoes.slice(0, 3), quoted: msg, dono: ctx.senderId, opcoesNumeradas: opcoesNumeradas.length ? opcoesNumeradas : undefined })
     } catch (e) {
         await ctx.reply(texto)        // fallback final: texto puro
     }
-    numerar()
 }
 
 const lista = [
