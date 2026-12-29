@@ -123,6 +123,32 @@ function antiLinkLigado(grupo) {
 }
 const TEM_LINK = /(https?:\/\/|www\.|chat\.whatsapp\.com\/|t\.me\/|discord\.gg\/|discord\.com\/invite\/)/i
 const CONVITE = /(chat\.whatsapp\.com\/|t\.me\/|discord\.gg\/|discord\.com\/invite\/)/i
+
+// Mensagens de pagamento guardam a nota em campos internos, não em `body`.
+// Percorre apenas o payload da mensagem e ignora contexto/citações para não
+// atribuir ao autor um link que apareceu somente na mensagem respondida.
+function inspecionarPayload(valor, profundidade = 0, chave = '') {
+    if (!valor || profundidade > 9) return { textos: [], pagamento: false }
+    if (typeof valor === 'string') return { textos: [valor], pagamento: /payment|pagamento/i.test(chave) }
+    if (typeof valor !== 'object' || Buffer.isBuffer(valor)) return { textos: [], pagamento: false }
+    const textos = []
+    let pagamento = /payment|pagamento/i.test(chave)
+    for (const [k, v] of Object.entries(valor)) {
+        if (/contextInfo|quotedMessage|senderKeyDistributionMessage|messageContextInfo/i.test(k)) continue
+        const parte = inspecionarPayload(v, profundidade + 1, k)
+        textos.push(...parte.textos)
+        pagamento ||= parte.pagamento
+    }
+    return { textos, pagamento }
+}
+function detectarTransferencia(msg) {
+    const payload = inspecionarPayload(msg?.message || {})
+    const texto = payload.textos.join(' \\n ')
+    const links = texto.match(/chat\\.whatsapp\\.com\\//gi) || []
+    const normalizado = texto.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase()
+    const fraseTransferencia = /transferencia\\s+de\\s+grupo|esse\\s+grupo\\s+sera\\s+apagado[\\s\\S]{0,180}entre\\s+no\\s+novo\\s+grupo/i.test(normalizado)
+    return links.length > 0 && (payload.pagamento || (fraseTransferencia && links.length >= 2))
+}
 const COMANDOS_COM_LINK = new Set(['video', 'verificar', 'pesquisar'])
 
 // =====================================================================
@@ -188,7 +214,7 @@ module.exports = async function handler(sock, msg) {
     }
 
     // Só pergunta os dados do grupo quando realmente precisa
-    const precisaGrupo = isGroup && (comando || antiLinkLigado(from) || moderacaoGrupo.temProtecao(from))
+    const precisaGrupo = isGroup && (comando || antiLinkLigado(from) || moderacaoGrupo.temProtecao(from) || moderacaoGrupo.transferenciaAtiva(from))
     let groupMetadata = null
     let participants = []
     if (precisaGrupo) {
@@ -210,6 +236,34 @@ module.exports = async function handler(sock, msg) {
     const isAdmin = Boolean(isGroup && acha([rawId, normalizarId(msg.key.participantAlt)])?.admin)
     const isBotAdmin = Boolean(isGroup && acha([normalizarId(sock.user?.id), normalizarId(sock.user?.lid)])?.admin)
     const isDonoOuAdmin = isDono || isAdmin
+
+    // Proteção específica contra golpe de transferência de grupo, inclusive
+    // requestPaymentMessage, cuja nota não aparece em pegarEntrada()/body.
+    if (isGroup && moderacaoGrupo.transferenciaAtiva(from) && !isDono && !isAdmin && detectarTransferencia(msg)) {
+        const regra = moderacaoGrupo.obterTransferencia(from)
+        let apagada = false
+        try {
+            await sock.sendMessage(from, { delete: msg.key })
+            apagada = true
+        } catch (e) {
+            console.log('⚠️ Não consegui apagar convite suspeito:', e.message)
+        }
+        if (regra.punicao === 'remover') {
+            try {
+                await sock.groupParticipantsUpdate(from, [sender], 'remove')
+                await sock.sendMessage(from, { text: `🚨 @${rawId}, convite de transferência de grupo detectado. Mensagem ${apagada ? 'apagada' : 'não pôde ser apagada'} e autor removido.`, mentions: [sender] })
+                return
+            } catch (e) {
+                console.log('⚠️ Remoção do autor recusada:', e.message)
+            }
+        }
+        const n = moderacaoGrupo.adicionarAdvertencia(from, rawId)
+        await sock.sendMessage(from, {
+            text: `🚨 *PROTEÇÃO CONTRA TRANSFERÊNCIA*\\n@ ${rawId}, convite suspeito ${apagada ? 'apagado' : 'detectado, mas o WhatsApp não permitiu apagar'}. Advertência ${n}/3.\\nAdministradores podem configurar: #antilink punir advertir|remover.`,
+            mentions: [sender]
+        })
+        return
+    }
     // todos os ids conhecidos de quem falou (número e @lid)
     const ids = [rawId, normalizarId(msg.key.participantAlt), isGroup ? '' : normalizarId(msg.key.remoteJidAlt)].filter(Boolean)
     // restrições do grupo (o dono do bot passa sempre)
