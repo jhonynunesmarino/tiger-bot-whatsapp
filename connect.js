@@ -128,4 +128,15 @@ async function conectar() {
     })
 }
 
-module.exports = conectar
+// Falha transitória antes de registrar os eventos também entra no ciclo
+// de reconexão; o bootstrap não encerra o processo por uma oscilação de rede.
+async function iniciarConexao() {
+    try {
+        await conectar()
+    } catch (e) {
+        console.error('[conexão inicial]', e.message)
+        agendarReconexao('falha ao iniciar conexão')
+    }
+}
+
+module.exports = iniciarConexao
