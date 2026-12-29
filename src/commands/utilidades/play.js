@@ -19,6 +19,42 @@ const ultimo = new Map()
 const tarefas = new Set()
 const buscando = new Set()        // 1 busca por pessoa e poucas ao todo: cada uma abre um yt-dlp
 const MAX_BUSCAS = 3
+const CACHE_BUSCA_TTL = 90 * 1000
+const CACHE_BUSCA_MAX = 40
+const cacheBusca = new Map()
+const buscasCompartilhadas = new Map()
+
+function chaveBusca(consulta) {
+    return String(consulta || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .trim().replace(/\s+/g, ' ').toLocaleLowerCase('pt-BR')
+}
+
+// Cache curto de resultados e deduplicação de pesquisas simultâneas.
+// Erros nunca entram no cache; LRU limitado para não crescer indefinidamente.
+function buscar(consulta) {
+    const chave = chaveBusca(consulta)
+    const agora = Date.now()
+    const salvo = cacheBusca.get(chave)
+    if (salvo && salvo.expira > agora) {
+        cacheBusca.delete(chave)
+        cacheBusca.set(chave, salvo)
+        return Promise.resolve(salvo.resultados)
+    }
+    if (salvo) cacheBusca.delete(chave)
+    if (buscasCompartilhadas.has(chave)) return buscasCompartilhadas.get(chave)
+
+    const tarefa = Promise.resolve().then(() => play.buscador(consulta, 5)).then((resultados) => {
+        if (Array.isArray(resultados) && resultados.length) {
+            cacheBusca.set(chave, { resultados, expira: Date.now() + CACHE_BUSCA_TTL })
+            while (cacheBusca.size > CACHE_BUSCA_MAX) cacheBusca.delete(cacheBusca.keys().next().value)
+        }
+        return resultados
+    }).finally(() => {
+        if (buscasCompartilhadas.get(chave) === tarefa) buscasCompartilhadas.delete(chave)
+    })
+    buscasCompartilhadas.set(chave, tarefa)
+    return tarefa
+}
 
 // verifica + reserva a vaga ANTES de qualquer await (dois pedidos juntos não furam o limite)
 function reservar(ctx) {
@@ -82,6 +118,8 @@ const play = {
         baixadorVideo: video.baixarVideo,
         _tarefas: tarefas,
         _resetar: () => { emAndamento.clear(); ultimo.clear(); buscando.clear() },
+        _limparCacheBusca: () => cacheBusca.clear(),
+        _cacheBuscaInfo: () => ({ itens: cacheBusca.size, emAndamento: buscasCompartilhadas.size }),
         run: async (sock, msg, ctx) => {
             if (!ctx.text) return ctx.reply(`🎵 Use: *${ctx.prefix}play <nome da música>*\nExemplo: ${ctx.prefix}play Evidências Chitãozinho e Xororó`)
             if (emAndamento.has(ctx.senderId)) return ctx.reply('⏳ Já estou baixando algo seu. Aguarde terminar.')
@@ -89,7 +127,7 @@ const play = {
             buscando.add(ctx.senderId)
             await ctx.reply('🔎 Procurando...').catch(() => {})
             let achados
-            try { achados = await play.buscador(ctx.text, 5) } catch (e) {
+            try { achados = await buscar(ctx.text) } catch (e) {
                 if (!(e instanceof musica.ErroMusica)) console.error('[play]', e)
                 return ctx.reply(`❌ ${e instanceof musica.ErroMusica ? e.message : 'Não consegui pesquisar agora.'}`)
             } finally { buscando.delete(ctx.senderId) }
