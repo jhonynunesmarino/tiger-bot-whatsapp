@@ -1,4 +1,5 @@
 const P=require('../../lib/pagamentos')
+const identidade=require('../../lib/identidade')
 const configPath=require('path').join(process.cwd(),'configurações','configurações.json')
 const config=()=>require(configPath)
 async function imagemDoComprovante(sock,msg){
@@ -60,13 +61,13 @@ module.exports={
    return ctx.reply('📋 *PEDIDOS PENDENTES*\n'+(lista.length?lista.map(p=>p.id+' · '+p.tipo+' · '+p.dias+' dias · '+p.estado+' · '+p.usuario).join('\n'):'Nenhum pedido pendente.'))
   }
   if(sub==='aprovar'){
-   try{const p=P.aprovar(String(arg1||'').toUpperCase());if(!p)return ctx.reply('❌ Pedido não está aguardando aprovação.');await sock.sendMessage(p.usuario+'@s.whatsapp.net',{text:'✅ Pagamento conferido pelo dono. '+(p.tipo==='premium'?'Seu Premium':'O aluguel do grupo')+' foi liberado por '+p.dias+' dias.'});return ctx.reply('✅ Pedido '+p.id+' aprovado e licença ativada por '+p.dias+' dias.')}
+   try{const p=P.aprovar(String(arg1||'').toUpperCase());if(!p)return ctx.reply('❌ Pedido não está aguardando aprovação.');await sock.sendMessage(identidade.jidDe(p.usuario)||p.usuario+'@s.whatsapp.net',{text:'✅ Pagamento conferido pelo dono. '+(p.tipo==='premium'?'Seu Premium':'O aluguel do grupo')+' foi liberado por '+p.dias+' dias.'});return ctx.reply('✅ Pedido '+p.id+' aprovado e licença ativada por '+p.dias+' dias.')}
    catch(e){return ctx.reply('❌ Aprovação falhou: '+e.message)}
   }
   if(sub==='recusar'){
    const p=P.recusar(String(arg1||'').toUpperCase(),ctx.args.slice(2).join(' ')||'Comprovante não confirmado')
    if(!p)return ctx.reply('❌ Pedido não encontrado ou já finalizado.')
-   await sock.sendMessage(p.usuario+'@s.whatsapp.net',{text:'❌ O comprovante do pedido '+p.id+' não foi aprovado. Motivo: '+p.motivo})
+   await sock.sendMessage(identidade.jidDe(p.usuario)||p.usuario+'@s.whatsapp.net',{text:'❌ O comprovante do pedido '+p.id+' não foi aprovado. Motivo: '+p.motivo})
    return ctx.reply('Pedido recusado.')
   }
   return ctx.reply('👑 *ADMINISTRAÇÃO DE PLANOS*\n#planos pix CHAVE\n#planos preco aluguel VALOR\n#planos preco premium VALOR\n#planos pendentes\n#planos aprovar ID\n#planos recusar ID motivo')
