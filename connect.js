@@ -96,7 +96,6 @@ async function conectar() {
     })
 
     sock.ev.on('messages.upsert', async ({ messages = [], type }) => {
-        console.log('[upsert] tipo=' + String(type || 'desconhecido') + ' mensagens=' + messages.length)
         if (type !== 'notify' && type !== 'append') return
         for (const msg of messages) {
             if (type === 'append') {
