@@ -69,16 +69,16 @@ module.exports = [
         categoria: 'dono',
         description: 'Copia os dados (dados/*.json) para dados/backups/<data>',
         run: async (sock, msg, ctx) => {
-            store.salvarTudo()
-            const pasta = path.join(process.cwd(), 'dados')
-            const destino = path.join(pasta, 'backups', new Date().toISOString().replace(/[:.]/g, '-'))
-            fs.mkdirSync(destino, { recursive: true })
-            let n = 0
-            for (const f of fs.readdirSync(pasta)) {
-                if (!f.endsWith('.json')) continue
-                fs.copyFileSync(path.join(pasta, f), path.join(destino, f)); n++
+            const B = require('../../lib/backup')
+            const sub = (ctx.args[0] || 'agora').toLowerCase()
+            if (sub === 'agora' || sub === 'criar') {
+                try { store.salvarTudo(); const b = B.criar(); const removidos = B.reter(B.retencao()); return ctx.reply(`💾 Backup ZIP ${b.nome}\n${b.arquivos} arquivo(s) · ${b.tamanho} bytes · ${removidos} cópia(s) antiga(s) removida(s).`) }
+                catch (e) { return ctx.reply('❌ Falha no backup: ' + e.message) }
             }
-            await ctx.reply(`💾 Backup de ${n} arquivo(s) em dados/backups/${path.basename(destino)}`)
+            if (sub === 'listar' || sub === 'status') return ctx.reply('💾 Backups ZIP: retenção ' + B.retencao() + ' cópia(s).\n' + (B.listar().map(x => x.nome + ' · ' + x.tamanho + ' bytes').join('\n') || 'Nenhum backup.'))
+            if (sub === 'retencao') { try { return ctx.reply('Retenção configurada: ' + B.definirRetencao(ctx.args[1]) + ' cópia(s).') } catch (e) { return ctx.reply('❌ ' + e.message) } }
+            if (sub === 'restaurar') { try { const n = B.restaurar(ctx.args[1]); return ctx.reply('⚠️ Snapshot restaurado (' + n + ' arquivos). Reinicie o bot. A sessão WhatsApp foi preservada.') } catch (e) { return ctx.reply('❌ Restauração falhou: ' + e.message) } }
+            return ctx.reply('Use #backup agora|listar|status|retencao N|restaurar NOME.zip.')
         }
     }
 ]
