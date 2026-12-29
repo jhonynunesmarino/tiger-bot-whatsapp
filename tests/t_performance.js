@@ -1,5 +1,5 @@
 const { teste, secao } = require('./_helpers')
-module.exports = async (_handler, RAIZ) => {
+module.exports = async (handler, RAIZ) => {
     const path = require('path')
     const commands = require(path.join(RAIZ, 'src/commands'))
     const indice = commands[Symbol.for('garcom.indice')]
