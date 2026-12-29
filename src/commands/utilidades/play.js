@@ -25,7 +25,7 @@ const cacheBusca = new Map()
 const buscasCompartilhadas = new Map()
 
 function chaveBusca(consulta) {
-    return String(consulta || '').normalize('NFD').replace(/[\u0300-\\u036f]/g, '')
+    return String(consulta || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .trim().replace(/\s+/g, ' ').toLocaleLowerCase('pt-BR')
 }
 
