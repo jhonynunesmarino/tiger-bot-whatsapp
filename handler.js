@@ -38,24 +38,39 @@ const DONOS = new Set([].concat(numerodono || []).map(normalizarId).filter(Boole
 // Cache de 5s dos dados do grupo (evita perguntar ao WhatsApp a cada msg)
 // ---------------------------------------------------------------------
 const cacheGrupo = new Map()
+const cacheGrupoPendentes = new Map()
 const TTL_CACHE_GRUPO = 15000
 const MAX_CACHE_GRUPOS = 500
 async function obterGroupMetadata(sock, jid) {
     const agora = Date.now()
     const salvo = cacheGrupo.get(jid)
     if (salvo && agora - salvo.at < TTL_CACHE_GRUPO) {
-        // LRU: grupos ativos permanecem no cache; os inativos cedem espaço.
         cacheGrupo.delete(jid)
         cacheGrupo.set(jid, salvo)
         return salvo.metadata
     }
     if (salvo) cacheGrupo.delete(jid)
-    const metadata = await sock.groupMetadata(jid)
-    const porId = new Map()
-    for (const p of metadata?.participants || []) for (const id of [p?.id, p?.lid, p?.phoneNumber]) { const n = normalizarId(id); if (n) porId.set(n, p) }
-    while (cacheGrupo.size >= MAX_CACHE_GRUPOS) cacheGrupo.delete(cacheGrupo.keys().next().value)
-    cacheGrupo.set(jid, { at: agora, metadata, porId })
-    return metadata
+    // Single-flight: mensagens simultâneas do mesmo grupo compartilham a consulta
+    // ao WhatsApp, sem alterar os dados entregues ao restante do handler.
+    const pendente = cacheGrupoPendentes.get(jid)
+    if (pendente) return pendente
+    const consulta = (async () => {
+        const metadata = await sock.groupMetadata(jid)
+        const porId = new Map()
+        for (const p of metadata?.participants || []) for (const id of [p?.id, p?.lid, p?.phoneNumber]) {
+            const n = normalizarId(id)
+            if (n) porId.set(n, p)
+        }
+        while (cacheGrupo.size >= MAX_CACHE_GRUPOS) cacheGrupo.delete(cacheGrupo.keys().next().value)
+        cacheGrupo.set(jid, { at: Date.now(), metadata, porId })
+        return metadata
+    })()
+    cacheGrupoPendentes.set(jid, consulta)
+    try { return await consulta }
+    finally { if (cacheGrupoPendentes.get(jid) === consulta) cacheGrupoPendentes.delete(jid) }
+}
+function invalidarGroupMetadata(jid) {
+    if (jid) cacheGrupo.delete(String(jid))
 }
 
 // ---------------------------------------------------------------------
@@ -399,6 +414,7 @@ module.exports = async function handler(sock, msg) {
 }
 
 // Só para testes: zera as proteções em memória (ids vistos e duplo clique)
-module.exports._resetar = () => { vistos.clear(); cliques.clear(); filas.clear(); cacheGrupo.clear(); insercoesVistos = 0; insercoesCliques = 0 }
+module.exports._resetar = () => { vistos.clear(); cliques.clear(); filas.clear(); cacheGrupo.clear(); cacheGrupoPendentes.clear(); insercoesVistos = 0; insercoesCliques = 0 }
+module.exports._invalidarGrupo = invalidarGroupMetadata
 module.exports._cacheInfo = () => ({ vistos: vistos.size, cliques: cliques.size, grupos: cacheGrupo.size })
 module.exports._cacheTest = { jaProcessado, cliqueDuplicado, obterGroupMetadata }

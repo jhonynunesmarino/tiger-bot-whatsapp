@@ -1,44 +1,66 @@
-// #comandos            → lista TODOS os comandos modulares, por categoria (gerado sozinho)
-// #comandos jogos      → só uma categoria
-// Cada comando novo que você colocar em src/commands/<categoria>/ aparece aqui automaticamente.
+// #comandos [categoria] [página] — catálogo paginado e visualmente consistente.
+const { painel } = require('../../ui/whatsapp')
+const { enviarBotoes } = require('../../utils/interactive')
+
 const ROTULOS = {
-    utilidades: '🧰 UTILIDADES',
-    grupo: '👥 GRUPO',
-    rpg: '⚔️ RPG',
-    dados: '🎲 DADOS',
-    brincadeiras: '😂 BRINCADEIRAS',
-    minijogos: '🎮 MINIJOGOS',
-    dono: '👑 DONO',
-    perfil: '👤 PERFIL E SOCIAL',
-    geral: '📦 GERAIS'
+    utilidades: '🧰 UTILIDADES', grupo: '👥 GRUPO', rpg: '⚔️ RPG',
+    dados: '🎲 DADOS', brincadeiras: '😂 BRINCADEIRAS',
+    minijogos: '🎮 MINIJOGOS', dono: '👑 DONO',
+    perfil: '👤 PERFIL E SOCIAL', geral: '📦 GERAIS'
 }
+const POR_PAGINA = 12
+const normalizar = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim()
 
 module.exports = {
     name: 'comandos',
     aliases: ['listacomandos', 'cmds'],
-    description: 'Lista todos os comandos por categoria',
-
-    run: async (sock, msg, { reply, args, prefix }) => {
-        // o carregador guarda a lista numa chave Symbol (não vira comando digitável)
+    description: 'Lista comandos por categoria, com páginas curtas',
+    run: async (sock, msg, ctx) => {
         const lista = require('../index')[Symbol.for('garcom.lista')] || []
-        const filtro = (args[0] || '').toLowerCase()
+        const porCategoria = new Map()
+        for (const c of lista) {
+            if (c.oculto) continue
+            const cat = c.categoria || 'geral'
+            if (!porCategoria.has(cat)) porCategoria.set(cat, [])
+            porCategoria.get(cat).push(c)
+        }
+        for (const xs of porCategoria.values()) xs.sort((a, b) => a.name.localeCompare(b.name))
 
-        const porCategoria = {}
-        for (const c of lista) if (!c.oculto) (porCategoria[c.categoria] ||= []).push(c)
-
-        const categorias = Object.keys(porCategoria).filter(k => !filtro || k.toLowerCase() === filtro)
+        const primeiro = normalizar(ctx.args[0])
+        const filtro = /^\d+$/.test(primeiro) ? '' : primeiro
+        const paginaArg = /^\d+$/.test(primeiro) ? primeiro : ctx.args[1]
+        const categorias = [...porCategoria.keys()].filter(k => !filtro || normalizar(k) === filtro)
         if (!categorias.length) {
-            return reply(`❌ Categoria não encontrada.\nDisponíveis: ${Object.keys(porCategoria).join(', ')}`)
+            const nomes = [...porCategoria.keys()].map(k => ROTULOS[k] || k).join(' · ')
+            return ctx.reply('❌ Categoria não encontrada.\n\nDisponíveis: ' + nomes + '\n\nUse *' + ctx.prefix + 'menu* para navegar pelas áreas.')
         }
 
-        let out = `📚 *COMANDOS* (${lista.length})\n`
-        for (const cat of categorias) {
-            out += `\n*${ROTULOS[cat] || cat.toUpperCase()}*\n`
-            for (const c of porCategoria[cat].sort((a, b) => a.name.localeCompare(b.name))) {
-                out += `• ${prefix}${c.name} — ${c.description || ''}${c.ownerOnly ? ' 👑' : c.adminOnly ? ' 🛡️' : ''}\n`
-            }
+        const itens = categorias.flatMap(cat => porCategoria.get(cat).map(c => ({ ...c, _categoria: cat })))
+        const totalPaginas = Math.max(1, Math.ceil(itens.length / POR_PAGINA))
+        const pagina = Math.min(totalPaginas, Math.max(1, Number.parseInt(paginaArg || '1', 10) || 1))
+        const inicio = (pagina - 1) * POR_PAGINA
+        const fatia = itens.slice(inicio, inicio + POR_PAGINA)
+        const titulo = filtro ? (ROTULOS[categorias[0]] || categorias[0].toUpperCase()) : '📚 CATÁLOGO DE COMANDOS'
+        const linhas = fatia.map(c =>
+            (c.ownerOnly ? '👑' : c.adminOnly ? '🛡️' : '🔹') + ' *' + ctx.prefix + c.name + '* — ' + String(c.description || 'Comando interativo').slice(0, 90)
+        )
+        const texto = painel(titulo, [
+            { linhas: ['Página *' + pagina + '/' + totalPaginas + '* · ' + itens.length + ' comandos', 'Exibindo ' + (inicio + 1) + '–' + (inicio + fatia.length)] },
+            { titulo: 'Comandos disponíveis', linhas },
+            { linhas: ['👑 dono · 🛡️ admin', 'Use *' + ctx.prefix + (filtro ? 'comandos ' + filtro + ' ' + (pagina + 1) : 'comandos ' + (pagina + 1)) + '* para avançar.'] }
+        ])
+
+        const botoes = []
+        if (pagina > 1) botoes.push({ text: '◀ Anterior', id: 'comandos ' + filtro + ' ' + (pagina - 1) })
+        if (pagina < totalPaginas) botoes.push({ text: 'Próxima ▶', id: 'comandos ' + filtro + ' ' + (pagina + 1) })
+        botoes.push({ text: '🏠 Menu', id: 'menu' })
+        try {
+            await enviarBotoes(sock, ctx.from, {
+                text: texto, footer: 'Navegação do catálogo', buttons: botoes.slice(0, 3),
+                quoted: msg, dono: ctx.senderId
+            })
+        } catch {
+            await ctx.reply(texto)
         }
-        out += `\n👑 dono · 🛡️ admin\n_Menus interativos: ${prefix}menu_`
-        await reply(out.trim())
     }
 }
