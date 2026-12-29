@@ -24,6 +24,7 @@ module.exports = async (handler, RAIZ, { tmp }) => {
     const comandos = req('src/commands')
     teste('#aluguel aponta para o comando #planos', comandos.aluguel?.name === 'planos')
     teste('#alugar permanece como atalho compatível', comandos.alugar?.name === 'planos')
+    teste('#alg permanece como atalho compatível', comandos.alg?.name === 'planos')
     const antigo = await enviar('#aluguel status', USER, { grupo: false })
     const novo = await enviar('#planos status', USER, { grupo: false })
     teste('#aluguel e #planos executam o mesmo fluxo', antigo === novo && /Premium ativo/.test(novo), antigo)
