@@ -45,7 +45,9 @@ module.exports = async (_handler, RAIZ, { tmp }) => {
         respostas = []
         await A.comando(sock, stickerMsg, ctx)
         const cancelar = { ...stickerMsg, message: { conversation: '#addsom cancelar' } }
+        ctx.args = ['cancelar']
         await A.comando(sock, cancelar, ctx)
+        ctx.args = []
         teste('cancelamento remove o pedido pendente', A._estado().pendentes === 0 && /cancelado/.test(respostas.at(-1) || ''))
 
         respostas = []
