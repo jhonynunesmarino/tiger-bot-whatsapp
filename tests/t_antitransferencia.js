@@ -60,7 +60,7 @@ module.exports = async function (handler) {
         key: { remoteJid: outro, participant: participante, id: 'transfer-remove-1', fromMe: false },
         message: { requestPaymentMessage: { noteMessage: { text: 'Convite https://chat.whatsapp.com/AbCdEfGhIjKl' } } }
     })
-    teste('punição configurada como remover expulsa o autor do grupo', s5.chamadas.remocoes.some(x => x.acao === 'remove' && x.jids.includes(participante)))
+    teste('punição configurada como remover expulsa o autor do grupo', s5.chamadas.remocoes.some(x => x.acao === 'remove' && x.jids.includes(participante)), JSON.stringify({config: M.obterTransferencia(outro), mensagens: s5.chamadas.mensagens, remocoes: s5.chamadas.remocoes}))
 
     const neutro = '120363077700003@g.us'
     M.configurarTransferencia(neutro, true, 'advertir')
