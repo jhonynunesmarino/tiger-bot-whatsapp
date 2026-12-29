@@ -95,11 +95,20 @@ async function conectar() {
         }
     })
 
-    sock.ev.on('messages.upsert', async ({ messages, type }) => {
-        if (type !== 'notify') return
+    sock.ev.on('messages.upsert', async ({ messages = [], type }) => {
+        console.log('[upsert] tipo=' + String(type || 'desconhecido') + ' mensagens=' + messages.length)
+        if (type !== 'notify' && type !== 'append') return
         for (const msg of messages) {
+            if (type === 'append') {
+                // append pode conter sync/histórico: só processa mensagens recentes,
+                // recebidas ou enviadas no chat próprio. Histórico antigo é ignorado.
+                const bruto = Number(msg.messageTimestamp?.low ?? msg.messageTimestamp ?? 0)
+                const timestamp = bruto && bruto < 1e12 ? bruto * 1000 : bruto
+                const idade = Date.now() - timestamp
+                if (!timestamp || idade > 120000 || idade < -30000) continue
+            }
             // try/catch por mensagem: uma com erro não trava as outras do lote
-            try { await handler(sock, msg) } catch (e) { console.error('[handler]', e) }
+            try { await handler(sock, msg) } catch (e) { console.error('[handler] falha ao processar mensagem:', e) }
         }
     })
 }

@@ -187,8 +187,16 @@ function detectarTransferencia(msg) {
 const COMANDOS_COM_LINK = new Set(['video', 'verificar', 'pesquisar'])
 
 // =====================================================================
+function ehChatProprio(sock, key) {
+    const jid = String(key?.remoteJid || '')
+    if (!jid || jid.endsWith('@g.us') || jid === 'status@broadcast') return false
+    const meusJids = [sock?.user?.id, sock?.user?.lid, sock?.user?.jid, sock?.user?.phoneNumber].filter(Boolean).map((v) => String(v).trim())
+    const alvo = normalizarId(jid)
+    return meusJids.some((v) => normalizarId(v) === alvo && alvo.length >= 7)
+}
+
 module.exports = async function handler(sock, msg) {
-    if (!msg?.message || msg.key.fromMe) return
+    if (!msg?.message || !msg.key) return
 
     // Mensagens temporárias / de visualização única vêm "embrulhadas"
     msg.message =
@@ -201,13 +209,18 @@ module.exports = async function handler(sock, msg) {
     if (!from || from === 'status@broadcast') return
 
     const isGroup = from.endsWith('@g.us')
-    const sender = isGroup ? (msg.key.participant || msg.participant) : from
+    const chatProprio = !isGroup && ehChatProprio(sock, msg.key)
+    // Mensagens enviadas pelo bot em grupos/outros chats nunca são comandos.
+    // No chat consigo mesmo, comandos do dono são permitidos.
+    if (msg.key.fromMe && !chatProprio) return
+    const sender = isGroup ? (msg.key.participant || msg.participant || msg.key.participantAlt) : from
     if (!sender) return
 
     if (jaProcessado(msg.key.id && `${from}:${msg.key.id}`)) return
 
     const entrada = pegarEntrada(msg.message)
     let body = String(entrada.texto || '').trimStart()
+    if (msg.key.fromMe && !body.startsWith(prefix) && !/^\d{1,2}$/.test(body.trim())) return
     let viaBotao = entrada.botao
     aprender(sender, msg.key.participantAlt, isGroup ? '' : msg.key.remoteJidAlt)
     const senderId0 = canonico(normalizarId(sender))
@@ -217,6 +230,7 @@ module.exports = async function handler(sock, msg) {
         const alvoNum = opcoes.resolver(from, senderId0, body.trim())
         if (alvoNum) { body = alvoNum; viaBotao = true }
     }
+    if (msg.key.fromMe && !viaBotao && !body.startsWith(prefix)) return
     if (viaBotao && !body.startsWith(prefix)) body = prefix + body.trim()
     if (viaBotao && cliqueDuplicado(`${senderId0}|${from}|${body}`)) return
 
@@ -234,8 +248,9 @@ module.exports = async function handler(sock, msg) {
 
     const senderId = senderId0
     const rawId = normalizarId(sender)
+    console.log('[mensagem] chat=' + (isGroup ? 'grupo:' : 'privado:') + (normalizarId(from) || 'sem-id') + ' autor=' + (rawId || 'sem-id') + (msg.key.fromMe ? ' fromMe' : '') + ' entrada=' + (viaBotao ? 'botao' : 'texto') + ' comando=' + (isCmd ? prefix + command : '—'))
     // no privado o WhatsApp novo pode entregar o remetente como @lid; o número vem em remoteJidAlt
-    const isDono = [rawId, normalizarId(msg.key.participantAlt), isGroup ? '' : normalizarId(msg.key.remoteJidAlt)].some((id) => DONOS.has(id))
+    const isDono = chatProprio || [rawId, normalizarId(msg.key.participantAlt), isGroup ? '' : normalizarId(msg.key.remoteJidAlt)].some((id) => DONOS.has(id))
     if (isCmd && !isDono && lote22.bloqueado(senderId)) { if (limitar(`${senderId}:bloqueio-lote22`, 60000)) await sock.sendMessage(from, { text: '⛔ Seu acesso ao bot foi bloqueado pelo administrador.' }); return }
     // hasOwn: "#constructor" ou "#__proto__" não são comandos
     const comando = isCmd ? indiceComandos.get(command) || null : null
