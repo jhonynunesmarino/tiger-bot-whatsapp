@@ -14,6 +14,8 @@ const { lembrar } = require('./identidade')
 const { enviarMsgs } = require('../utils/enviar')
 
 async function aoMensagem(sock, msg, { from, sender, senderId, body, isGroup }) {
+    // Áudio que completa #addsom não tem texto: tratar antes do filtro de jogadas.
+    if ((msg?.message?.audioMessage || msg?.message?.videoMessage) && await require('./figaddsom').aoMensagem(sock, msg, { from, senderId })) return true
     if (!body || body.length > 40) return false     // jogadas são curtas: ignora textão sem custo
 
     const sala = motor.obter(from)
