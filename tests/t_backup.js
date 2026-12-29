@@ -2,10 +2,11 @@ const fs=require('fs'),path=require('path')
 const {teste,secao}=require('./_helpers')
 module.exports=async(handler,RAIZ,{tmp})=>{
  secao('Backup ZIP automático e restauração')
- const B=require(path.join(RAIZ,'src/lib/backup'))
- fs.mkdirSync(path.join(tmp,'dados'),{recursive:true});fs.mkdirSync(path.join(tmp,'database','nero-qr'),{recursive:true})
+ const cwd=process.cwd(),isolado=path.join(tmp,'backup-isolado');fs.mkdirSync(isolado,{recursive:true});process.chdir(isolado)
+ const modulo=path.join(RAIZ,'src/lib/backup');delete require.cache[require.resolve(modulo)];const B=require(modulo)
+ fs.mkdirSync(path.join(isolado,'dados'),{recursive:true});fs.mkdirSync(path.join(isolado,'database','nero-qr'),{recursive:true})
  fs.writeFileSync(path.join(tmp,'dados','teste.json'),'{"saldo":42}')
- fs.writeFileSync(path.join(tmp,'database','outro.db'),'abc')
+ fs.writeFileSync(path.join(isolado,'database','outro.db'),'abc')
  fs.writeFileSync(path.join(tmp,'database','nero-qr','creds.json'),'SEGREDO')
  const b=B.criar(Date.now())
  teste('cria ZIP com nome datado e arquivos das duas pastas',/^backup-.*\.zip$/.test(b.nome)&&b.arquivos===2,b.nome+' '+b.arquivos)
@@ -18,4 +19,5 @@ module.exports=async(handler,RAIZ,{tmp})=>{
  teste('retenção mantém exatamente as cinco cópias mais recentes',B.listar().length===5&&removidos>=1,String(B.listar().length))
  let erro=false;try{B.restaurar('../outside.zip')}catch{erro=true}
  teste('bloqueia tentativa de caminho fora da pasta de backups',erro)
+ process.chdir(cwd)
 }
