@@ -385,3 +385,4 @@ module.exports = async function handler(sock, msg) {
 // Só para testes: zera as proteções em memória (ids vistos e duplo clique)
 module.exports._resetar = () => { vistos.clear(); cliques.clear(); filas.clear(); cacheGrupo.clear(); insercoesVistos = 0; insercoesCliques = 0 }
 module.exports._cacheInfo = () => ({ vistos: vistos.size, cliques: cliques.size, grupos: cacheGrupo.size })
+module.exports._cacheTest = { jaProcessado, cliqueDuplicado, obterGroupMetadata }
