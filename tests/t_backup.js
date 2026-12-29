@@ -1,0 +1,21 @@
+const fs=require('fs'),path=require('path')
+const {teste,secao}=require('./_helpers')
+module.exports=async(handler,RAIZ,{tmp})=>{
+ secao('Backup ZIP automático e restauração')
+ const B=require(path.join(RAIZ,'src/lib/backup'))
+ fs.mkdirSync(path.join(tmp,'dados'),{recursive:true});fs.mkdirSync(path.join(tmp,'database','nero-qr'),{recursive:true})
+ fs.writeFileSync(path.join(tmp,'dados','teste.json'),'{"saldo":42}')
+ fs.writeFileSync(path.join(tmp,'database','outro.db'),'abc')
+ fs.writeFileSync(path.join(tmp,'database','nero-qr','creds.json'),'SEGREDO')
+ const b=B.criar(Date.now())
+ teste('cria ZIP com nome datado e arquivos das duas pastas',/^backup-.*\.zip$/.test(b.nome)&&b.arquivos===2,b.nome+' '+b.arquivos)
+ fs.writeFileSync(path.join(tmp,'dados','teste.json'),'{"saldo":0}')
+ const n=B.restaurar(b.nome)
+ teste('restaura conteúdo dos arquivos',n===2&&fs.readFileSync(path.join(tmp,'dados','teste.json'),'utf8').includes('42'))
+ teste('não inclui credenciais da sessão WhatsApp',!B.extrair(fs.readFileSync(path.join(B.PASTA,b.nome))).some(x=>x.name.includes('nero-qr')))
+ for(let i=0;i<9;i++)B.criar(Date.now()+i*1000)
+ const removidos=B.reter(5)
+ teste('retenção mantém exatamente as cinco cópias mais recentes',B.listar().length===5&&removidos>=1,String(B.listar().length))
+ let erro=false;try{B.restaurar('../outside.zip')}catch{erro=true}
+ teste('bloqueia tentativa de caminho fora da pasta de backups',erro)
+}
