@@ -52,23 +52,34 @@ function criarBotoes(items = []) {
     })
 }
 
-// Achata os botões em [{rotulo, comando}] para o texto numerado
+// Achata os botões em [{rotulo, comando}] para o texto numerado.
 function listaDeOpcoes(botoes) {
     const out = []
     for (const b of botoes) {
         if (b.sections) for (const s of b.sections) for (const r of s.rows) out.push({ rotulo: r.title, comando: r.id })
-        else out.push({ rotulo: b.text, comando: b.id })
+        else if (b.id) out.push({ rotulo: b.text, comando: b.id })
     }
     return out.slice(0, 10)
 }
 
-async function enviarBotoes(sock, jid, { text, footer, buttons, quoted, dono, ...rest }) {
+function formatarListaNumerada(texto, opcoesNumeradas = []) {
+    const ops = (opcoesNumeradas || []).filter(o => o && o.rotulo && o.comando)
+    if (!ops.length) return String(texto || '')
+    const lista = ops.map((o, i) => `${i + 1}. ${o.rotulo} → ${normalizarId(o.comando)}`)
+    return [String(texto || '').trim(), '', ...lista, '', '_Responda com o número da opção._'].filter((v, i, a) => v || (i > 0 && i < a.length - 1)).join('\\n')
+}
+
+async function enviarBotoes(sock, jid, { text, footer, buttons, quoted, dono, opcoesNumeradas, ...rest }) {
     const botoes = criarBotoes(buttons)
+    const ops = Array.isArray(opcoesNumeradas) ? opcoesNumeradas : listaDeOpcoes(botoes)
+    // Registrar antes do envio: iOS pode ocultar nativeFlow sem gerar erro.
+    if (ops.length) opcoes.registrar(jid, dono, ops.map(o => normalizarId(o.comando)))
+    const textoFinal = formatarListaNumerada(text, ops)
     const base = { footer: String(footer || config.NomeDoBot || 'Bot'), ...rest }
     const montar = (bts) => {
         const payload = { ...base, buttons: bts }
-        if (payload.image || payload.video || payload.document) payload.caption = payload.caption || String(text || '')
-        else payload.text = String(text || '')
+        if (payload.image || payload.video || payload.document) payload.caption = formatarListaNumerada(payload.caption || textoFinal, ops)
+        else payload.text = textoFinal
         return payload
     }
     const q = citavel(quoted) ? quoted : undefined
@@ -82,10 +93,6 @@ async function enviarBotoes(sock, jid, { text, footer, buttons, quoted, dono, ..
         try { return await t() } catch (erro) { ultimoErro = erro }
     }
     console.log(`⚠️ Falha no botão, usando texto numerado: ${ultimoErro && ultimoErro.message}`)
-    const ops = listaDeOpcoes(botoes)
-    opcoes.registrar(jid, dono, ops.map((o) => o.comando))
-    const fallback = [text || '', '', ...ops.map((o, i) => `${i + 1}. ${o.rotulo} → ${o.comando}`), '', '_Responda com o número da opção._'].join('\n')
-    return sock.sendMessage(jid, { text: fallback }, q ? { quoted: q } : {})
+    return sock.sendMessage(jid, { text: textoFinal }, q ? { quoted: q } : {})
 }
-
-module.exports = { enviarBotoes, criarBotoes, citavel, normalizarId, TIPOS_RESPOSTA }
+module.exports = { enviarBotoes, criarBotoes, citavel, normalizarId, listaDeOpcoes, formatarListaNumerada, TIPOS_RESPOSTA }
