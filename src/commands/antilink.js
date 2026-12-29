@@ -1,5 +1,6 @@
 const fs = require('fs')
 const path = require('path')
+const M = require('../lib/moderacao-grupo')
 
 const pastaDados = path.join(process.cwd(), 'dados')
 const arquivo = path.join(pastaDados, 'antilink.json')
@@ -47,6 +48,7 @@ module.exports = {
         const opcao = String(args[0] || '').toLowerCase()
 
         const dados = carregar()
+        const transferencia = M.obterTransferencia(from)
 
         if (!opcao) {
             const status = dados[from] === true ? '🟢 ATIVADO' : '🔴 DESATIVADO'
@@ -55,14 +57,38 @@ module.exports = {
                 `╭━━━〔 🔗 ANTILINK 〕━━━╮
 ┃
 ┃ 📊 *Status:* ${status}
+┃ 🛡️ *Transferência:* ${transferencia.ativo ? '🟢 ATIVA' : '🔴 DESATIVADA'}
+┃ ⚖️ *Punição:* ${transferencia.punicao}
 ┃
 ┣━━━〔 COMANDOS 〕━━━┫
 ┃
 ┃ ✅ #antilink on
 ┃ ❌ #antilink off
+┃ 🛡️ #antilink transferencia on|off
+┃ ⚖️ #antilink punir advertir|remover
 ┃
 ╰━━━━━━━━━━━━━━━━━━━━╯`
             )
+        }
+
+        if (opcao === 'transferencia' || opcao === 'transferência') {
+            const escolha = String(args[1] || '').toLowerCase()
+            if (['on', 'ativar', 'ativa'].includes(escolha)) {
+                M.configurarTransferencia(from, true)
+                return reply('🛡️ Proteção contra transferência de grupo ativada. Convites suspeitos em mensagens comuns e de pagamento serão removidos.')
+            }
+            if (['off', 'desativar', 'desativa'].includes(escolha)) {
+                M.configurarTransferencia(from, false)
+                return reply('🔕 Proteção contra transferência de grupo desativada.')
+            }
+            return reply('Use: #antilink transferencia on ou #antilink transferencia off')
+        }
+
+        if (opcao === 'punir' || opcao === 'punição' || opcao === 'punicao') {
+            const escolha = String(args[1] || '').toLowerCase()
+            if (!['advertir', 'remover'].includes(escolha)) return reply('Use: #antilink punir advertir ou #antilink punir remover')
+            M.configurarTransferencia(from, undefined, escolha)
+            return reply(`⚖️ Punição da proteção de transferência configurada: ${escolha}.`)
         }
 
         if (opcao === 'on' || opcao === 'ativar' || opcao === 'ativa') {
