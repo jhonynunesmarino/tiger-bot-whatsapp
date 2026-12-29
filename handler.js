@@ -259,7 +259,7 @@ module.exports = async function handler(sock, msg) {
         }
         const n = moderacaoGrupo.adicionarAdvertencia(from, rawId)
         await sock.sendMessage(from, {
-            text: `🚨 *PROTEÇÃO CONTRA TRANSFERÊNCIA*\\n@ ${rawId}, convite suspeito ${apagada ? 'apagado' : 'detectado, mas o WhatsApp não permitiu apagar'}. Advertência ${n}/3.\\nAdministradores podem configurar: #antilink punir advertir|remover.`,
+            text: `🚨 *PROTEÇÃO CONTRA TRANSFERÊNCIA*\\n@${rawId}, convite suspeito ${apagada ? 'apagado' : 'detectado, mas o WhatsApp não permitiu apagar'}. Advertência ${n}/3.\\nAdministradores podem configurar: #antilink punir advertir|remover.`,
             mentions: [sender]
         })
         return
