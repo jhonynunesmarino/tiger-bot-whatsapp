@@ -78,7 +78,7 @@ async function enviarBotoes(sock, jid, { text, footer, buttons, quoted, dono, op
     const base = { footer: String(footer || config.NomeDoBot || 'Bot'), ...rest }
     const montar = (bts) => {
         const payload = { ...base, buttons: bts }
-        if (payload.image || payload.video || payload.document) payload.caption = formatarListaNumerada(payload.caption || textoFinal, ops)
+        if (payload.image || payload.video || payload.document) payload.caption = payload.caption ? formatarListaNumerada(payload.caption, ops) : textoFinal
         else payload.text = textoFinal
         return payload
     }
