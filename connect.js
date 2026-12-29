@@ -20,6 +20,8 @@ const pino = require('pino')
 const handler = require('./handler')
 const ui = require('./src/ui/terminal')
 const boot = require('./src/services/boot') // agenda/lembretes + boas-vindas
+const { criarPoliticaReconexao } = require('./src/lib/reconnect')
+const politicaReconexao = criarPoliticaReconexao({ baseMs: 2000, maxMs: 60000, jitter: 0.2 })
 
 const PASTA_SESSAO = './database/nero-qr'
 const msgRetryCounterCache = new NodeCache({ stdTTL: 3600, checkperiod: 120 })
@@ -30,8 +32,25 @@ const perguntar = (t) => new Promise((ok) => {
 })
 
 let tentativas = 0
+let timerReconexao = null
 let jaConectou = false
 const INICIO = Date.now()
+
+function agendarReconexao(motivo) {
+    // Evita que eventos close repetidos criem várias conexões em paralelo.
+    if (timerReconexao) return
+    tentativas++
+    const atraso = politicaReconexao.atraso(tentativas)
+    ui.parar()
+    console.log(`🟡 Conexão caiu (${motivo}). Nova tentativa ${tentativas} em ${Math.ceil(atraso / 1000)}s...`)
+    timerReconexao = setTimeout(() => {
+        timerReconexao = null
+        conectar().catch((e) => {
+            console.error('[reconexão]', e.message)
+            agendarReconexao('falha ao iniciar socket')
+        })
+    }, atraso)
+}
 
 async function conectar() {
     const { state, saveCreds } = await useMultiFileAuthState(PASTA_SESSAO)
@@ -71,6 +90,7 @@ async function conectar() {
     sock.ev.on('connection.update', ({ connection, lastDisconnect }) => {
         if (connection === 'open') {
             tentativas = 0
+            if (timerReconexao) { clearTimeout(timerReconexao); timerReconexao = null }
             // a tela completa aparece na 1ª conexão; reconexões mostram só uma linha
             if (!jaConectou) ui.conectado({ numero: sock.user?.id?.split(/[:@]/)[0], inicio: INICIO })
             else ui.ok('Reconectado ao WhatsApp.')
@@ -87,13 +107,7 @@ async function conectar() {
                 console.log('🔴 Sessão encerrada. Apague a pasta database/nero-qr e rode de novo.')
                 return process.exit(1)
             }
-            ui.parar()
-            if (++tentativas > 10) {
-                console.log('🔴 Muitas falhas seguidas. Confira a internet e rode npm start.')
-                return process.exit(1)
-            }
-            console.log(`🟡 Conexão caiu (${codigo || '?'}). Reconectando (${tentativas}/10)...`)
-            setTimeout(() => conectar().catch((e) => console.error('[reconexão]', e.message)), 3000)
+            agendarReconexao(codigo || 'desconhecido')
         }
     })
 
@@ -114,4 +128,15 @@ async function conectar() {
     })
 }
 
-module.exports = conectar
+// Falha transitória antes de registrar os eventos também entra no ciclo
+// de reconexão; o bootstrap não encerra o processo por uma oscilação de rede.
+async function iniciarConexao() {
+    try {
+        await conectar()
+    } catch (e) {
+        console.error('[conexão inicial]', e.message)
+        agendarReconexao('falha ao iniciar conexão')
+    }
+}
+
+module.exports = iniciarConexao

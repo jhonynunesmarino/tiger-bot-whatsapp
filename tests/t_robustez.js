@@ -3,8 +3,22 @@ const path = require('path'), fs = require('fs'), os = require('os')
 const { execFileSync } = require('child_process')
 module.exports = async (handler, RAIZ, { tmp }) => {
     const L = (m) => require(path.join(RAIZ, 'src/lib/' + m))
-    const limite = L('limite'), J = L('jogador'), perfil = L('perfil')
+    const limite = L('limite'), J = L('jogador'), perfil = L('perfil'), reconexao = L('reconnect')
     const cmd = async (t, o = {}, parts = []) => { limite._limpar(); const s = criarSock(parts); await handler(s, msgDe(t, o)); return s.enviados.map((e) => e.text || '').join('\n') }
+
+    secao('Limites e reconexão')
+    limite._limpar()
+    for (let i = 0; i < 5001; i++) limite.limitar('chave-' + i, 0, i + 1)
+    const statsLimite = limite._estatisticas()
+    teste('cache anti-flood respeita teto rígido de 5.000 chaves', statsLimite.chaves === 5000 && statsLimite.maximo === 5000, JSON.stringify(statsLimite))
+    teste('cache anti-flood descarta a chave LRU ao atingir o teto', limite.limitar('chave-0', 0, 6000))
+    limite._limpar()
+    const politica = reconexao.criarPoliticaReconexao({ baseMs: 1000, maxMs: 5000, jitter: 0.2, random: () => 0.5 })
+    teste('reconexão usa backoff exponencial', politica.atraso(1) === 1000 && politica.atraso(2) === 2000 && politica.atraso(3) === 4000)
+    teste('reconexão respeita teto máximo de espera', politica.atraso(8) === 5000, String(politica.atraso(8)))
+    teste('política padrão não abandona após dez falhas', politica.deveContinuar(11))
+    const limitada = reconexao.criarPoliticaReconexao({ maxTentativas: 3 })
+    teste('política configurável respeita máximo explícito de tentativas', limitada.deveContinuar(3) && !limitada.deveContinuar(4))
 
     secao('Permissões')
     const DONO = require(path.join(RAIZ, 'configurações/configurações.json')).numerodono[0], ID = '5566111111111'
