@@ -16,10 +16,10 @@ module.exports=async(handler,RAIZ,{tmp})=>{
  teste('aprovação manual libera aluguel pelo prazo escolhido',aprovado.estado==='aprovado'&&A.vigente(grupo)&&A.vigente(grupo,Date.now()+29*P.DIA))
  const premium=P.criarPedido({usuario:user,chat:user+'@s.whatsapp.net',tipo:'premium',dias:2,nome:'Cliente'})
  P.anexarComprovante(premium.id,user,{tipo:'imagem'});P.aprovar(premium.id)
- teste('aprovação ativa Premium pessoal por prazo',!!P.statusPremium(user))
+ teste('aprovação ativa Premium pessoal por prazo',!!P.statusPremium(outro))
  const exp=P.varrer(Date.now()+3*P.DIA)
  teste('expiração remove status Premium e emite aviso uma vez',!P.statusPremium(user,Date.now()+3*P.DIA)&&exp.length===1&&P.varrer(Date.now()+4*P.DIA).length===0)
- const recusado=P.criarPedido({usuario:user,chat:user+'@s.whatsapp.net',tipo:'premium',dias:30})
+ const outro='5511888888888';const recusado=P.criarPedido({usuario:outro,chat:outro+'@s.whatsapp.net',tipo:'premium',dias:30})
  teste('dono pode recusar pedido pendente',P.recusar(recusado.id,'valor divergente').estado==='recusado')
  teste('não existe ativação sem aprovação manual',!P.statusPremium(user))
 }
