@@ -16,7 +16,7 @@ module.exports = {
     // mídia e pesquisa
     play: ['p', 'som'], sanimado: ['san'], video: ['v'], figsom: ['fs'], pesquisar: ['pq'], imagens: ['img'],
     // geral
-    ajuda: ['aj'], comandos: ['cm'], atalhos: ['at'], aluguel: ['alg'], grupo: ['gp'],
+    ajuda: ['aj'], comandos: ['cm'], atalhos: ['at'], grupo: ['gp'],
     // novidades
     resumo: ['rs'], calc: ['cl'], converter: ['cv'], cotacao: ['ct'], traduzir: ['tr'],
     lembrete: ['lb'], enquete: ['en'], aniversario: ['nv'], piada: ['pi'], curiosidade: ['cur']

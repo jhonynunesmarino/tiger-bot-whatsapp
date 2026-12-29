@@ -1,6 +1,6 @@
 # Inventário real de comandos
 
-Total: **813 comandos únicos registrados** em **11 categorias**.
+Total: **812 comandos únicos registrados** em **11 categorias**.
 
 Aliases não entram na contagem. Fonte de verdade: registro carregado. Não existe meta mínima.
 
@@ -11,7 +11,7 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 | dados | 12 |
 | dono | 4 |
 | geral | 43 |
-| grupo | 71 |
+| grupo | 70 |
 | minijogos | 99 |
 | perfil | 56 |
 | rpg | 149 |
@@ -319,7 +319,6 @@ Aliases não entram na contagem. Fonte de verdade: registro carregado. Não exis
 
 ## grupo
 - turnosgrupo — Fila de fala isolada por grupo, com entrada, saída, chamada e limpeza.
-- aluguel — Aluguel do bot no grupo
 - nomegrupo — Altera o nome/assunto do grupo: #nomegrupo <novo nome>.
 - descricaogrupo — Consulta ou altera a descrição do grupo: #descricaogrupo <texto>.
 - linkgrupo — Gera e mostra o link de convite atual do grupo.
