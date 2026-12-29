@@ -88,10 +88,13 @@ function restaurar(nome) {
   for(const e of entries){const dest=path.resolve(ROOT,e.name);fs.mkdirSync(path.dirname(dest),{recursive:true});const tmp=dest+'.restore-tmp';fs.writeFileSync(tmp,e.data);fs.renameSync(tmp,dest)}
   return entries.length
 }
+function lerMeta(){const meta=path.join(PASTA,'ultima.json');try{return JSON.parse(fs.readFileSync(meta,'utf8'))||{}}catch{return {}}}
+function retencao(){return Math.max(1,Math.min(50,Number(lerMeta().retencao)||7))}
+function definirRetencao(n){const valor=Number(n);if(!Number.isInteger(valor)||valor<1||valor>50)throw new Error('Retenção deve ficar entre 1 e 50.');fs.mkdirSync(PASTA,{recursive:true});const m=lerMeta();m.retencao=valor;fs.writeFileSync(path.join(PASTA,'ultima.json'),JSON.stringify(m));return valor}
 function diaria(agora=Date.now()) {
   const meta=path.join(PASTA,'ultima.json'); fs.mkdirSync(PASTA,{recursive:true})
-  let ultima=0; try{ultima=JSON.parse(fs.readFileSync(meta,'utf8')).ultima||0}catch{}
+  const dados=lerMeta(),ultima=dados.ultima||0
   if(agora-ultima<DIA)return null
-  const b=criar(agora); fs.writeFileSync(meta,JSON.stringify({ultima:agora})); b.removidos=reter(7); return b
+  const b=criar(agora); fs.writeFileSync(meta,JSON.stringify({...dados,ultima:agora})); b.removidos=reter(retencao()); return b
 }
-module.exports={criar,listar,reter,restaurar,diaria,PASTA,extrair}
+module.exports={criar,listar,reter,restaurar,diaria,PASTA,extrair,retencao,definirRetencao}
