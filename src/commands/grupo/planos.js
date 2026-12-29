@@ -11,7 +11,7 @@ async function imagemDoComprovante(sock,msg){
  return Buffer.concat(chunks)
 }
 module.exports={
- name:'planos',categoria:'geral',description:'Contratação e administração de aluguel e Premium por Pix',
+ name:'planos',aliases:['aluguel','alugar'],categoria:'geral',description:'Contratação e administração de aluguel e Premium por Pix',
  run:async(sock,msg,ctx)=>{
   const [acao,arg1,arg2]=ctx.args
   const sub=String(acao||'').toLowerCase()
