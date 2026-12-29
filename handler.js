@@ -28,6 +28,7 @@ const { canonico, aprender } = require('./src/lib/identidade')
 const { limitar } = require('./src/lib/limite')
 const opcoes = require('./src/lib/opcoes')
 const { enviarBotoes, citavel } = require('./src/utils/interactive')
+const respostas = require('./src/ui/respostas')
 
 // Só dígitos de um JID: "5544999@s.whatsapp.net:12" -> "5544999"
 const normalizarId = (jid) => String(jid || '').trim().split(':')[0].split('@')[0].replace(/\D/g, '')
@@ -408,7 +409,7 @@ module.exports = async function handler(sock, msg) {
     } catch (e) {
         console.error(`[handler] erro em ${prefix}${command}:`, e)
         try {
-            await enviarBotoes(sockCmd, from, { text: '❌ Ocorreu um erro ao executar essa ação. Seu personagem não foi prejudicado; tente de novo.', buttons: [{ text: '🔄 Tentar de novo', id: body.slice(prefix.length) }, { text: '🏰 Menu', id: 'menu' }], dono: senderId })
+            await enviarBotoes(sockCmd, from, { text: respostas.erro('AÇÃO NÃO CONCLUÍDA', ['Ocorreu um erro ao executar essa ação.', 'Seu personagem não foi prejudicado; tente de novo.']), buttons: [{ text: '🔄 Tentar de novo', id: body.slice(prefix.length) }, { text: '🏰 Menu', id: 'menu' }], dono: senderId })
         } catch { reply('❌ Ocorreu um erro ao executar o comando.').catch(() => {}) }
     }
     }
