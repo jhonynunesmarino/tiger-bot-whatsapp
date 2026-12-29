@@ -44,17 +44,20 @@ module.exports = async function (handler) {
     // Este remetente não é admin no primeiro conjunto; a proteção deve ter agido.
     teste('mensagem de pagamento gera aviso após tentativa de exclusão', s3.chamadas.mensagens.some(x => typeof x.payload.text === 'string' && x.payload.text.includes('PROTEÇÃO CONTRA TRANSFERÊNCIA')))
 
+    const grupoAdmins = '120363077700004@g.us'
+    M.configurarTransferencia(grupoAdmins, true, 'advertir')
     const s4 = criarSock([{ id: bot, admin: 'admin' }, { id: participante, admin: 'admin' }])
-    await handler(s4, msg('transfer-admin-2', {
-        requestPaymentMessage: { noteMessage: { text: 'https://chat.whatsapp.com/AbCdEfGhIjKl' } }
-    }))
+    await handler(s4, {
+        key: { remoteJid: grupoAdmins, participant: participante, id: 'transfer-admin-2', fromMe: false },
+        message: { requestPaymentMessage: { noteMessage: { text: 'https://chat.whatsapp.com/AbCdEfGhIjKl' } } }
+    })
     teste('administradores ficam isentos da punição automática', s4.chamadas.mensagens.length === 0 && s4.chamadas.remocoes.length === 0)
 
     const outro = '120363077700002@g.us'
     M.configurarTransferencia(outro, true, 'remover')
     const s5 = criarSock()
     await handler(s5, {
-        key: { remoteJid: outro, participant, id: 'transfer-remove-1', fromMe: false },
+        key: { remoteJid: outro, participante, id: 'transfer-remove-1', fromMe: false },
         message: { requestPaymentMessage: { noteMessage: { text: 'Convite https://chat.whatsapp.com/AbCdEfGhIjKl' } } }
     })
     teste('punição configurada como remover expulsa o autor do grupo', s5.chamadas.remocoes.some(x => x.acao === 'remove' && x.jids.includes(participante)))
@@ -63,7 +66,7 @@ module.exports = async function (handler) {
     M.configurarTransferencia(neutro, true, 'advertir')
     const s6 = criarSock()
     await handler(s6, {
-        key: { remoteJid: neutro, participant, id: 'transfer-normal-1', fromMe: false },
+        key: { remoteJid: neutro, participante, id: 'transfer-normal-1', fromMe: false },
         message: { conversation: 'Confira o convite oficial: https://chat.whatsapp.com/AbCdEfGhIjKl' }
     })
     teste('link isolado em conversa comum não dispara a proteção especial', s6.chamadas.mensagens.length === 0)
