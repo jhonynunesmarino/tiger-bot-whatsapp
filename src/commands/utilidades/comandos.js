@@ -3,10 +3,18 @@ const { painel } = require('../../ui/whatsapp')
 const { enviarBotoes } = require('../../utils/interactive')
 
 const ROTULOS = {
-    utilidades: '🧰 UTILIDADES', grupo: '👥 GRUPO', rpg: '⚔️ RPG',
+    utilidades: '🧰 UTILIDADES', grupo: '👥 GRUPO / ADMIN', rpg: '⚔️ RPG',
     dados: '🎲 DADOS', brincadeiras: '😂 BRINCADEIRAS',
     minijogos: '🎮 MINIJOGOS', dono: '👑 DONO',
-    perfil: '👤 PERFIL E SOCIAL', geral: '📦 GERAIS'
+    perfil: '👤 PERFIL E SOCIAL', geral: '📦 GERAIS', trocas: '🤝 TROCAS'
+}
+const APELIDOS_CATEGORIA = {
+    jogos: 'minijogos', jogo: 'minijogos', game: 'minijogos',
+    diversao: 'brincadeiras', brincadeira: 'brincadeiras',
+    social: 'perfil', reacoes: 'perfil', perfil: 'perfil',
+    admin: 'grupo', administracao: 'grupo', grupos: 'grupo',
+    ferramenta: 'utilidades', ferramentas: 'utilidades', utilidade: 'utilidades',
+    rpg: 'rpg', dados: 'dados', dono: 'dono', geral: 'geral', trocas: 'trocas'
 }
 const POR_PAGINA = 12
 const normalizar = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim()
