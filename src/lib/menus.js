@@ -552,8 +552,7 @@ function montarTextoSemCache(chave, prefix = '#', pode) {
     const secoes = []
     if (m.intro) secoes.push({ linhas: [p(m.intro)] })
     if (chave === 'principal') {
-        secoes.push({ linhas: m.itens.map(([, d]) => d) })
-        secoes.push({ linhas: [`Responda com o *número* ou`, `digite *${prefix}menu rpg*`] })
+        secoes.push({ linhas: ['Escolha uma categoria abaixo:'] })
     } else {
         for (const [titulo, itens] of m.grupos || []) secoes.push({ titulo, linhas: itens.map(item) })
         if (m.itens) secoes.push({ linhas: m.itens.map(item) })
@@ -568,7 +567,7 @@ function montarTextoSemCache(chave, prefix = '#', pode) {
     const compactas = []
     if (m.intro) compactas.push({ linhas: [p(m.intro)] })
     if (chave === 'principal') {
-        compactas.push({ linhas: m.itens.map(([, d]) => d) })
+        compactas.push({ linhas: ['Escolha uma categoria abaixo:'] })
     } else {
         for (const [titulo, itens] of m.grupos || []) {
             const nomes = itens.map(([c]) => `${prefix}${c}`)

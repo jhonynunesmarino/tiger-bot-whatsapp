@@ -69,8 +69,20 @@ module.exports = async (handler, RAIZ) => {
     teste('menu empresarial não pode ser aberto pelo atalho', /não encontrado|não existe|nao existe|opção/i.test(txt(bloqueado)), txt(bloqueado).slice(0, 160))
 
     secao('Menus — botões e fallback')
+    const opcoes = require(path.join(RAIZ, 'src/lib/opcoes'))
+    const { enviarBotoes } = require(path.join(RAIZ, 'src/utils/interactive'))
+    opcoes._limpar()
+    const enviadosDiretos = []
+    await enviarBotoes({ sendMessage: async (jid, payload) => enviadosDiretos.push({ jid, ...payload }) }, 'chat-teste', {
+        text: 'Escolha uma ação', dono: 'usuario-teste',
+        buttons: [{ text: 'Aceitar', id: 'aceitar' }, { text: 'Recusar', id: 'recusar' }]
+    })
+    teste('botões são enviados junto com fallback numerado visível', enviadosDiretos[0]?.buttons?.length === 2 && /1\. Aceitar → #aceitar/.test(enviadosDiretos[0]?.text || '') && /2\. Recusar → #recusar/.test(enviadosDiretos[0]?.text || ''), enviadosDiretos[0]?.text)
+    teste('opções ficam registradas mesmo quando o envio dos botões funciona', opcoes.resolver('chat-teste', 'usuario-teste', '1') === '#aceitar' && opcoes.resolver('chat-teste', 'usuario-teste', '2') === '#recusar')
     let s = await cmd('#menu')
     teste('menu renderiza texto ou botões', s.enviados.length > 0)
+    teste('menu principal inclui lista numérica junto dos botões', /1\. 🎮 Jogos \/ Minijogos → #menu minijogos/.test(txt(s)) && /11\. 🧰 Utilidades leves → #menu ferramentas/.test(txt(s)), txt(s).slice(-650))
+    teste('número 11 do menu principal continua resolvendo a categoria correta', opcoes.resolver('5511999999999@s.whatsapp.net', '5511999999999', '11') === '#menu ferramentas')
     s = await cmd('#menu', {}, { falhaBotoes: true })
     teste('fallback em texto quando botões falham', /MENU PRINCIPAL/.test(txt(s)) && s.enviados.length >= 1, txt(s).slice(0, 100))
     s = await cmd('#comandos')

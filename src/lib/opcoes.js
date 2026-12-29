@@ -8,13 +8,14 @@
 // ============================================================
 const TTL_MS = 10 * 60 * 1000
 const MAX_ENTRADAS = 500
+const MAX_OPCOES = 20
 const mapa = new Map()
 
 const chave = (chat, dono) => `${chat}|${dono || '*'}`
 
 function registrar(chat, dono, opcoes, agora = Date.now(), ttl = TTL_MS) {
     const lista = {}
-    opcoes.slice(0, 10).forEach((o, i) => { lista[String(i + 1)] = o })
+    opcoes.slice(0, MAX_OPCOES).forEach((o, i) => { lista[String(i + 1)] = o })
     mapa.set(chave(chat, dono), { ate: agora + ttl, lista })
     if (mapa.size > MAX_ENTRADAS) for (const [k, v] of mapa) if (v.ate < agora) mapa.delete(k)
 }
