@@ -31,7 +31,8 @@ A contagem é calculada a partir do registro carregado em `src/commands`. Nomes 
 - `#advertir`, `#advertencias`, `#zeraradvertencias`: terceira advertência tenta remover o participante; se o WhatsApp negar, a ação informa a falha.
 - `#fechargrupo` / `#abrirgrupo`: restringe/libera mensagens.
 - `#marcar`: limite de 25 participantes por execução.
-- `#antiflood on 5 10` / `#antiflood off`: limite de mensagens por remetente e janela em segundos.
+ - `#addtodos`: responda a uma mensagem com contatos para enviar o link de convite do grupo a cada contato (máximo de 20 por execução, com 2 segundos entre envios); exige bot admin. Não adiciona ninguém diretamente ao grupo.
+ - `#antiflood on 5 10` / `#antiflood off`: limite de mensagens por remetente e janela em segundos.
 - `#antipalavrao on|off` e `#palavrao adicionar|remover|listar`.
 - `#antilink on|off`, `#regras`, `#boasvindas on|off`, `#boasvindas texto <mensagem>`, `#boasvindas foto <URL HTTPS pública|off>`, `#despedida on|off|texto`.
 
